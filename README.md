@@ -8,12 +8,13 @@
 
 ## 页面
 
-- `index.html`：首页，包含实时单摆预览与模型库。
+- `index.html`：首页，包含实时单摆预览、模型库与右上角背景音乐开关。
 - `models/pendulum.html`：站内单摆模型，来自单文件交互模型，保留了完整物理与控件。
 - `models/spring.html`：站内弹簧振子模型，包含振动图像/方程与波动图像/方程。
 - `models/orbit.html`：站内天体轨道模型，包含可拖动小球、圆轨道、转移椭圆、A、B 切点与 a、v、ω 推导。
 - `models/electrostatics.html`：站内静电场模型，包含点电荷、等量异种、等量同种、电极板、场强探针与可拖动试探电荷。
 - `models/collision.html`：站内动量守恒模型，包含弹性、非弹性、完全非弹性碰撞与动量/动能对比。
+- `models/incline.html`：站内木块斜面模型，包含倾角、摩擦因数、初速度与三种运动情况。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -26,7 +27,8 @@ summer-physics/
 │   ├── spring.html
 │   ├── orbit.html
 │   ├── electrostatics.html
-│   └── collision.html
+│   ├── collision.html
+│   └── incline.html
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -35,9 +37,16 @@ summer-physics/
 │   ├── spring-preview.png
 │   ├── orbit-preview.png
 │   ├── electrostatics-preview.png
-│   └── collision-preview.png
+│   ├── collision-preview.png
+│   └── incline-preview.png
 └── README.md
 ```
+
+## 背景音乐
+
+首页进入时会尝试自动播放网易云音乐曲目《莫扎特 - 小步舞曲》（id `495823193`）；若浏览器拦截有声自动播放，会在首次点击或按键后开始。页面右上角按钮可随时播放/暂停。
+
+音乐通过网易云音乐官方外链地址流式播放，不把音频文件打包进站点；无网络或曲目下架时无法播放。
 
 ## 部署
 
@@ -94,5 +103,12 @@ summer-physics/
 2. 站内模型页：`models/collision.html`（保留顶部的 `← summer物理` 返回链接）
 3. 首页预览图：`assets/collision-preview.png`（重新截取最新界面）
 4. 如果功能或文案变化，同步更新 `index.html` 中的动量守恒卡片
+
+### 木块斜面
+
+1. 独立模型：`../木块斜面模型.html`
+2. 站内模型页：`models/incline.html`（单文件，保留顶部的 `← summer物理` 返回链接）
+3. 首页预览图：`assets/incline-preview.png`（重新截取最新界面）
+4. 如果功能或文案变化，同步更新 `index.html` 中的木块斜面卡片
 
 修改后检查：独立模型可操作、站内模型可操作、首页链接可达、Console 无错误。
