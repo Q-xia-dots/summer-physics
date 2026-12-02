@@ -244,3 +244,54 @@
   resize();
   if (!reduceMotion) requestAnimationFrame(frame);
 })();
+(() => {
+  const audio = document.getElementById("bgm");
+  const button = document.getElementById("bgm-toggle");
+  if (!audio || !button) return;
+  const label = button.querySelector(".bgm-text");
+  let userStopped = false;
+
+  const sync = () => {
+    const playing = !audio.paused && !audio.ended;
+    button.setAttribute("aria-pressed", playing ? "true" : "false");
+    if (label) label.textContent = playing ? "音乐 开" : "音乐 关";
+    button.setAttribute("aria-label", playing ? "暂停背景音乐：莫扎特 - 小步舞曲" : "播放背景音乐：莫扎特 - 小步舞曲");
+  };
+
+  const play = async () => {
+    try {
+      audio.volume = 0.26;
+      await audio.play();
+    } catch (error) {
+      // Browser autoplay policy may require one gesture; the toggle and first tap remain available.
+    }
+    sync();
+  };
+
+  button.addEventListener("click", () => {
+    if (audio.paused) {
+      userStopped = false;
+      play();
+    } else {
+      userStopped = true;
+      audio.pause();
+      sync();
+    }
+  });
+
+  audio.addEventListener("play", sync);
+  audio.addEventListener("pause", sync);
+  audio.addEventListener("ended", sync);
+
+  // Entering the page: try immediately. If the browser blocks audible autoplay,
+  // the first tap/keypress starts it, unless the visitor has deliberately stopped it.
+  play();
+  const unlock = (event) => {
+    if (event && event.target && event.target.closest && event.target.closest("#bgm-toggle")) return;
+    if (!userStopped && audio.paused) play();
+    document.removeEventListener("pointerdown", unlock, true);
+    document.removeEventListener("keydown", unlock, true);
+  };
+  document.addEventListener("pointerdown", unlock, true);
+  document.addEventListener("keydown", unlock, true);
+})();
