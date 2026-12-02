@@ -36,6 +36,14 @@
       <a href="#about">关于</a>
     </nav>
     <a class="nav-cta" href="#models">进入模型库 <span>↗</span></a>
+    <button class="bgm-toggle" id="bgm-toggle" type="button" aria-pressed="false" aria-label="播放背景音乐：莫扎特 - 小步舞曲" title="莫扎特 - 小步舞曲（网易云音乐）">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="speaker" d="M4 9.2h3.4L12.5 5v14L7.4 14.8H4z"/>
+        <path class="wave" d="M15.8 8.4c1.2 1.2 1.2 6 0 7.2"/>
+        <path class="wave" d="M18.4 5.8c2.8 2.9 2.8 9.5 0 12.4"/>
+      </svg>
+      <span class="bgm-text">音乐</span>
+    </button>
   </div>
 </header>
 
@@ -50,7 +58,7 @@
         <a class="btn ghost" href="#models">浏览模型库</a>
       </div>
       <div class="hero-facts" aria-label="网站信息">
-        <div><b>05</b><span>可交互模型</span></div>
+        <div><b>06</b><span>可交互模型</span></div>
         <div><b>04</b><span>可调实验参数</span></div>
         <div><b>实时</b><span>物理计算</span></div>
       </div>
@@ -198,6 +206,28 @@
       </div>
     </article>
 
+    <article class="model-feature">
+      <a class="feature-visual" href="models/incline.html" aria-label="打开木块斜面模型">
+        <img src="assets/incline-preview.png" alt="木块斜面模型界面预览：斜面上的木块，右侧是倾角、摩擦因数和初速度控制，以及加速度与速度读数" loading="lazy">
+        <span class="feature-index">06</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>力学</span>
+          <span>斜面运动</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>木块斜面</h3>
+        <p>调节倾角、摩擦因数和初速度，判断木块是静止、匀减速、匀速还是匀加速下滑，并可一键切换三种运动情况。</p>
+        <ul class="feature-list">
+          <li>三种运动情况</li>
+          <li>临界摩擦判断</li>
+          <li>加速度 / 速度读数</li>
+        </ul>
+        <a class="btn primary" href="models/incline.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
     <div class="roadmap" aria-label="后续模型计划">
       <span class="label">接下来</span>
       <ul>
@@ -266,11 +296,13 @@
       <a href="models/orbit.html">天体轨道</a>
       <a href="models/electrostatics.html">静电场</a>
       <a href="models/collision.html">动量守恒</a>
+      <a href="models/incline.html">木块斜面</a>
       <a href="#top">回到顶部</a>
     </div>
   </div>
 </footer>
 
+<audio id="bgm" src="https://music.163.com/song/media/outer/url?id=495823193.mp3" loop preload="auto"></audio>
 <script src="assets/site.js"></script>
 </body>
 </html>
