@@ -348,3 +348,19 @@ section[id]{scroll-margin-top:100px}
   .live-pill i{animation:none}
   .live-card,.feature-visual img{transition:none}
 }
+/* background music toggle */
+.bgm-toggle{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:34px;padding:0 11px;border:1px solid rgba(36,35,31,.22);border-radius:999px;
+  background:rgba(255,255,255,.18);color:var(--ink-soft);font:inherit;font-size:10px;
+  letter-spacing:.07em;cursor:pointer;transition:background .18s,color .18s,border-color .18s;
+}
+.bgm-toggle:hover{border-color:rgba(201,68,47,.35);color:var(--ink);background:rgba(255,255,255,.4)}
+.bgm-toggle:focus-visible{outline:2px solid rgba(201,68,47,.5);outline-offset:2px}
+.bgm-toggle svg{width:15px;height:15px;overflow:visible;flex:none}
+.bgm-toggle svg .speaker{fill:currentColor;stroke:none}
+.bgm-toggle svg .wave{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;transition:opacity .2s}
+.bgm-toggle[aria-pressed="false"] svg .wave{opacity:0}
+.bgm-toggle[aria-pressed="true"]{border-color:rgba(201,68,47,.42);color:var(--red-deep);background:rgba(255,255,255,.35)}
+.bgm-toggle .bgm-text{white-space:nowrap}
+@media(max-width:760px){.bgm-toggle{padding:0 9px}.bgm-toggle .bgm-text{display:none}}
