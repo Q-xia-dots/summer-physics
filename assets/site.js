@@ -18,6 +18,10 @@
   let background = null;
   let start = performance.now();
   let lastLabel = 0;
+  let rafId = 0;
+  let lastFrame = 0;
+  let visible = true;
+  const FRAME_INTERVAL = 1000 / 36;
 
   function buildBackground() {
     const bg = document.createElement("canvas");
@@ -62,7 +66,7 @@
     const rect = canvas.getBoundingClientRect();
     width = Math.max(1, rect.width);
     height = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -233,16 +237,46 @@
     }
   }
 
-  function frame(now) {
+  function loop(now) {
+    rafId = 0;
+    if (!visible || document.hidden) return;
+    if (now - lastFrame < FRAME_INTERVAL) {
+      rafId = requestAnimationFrame(loop);
+      return;
+    }
+    lastFrame = now;
     draw(now);
-    if (!reduceMotion) requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(loop);
   }
+
+  function startLoop() {
+    if (reduceMotion || rafId) return;
+    rafId = requestAnimationFrame(loop);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    if (visible) {
+      lastFrame = 0;
+      startLoop();
+    }
+  }, { threshold: 0 });
+  io.observe(canvas);
 
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else {
+      lastFrame = 0;
+      startLoop();
+    }
+  });
   resize();
-  if (!reduceMotion) requestAnimationFrame(frame);
+  startLoop();
 })();
 (() => {
   const audio = document.getElementById("bgm");

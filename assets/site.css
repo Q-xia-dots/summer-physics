@@ -28,7 +28,7 @@ body{
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);
-  background-size:3px 3px;opacity:.22;mix-blend-mode:multiply;
+  background-size:3px 3px;opacity:.18;
 }
 ::selection{background:rgba(201,68,47,.18);color:var(--ink)}
 a{color:inherit}
@@ -51,8 +51,7 @@ h1,h2,h3,p{margin-top:0}
 /* ------------------------------------------------------------------ nav */
 .site-nav{
   position:sticky;top:0;z-index:30;
-  background:rgba(243,238,228,.82);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(243,238,228,.94);
   border-bottom:1px solid var(--line);
 }
 .nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -153,7 +152,7 @@ h1,h2,h3,p{margin-top:0}
 .live-pill,.live-angle{
   display:inline-flex;align-items:center;gap:6px;padding:6px 9px;
   border:1px solid rgba(36,35,31,.11);border-radius:999px;
-  background:rgba(250,247,239,.75);backdrop-filter:blur(7px);
+  background:rgba(250,247,239,.94);
   font-size:8.5px;letter-spacing:.12em;color:var(--ink-soft);
 }
 .live-pill{font-weight:700;color:var(--red)}
@@ -220,7 +219,7 @@ section[id]{scroll-margin-top:100px}
 .feature-index{
   position:absolute;right:14px;top:14px;display:inline-grid;place-items:center;
   width:32px;height:32px;border-radius:50%;border:1px solid rgba(36,35,31,.14);
-  background:rgba(250,247,239,.84);backdrop-filter:blur(6px);
+  background:rgba(250,247,239,.94);
   font-family:var(--mono);font-size:9px;color:var(--ink-soft);
 }
 .feature-copy{padding:4px 0}
