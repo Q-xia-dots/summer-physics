@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>共点力 · summer物理</title>
+<meta name="description" content="共点力可操控模型：切换活结与死结，旋转铰接杆，观察绳张力、杆端反力、重力和平行四边形矢量关系。">
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#f3eee4;--paper-hi:#fbf8f1;--ink:#24231f;--ink-soft:#59554b;--muted:#8b8375;
+    --red:#c9442f;--red-deep:#a72f1e;--blue:#2d6f78;--ochre:#a6621d;
+    --line:rgba(36,35,31,.13);--line-soft:rgba(36,35,31,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;overflow:hidden;color:var(--ink);font-family:var(--sans);
+    background:
+      radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),
+      radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.19),transparent 62%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);
+    background-size:3px 3px;opacity:.24;mix-blend-mode:multiply;
+  }
+  button,input{font:inherit;color:inherit}button{cursor:pointer}
+  #app{
+    position:relative;z-index:1;height:100dvh;max-width:1720px;margin:0 auto;
+    display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:auto minmax(0,1fr);
+    gap:16px 30px;padding:28px 32px 28px 40px;
+  }
+  header{grid-column:1;grid-row:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-width:0;padding:1px 2px 0}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
+  .kicker a{color:var(--red);text-decoration:none;letter-spacing:.08em;border-bottom:1px solid transparent;transition:border-color .18s,color .18s}
+  .kicker a:hover{color:var(--red-deep);border-color:rgba(201,68,47,.45)}
+  .kicker-slash{color:var(--muted);opacity:.55;font-weight:400;letter-spacing:0;margin:0 1px}
+  .title-line{display:flex;align-items:baseline;gap:16px;margin:6px 0 4px}
+  h1{margin:0;font-family:var(--serif);font-size:clamp(38px,4.3vw,56px);line-height:1.06;font-weight:700;letter-spacing:.04em}
+  .title-line .en{font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:600;white-space:nowrap}
+  header p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-soft);letter-spacing:.012em}
+  .formula-stamp{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:22px;border-left:1px solid var(--line);white-space:nowrap;margin-bottom:3px}
+  .formula-stamp span{font-size:8.5px;letter-spacing:.17em;color:var(--muted);font-weight:600}
+  .formula-stamp b{font-family:var(--serif);font-size:18px;font-weight:500;letter-spacing:.01em}
+
+  .stage{
+    grid-column:1;grid-row:2;position:relative;min-width:0;min-height:0;overflow:hidden;
+    border:1px solid rgba(36,35,31,.15);border-radius:26px;background:var(--paper-hi);
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 26px 60px -48px rgba(56,40,22,.7);
+  }
+  .stage::after{content:"";position:absolute;inset:8px;border-radius:19px;border:1px solid rgba(36,35,31,.045);pointer-events:none}
+  #stageSvg{display:block;width:100%;height:100%;touch-action:none;user-select:none}
+  .stage-top{position:absolute;left:20px;right:20px;top:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+  .stage-tag{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.17em;color:var(--muted);font-weight:600}
+  .stage-tag span:first-child{display:inline-grid;place-items:center;width:21px;height:21px;border:1px solid var(--line);border-radius:50%;font-family:var(--mono);font-size:8.5px;letter-spacing:0;color:var(--ink-soft)}
+  .status{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(36,35,31,.12);border-radius:999px;background:rgba(250,247,239,.78);backdrop-filter:blur(8px);font-size:10px;color:var(--ink-soft);letter-spacing:.04em}
+  .status i{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(201,68,47,.45)}
+  .status b{font-weight:500}
+  .stage-bottom{position:absolute;left:20px;right:20px;bottom:15px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+  .legend{display:flex;align-items:center;gap:13px;padding:6px 10px;border:1px solid rgba(36,35,31,.09);border-radius:9px;background:rgba(250,247,239,.78);backdrop-filter:blur(6px);font-size:9.5px;color:var(--ink-soft)}
+  .legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .legend i{display:block;width:13px;height:2px;border-radius:2px}
+  .legend .tension{background:var(--red)}
+  .legend .rod{background:var(--ochre)}
+  .legend .result{background:var(--blue)}
+  .hint{display:flex;align-items:center;gap:7px;margin-left:auto;padding:6px 11px;border:1px solid rgba(36,35,31,.1);border-radius:999px;background:rgba(250,247,239,.8);backdrop-filter:blur(6px);font-size:9.5px;color:var(--ink-soft)}
+  .hint::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--red);box-shadow:inset 0 0 0 1.5px rgba(201,68,47,.25)}
+  .drag-handle{pointer-events:all;cursor:grab}.drag-handle:active{cursor:grabbing}
+  #forceLayer,#betaArc,#betaHorizontal{pointer-events:none}
+
+  .panel{
+    grid-column:2;grid-row:2;align-self:start;min-height:0;max-height:calc(100dvh - 56px);overflow:auto;
+    padding:22px;border:1px solid rgba(36,35,31,.14);border-radius:26px;
+    background:linear-gradient(168deg,rgba(255,253,248,.79),rgba(255,251,241,.56));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(255,255,255,.86) inset,0 32px 80px -58px rgba(56,40,22,.62);
+    scrollbar-width:none;
+  }
+  .panel::-webkit-scrollbar{display:none}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.23em;color:var(--red)}
+  .panel h2{font-family:var(--serif);font-size:23px;line-height:1.2;font-weight:700;margin:3px 0 0;letter-spacing:.03em}
+  .panel-note{font-size:8.5px;letter-spacing:.12em;color:var(--muted);padding-top:4px;white-space:nowrap}
+  .panel-note::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+
+  .model-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:3px;border:1px solid var(--line-soft);border-radius:11px;background:rgba(255,255,255,.2);margin-bottom:7px}
+  .model-tabs button{min-height:31px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:10px;transition:background .16s,color .16s}
+  .model-tabs button[aria-selected="true"]{background:rgba(201,68,47,.09);color:var(--red-deep);font-weight:600}
+  .constraint-note{font-size:9px;color:var(--muted);letter-spacing:.03em;margin:0 0 12px 2px}
+  .constraint-note::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+
+  .control{display:block;margin:0 0 11px}
+  .control-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:1px}
+  .control-head .name{font-size:11.5px;color:var(--ink-soft)}
+  .control-head em{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink);margin-left:3px}
+  .control-head .value{font-family:var(--mono);font-size:11px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .control-head .value b{font-weight:600}.control-head .value small{font-family:var(--sans);font-size:8.5px;color:var(--muted);margin-left:2px}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:1px 0 0;background:transparent;outline:none}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(36,35,31,.14) var(--fill) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:var(--paper-hi);border:2px solid var(--red);box-shadow:0 2px 5px rgba(60,40,25,.2)}
+  input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:rgba(36,35,31,.14)}
+  input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
+  .transport{display:grid;grid-template-columns:1fr;gap:8px;margin-top:13px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 12px;border:1px solid rgba(36,35,31,.17);border-radius:11px;background:rgba(255,255,255,.25);font-size:11.5px;font-weight:500;letter-spacing:.03em;transition:background .15s,border-color .15s,transform .1s}
+  .btn:hover{background:rgba(255,255,255,.55)}.btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fbf8f1}.btn.primary:hover{background:#13120f}
+  .section-rule{height:1px;margin:15px 0 10px;background:linear-gradient(90deg,var(--line),var(--line-soft) 72%,transparent)}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:var(--line-soft)}
+  .stat{min-width:0;padding:9px 10px;background:rgba(255,253,248,.56)}
+  .stat .k{display:block;font-size:8px;letter-spacing:.04em;color:var(--muted);margin-bottom:2px;white-space:nowrap}
+  .stat .v{display:flex;align-items:baseline;gap:2px;font-family:var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stat .v b{font-size:16px;font-weight:600;line-height:1.15}.stat .v small{font-family:var(--sans);font-size:8px;font-weight:400;color:var(--muted)}
+  .model-note{margin:11px 1px 0;color:var(--muted);font-size:9px;line-height:1.65}
+  .switches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .switch{display:flex;align-items:center;gap:8px;min-width:0;height:32px;padding:0 9px;border:1px solid rgba(36,35,31,.11);border-radius:9px;background:rgba(255,255,255,.14);font-size:9.5px;color:var(--muted);text-align:left;transition:background .15s,border-color .15s,color .15s}
+  .switch:hover{border-color:rgba(36,35,31,.2);color:var(--ink-soft)}
+  .switch .track{position:relative;flex:0 0 auto;width:22px;height:12px;border-radius:99px;background:rgba(36,35,31,.15);transition:background .18s}
+  .switch .track::after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform .18s}
+  .switch.on{color:var(--ink);border-color:rgba(201,68,47,.26);background:rgba(201,68,47,.055)}
+  .switch.on .track{background:var(--red)}.switch.on .track::after{transform:translateX(10px)}
+
+  @media (max-height:820px){
+    #app{padding-top:20px;padding-bottom:20px}
+    .panel{padding:17px 19px 14px;max-height:calc(100dvh - 40px)}
+    .panel-head{margin-bottom:9px}.control{margin-bottom:7px}.transport{margin-top:9px}.section-rule{margin:10px 0 8px}
+    .model-note{margin-top:8px}.switches{margin-top:9px}
+  }
+  @media (max-width:1080px){
+    #app{grid-template-columns:minmax(0,1fr) 352px;gap:14px 22px;padding:24px 24px 24px 30px}
+    .formula-stamp{display:none}
+  }
+  @media (max-width:900px){
+    body{overflow:auto}
+    #app{display:flex;flex-direction:column;height:auto;min-height:100dvh;gap:14px;padding:18px}
+    header{order:0}.formula-stamp{display:none}h1{font-size:40px}.title-line .en{display:none}
+    .stage{order:1;width:100%;height:60vh;min-height:430px;flex:none}
+    .panel{order:2;width:100%;max-height:none;align-self:stretch;overflow:visible}
+    #stageSvg text{font-size:22px}
+    #stageSvg #rodAngleLabel,#stageSvg #betaLabel,#weightLabel{display:none}
+  }
+  @media (max-width:560px){
+    #app{padding:13px;gap:12px}header p{font-size:11px}h1{font-size:34px}
+    .stage{height:58vh;min-height:360px;border-radius:20px}
+    .stage-top{left:14px;right:14px;top:12px}.stage-bottom{left:14px;right:14px;bottom:12px}
+    .hint{display:none}.legend{font-size:8.5px;gap:8px;padding:5px 7px;max-width:calc(100% - 4px);flex-wrap:wrap}
+    .panel{padding:18px 16px 16px;border-radius:20px}
+    #stageSvg text{font-size:26px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span>MECHANICS · 共点力</div>
+      <div class="title-line"><h1>共点力</h1><span class="en">CONCURRENT FORCES</span></div>
+      <p>切换活结与死结，拖动结点旋转铰接杆，观察绳张力、杆端反力与重力如何共点。</p>
+    </div>
+    <div class="formula-stamp"><span>VECTOR EQUILIBRIUM</span><b id="formulaStamp">三力共点</b></div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="共点力实验台">
+    <svg id="stageSvg" viewBox="0 0 980 640" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">共点力模型</title>
+      <desc id="svgDesc">可切换活结和死结的共点力模型。活结使用绕在光滑滑轮上的连续绳，死结使用三条独立力线。杆可拖动旋转。</desc>
+      <defs>
+        <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".85" fill="rgba(36,35,31,.10)"/></pattern>
+        <linearGradient id="rodGradient" x1="0" x2="1"><stop offset="0" stop-color="#8f521b"/><stop offset=".52" stop-color="#c88b3d"/><stop offset="1" stop-color="#9d5e22"/></linearGradient>
+        <linearGradient id="weightGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c7ad"/><stop offset="1" stop-color="#e8ad8d"/></linearGradient>
+        <marker id="arrowRed" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#c9442f"/></marker>
+        <marker id="arrowOchre" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#a6621d"/></marker>
+        <marker id="arrowInk" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#24231f"/></marker>
+        <marker id="arrowBlue" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#2d6f78"/></marker>
+        <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#5b3e29" flood-opacity=".10"/></filter>
+      </defs>
+      <rect width="980" height="640" fill="#fbf8f1"/><rect width="980" height="640" fill="url(#dotGrid)"/>
+      <ellipse cx="530" cy="322" rx="340" ry="250" fill="rgba(166,98,29,.025)"/>
+      <g id="wall">
+        <line x1="66" y1="56" x2="66" y2="592" stroke="#24231f" stroke-width="2.2"/>
+        <g stroke="#59554b" stroke-width="1.2" opacity=".85">
+          <path d="M65 68L34 52M65 92L34 76M65 116L34 100M65 140L34 124M65 164L34 148M65 188L34 172M65 212L34 196M65 236L34 220M65 260L34 244M65 284L34 268M65 308L34 292M65 332L34 316M65 356L34 340M65 380L34 364M65 404L34 388M65 428L34 412M65 452L34 436M65 476L34 460M65 500L34 484M65 524L34 508M65 548L34 532M65 572L34 556"/>
+        </g>
+      </g>
+      <g id="structure">
+        <path id="ropeLine" d="M66 135.76 L496 384" fill="none" stroke="#8f5a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line id="rodShadow" x1="66" y1="384" x2="496" y2="384" stroke="rgba(70,40,15,.13)" stroke-width="12" stroke-linecap="round"/>
+        <line id="rodLine" x1="66" y1="384" x2="496" y2="384" stroke="url(#rodGradient)" stroke-width="8" stroke-linecap="round"/>
+        <line id="rodHighlight" x1="75" y1="381.5" x2="487" y2="381.5" stroke="rgba(255,235,193,.5)" stroke-width="1.8" stroke-linecap="round"/>
+        <line id="hangLine" x1="496" y1="384" x2="496" y2="476" stroke="#24231f" stroke-width="1.7"/>
+        <rect id="weightBody" x="467" y="476" width="58" height="48" rx="6" fill="url(#weightGradient)" stroke="#59554b" stroke-width="1.5" filter="url(#softShadow)"/>
+        <path id="weightHighlight" d="M476 486H516" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="66" cy="135.76" r="6" fill="#24231f" stroke="#fbf8f1" stroke-width="2"/>
+        <circle cx="66" cy="384" r="7" fill="#fbf8f1" stroke="#24231f" stroke-width="2.4"/><circle cx="66" cy="384" r="2.8" fill="#a6621d"/>
+        <circle id="jointOuter" cx="496" cy="384" r="23" fill="#eee3d2" stroke="#59554b" stroke-width="1.6"/>
+        <circle id="jointMiddle" cx="496" cy="384" r="17" fill="#fbf8f1" stroke="#a6621d" stroke-width="1.2"/>
+        <circle id="jointCore" cx="496" cy="384" r="4.4" fill="#24231f" stroke="#fbf8f1" stroke-width="1.2"/>
+        <circle id="dragHandle" class="drag-handle" cx="496" cy="384" r="34" fill="transparent" aria-label="拖动旋转杆"/>
+        <text id="topAnchorLabel" x="42" y="139" fill="#59554b" font-family="Cascadia Mono, monospace" font-size="14" text-anchor="end">A</text>
+        <text id="pivotLabel" x="42" y="389" fill="#59554b" font-family="Cascadia Mono, monospace" font-size="14" text-anchor="end">B</text>
+        <text id="jointLabel" x="514" y="377" fill="#a72f1e" font-family="Cascadia Mono, monospace" font-size="14">C</text>
+        <text id="rodAngleLabel" x="279" y="374" fill="#8b8375" font-family="Cascadia Mono, monospace" font-size="11" text-anchor="middle">α</text>
+        <text id="weightLabel" x="496" y="564" fill="#59554b" font-family="Cascadia Mono, monospace" font-size="12" text-anchor="middle">m · g</text>
+      </g>
+      <path id="betaArc" fill="none" stroke="#8b8375" stroke-width="1.2"/>
+      <line id="betaHorizontal" x1="496" y1="384" x2="446" y2="384" stroke="rgba(89,85,75,.45)" stroke-width="1" stroke-dasharray="3 5"/>
+      <text id="betaLabel" x="452" y="374" fill="#59554b" font-family="Cascadia Mono, monospace" font-size="12">β</text>
+      <g id="forceLayer" aria-label="节点处的共点力、平行四边形和合力"></g>
+    </svg>
+    <div class="stage-top">
+      <div class="stage-tag"><span>07</span><span id="stageModelName">活结 · 光滑滑轮</span></div>
+      <div class="status"><i></i><b id="statusText">活结约束</b></div>
+    </div>
+    <div class="stage-bottom">
+      <div class="legend" id="legend">
+        <span><i class="tension"></i><span id="legendTension">绳拉力 T₁ / T₂</span></span>
+        <span><i class="rod"></i><span id="legendRod">杆端反力 F<sub>B</sub></span></span>
+        <span><i class="result"></i><span id="legendResult">绳张力平行四边形</span></span>
+      </div>
+      <div class="hint" id="dragHint">拖动 C 点旋转杆</div>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="实验参数">
+    <div class="panel-head">
+      <div><div class="eyebrow">CONTROL PANEL</div><h2>实验参数</h2></div>
+      <span class="panel-note">实时计算</span>
+    </div>
+    <div class="model-tabs" role="tablist" aria-label="选择结点模型">
+      <button id="liveTab" type="button" role="tab" aria-selected="true" aria-controls="stage" data-model="live">甲 · 活结</button>
+      <button id="deadTab" type="button" role="tab" aria-selected="false" aria-controls="stage" data-model="dead">乙 · 死结</button>
+    </div>
+    <div class="constraint-note" id="constraintNote">同一根绳 · 两侧张力相等</div>
+
+    <label class="control">
+      <span class="control-head"><span class="name">杆的倾角 <em>α</em></span><span class="value"><b id="angleOut">0.0</b><small>°</small></span></span>
+      <input id="angleRange" type="range" min="-15" max="15" step=".5" value="0" aria-label="杆的倾角">
+    </label>
+    <label class="control">
+      <span class="control-head"><span class="name">重物质量 <em>m</em></span><span class="value"><b id="massOut">1.00</b><small>kg</small></span></span>
+      <input id="massRange" type="range" min=".5" max="2" step=".1" value="1" aria-label="重物质量">
+    </label>
+    <div class="transport"><button class="btn primary" id="resetBtn" type="button">复位到 30° 题图</button></div>
+    <div class="section-rule"></div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><span class="k">绳角 β</span><span class="v"><b id="betaOut">30.0</b><small>°</small></span></div>
+      <div class="stat"><span class="k">重力 G</span><span class="v"><b id="weightOut">9.80</b><small>N</small></span></div>
+      <div class="stat"><span class="k" id="tensionLabel">绳张力 T₁ / T₂</span><span class="v"><b id="tensionOut">9.80</b><small>N</small></span></div>
+      <div class="stat"><span class="k" id="rodForceLabel">杆端反力 F<sub>B</sub></span><span class="v"><b id="rodForceOut">9.80</b><small>N</small></span></div>
+    </div>
+    <p class="model-note" id="modelNote">活结中的绳沿光滑滑轮外缘相切并绕行，因此 T₁ = T₂；重物质量决定绳中张力。</p>
+    <div class="switches">
+      <button class="switch on" id="forcesToggle" type="button" aria-pressed="true"><span class="track"></span><span>三个共点力</span></button>
+      <button class="switch on" id="parallelogramToggle" type="button" aria-pressed="true"><span class="track"></span><span>平行四边形</span></button>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const svg=$("stageSvg"), forceLayer=$("forceLayer"), ropeLine=$("ropeLine"), rodLine=$("rodLine"), rodHighlight=$("rodHighlight"), rodShadow=$("rodShadow");
+  const hangLine=$("hangLine"), weightBody=$("weightBody"), weightHighlight=$("weightHighlight"), weightLabel=$("weightLabel");
+  const jointOuter=$("jointOuter"), jointMiddle=$("jointMiddle"), jointCore=$("jointCore"), dragHandle=$("dragHandle");
+  const topAnchorLabel=$("topAnchorLabel"), pivotLabel=$("pivotLabel"), jointLabel=$("jointLabel"), rodAngleLabel=$("rodAngleLabel");
+  const betaArc=$("betaArc"), betaHorizontal=$("betaHorizontal"), betaLabel=$("betaLabel");
+  const angleRange=$("angleRange"), massRange=$("massRange"), angleOut=$("angleOut"), massOut=$("massOut");
+  const betaOut=$("betaOut"), weightOut=$("weightOut"), tensionOut=$("tensionOut"), rodForceOut=$("rodForceOut");
+  const tensionLabel=$("tensionLabel"), rodForceLabel=$("rodForceLabel"), modelNote=$("modelNote");
+  const liveTab=$("liveTab"), deadTab=$("deadTab"), constraintNote=$("constraintNote"), stageModelName=$("stageModelName");
+  const statusText=$("statusText"), formulaStamp=$("formulaStamp"), legendTension=$("legendTension"), legendRod=$("legendRod"), legendResult=$("legendResult");
+  const dragHint=$("dragHint"), resetBtn=$("resetBtn"), forcesToggle=$("forcesToggle"), parallelogramToggle=$("parallelogramToggle");
+
+  const H={x:66,y:384}, E={x:66,y:135.76}, rodLengthPx=430, gravity=9.8;
+  const state={model:"live",angleDeg:0,massKg:1,showForces:true,showParallelogram:true};
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const fmt=(v,d=1)=>v.toFixed(d);
+  const point=(x,y)=>({x,y});
+  const add=(a,b)=>point(a.x+b.x,a.y+b.y);
+  const scale=(v,k)=>point(v.x*k,v.y*k);
+
+  function lineMarkup(a,b,color,marker,width=3.4,dash=""){
+    return `<line x1="${a.x.toFixed(2)}" y1="${a.y.toFixed(2)}" x2="${b.x.toFixed(2)}" y2="${b.y.toFixed(2)}" stroke="${color}" stroke-width="${width}" ${dash?`stroke-dasharray="${dash}"`:""} ${marker?`marker-end="url(#${marker})"`:""} stroke-linecap="round"/>`;
+  }
+  function labelMarkup(x,y,text,color,anchor="start"){
+    return `<text class="force-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${color}" font-family="Cascadia Mono, monospace" font-size="14" text-anchor="${anchor}">${text}</text>`;
+  }
+  function setSliderFill(input){
+    const min=+input.min,max=+input.max,value=+input.value;
+    input.style.setProperty("--fill",`${((value-min)/(max-min))*100}%`);
+  }
+  function setSwitch(button,on){button.classList.toggle("on",on);button.setAttribute("aria-pressed",String(on));}
+
+  function render(){
+    const compact=window.matchMedia("(max-width:900px)").matches;
+    const isLive=state.model==="live";
+    const alpha=state.angleDeg*Math.PI/180;
+    const G=point(H.x+rodLengthPx*Math.cos(alpha),H.y-rodLengthPx*Math.sin(alpha));
+    const beta=Math.atan2(G.y-E.y,G.x-E.x),betaDeg=beta*180/Math.PI;
+    const weightN=state.massKg*gravity;
+    const denom=Math.sin(alpha+beta);
+    const deadT=weightN*Math.cos(alpha)/denom;
+    const deadR=weightN*Math.cos(beta)/denom;
+    const liveRopeResultant=point(-weightN*Math.cos(beta),weightN*(1-Math.sin(beta)));
+    const liveR=Math.hypot(liveRopeResultant.x,liveRopeResultant.y);
+    const tensionN=isLive?weightN:deadT;
+    const rodForceN=isLive?liveR:deadR;
+
+    topAnchorLabel.textContent=isLive?"A":"E";pivotLabel.textContent=isLive?"B":"H";jointLabel.textContent=isLive?"C":"G";
+    stageModelName.textContent=isLive?"活结 · 光滑滑轮":"死结 · 三力平衡";
+    statusText.textContent=isLive?"活结约束":"静态平衡";
+    formulaStamp.textContent=isLive?"T₁ = T₂":"T + F_H + G = 0";
+    constraintNote.textContent=isLive?"同一根绳 · 两侧张力相等":"结点锁定 · 各段张力独立";
+    tensionLabel.innerHTML=isLive?"绳张力 T<sub>1</sub> / T<sub>2</sub>":"拉力 T";
+    rodForceLabel.innerHTML=isLive?"杆端反力 F<sub>B</sub>":"杆作用力 F<sub>H</sub>";
+    legendTension.innerHTML=isLive?"绳拉力 T<sub>1</sub> / T<sub>2</sub>":"绳拉力 T";
+    legendRod.innerHTML=isLive?"杆端反力 F<sub>B</sub>":"杆作用力 F<sub>H</sub>";
+    legendResult.textContent=isLive?"绳张力平行四边形":"平行四边形合力";
+    dragHint.textContent=isLive?"拖动 C 点旋转杆":"拖动 G 点旋转杆";
+    modelNote.textContent=isLive
+      ?"活结中的绳沿光滑滑轮外缘相切并绕行，因此 T₁ = T₂；重物质量决定绳中张力。拖动 C 点改变几何。"
+      :"死结把三根受力线锁在同一结点。忽略杆重与铰点摩擦，杆旋转时三力按矢量平衡实时重分配。";
+
+    const pulleyRadius=isLive?23:12,ropeRadius=isLive?pulleyRadius+3:pulleyRadius,ropeExitX=isLive?G.x+ropeRadius:G.x,weightTopY=G.y+92;
+    jointOuter.setAttribute("r",pulleyRadius);jointOuter.setAttribute("fill",isLive?"#eee3d2":"rgba(201,68,47,.10)");jointOuter.setAttribute("stroke",isLive?"#59554b":"#c9442f");
+    jointMiddle.setAttribute("r",isLive?"17":"8.3");jointMiddle.setAttribute("fill",isLive?"#fbf8f1":"none");jointMiddle.setAttribute("opacity",isLive?"1":"0");
+    jointCore.setAttribute("r",isLive?"4.4":"5.2");jointCore.setAttribute("fill",isLive?"#24231f":"#c9442f");dragHandle.setAttribute("r",isLive?"34":"22");
+
+    if(isLive){
+      const dx=E.x-G.x,dy=E.y-G.y,dist=Math.hypot(dx,dy),base=Math.atan2(dy,dx),delta=Math.acos(clamp(ropeRadius/dist,-1,1));
+      const candidates=[base+delta,base-delta].map(a=>({angle:a,point:point(G.x+ropeRadius*Math.cos(a),G.y+ropeRadius*Math.sin(a))}));
+      const tangent=candidates[0].point.y<=candidates[1].point.y?candidates[0]:candidates[1];
+      const exit=point(G.x+ropeRadius,G.y);
+      const sweep=((-tangent.angle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+      ropeLine.setAttribute("d",`M ${E.x} ${E.y} L ${tangent.point.x.toFixed(2)} ${tangent.point.y.toFixed(2)} A ${ropeRadius} ${ropeRadius} 0 ${sweep>Math.PI?1:0} 1 ${exit.x.toFixed(2)} ${exit.y.toFixed(2)} L ${exit.x.toFixed(2)} ${weightTopY.toFixed(2)}`);
+      hangLine.style.display="none";
+    }else{
+      ropeLine.setAttribute("d",`M ${E.x} ${E.y} L ${G.x.toFixed(2)} ${G.y.toFixed(2)}`);hangLine.style.display="";
+    }
+
+    for(const el of[rodLine,rodHighlight,rodShadow]){el.setAttribute("x1",H.x);el.setAttribute("y1",H.y);el.setAttribute("x2",G.x.toFixed(2));el.setAttribute("y2",G.y.toFixed(2));}
+    hangLine.setAttribute("x1",ropeExitX.toFixed(2));hangLine.setAttribute("y1",(G.y+12).toFixed(2));hangLine.setAttribute("x2",ropeExitX.toFixed(2));hangLine.setAttribute("y2",weightTopY.toFixed(2));
+    weightBody.setAttribute("x",(ropeExitX-29).toFixed(2));weightBody.setAttribute("y",weightTopY.toFixed(2));
+    weightHighlight.setAttribute("d",`M${(ropeExitX-20).toFixed(1)} ${(weightTopY+10).toFixed(1)}H${(ropeExitX+20).toFixed(1)}`);
+    weightLabel.setAttribute("x",ropeExitX.toFixed(1));weightLabel.setAttribute("y",(weightTopY+80).toFixed(1));
+    for(const el of[jointOuter,jointMiddle,jointCore,dragHandle]){el.setAttribute("cx",G.x.toFixed(2));el.setAttribute("cy",G.y.toFixed(2));}
+    jointLabel.setAttribute("x",(G.x+(compact?12:18)).toFixed(1));jointLabel.setAttribute("y",(G.y+(compact?-13:-10)).toFixed(1));
+    rodAngleLabel.setAttribute("x",((H.x+G.x)/2).toFixed(1));rodAngleLabel.setAttribute("y",((H.y+G.y)/2-13).toFixed(1));rodAngleLabel.textContent=`α ${state.angleDeg>=0?"+":""}${state.angleDeg.toFixed(1)}°`;
+    betaHorizontal.setAttribute("x1",G.x.toFixed(2));betaHorizontal.setAttribute("y1",G.y.toFixed(2));betaHorizontal.setAttribute("x2",(G.x-58).toFixed(2));betaHorizontal.setAttribute("y2",G.y.toFixed(2));
+    const betaPoints=[];for(let i=0;i<=22;i++){const t=beta*i/22;betaPoints.push(`${(G.x-50*Math.cos(t)).toFixed(2)},${(G.y-50*Math.sin(t)).toFixed(2)}`);}
+    betaArc.setAttribute("d",`M ${betaPoints.join(" L ")}`);betaLabel.setAttribute("x",(G.x-64*Math.cos(beta/2)).toFixed(1));betaLabel.setAttribute("y",(G.y-64*Math.sin(beta/2)+4).toFixed(1));betaLabel.textContent=`β ${betaDeg.toFixed(1)}°`;
+
+    let markup="";
+    if(state.showForces){
+      const forceScale=isLive?Math.min(9,105/weightN):Math.min(8.5,100/weightN);
+      const uT=point(-Math.cos(beta),-Math.sin(beta)),uR=point(Math.cos(alpha),-Math.sin(alpha));
+      if(isLive){
+        const upperEnd=add(G,scale(uT,weightN*forceScale)),lowerEnd=add(G,point(0,weightN*forceScale)),sumEnd=add(upperEnd,point(0,weightN*forceScale));
+        const reactionEnd=add(G,scale(point(-liveRopeResultant.x/Math.max(liveR,.001),-liveRopeResultant.y/Math.max(liveR,.001)),liveR*forceScale));
+        if(state.showParallelogram){
+          markup+=`<polygon points="${G.x},${G.y} ${upperEnd.x},${upperEnd.y} ${sumEnd.x},${sumEnd.y} ${lowerEnd.x},${lowerEnd.y}" fill="rgba(201,68,47,.055)" stroke="rgba(166,98,29,.38)" stroke-width="1.1" stroke-dasharray="5 5"/>`;
+          markup+=lineMarkup(upperEnd,sumEnd,"rgba(166,98,29,.42)","",1.2,"4 5")+lineMarkup(lowerEnd,sumEnd,"rgba(166,98,29,.42)","",1.2,"4 5");
+          markup+=lineMarkup(G,sumEnd,"#2d6f78","arrowBlue",2.8)+labelMarkup(sumEnd.x-4,sumEnd.y+22,compact?"绳合力":"T₁ + T₂","#2d6f78");
+        }
+        markup+=lineMarkup(G,upperEnd,"#c9442f","arrowRed")+lineMarkup(G,lowerEnd,"#c9442f","arrowRed")+lineMarkup(G,reactionEnd,"#a6621d","arrowOchre");
+        markup+=labelMarkup(G.x+uT.x*weightN*forceScale*.7-8,G.y+uT.y*weightN*forceScale*.7-8,compact?"T₁":`T₁ ${fmt(weightN)}N`,"#a72f1e");
+        markup+=labelMarkup(G.x+9,G.y+weightN*forceScale*.72,compact?"T₂":`T₂ ${fmt(weightN)}N`,"#a72f1e");
+        markup+=labelMarkup(reactionEnd.x+8,reactionEnd.y+18,compact?"F_B":`F_B ${fmt(liveR)}N`,"#8f521b");
+      }else{
+        const tEnd=add(G,scale(uT,tensionN*forceScale)),rEnd=add(G,scale(uR,rodForceN*forceScale)),sumEnd=add(tEnd,scale(uR,rodForceN*forceScale)),wEnd=point(G.x,G.y+weightN*forceScale);
+        if(state.showParallelogram){
+          markup+=`<polygon points="${G.x},${G.y} ${tEnd.x},${tEnd.y} ${sumEnd.x},${sumEnd.y} ${rEnd.x},${rEnd.y}" fill="rgba(201,68,47,.055)" stroke="rgba(166,98,29,.38)" stroke-width="1.1" stroke-dasharray="5 5"/>`;
+          markup+=lineMarkup(tEnd,sumEnd,"rgba(166,98,29,.42)","",1.2,"4 5")+lineMarkup(rEnd,sumEnd,"rgba(166,98,29,.42)","",1.2,"4 5");
+          markup+=lineMarkup(G,sumEnd,"#2d6f78","arrowBlue",2.8)+labelMarkup(sumEnd.x+8,sumEnd.y-8,compact?"合力":"T + F_H","#2d6f78");
+        }
+        markup+=lineMarkup(G,tEnd,"#c9442f","arrowRed")+lineMarkup(G,rEnd,"#a6621d","arrowOchre")+lineMarkup(G,wEnd,"#24231f","arrowInk",3);
+        markup+=labelMarkup(G.x+uT.x*tensionN*forceScale*.78-8,G.y+uT.y*tensionN*forceScale*.78-8,compact?"T":`T ${fmt(tensionN)}N`,"#a72f1e");
+        markup+=labelMarkup(G.x+uR.x*rodForceN*forceScale*.62+8,G.y+uR.y*rodForceN*forceScale*.62-9,compact?"F_H":`F_H ${fmt(rodForceN)}N`,"#8f521b");
+        markup+=labelMarkup(G.x+9,G.y+weightN*forceScale+15,compact?"G":`G ${fmt(weightN)}N`,"#24231f");
+      }
+    }
+    forceLayer.innerHTML=markup;
+    angleOut.textContent=`${state.angleDeg>=0?"+":""}${state.angleDeg.toFixed(1)}`;
+    massOut.textContent=state.massKg.toFixed(2);betaOut.textContent=betaDeg.toFixed(1);weightOut.textContent=weightN.toFixed(2);
+    tensionOut.textContent=tensionN.toFixed(2);rodForceOut.textContent=rodForceN.toFixed(2);
+    setSliderFill(angleRange);setSliderFill(massRange);
+  }
+
+  function setAngle(value){state.angleDeg=clamp(+value,-15,15);angleRange.value=state.angleDeg;render();}
+  function svgPoint(event){const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+  let dragging=false;
+  function move(event){if(!dragging)return;const p=svgPoint(event);setAngle(Math.atan2(H.y-p.y,p.x-H.x)*180/Math.PI);}
+  function stop(){dragging=false;window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",stop);}
+  dragHandle.addEventListener("pointerdown",e=>{e.preventDefault();dragging=true;window.addEventListener("pointermove",move);window.addEventListener("pointerup",stop);});
+  angleRange.addEventListener("input",()=>setAngle(angleRange.value));
+  massRange.addEventListener("input",()=>{state.massKg=+massRange.value;render();});
+  function setModel(model){state.model=model;liveTab.setAttribute("aria-selected",String(model==="live"));deadTab.setAttribute("aria-selected",String(model==="dead"));render();}
+  liveTab.addEventListener("click",()=>setModel("live"));deadTab.addEventListener("click",()=>setModel("dead"));
+  forcesToggle.addEventListener("click",()=>{state.showForces=!state.showForces;setSwitch(forcesToggle,state.showForces);render();});
+  parallelogramToggle.addEventListener("click",()=>{state.showParallelogram=!state.showParallelogram;setSwitch(parallelogramToggle,state.showParallelogram);render();});
+  resetBtn.addEventListener("click",()=>{state.angleDeg=0;state.massKg=1;angleRange.value="0";massRange.value="1";state.showForces=true;state.showParallelogram=true;setSwitch(forcesToggle,true);setSwitch(parallelogramToggle,true);render();});
+  function updateViewBox(){svg.setAttribute("viewBox",window.matchMedia("(max-width:900px)").matches?"20 34 760 606":"0 0 980 640");}
+  window.addEventListener("resize",updateViewBox);updateViewBox();render();
+})();
+</script>
+</body>
+</html>
