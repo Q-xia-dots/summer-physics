@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>连接体 · summer物理</title>
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#f3eee4;--paper-hi:#fbf8f1;--ink:#24231f;--ink-soft:#59554b;--muted:#8b8375;
+    --red:#c9442f;--red-deep:#a72f1e;--blue:#2d6f78;--ochre:#a6621d;
+    --line:rgba(36,35,31,.13);--line-soft:rgba(36,35,31,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;overflow:hidden;color:var(--ink);font-family:var(--sans);
+    background:
+      radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),
+      radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.19),transparent 62%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);
+    background-size:3px 3px;opacity:.24;mix-blend-mode:multiply;
+  }
+  button,input{font:inherit;color:inherit}button{cursor:pointer}
+  #app{
+    position:relative;z-index:1;min-height:100dvh;max-width:1720px;margin:0 auto;
+    display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:auto minmax(0,1fr);
+    gap:16px 30px;padding:28px 32px 28px 40px;
+  }
+  header{grid-column:1;grid-row:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-width:0}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
+  .kicker a{color:var(--red);text-decoration:none;letter-spacing:.08em;border-bottom:1px solid transparent}
+  .kicker a:hover{color:var(--red-deep);border-color:rgba(201,68,47,.45)}
+  .kicker-slash{color:var(--muted);opacity:.55;font-weight:400;letter-spacing:0}
+  .title-line{display:flex;align-items:baseline;gap:16px;margin:6px 0 4px}
+  h1{margin:0;font-family:var(--serif);font-size:clamp(38px,4.3vw,56px);line-height:1.06;font-weight:700;letter-spacing:.04em}
+  .en{font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:600;white-space:nowrap}
+  header p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-soft)}
+  .formula-stamp{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:22px;border-left:1px solid var(--line);white-space:nowrap;margin-bottom:3px}
+  .formula-stamp span{font-size:8.5px;letter-spacing:.17em;color:var(--muted);font-weight:600}
+  .formula-stamp b{font-family:var(--serif);font-size:18px;font-weight:500}
+
+  .stage{
+    grid-column:1;grid-row:2;position:relative;min-width:0;min-height:0;overflow:hidden;
+    border:1px solid rgba(36,35,31,.15);border-radius:26px;background:var(--paper-hi);
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 26px 60px -48px rgba(56,40,22,.7);
+  }
+  .stage::after{content:"";position:absolute;inset:8px;border-radius:19px;border:1px solid rgba(36,35,31,.045);pointer-events:none}
+  #stageSvg{display:block;width:100%;height:100%;touch-action:none}
+  .stage-top{position:absolute;left:20px;right:20px;top:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+  .stage-tag{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.17em;color:var(--muted);font-weight:600}
+  .stage-tag span:first-child{display:inline-grid;place-items:center;width:21px;height:21px;border:1px solid var(--line);border-radius:50%;font-family:var(--mono);font-size:8.5px;letter-spacing:0;color:var(--ink-soft)}
+  .status{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(36,35,31,.12);border-radius:999px;background:rgba(250,247,239,.8);backdrop-filter:blur(8px);font-size:10px;color:var(--ink-soft)}
+  .status i{width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .status b{font-weight:500}
+  .stage-bottom{position:absolute;left:20px;right:20px;bottom:15px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+  .legend{display:flex;align-items:center;gap:13px;padding:6px 10px;border:1px solid rgba(36,35,31,.09);border-radius:9px;background:rgba(250,247,239,.8);font-size:9.5px;color:var(--ink-soft)}
+  .legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .legend i{display:block;width:13px;height:2px;border-radius:2px}
+  .legend .tension{background:var(--red)}.legend .friction{background:var(--ochre)}
+  .hint{margin-left:auto;padding:6px 11px;border:1px solid rgba(36,35,31,.1);border-radius:999px;background:rgba(250,247,239,.82);font-size:9.5px;color:var(--ink-soft)}
+
+  .panel{
+    grid-column:2;grid-row:2;align-self:start;min-height:0;max-height:calc(100dvh - 56px);overflow:auto;
+    padding:22px;border:1px solid rgba(36,35,31,.14);border-radius:26px;
+    background:linear-gradient(168deg,rgba(255,253,248,.8),rgba(255,251,241,.58));backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(255,255,255,.86) inset,0 32px 80px -58px rgba(56,40,22,.62);scrollbar-width:none;
+  }
+  .panel::-webkit-scrollbar{display:none}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.23em;color:var(--red)}
+  .panel h2{font-family:var(--serif);font-size:23px;line-height:1.2;font-weight:700;margin:3px 0 0}
+  .panel-note{font-size:8.5px;letter-spacing:.12em;color:var(--muted);padding-top:4px;white-space:nowrap}
+  .panel-note::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+  .control{display:block;margin-bottom:10px}
+  .control-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .control-head .name{font-size:11.5px;color:var(--ink-soft)}
+  .control-head em{font-family:var(--serif);font-size:14px;font-style:italic;color:var(--ink);margin-left:3px}
+  .control-head .value{font:11px/1 var(--mono);white-space:nowrap}.control-head .value small{font:8.5px var(--sans);color:var(--muted);margin-left:2px}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:1px 0 0;background:transparent;outline:none}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(36,35,31,.14) var(--fill) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi);box-shadow:0 2px 5px rgba(60,40,25,.2)}
+  input[type=range]::-moz-range-track{height:3px;background:rgba(36,35,31,.14)}input[type=range]::-moz-range-progress{height:3px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
+  .transport{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:14px}
+  .btn{display:flex;align-items:center;justify-content:center;height:40px;border:1px solid rgba(36,35,31,.17);border-radius:11px;background:rgba(255,255,255,.25);font-size:11.5px}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fbf8f1}.btn:hover{background:rgba(255,255,255,.55)}.btn.primary:hover{background:#13120f}
+  .section-rule{height:1px;margin:15px 0 10px;background:linear-gradient(90deg,var(--line),var(--line-soft) 72%,transparent)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:var(--line-soft)}
+  .stat{padding:9px 10px;background:rgba(255,253,248,.58);min-width:0}
+  .stat .k{display:block;font-size:8px;color:var(--muted);margin-bottom:2px}
+  .stat .v{display:flex;align-items:baseline;gap:2px;font-family:var(--serif);white-space:nowrap}
+  .stat .v b{font-size:16px}.stat .v small{font:8px var(--sans);color:var(--muted)}
+  .relation{margin:10px 1px 0;font-size:9px;color:var(--muted);line-height:1.55}
+  .relation b{font-family:var(--mono);color:var(--ink-soft);font-weight:500}
+  .model-note{margin:9px 1px 0;padding:8px 10px;border:1px solid var(--line-soft);border-radius:10px;color:var(--ink-soft);font-size:9px;line-height:1.65;background:rgba(255,255,255,.18)}
+
+  @media(max-height:840px){
+    #app{padding-top:20px;padding-bottom:20px}.panel{padding:17px 19px 14px;max-height:calc(100dvh - 40px)}
+    .panel-head{margin-bottom:8px}.control{margin-bottom:7px}.transport{margin-top:10px}.section-rule{margin:10px 0 8px}
+  }
+  @media(max-width:1080px){#app{grid-template-columns:minmax(0,1fr) 352px;gap:14px 22px;padding:24px 24px 24px 30px}.formula-stamp{display:none}}
+  @media(max-width:900px){
+    body{overflow:auto}#app{display:flex;flex-direction:column;min-height:100dvh;gap:14px;padding:18px}
+    header{order:0}.en,.formula-stamp{display:none}h1{font-size:40px}
+    .stage{order:1;width:100%;height:60vh;min-height:430px;flex:none}.panel{order:2;width:100%;max-height:none;overflow:visible}
+    #stageSvg text{font-size:22px}
+  }
+  @media(max-width:560px){
+    #app{padding:13px;gap:12px}h1{font-size:34px}header p{font-size:11px}
+    .stage{height:57vh;min-height:360px;border-radius:20px}.stage-top{left:14px;right:14px;top:12px}.stage-bottom{left:14px;right:14px;bottom:12px}
+    .legend{font-size:8.5px;max-width:100%;flex-wrap:wrap;gap:8px}.hint{display:none}.panel{padding:18px 16px 16px;border-radius:20px}
+    #stageSvg text{font-size:26px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span>MECHANICS · 连接体</div>
+      <div class="title-line"><h1>连接体</h1><span class="en">CONNECTED BODIES</span></div>
+      <p>物块 M 在粗糙水平面上，经定滑轮与悬挂物块 m 相连。调节摩擦、质量和滑轮阻力，观察系统何时启动以及两侧绳张力如何变化。</p>
+    </div>
+    <div class="formula-stamp"><span>MOTION EQUATION</span><b>a = (mg − μMg − f<sub>p</sub>) / (M+m)</b></div>
+  </header>
+
+  <section class="stage" id="stage">
+    <svg id="stageSvg" viewBox="0 0 980 700" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">粗糙平面与定滑轮连接体模型</title>
+      <desc id="svgDesc">质量为 M 的物块位于粗糙水平面，细绳绕过固定滑轮连接质量为 m 的悬挂物块。摩擦因数和滑轮恒定阻力可以调节。</desc>
+      <defs>
+        <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".85" fill="rgba(36,35,31,.10)"/></pattern>
+        <pattern id="roughness" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L5 3L9 6L14 1" fill="none" stroke="#8b8375" stroke-width="1" opacity=".5"/></pattern>
+        <linearGradient id="blockMGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4cbb6"/><stop offset="1" stop-color="#e8ae91"/></linearGradient>
+        <linearGradient id="blockMGradient2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5e4bf"/><stop offset="1" stop-color="#d6b875"/></linearGradient>
+        <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#5b3e29" flood-opacity=".12"/></filter>
+        <marker id="arrowRed" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#c9442f"/></marker>
+        <marker id="arrowOchre" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#a6621d"/></marker>
+        <marker id="arrowInk" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#24231f"/></marker>
+        <marker id="arrowBlue" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#2d6f78"/></marker>
+      </defs>
+      <rect width="980" height="700" fill="#fbf8f1"/><rect width="980" height="700" fill="url(#dotGrid)"/>
+      <ellipse cx="480" cy="360" rx="360" ry="245" fill="rgba(166,98,29,.025)"/>
+
+      <g id="apparatus">
+        <path d="M78 181H600V200H78Z" fill="#eee3d2" stroke="#59554b" stroke-width="1.6"/>
+        <path d="M124 200V612M568 200V612" stroke="#7b7062" stroke-width="7" stroke-linecap="round"/>
+        <g id="pulleyStrut">
+          <line x1="568" y1="180" x2="630" y2="162" stroke="#6f6457" stroke-width="9" stroke-linecap="round"/>
+          <line x1="572" y1="179" x2="626" y2="164" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="568" cy="180" r="6" fill="#fbf8f1" stroke="#59554b" stroke-width="1.6"/>
+        </g>
+        <path d="M190 199H580V216H190Z" fill="url(#roughness)" opacity=".7"/>
+        <line x1="78" y1="180" x2="600" y2="180" stroke="#24231f" stroke-width="2"/>
+        <circle cx="630" cy="162" r="25" fill="#eee3d2" stroke="#59554b" stroke-width="1.8"/>
+        <circle cx="630" cy="162" r="18" fill="#fbf8f1" stroke="#a6621d" stroke-width="1.2"/>
+        <circle cx="630" cy="162" r="4.5" fill="#24231f"/>
+        <path id="ropePath" d="M200 137H630A25 25 0 0 1 655 162V250" fill="none" stroke="#8f5a4a" stroke-width="2.5" stroke-linecap="round"/>
+        <rect id="blockM" x="90" y="94" width="110" height="86" rx="5" fill="url(#blockMGradient2)" stroke="#59554b" stroke-width="1.7" filter="url(#softShadow)"/>
+        <path id="blockMShine" d="M106 109H184" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/>
+        <text id="massMlabel" x="145" y="128" fill="#24231f" font-family="Georgia,serif" font-size="33" font-style="italic" text-anchor="middle">M</text>
+        <rect id="blockm" x="631" y="250" width="48" height="42" rx="5" fill="url(#blockMGradient)" stroke="#59554b" stroke-width="1.7" filter="url(#softShadow)"/>
+        <path id="blockmShine" d="M641 262H669" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/>
+        <text id="massmlabel" x="641" y="282" fill="#24231f" font-family="Georgia,serif" font-size="24" font-style="italic" text-anchor="middle">m</text>
+        <line x1="540" y1="645" x2="780" y2="645" stroke="#24231f" stroke-width="1.8"/>
+        <path d="M540 645L555 632M560 645L575 632M580 645L595 632M600 645L615 632M620 645L635 632M640 645L655 632M660 645L675 632M680 645L695 632M700 645L715 632M720 645L735 632M740 645L755 632M760 645L775 632" stroke="#8b8375" stroke-width="1"/>
+      </g>
+
+      <g id="forceLayer" aria-label="作用在 M 和 m 重心上的力矢量"></g>
+      <g id="callouts">
+        <text x="583" y="337" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="11" text-anchor="middle">粗糙水平面  μ</text>
+        <text x="775" y="664" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="middle">m 下降方向为正</text>
+      </g>
+    </svg>
+    <div class="stage-top"><div class="stage-tag"><span>08</span>粗糙平面 · 定滑轮</div><div class="status"><i></i><b id="statusText">待释放</b></div></div>
+    <div class="stage-bottom">
+      <div class="legend"><span><i class="tension"></i>绳张力 T</span><span><i class="friction"></i>摩擦 / 重力</span></div>
+      <div class="hint" id="hint">调节参数后点击“开始运动”</div>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="实验参数">
+    <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>实验参数</h2></div><span class="panel-note">实时计算</span></div>
+    <label class="control"><span class="control-head"><span class="name">物块 M 质量 <em>M</em></span><span class="value"><b id="massMOut">2.00</b><small>kg</small></span></span><input id="massMRange" type="range" min=".5" max="5" step=".1" value="2" aria-label="物块M质量"></label>
+    <label class="control"><span class="control-head"><span class="name">悬挂物块 m 质量 <em>m</em></span><span class="value"><b id="massmOut">1.00</b><small>kg</small></span></span><input id="massmRange" type="range" min=".5" max="3" step=".1" value="1" aria-label="悬挂物块m质量"></label>
+    <label class="control"><span class="control-head"><span class="name">水平面摩擦因数 <em>μ</em></span><span class="value"><b id="muOut">0.150</b></span></span><input id="muRange" type="range" min="0" max=".8" step=".01" value=".15" aria-label="水平面摩擦因数"></label>
+    <label class="control"><span class="control-head"><span class="name">滑轮恒定阻力 <em>fₚ</em></span><span class="value"><b id="pulleyResistanceOut">0.50</b><small>N</small></span></span><input id="pulleyResistanceRange" type="range" min="0" max="4" step=".1" value=".5" aria-label="滑轮恒定阻力"></label>
+    <div class="transport"><button class="btn primary" id="runBtn" type="button">开始运动</button><button class="btn" id="resetBtn" type="button">复位</button></div>
+    <div class="section-rule"></div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><span class="k">共同加速度 a</span><span class="v"><b id="accelerationOut">0.00</b><small>m/s²</small></span></div>
+      <div class="stat"><span class="k">共同速度 v</span><span class="v"><b id="velocityOut">0.00</b><small>m/s</small></span></div>
+      <div class="stat"><span class="k">M 侧张力 T₁</span><span class="v"><b id="tensionMOut">0.00</b><small>N</small></span></div>
+      <div class="stat"><span class="k">m 侧张力 T₂</span><span class="v"><b id="tensionmOut">9.80</b><small>N</small></span></div>
+      <div class="stat"><span class="k">平面摩擦 f</span><span class="v"><b id="frictionOut">0.00</b><small>N</small></span></div>
+      <div class="stat"><span class="k">滑轮阻力 fₚ</span><span class="v"><b id="pulleyResistanceReadout">0.50</b><small>N</small></span></div>
+    </div>
+    <p class="relation" id="relation">T₂ − T₁ = fₚ = <b>0.50 N</b>　·　最大静摩擦 μMg = <b>2.94 N</b></p>
+    <p class="model-note" id="modelNote">绳长保持不变，因此 M 与 m 的位移、速度和加速度大小始终相同。</p>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const $=id=>document.getElementById(id);
+  const svg=$("stageSvg"), ropePath=$("ropePath"), blockM=$("blockM"), blockMShine=$("blockMShine"), massMlabel=$("massMlabel");
+  const blockm=$("blockm"), blockmShine=$("blockmShine"), massmlabel=$("massmlabel"), forceLayer=$("forceLayer");
+  const massMRange=$("massMRange"), massmRange=$("massmRange"), muRange=$("muRange"), pulleyResistanceRange=$("pulleyResistanceRange");
+  const massMOut=$("massMOut"), massmOut=$("massmOut"), muOut=$("muOut"), pulleyResistanceOut=$("pulleyResistanceOut");
+  const accelerationOut=$("accelerationOut"), velocityOut=$("velocityOut"), tensionMOut=$("tensionMOut"), tensionmOut=$("tensionmOut"), frictionOut=$("frictionOut"), pulleyResistanceReadout=$("pulleyResistanceReadout");
+  const statusText=$("statusText"), relation=$("relation"), modelNote=$("modelNote"), runBtn=$("runBtn"), resetBtn=$("resetBtn"), hint=$("hint");
+  const g=9.8, M0={x:90,y:94,w:110,h:86}, m0={x:631,y:250,w:48,h:42}, pulley={x:630,y:162,r:25};
+  const state={M:2,m:1,mu:.15,fp:.5,pos:0,velocity:0,simTime:0,running:false,phase:"ready"};
+  let rap=0,last=0;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const fmt=(v,d=2)=>v.toFixed(d);
+
+  function physics(){
+    const maxFriction=state.mu*state.M*g;
+    const drive=Math.max(0,state.m*g-state.fp);
+    const canMove=drive>maxFriction+.0001;
+    const moving=state.velocity>0.0001 || state.phase==="moving";
+    const a=moving?(state.m*g-maxFriction-state.fp)/(state.M+state.m):0;
+    const friction=moving?maxFriction:Math.min(maxFriction,drive);
+    const T2=moving?state.m*(g-a):state.m*g;
+    const T1=moving?Math.max(0,state.M*a+friction):drive;
+    return{maxFriction,drive,canMove,moving,a,friction,T1,T2};
+  }
+  function setFill(input){const min=+input.min,max=+input.max;input.style.setProperty("--fill",`${(+input.value-min)/(max-min)*100}%`);}
+  function arrow(a,b,color,marker,width=3.2){return `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${color}" stroke-width="${width}" marker-end="url(#${marker})" stroke-linecap="round"/>`;}
+  function text(x,y,value,color,anchor="start",size=14){return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${color}" font-family="Cascadia Mono,monospace" font-size="${size}" text-anchor="${anchor}">${value}</text>`;}
+
+  function render(){
+    const P=physics();
+    const progress=clamp(state.pos/1.5,0,1);
+    const blockX=M0.x+progress*343, blockY=M0.y;
+    const mTop=m0.y+progress*343;
+    const right=blockX+M0.w, ropeY=blockY+M0.h/2;
+    const ropeAnchor={x:right,y:ropeY}, rightContact={x:pulley.x+pulley.r,y:pulley.y};
+    const dx=ropeAnchor.x-pulley.x,dy=ropeAnchor.y-pulley.y,ropeDistance=Math.hypot(dx,dy);
+    const ropeBase=Math.atan2(dy,dx),tangentDelta=Math.acos(clamp(pulley.r/ropeDistance,-1,1));
+    const tangentCandidates=[ropeBase+tangentDelta,ropeBase-tangentDelta].map(angle=>({angle,point:{x:pulley.x+pulley.r*Math.cos(angle),y:pulley.y+pulley.r*Math.sin(angle)}}));
+    const ropeTangent=tangentCandidates[0].point.y<=tangentCandidates[1].point.y?tangentCandidates[0]:tangentCandidates[1];
+    const ropeSweep=((-ropeTangent.angle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+    ropePath.setAttribute("d",`M ${ropeAnchor.x} ${ropeAnchor.y} L ${ropeTangent.point.x.toFixed(2)} ${ropeTangent.point.y.toFixed(2)} A ${pulley.r} ${pulley.r} 0 ${ropeSweep>Math.PI?1:0} 1 ${rightContact.x} ${rightContact.y} V ${mTop}`);
+    blockM.setAttribute("x",blockX);blockMShine.setAttribute("d",`M${blockX+16} ${blockY+15}H${blockX+M0.w-16}`);massMlabel.setAttribute("x",blockX+M0.w/2);massMlabel.setAttribute("y",blockY+34);
+    blockm.setAttribute("y",mTop);blockmShine.setAttribute("d",`M${m0.x+10} ${mTop+12}H${m0.x+m0.w-10}`);massmlabel.setAttribute("x",m0.x+10);massmlabel.setAttribute("y",mTop+21);
+
+    const forceScale=Math.min(8.5,100/Math.max(state.m*g,1));
+    const mLower=mTop;
+    const mCenterY=mLower+m0.h/2;
+    const massMCenter={x:blockX+M0.w/2,y:blockY+M0.h/2};
+    const tensionOrigin=massMCenter;
+    const frictionOrigin=massMCenter;
+    const ropeDirection={x:ropeTangent.point.x-ropeAnchor.x,y:ropeTangent.point.y-ropeAnchor.y};
+    const ropeDirectionLength=Math.hypot(ropeDirection.x,ropeDirection.y)||1;
+    const tensionEnd={x:tensionOrigin.x+ropeDirection.x/ropeDirectionLength*P.T1*forceScale,y:tensionOrigin.y+ropeDirection.y/ropeDirectionLength*P.T1*forceScale};
+    const frictionEnd={x:Math.max(85,frictionOrigin.x-P.friction*forceScale),y:frictionOrigin.y};
+    const massmCenter={x:m0.x+m0.w/2,y:mCenterY};
+    const mOrigin=massmCenter;
+    const mUp={x:mOrigin.x,y:mOrigin.y-P.T2*forceScale};
+    const weightEnd={x:mOrigin.x,y:mCenterY+state.m*g*forceScale};
+    let markup="";
+    if(state.pos>.008){
+      const trailStartX=M0.x+M0.w,trailEndX=blockX+M0.w,trailY=blockY-18;
+      markup+=`<line x1="${trailStartX}" y1="${trailY}" x2="${trailEndX}" y2="${trailY}" stroke="rgba(89,85,75,.5)" stroke-width="1.4" stroke-dasharray="5 5"/>`;
+      markup+=`<path d="M ${trailStartX} ${trailY-6}V${trailY+6}M ${trailEndX} ${trailY-6}V${trailY+6}" stroke="rgba(89,85,75,.55)" stroke-width="1.4"/>`;
+      markup+=text((trailStartX+trailEndX)/2,trailY-10,`s ${state.pos.toFixed(2)} m · v ${state.velocity.toFixed(2)} m/s`,"#8b8375","middle",12);
+    }
+    if(P.T1>.03){
+      markup+=arrow(tensionOrigin,tensionEnd,"#c9442f","arrowRed");
+      markup+=text(tensionEnd.x+8,tensionEnd.y-8,`T₁ ${fmt(P.T1,1)}N`,"#a72f1e");
+    }
+    if(P.friction>.03){
+      markup+=arrow(frictionOrigin,frictionEnd,"#a6621d","arrowOchre");
+      markup+=text(frictionEnd.x-8,frictionOrigin.y+21,`f ${fmt(P.friction,1)}N`,"#8f521b","end");
+    }else{
+      markup+=text(frictionOrigin.x-8,frictionOrigin.y+21,"f = 0","#8f521b","end");
+    }
+    markup+=arrow(mOrigin,mUp,"#c9442f","arrowRed");
+    markup+=text(mUp.x+9,mUp.y+15,`T₂ ${fmt(P.T2,1)}N`,"#a72f1e");
+    markup+=arrow(massmCenter,weightEnd,"#24231f","arrowInk",2.9);
+    markup+=text(weightEnd.x+9,weightEnd.y+4,`mg ${fmt(state.m*g,1)}N`,"#24231f");
+    forceLayer.innerHTML=markup;
+
+    massMOut.textContent=fmt(state.M);massmOut.textContent=fmt(state.m);muOut.textContent=state.mu.toFixed(3);pulleyResistanceOut.textContent=fmt(state.fp,1);
+    accelerationOut.textContent=fmt(P.a);velocityOut.textContent=fmt(state.velocity);tensionMOut.textContent=fmt(P.T1);tensionmOut.textContent=fmt(P.T2);frictionOut.textContent=fmt(P.friction);pulleyResistanceReadout.textContent=fmt(state.fp);
+    relation.innerHTML=`T₂ − T₁ = fₚ = <b>${fmt(state.fp,2)} N</b><br>最大静摩擦 μMg = <b>${fmt(P.maxFriction,2)} N</b><br>绳不可伸长：s<sub>M</sub> = s<sub>m</sub>，|v<sub>M</sub>| = |v<sub>m</sub>|，|a<sub>M</sub>| = |a<sub>m</sub>|`;
+    if(state.phase==="moving"&&state.running){
+      statusText.textContent=`${P.a>=0?"加速":"减速"} · a ${P.a>=0?"+":""}${fmt(P.a,2)}`;
+      modelNote.textContent="绳长不变，M 与 m 的速度、加速度大小始终相同；两侧绳张力之差等于恒定阻力 fₚ。";
+    }else if(state.phase==="finished"){
+      statusText.textContent="到达边界";
+      modelNote.textContent="悬挂物块到达底端，连接体停止。全过程绳长不变，两物块的速度和加速度大小一致。";
+    }else if(!P.canMove){
+      statusText.textContent="保持静止";
+      modelNote.textContent="主动力不足以同时克服最大静摩擦和滑轮阻力，所以连接体不能启动。";
+    }else if(state.phase==="paused"){
+      statusText.textContent=`暂停 · v ${fmt(state.velocity,2)}`;
+      modelNote.textContent="暂停时两物块速度大小仍相同。点击“继续运动”恢复演示。";
+    }else{
+      statusText.textContent="待释放";
+      modelNote.textContent="当前参数可以克服摩擦与滑轮阻力。点击“开始运动”释放连接体。";
+    }
+    hint.textContent=runBtn.textContent==="暂停"?`a = ${fmt(P.a,2)} m/s² · v = ${fmt(state.velocity,2)} m/s`:"调节参数后点击“开始运动”";
+    runBtn.textContent=state.running?"暂停":state.phase==="paused"?"继续运动":"开始运动";
+    setFill(massMRange);setFill(massmRange);setFill(muRange);setFill(pulleyResistanceRange);
+  }
+
+  function resetMotion(phase="ready"){
+    cancelAnimationFrame(rap);state.pos=0;state.velocity=0;state.simTime=0;state.running=false;state.phase=phase;render();
+  }
+  function tick(now){
+    if(!state.running)return;
+    if(!last){last=now;rap=requestAnimationFrame(tick);return;}
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    const P=physics();
+    const dtSim=dt*.45;
+    state.velocity+=P.a*dtSim;
+    if(state.velocity<=0){
+      state.velocity=0;state.running=false;state.phase="ready";render();return;
+    }
+    state.pos+=state.velocity*dtSim;
+    if(state.pos>=1.5){state.pos=1.5;state.velocity=0;state.running=false;state.phase="finished";render();return;}
+    render();rap=requestAnimationFrame(tick);
+  }
+  runBtn.addEventListener("click",()=>{
+    const P=physics();
+    if(state.running){state.running=false;state.phase="paused";cancelAnimationFrame(rap);render();return;}
+    if(!P.canMove){state.phase="ready";render();return;}
+    if(state.phase==="finished")resetMotion();
+    state.running=true;state.phase="moving";last=0;rap=requestAnimationFrame(tick);render();
+  });
+  resetBtn.addEventListener("click",()=>resetMotion());
+  const parameterChanged=()=>{
+    state.M=+massMRange.value;state.m=+massmRange.value;state.mu=+muRange.value;state.fp=+pulleyResistanceRange.value;
+    if(state.phase==="ready"&&state.velocity===0){state.pos=0;}
+    render();
+  };
+  [massMRange,massmRange,muRange,pulleyResistanceRange].forEach(input=>input.addEventListener("input",parameterChanged));
+  function updateViewBox(){svg.setAttribute("viewBox",window.matchMedia("(max-width:900px)").matches?"30 35 900 650":"0 0 980 700");}
+  window.addEventListener("resize",updateViewBox);updateViewBox();render();
+})();
+</script>
+</body>
+</html>

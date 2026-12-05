@@ -16,6 +16,7 @@
 - `models/collision.html`：站内动量守恒模型，包含弹性、非弹性、完全非弹性碰撞与动量/动能对比。
 - `models/incline.html`：站内木块斜面模型，包含倾角、摩擦因数、初速度与三种运动情况。
 - `models/concurrent-forces.html`：站内共点力模型，包含活结/死结切换、滑轮绕绳、可旋转杆、共点力与平行四边形矢量关系。
+- `models/connected-bodies.html`：站内连接体模型，包含物块质量、平面摩擦因数、滑轮恒定阻力、实时加减速和不可伸长绳约束。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -30,7 +31,8 @@ summer-physics/
 │   ├── electrostatics.html
 │   ├── collision.html
 │   ├── incline.html
-│   └── concurrent-forces.html
+│   ├── concurrent-forces.html
+│   └── connected-bodies.html
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -41,7 +43,8 @@ summer-physics/
 │   ├── electrostatics-preview.png
 │   ├── collision-preview.png
 │   ├── incline-preview.png
-│   └── concurrent-forces-preview.png / .webp
+│   ├── concurrent-forces-preview.png / .webp
+│   └── connected-bodies-preview.png / .webp
 └── README.md
 ```
 
@@ -120,5 +123,12 @@ summer-physics/
 2. 首页预览图：`assets/concurrent-forces-preview.webp`（同时保留 PNG 源图）
 3. 首页模型卡片与页脚导航中的“共点力”
 4. 活结与死结共用角度、质量和力矢量开关，修改时需同时验证两种模型。
+
+### 连接体
+
+1. 站内模型页：`models/connected-bodies.html`
+2. 首页预览图：`assets/connected-bodies-preview.webp`（同时保留 PNG 源图）
+3. 首页模型卡片与页脚导航中的“连接体”
+4. 保持不可伸长绳约束：两物块位移大小相同，速度与加速度大小始终一致。
 
 修改后检查：独立模型可操作、站内模型可操作、首页链接可达、Console 无错误。
