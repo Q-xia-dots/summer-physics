@@ -363,3 +363,15 @@ section[id]{scroll-margin-top:100px}
 .bgm-toggle[aria-pressed="true"]{border-color:rgba(201,68,47,.42);color:var(--red-deep);background:rgba(255,255,255,.35)}
 .bgm-toggle .bgm-text{white-space:nowrap}
 @media(max-width:760px){.bgm-toggle{padding:0 9px}.bgm-toggle .bgm-text{display:none}}
+.teacher-note{
+  max-width:540px;margin:0 0 24px;padding:1px 0 1px 14px;
+  border-left:1px solid rgba(201,68,47,.34);
+}
+.teacher-note-label{
+  display:block;margin-bottom:5px;font-size:8px;font-weight:700;
+  letter-spacing:.18em;color:var(--red);
+}
+.teacher-note p{
+  margin:0;font-family:var(--serif);font-size:13px;line-height:1.95;
+  letter-spacing:.015em;color:var(--ink-soft);
+}
