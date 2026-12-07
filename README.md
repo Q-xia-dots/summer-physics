@@ -17,6 +17,7 @@
 - `models/incline.html`：站内木块斜面模型，包含倾角、摩擦因数、初速度与三种运动情况。
 - `models/concurrent-forces.html`：站内共点力模型，包含活结/死结切换、滑轮绕绳、可旋转杆、共点力与平行四边形矢量关系。
 - `models/connected-bodies.html`：站内连接体模型，包含物块质量、平面摩擦因数、滑轮恒定阻力、实时加减速和不可伸长绳约束。
+- `models/single-rod.html`：站内单杆运动模型，包含无电源阻尼/电源驱动切换、电动势、磁场、电阻、摩擦、矢量与 v-t / F安-t 图像。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -32,7 +33,8 @@ summer-physics/
 │   ├── collision.html
 │   ├── incline.html
 │   ├── concurrent-forces.html
-│   └── connected-bodies.html
+│   ├── connected-bodies.html
+│   └── single-rod.html
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -44,7 +46,8 @@ summer-physics/
 │   ├── collision-preview.png
 │   ├── incline-preview.png
 │   ├── concurrent-forces-preview.png / .webp
-│   └── connected-bodies-preview.png / .webp
+│   ├── connected-bodies-preview.png / .webp
+│   └── single-rod-preview.webp
 └── README.md
 ```
 
@@ -130,5 +133,13 @@ summer-physics/
 2. 首页预览图：`assets/connected-bodies-preview.webp`（同时保留 PNG 源图）
 3. 首页模型卡片与页脚导航中的“连接体”
 4. 保持不可伸长绳约束：两物块位移大小相同，速度与加速度大小始终一致。
+
+### 单杆运动
+
+1. 独立模型：`../../../outputs/powered-single-rod-lab/index.html`
+2. 站内模型页：`models/single-rod.html`（保留顶部返回首页入口）
+3. 首页预览图：`assets/single-rod-preview.webp`
+4. 首页模型卡片与页脚导航中的“单杆运动”
+5. 模型包含无电源阻尼与电源驱动两种模式，切换按钮位于实验参数上方。
 
 修改后检查：独立模型可操作、站内模型可操作、首页链接可达、Console 无错误。

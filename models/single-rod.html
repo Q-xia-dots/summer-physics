@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电源驱动单杆 · 平行导轨</title>
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9442f'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f3eee4;--paper-hi:#fbf8f1;--ink:#24231f;--ink-soft:#59554b;--muted:#8b8375;
+    --red:#c9442f;--red-deep:#a72f1e;--blue:#2d6f78;--ochre:#a6621d;
+    --line:rgba(36,35,31,.13);--line-soft:rgba(36,35,31,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);
+    background:
+      radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),
+      radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.19),transparent 62%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);background-size:3px 3px;opacity:.24;mix-blend-mode:multiply}
+  button,input{font:inherit;color:inherit}button{cursor:pointer}
+  .shell{position:relative;z-index:1;width:min(1600px,calc(100% - 56px));margin:auto;padding:28px 0 50px}
+
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 2px 17px}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
+  .kicker a{color:var(--red);text-decoration:none;letter-spacing:.08em;border-bottom:1px solid transparent}
+  .kicker a:hover{color:var(--red-deep);border-color:rgba(201,68,47,.45)}
+  .kicker-slash{color:var(--muted);opacity:.55;font-weight:400;letter-spacing:0}
+  .title-line{display:flex;align-items:baseline;gap:16px;margin:6px 0 5px}
+  h1{margin:0;font-family:var(--serif);font-size:clamp(42px,5vw,62px);line-height:1.03;font-weight:700;letter-spacing:.035em}
+  .en{font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:600;white-space:nowrap}
+  header p{max-width:760px;margin:0;color:var(--ink-soft);font-size:12.5px;line-height:1.7}
+  .formula-stamp{min-width:300px;padding:9px 0 8px 24px;border-left:1px solid var(--line);text-align:right}
+  .formula-stamp > span{display:block;margin-bottom:4px;color:var(--muted);font:8.5px/1 var(--mono);letter-spacing:.16em}
+  .formula-stamp b{font-family:var(--serif);font-size:19px;font-weight:500}
+
+  .lab{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+  .stage,.panel,.derivation-card{border:1px solid rgba(36,35,31,.14);background:linear-gradient(168deg,rgba(255,253,248,.8),rgba(255,251,241,.58));box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 28px 70px -58px rgba(56,40,22,.62)}
+  .stage{position:relative;min-width:0;height:715px;overflow:hidden;border-radius:26px;background:var(--paper-hi)}
+  .stage::after{content:"";position:absolute;inset:8px;border:1px solid rgba(36,35,31,.045);border-radius:19px;pointer-events:none}
+  #stageSvg{display:block;width:100%;height:100%}
+  .stage-top{position:absolute;left:20px;right:20px;top:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+  .stage-tag{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.15em}
+  .stage-tag span:first-child{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font:8.5px var(--mono);color:var(--ink-soft);letter-spacing:0}
+  .status{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(250,247,239,.82);color:var(--ink-soft);font-size:10px}
+  .status i{width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .stage-bottom{position:absolute;left:20px;right:20px;bottom:15px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:9px;background:rgba(250,247,239,.82);color:var(--ink-soft);font-size:9.5px}
+  .legend span{display:flex;align-items:center;gap:5px}.legend i{width:13px;height:2px;border-radius:2px;display:block}
+  .legend .current{background:var(--ochre)}.legend .velocity{background:var(--blue)}.legend .force{background:var(--red)}.legend .friction{background:#6f695d}
+
+  .panel{min-height:0;max-height:715px;overflow:auto;padding:22px;border-radius:26px;scrollbar-width:none}
+  .panel::-webkit-scrollbar{display:none}
+  .model-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:15px;padding:4px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(36,35,31,.035)}
+  .model-switch button{height:34px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.03em}
+  .model-switch button.active{background:var(--ink);color:#fbf8f1;box-shadow:0 5px 12px -9px rgba(36,35,31,.7)}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:13px}
+  .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+  .panel h2{font-family:var(--serif);font-size:24px;line-height:1.2;margin:3px 0 0}
+  .panel-note{font:8.5px var(--mono);color:var(--muted);padding-top:4px}.panel-note::before{content:"";display:inline-block;width:4px;height:4px;margin-right:6px;border-radius:50%;background:var(--red);vertical-align:1px}
+  .control{display:block;margin-bottom:10px}.control-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .control-head .name{font-size:11.5px;color:var(--ink-soft)}.control-head em{font-family:var(--serif);font-size:14px;font-style:italic;color:var(--ink);margin-left:3px}
+  .control-head .value{font:11px var(--mono);white-space:nowrap}.control-head .value small{font:8.5px var(--sans);color:var(--muted);margin-left:2px}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:1px 0 0;background:transparent;outline:none;--fill:50%}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(36,35,31,.14) var(--fill) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi);box-shadow:0 2px 5px rgba(60,40,25,.2)}
+  input[type=range]::-moz-range-track{height:3px;background:rgba(36,35,31,.14)}input[type=range]::-moz-range-progress{height:3px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
+  .transport{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:14px}
+  .btn{display:flex;align-items:center;justify-content:center;height:40px;border:1px solid rgba(36,35,31,.17);border-radius:11px;background:rgba(255,255,255,.24);font-size:11.5px}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fbf8f1}.btn:hover{background:rgba(255,255,255,.55)}.btn.primary:hover{background:#12110e}
+  .rule{height:1px;margin:14px 0 10px;background:linear-gradient(90deg,var(--line),var(--line-soft) 72%,transparent)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:var(--line-soft)}
+  .stat{min-width:0;padding:8px 10px;background:rgba(255,253,248,.62)}
+  .stat .k{display:block;margin-bottom:2px;color:var(--muted);font-size:8px}.stat .v{display:flex;align-items:baseline;gap:2px;font-family:var(--serif);white-space:nowrap}
+  .stat .v b{font-size:16px}.stat .v small{font:8px var(--sans);color:var(--muted)}
+
+  .derivation{width:min(1600px,calc(100% - 56px));margin:24px auto 0;position:relative;z-index:1}
+  .derivation-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 2px 16px}
+  .derivation-head h2{margin:0;font-family:var(--serif);font-size:32px;font-weight:700}
+  .derivation-head p{max-width:680px;margin:0;color:var(--ink-soft);font-size:12px;line-height:1.7;text-align:right}
+  .derivation-grid{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:16px}
+  .derivation-card{padding:20px;border-radius:20px}
+  .step{font:600 10px var(--mono);letter-spacing:.14em;color:var(--red)}
+  .derivation-card h3{margin:6px 0 11px;font-family:var(--serif);font-size:22px;font-weight:600}
+  .level-label{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 9px;border:1px solid rgba(45,111,120,.24);border-radius:999px;background:rgba(45,111,120,.065);color:var(--blue);font:600 10px/1.3 var(--mono);letter-spacing:.06em}
+  .level-label::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .equation{margin:8px 0;color:var(--ink);font:15px/1.8 Georgia,"Noto Serif SC",serif}
+  .equation.small{font-size:13px;color:var(--ink-soft)}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:center;justify-content:center;line-height:1.08;margin:0 .14em;text-align:center}
+  .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .18em .06em}
+  .frac>span:last-child{padding:.07em .18em 0}
+  .exp{display:inline-flex;align-items:flex-start;vertical-align:middle;margin:0 .05em}
+  .exp .power{display:inline-flex;align-items:center;font-size:.66em;line-height:1;margin-left:.08em;transform:translateY(-1.15em)}
+  .exp .power .frac{font-size:1em;line-height:1;margin:0 .05em}
+  .derivation-card p{margin:8px 0 0;color:var(--ink-soft);font-size:11.5px;font-weight:600;line-height:1.75}
+  .emphasis{color:var(--red-deep);font-weight:600}
+  .chart-wrap{margin-top:5px;padding:8px 6px 2px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.2)}
+  .chart-wrap + .chart-wrap{margin-top:12px}
+  #velocityChart,#forceTimeChart{display:block;width:100%;height:190px}
+  .chart-note{display:flex;justify-content:space-between;gap:10px;margin-top:3px;color:var(--muted);font:8.5px var(--mono)}
+  .chain-box{margin-top:8px;padding:10px 11px;border:1px solid rgba(166,98,29,.16);border-radius:11px;background:rgba(166,98,29,.035)}
+  .chain-formulas,.chain-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+  .chain-formulas span{padding:3px 7px;border:1px solid var(--line-soft);border-radius:7px;background:rgba(255,255,255,.38);font:10px var(--mono);color:var(--ink-soft)}
+  .chain-flow{margin-top:8px;font:11px var(--mono);color:var(--ink-soft)}
+  .chain-flow b{font-weight:500;color:var(--red-deep)}
+  .chain-flow i{font-style:normal;color:var(--ochre)}
+  .university-extension{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}
+  .friction-derivation{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .level-label.friction{border-color:rgba(166,98,29,.28);background:rgba(166,98,29,.065);color:var(--ochre)}
+  .correction{margin-top:12px;padding:8px 10px;border-left:2px solid var(--ochre);color:var(--ink-soft);background:rgba(166,98,29,.045);font-size:9.5px;line-height:1.65}
+
+  @media(max-width:1050px){.lab{grid-template-columns:minmax(0,1fr) 344px}.derivation-grid{grid-template-columns:1fr 1fr}.derivation-card:last-child{grid-column:1/-1}}
+  @media(max-width:820px){
+    .shell{width:min(100% - 32px,760px);padding-top:20px}.derivation{width:min(100% - 32px,760px)}
+    header{display:block}.formula-stamp{display:none}.en{display:none}
+    .lab{grid-template-columns:1fr}.stage{height:560px}.panel{max-height:none}
+    .derivation-head{display:block}.derivation-head h2{margin-top:10px}.derivation-head p{text-align:left;margin-top:8px}
+    .derivation-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:540px){
+    .shell,.derivation{width:min(100% - 24px,520px)}h1{font-size:38px}header p{font-size:11px}
+    .stage{height:450px;border-radius:20px}.stage-top{left:14px;right:14px;top:12px}.stage-bottom{left:14px;right:14px;bottom:12px}
+    .panel{padding:18px 16px;border-radius:20px}.legend{font-size:8px;gap:8px}
+    #stageSvg text{font-size:28px}
+    .derivation-card{padding:16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span id="kickerText">NEW MODEL · 10 / ELECTROMAGNETISM · 电源驱动</span></div>
+      <div class="title-line"><h1 id="modelTitle">电源驱动单杆</h1><span class="en" id="modelEnglish">BATTERY-DRIVEN RAIL</span></div>
+      <p id="introText">电源电动势 E 在闭合回路中驱动电流，导体杆受安培力向右加速。杆速增大后，动生电动势 BLv 逐渐抵消电源电动势，使电流与安培力减小，运动最终趋于稳定速度。</p>
+    </div>
+    <div class="formula-stamp" id="formulaStamp"><span>CIRCUIT CURRENT</span><b>I = <span class="frac"><span>E − BLv</span><span>R<sub>0</sub></span></span></b></div>
+  </header>
+
+  <main class="lab">
+    <section class="stage" aria-label="电源驱动单杆实验台">
+      <svg id="stageSvg" viewBox="0 0 980 640" role="img" aria-labelledby="svgTitle svgDesc">
+        <title id="svgTitle">电源驱动的平行导轨单杆模型</title>
+        <desc id="svgDesc">电源在垂直纸面向里的匀强磁场中驱动导体杆向右加速，动生电动势与电源电动势相互抵消。</desc>
+        <defs>
+          <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".85" fill="rgba(36,35,31,.10)"/></pattern>
+          <linearGradient id="rodMetal" x1="0" y1="0" x2="1"><stop offset="0" stop-color="#9a5c23"/><stop offset=".5" stop-color="#d3a45d"/><stop offset="1" stop-color="#9a5c23"/></linearGradient>
+          <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#5b3e29" flood-opacity=".14"/></filter>
+          <marker id="arrowRed" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#c9442f"/></marker>
+          <marker id="arrowBlue" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#2d6f78"/></marker>
+          <marker id="arrowOchre" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#a6621d"/></marker>
+          <marker id="arrowFriction" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#6f695d"/></marker>
+        </defs>
+        <rect width="980" height="640" fill="#fbf8f1"/><rect width="980" height="640" fill="url(#dotGrid)"/>
+        <ellipse cx="510" cy="320" rx="365" ry="240" fill="rgba(166,98,29,.025)"/>
+        <g id="apparatus"></g>
+        <g id="forceLayer"></g>
+      </svg>
+      <div class="stage-top"><div class="stage-tag" id="stageTag"><span>10</span>电源驱动 · 匀强磁场</div><div class="status"><i></i><b id="statusText">待接通</b></div></div>
+      <div class="stage-bottom"><div class="legend"><span><i class="current"></i><b id="currentLegend">电源电流 I</b></span><span><i class="velocity"></i>速度 v</span><span><i class="force"></i>安培力 F<sub>安</sub></span><span><i class="friction"></i>摩擦力 f</span></div></div>
+    </section>
+
+    <aside class="panel" aria-label="实验参数">
+      <div class="model-switch" role="group" aria-label="模型切换">
+        <button id="modeDamping" type="button" data-model="damping">无电源阻尼</button>
+        <button id="modePowered" class="active" type="button" data-model="powered">电源驱动</button>
+      </div>
+      <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>实验参数</h2></div><span class="panel-note">实时计算</span></div>
+      <label class="control"><span class="control-head"><span class="name" id="primaryName">电源电动势 <em>E</em></span><span class="value"><b id="primaryOut">1.00</b><small id="primaryUnit">V</small></span></span><input id="primaryRange" type="range" min=".2" max="5" step=".1" value="1" aria-label="电源电动势"></label>
+      <label class="control"><span class="control-head"><span class="name">杆的质量 <em>m</em></span><span class="value"><b id="massOut">0.25</b><small>kg</small></span></span><input id="massRange" type="range" min=".1" max="1.5" step=".01" value=".25" aria-label="杆的质量"></label>
+      <label class="control"><span class="control-head"><span class="name">磁感应强度 <em>B</em></span><span class="value"><b id="bOut">1.0</b><small>T</small></span></span><input id="bRange" type="range" min=".2" max="2" step=".1" value="1" aria-label="磁感应强度"></label>
+      <label class="control"><span class="control-head"><span class="name">导轨间距 <em>L</em></span><span class="value"><b id="lengthOut">0.50</b><small>m</small></span></span><input id="lengthRange" type="range" min=".2" max="1.2" step=".05" value=".5" aria-label="导轨间距"></label>
+      <label class="control"><span class="control-head"><span class="name">回路总电阻 <em>R<sub>0</sub></em></span><span class="value"><b id="resistanceOut">1.0</b><small>Ω</small></span></span><input id="resistanceRange" type="range" min=".5" max="5" step=".1" value="1" aria-label="回路总电阻"></label>
+      <label class="control"><span class="control-head"><span class="name">轨道摩擦因数 <em>μ</em></span><span class="value"><b id="muOut">0.10</b></span></span><input id="muRange" type="range" min="0" max=".6" step=".02" value=".1" aria-label="轨道摩擦因数"></label>
+      <div class="transport"><button class="btn primary" id="runBtn" type="button">开始运动</button><button class="btn" id="resetBtn" type="button">复位</button></div>
+      <div class="rule"></div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span class="k">速度 v</span><span class="v"><b id="speedOut">0.00</b><small>m/s</small></span></div>
+        <div class="stat"><span class="k" id="positionLabel">位移 x</span><span class="v"><b id="positionOut">0.00</b><small>m</small></span></div>
+        <div class="stat"><span class="k" id="currentLabel">电源电流 I</span><span class="v"><b id="currentOut">1.00</b><small>A</small></span></div>
+        <div class="stat"><span class="k">安培力 F<sub>安</sub></span><span class="v"><b id="forceOut">0.50</b><small>N</small></span></div>
+        <div class="stat"><span class="k" id="auxiliaryLabel">动生电动势 BLv</span><span class="v"><b id="auxiliaryOut">0.00</b><small id="auxiliaryUnit">V</small></span></div>
+        <div class="stat"><span class="k">加速度 a</span><span class="v"><b id="accelerationOut">1.02</b><small>m/s²</small></span></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<section class="derivation model-derivation" id="dampingDerivation" aria-labelledby="dampingDerivationTitle" hidden>
+  <div class="derivation-head"><div><div class="eyebrow">YOUR DERIVATION · 推导整理</div><h2 id="dampingDerivationTitle">无电源单杆的推导</h2></div><p>导体杆受水平方向的安培力和滑动摩擦力共同阻碍。取杆向右运动的方向为正方向；前两张卡给出 μ = 0 时的动量定理微元法。</p></div>
+  <div class="derivation-grid">
+    <article class="derivation-card">
+      <span class="step">01 / 动量定理微元法</span>
+      <h3>应用一：光滑极限下的电荷</h3>
+      <div class="level-label">高中阶段 · 动量定理微元法</div>
+      <div class="equation">Δp = 0 − mv<sub>0</sub> = −mv<sub>0</sub></div>
+      <div class="equation">I = Σ −F<sub>安</sub>Δt，　F<sub>安</sub> = BIL</div>
+      <div class="equation">mv<sub>0</sub> = BLΣIΔt = BLq</div>
+      <div class="equation emphasis">q = <span class="frac"><span>mv<sub>0</sub></span><span>BL</span></span></div>
+      <p>把全过程分成很多小段，在每一小段内用 F<sub>安</sub>Δt 表示安培力的冲量，再把各小段相加。存在摩擦时还要计入摩擦冲量 fΔt。</p>
+      <div class="friction-derivation">
+        <div class="level-label friction">有摩擦时 · 动量定理微元法</div>
+        <div class="equation">mΔv = −(F<sub>安</sub> + f)Δt</div>
+        <div class="equation">mv<sub>0</sub> = BLΣIΔt + fΣΔt = BLq + ft</div>
+        <div class="equation">f = μmg</div>
+        <div class="equation emphasis">q = <span class="frac"><span>mv<sub>0</sub> − μmgt</span><span>BL</span></span></div>
+        <p>t 为杆从 v<sub>0</sub> 减速到零的总时间。与无摩擦结果相比，分子中多出摩擦冲量 μmgt；令 μ = 0 即回到上一式。</p>
+      </div>
+    </article>
+    <article class="derivation-card">
+      <span class="step">02 / 动量定理微元法</span>
+      <h3>应用二：光滑极限下的位移</h3>
+      <div class="level-label">高中阶段 · 动量定理微元法</div>
+      <div class="equation">E = BLv，　I = <span class="frac"><span>E</span><span>R<sub>0</sub></span></span> = <span class="frac"><span>BLv</span><span>R<sub>0</sub></span></span></div>
+      <div class="equation">mv<sub>0</sub> = <span class="frac"><span>B²L²</span><span>R<sub>0</sub></span></span>ΣvΔt</div>
+      <div class="equation">ΣvΔt = x</div>
+      <div class="equation emphasis">x = <span class="frac"><span>mR<sub>0</sub>v<sub>0</sub></span><span>B²L²</span></span></div>
+      <div class="correction">当 μ &gt; 0 时，摩擦冲量会提前使速度减为零；模型中的电荷量按实际位移实时计算。</div>
+      <div class="friction-derivation">
+        <div class="level-label friction">有摩擦时 · 位移微元法</div>
+        <div class="equation">mΔv = −(<span class="frac"><span>B²L²v</span><span>R<sub>0</sub></span></span> + μmg)Δt</div>
+        <div class="equation">mΣΔv = −<span class="frac"><span>B²L²</span><span>R<sub>0</sub></span></span>ΣvΔt − μmgΣΔt</div>
+        <div class="equation">ΣvΔt = x，　ΣΔt = t</div>
+        <div class="equation">mv<sub>0</sub> = <span class="frac"><span>B²L²</span><span>R<sub>0</sub></span></span>x + μmgt</div>
+        <div class="equation emphasis">x = <span class="frac"><span>mR<sub>0</sub></span><span>B²L²</span></span>(v<sub>0</sub> − μgt)</div>
+        <p>把全过程分成很多小段，在每一小段内把安培力看作定值；不断取小段直到 v = 0，累加得到总时间 t。由 q = <span class="frac"><span>BL</span><span>R<sub>0</sub></span></span>x 可得到有摩擦时的电荷量；令 μ = 0，末式回到上面的无摩擦总位移。</p>
+      </div>
+    </article>
+    <article class="derivation-card">
+      <span class="step">03 / 高中阶段 · 变化趋势</span>
+      <h3>速度为什么衰减得越来越慢</h3>
+      <div class="level-label">高中阶段 · 定性推导</div>
+      <div class="chain-box">
+        <div class="chain-formulas"><span>E = BLv</span><span>I = E / R<sub>0</sub></span><span>F<sub>安</sub> = BIL</span></div>
+        <div class="chain-flow"><b>v↓</b><i>→</i><b>E↓</b><i>→</i><b>I↓</b><i>→</i><b>F<sub>安</sub>↓</b><i>，同时</i><b>f 恒定</b><i>→</i><b>a↓</b></div>
+      </div>
+      <p>摩擦因数越大，恒定的滑动摩擦力越大，速度衰减越快，杆也更早停止；v-t 曲线在停止时刻直接落到速度零。</p>
+      <div class="chart-wrap">
+        <svg id="dampingVelocityChart" viewBox="0 0 400 190" role="img" aria-label="无电源模型中速度随时间递减的图像">
+          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
+          <path id="dampingChartCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
+          <circle id="dampingChartPoint" r="3.5" fill="#c9442f"/>
+          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">v</text>
+        </svg>
+        <div class="chart-note"><span>速度随时间递减</span><span><span class="frac"><span>t</span><span>τ</span></span></span></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="dampingForceTimeChart" viewBox="0 0 400 190" role="img" aria-label="无电源模型中安培力随时间递减的图像">
+          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
+          <path id="dampingForceTimeCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
+          <circle id="dampingForceTimePoint" r="3.5" fill="#c9442f"/>
+          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">F<tspan dy="3" font-size="7">安</tspan></text>
+        </svg>
+        <div class="chart-note"><span>安培力随时间递减</span><span><span class="frac"><span>t</span><span>τ</span></span></span></div>
+      </div>
+      <div class="university-extension">
+        <div class="level-label">大学拓展 · 微分方程推导</div>
+        <div class="equation">m<span class="frac"><span>dv</span><span>dt</span></span> = −<span class="frac"><span>B²L²v</span><span>R<sub>0</sub></span></span> − μmg</div>
+        <div class="equation">v(t) = (v<sub>0</sub> + μgτ)e<sup>−t/τ</sup> − μgτ</div>
+        <div class="equation">τ = <span class="frac"><span>mR<sub>0</sub></span><span>B²L²</span></span>，　t = τ ln(1 + <span class="frac"><span>v<sub>0</sub></span><span>μgτ</span></span>)</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="derivation model-derivation" id="poweredDerivation" aria-labelledby="poweredDerivationTitle">
+  <div class="derivation-head"><div><div class="eyebrow">YOUR DERIVATION · 推导整理</div><h2 id="poweredDerivationTitle">电源驱动单杆的推导</h2></div><p>取杆向右运动的方向为正方向。电源电动势 E 驱动电流，杆运动后产生与电源电动势方向相反的动生电动势 BLv。</p></div>
+  <div class="derivation-grid">
+    <article class="derivation-card">
+      <span class="step">01 / 闭合电路与安培力</span>
+      <h3>电源电流推动导体杆</h3>
+      <div class="level-label">高中阶段 · 闭合电路</div>
+      <div class="equation">I = <span class="frac"><span>E − BLv</span><span>R<sub>0</sub></span></span></div>
+      <div class="equation">F<sub>安</sub> = BIL = <span class="frac"><span>BL</span><span>R<sub>0</sub></span></span>(E − BLv)</div>
+      <div class="equation emphasis">v↑ ⇒ BLv↑ ⇒ I↓ ⇒ F<sub>安</sub>↓ ⇒ a↓</div>
+      <p>电源电流向下流过导体杆，安培力向右。杆速越大，动生电动势 BLv 越大，回路中的有效电动势 E − BLv 越小。</p>
+      <div class="friction-derivation">
+        <div class="level-label friction">启动条件</div>
+        <div class="equation">F<sub>启动</sub> = <span class="frac"><span>BLE</span><span>R<sub>0</sub></span></span></div>
+        <div class="equation">f = μmg</div>
+        <div class="equation emphasis">F<sub>启动</sub> &gt; f 时导体杆才能启动</div>
+      </div>
+    </article>
+
+    <article class="derivation-card">
+      <span class="step">02 / 微元法与稳定状态</span>
+      <h3>速度为什么趋于稳定</h3>
+      <div class="level-label">高中阶段 · 微元法</div>
+      <div class="equation">mΔv = [<span class="frac"><span>BL</span><span>R<sub>0</sub></span></span>(E − BLv) − μmg]Δt</div>
+      <div class="equation">ΣvΔt = x，　ΣΔt = t</div>
+      <div class="equation">稳定时：F<sub>安</sub> = f</div>
+      <div class="equation"><span class="frac"><span>BL</span><span>R<sub>0</sub></span></span>(E − BLv<sub>稳</sub>) = μmg</div>
+      <div class="equation emphasis">v<sub>稳</sub> = <span class="frac"><span>E</span><span>BL</span></span> − <span class="frac"><span>μmgR<sub>0</sub></span><span>B²L²</span></span></div>
+      <p>速度增大时，安培力逐渐减小；当安培力恰好等于滑动摩擦力时，合力为零，速度趋于稳定。没有摩擦时 v<sub>稳</sub> = E/(BL)。</p>
+    </article>
+
+    <article class="derivation-card">
+      <span class="step">03 / 高中阶段 · 变化趋势</span>
+      <h3>速度与安培力如何随时间变化</h3>
+      <div class="level-label">高中阶段 · 定性推导</div>
+      <div class="chain-box">
+        <div class="chain-formulas"><span>I = (E − BLv) / R<sub>0</sub></span><span>F<sub>安</sub> = BIL</span><span>f = μmg</span></div>
+        <div class="chain-flow"><b>v↑</b><i>→</i><b>BLv↑</b><i>→</i><b>I↓</b><i>→</i><b>F<sub>安</sub>↓</b><i>→</i><b>a↓</b></div>
+      </div>
+      <p>速度先快速增加，随后增长越来越慢；安培力从启动时的较大值逐渐下降，最终与滑动摩擦力平衡。达到稳定速度后，导体杆继续匀速前进一段距离。</p>
+      <div class="chart-wrap">
+        <svg id="velocityChart" viewBox="0 0 400 190" role="img" aria-label="速度随时间增加并趋于稳定，时间轴向右延伸，速度轴向上延伸">
+          <path id="chartAxes" d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
+          <path id="chartCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
+          <circle id="chartPoint" r="3.5" fill="#c9442f"/>
+          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">v</text>
+        </svg>
+        <div class="chart-note"><span id="chartCaption">速度随时间趋于稳定</span><span><span class="frac"><span>t</span><span>τ</span></span></span></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="forceTimeChart" viewBox="0 0 400 190" role="img" aria-label="安培力随时间减小并趋于摩擦力，时间轴向右延伸，安培力轴向上延伸">
+          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
+          <path id="forceTimeCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
+          <circle id="forceTimePoint" r="3.5" fill="#c9442f"/>
+          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">F<tspan dy="3" font-size="7">安</tspan></text>
+        </svg>
+        <div class="chart-note"><span>安培力趋于摩擦力</span><span><span class="frac"><span>t</span><span>τ</span></span></span></div>
+      </div>
+      <div class="university-extension">
+        <div class="level-label">大学拓展 · 微分方程推导</div>
+        <div class="equation">τ = <span class="frac"><span>mR<sub>0</sub></span><span>B²L²</span></span></div>
+        <div class="equation">v(t) = v<sub>稳</sub>(1 − e<sup>−t/τ</sup>)</div>
+        <div class="equation">x(t) = v<sub>稳</sub>[t − τ(1 − e<sup>−t/τ</sup>)]</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $=id=>document.getElementById(id);
+  const svg=$("stageSvg"), apparatus=$("apparatus"), forceLayer=$("forceLayer");
+  const primaryRange=$("primaryRange"),massRange=$("massRange"),bRange=$("bRange"),lengthRange=$("lengthRange"),resistanceRange=$("resistanceRange"),muRange=$("muRange");
+  const primaryOut=$("primaryOut"),massOut=$("massOut"),bOut=$("bOut"),lengthOut=$("lengthOut"),resistanceOut=$("resistanceOut"),muOut=$("muOut");
+  const speedOut=$("speedOut"),positionOut=$("positionOut"),currentOut=$("currentOut"),forceOut=$("forceOut"),auxiliaryOut=$("auxiliaryOut"),accelerationOut=$("accelerationOut");
+  const statusText=$("statusText"),runBtn=$("runBtn"),resetBtn=$("resetBtn");
+  const chartCurve=$("chartCurve"),chartPoint=$("chartPoint"),chartCaption=$("chartCaption");
+  const forceTimeCurve=$("forceTimeCurve"),forceTimePoint=$("forceTimePoint");
+  const dampingChartCurve=$("dampingChartCurve"),dampingChartPoint=$("dampingChartPoint");
+  const dampingForceTimeCurve=$("dampingForceTimeCurve"),dampingForceTimePoint=$("dampingForceTimePoint");
+  const dampingDerivation=$("dampingDerivation"),poweredDerivation=$("poweredDerivation");
+  const modeDamping=$("modeDamping"),modePowered=$("modePowered");
+  const kickerText=$("kickerText"),modelTitle=$("modelTitle"),modelEnglish=$("modelEnglish"),introText=$("introText"),formulaStamp=$("formulaStamp");
+  const stageTag=$("stageTag"),currentLegend=$("currentLegend"),primaryName=$("primaryName"),primaryUnit=$("primaryUnit");
+  const positionLabel=$("positionLabel"),currentLabel=$("currentLabel"),auxiliaryLabel=$("auxiliaryLabel"),auxiliaryUnit=$("auxiliaryUnit");
+  const state={mode:"powered",v0:2,emf:1,m:.25,B:1,L:.5,R:1,mu:.1,time:0,running:false,phase:"ready"};
+  let raf=0,last=0;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const fmt=(v,d=2)=>v.toFixed(d);
+  const LINE={x0:185,x1:845,start:300,end:760};
+  const G=9.8,SIM_SECONDS=3.4;
+
+  function deriveDamping(){
+    const k=state.B**2*state.L**2/(state.m*state.R);
+    const tau=1/k;
+    const b=state.mu*G;
+    const tStop=b>0?tau*Math.log(1+state.v0/(b*tau)):Infinity;
+    const tEnd=b>0?tStop:5*tau;
+    const t=Math.min(state.time,tEnd);
+    const v=Math.max(0,(state.v0+b*tau)*Math.exp(-t/tau)-b*tau);
+    const x=b>0?(state.v0+b*tau)*tau*(1-Math.exp(-t/tau))-b*tau*t:state.v0*tau*(1-Math.exp(-t/tau));
+    const xMax=b>0?(state.v0+b*tau)*tau*(1-Math.exp(-tStop/tau))-b*tau*tStop:state.v0*tau;
+    const friction=v>.001?state.mu*state.m*G:0;
+    const emf=state.B*state.L*v;
+    const current=emf/state.R;
+    const force=state.B*current*state.L;
+    const acceleration=-(force+friction)/state.m;
+    const charge=state.B*state.L*x/state.R;
+    const range=2.5;
+    return{mode:"damping",k,tau,b,tStop,tEnd,t,v,x,xMax,range,progress:clamp(x/range,0,1),emf,current,force,friction,acceleration,charge};
+  }
+  function derivePowered(){
+    const k=state.B**2*state.L**2/(state.m*state.R);
+    const tau=1/k;
+    const friction=state.mu*state.m*G;
+    const drive0=state.B*state.L*state.emf/state.R;
+    const starts=drive0>friction+1e-9;
+    const vStable=starts?Math.max(0,state.emf/(state.B*state.L)-friction*state.R/(state.B**2*state.L**2)):0;
+    const approachTime=6*tau;
+    const extraTime=2*tau;
+    const tEnd=approachTime+extraTime;
+    const t=Math.min(state.time,tEnd);
+    const approachT=Math.min(t,approachTime);
+    const decay=1-Math.exp(-approachT/tau);
+    const cruiseStartX=vStable*(approachTime-tau*(1-Math.exp(-6)));
+    const cruiseDistance=vStable*extraTime;
+    const v=starts?vStable*(t>approachTime?1:decay):0;
+    const x=starts?(t<=approachTime?vStable*(t-tau*(1-Math.exp(-t/tau))):cruiseStartX+vStable*(t-approachTime)):0;
+    const xEnd=cruiseStartX+cruiseDistance;
+    const inCruise=starts&&t>approachTime+1e-8;
+    const range=8;
+    const progress=clamp(x/range,0,1);
+    const motional=state.B*state.L*v;
+    const current=(state.emf-motional)/state.R;
+    const force=state.B*current*state.L;
+    const frictionNow=starts?friction:Math.min(friction,drive0);
+    const acceleration=starts?(force-friction)/state.m:0;
+    return{mode:"powered",k,tau,friction,drive0,starts,vStable,approachTime,extraTime,tEnd,t,v,x,range,cruiseStartX,cruiseDistance,xEnd,progress,inCruise,motional,current,force,friction:frictionNow,acceleration};
+  }
+  function derive(){return state.mode==="damping"?deriveDamping():derivePowered();}
+  function setFill(input){const min=+input.min,max=+input.max;input.style.setProperty("--fill",`${(+input.value-min)/(max-min)*100}%`);}
+  function render(){
+    const P=derive();
+    const isPowered=state.mode==="powered";
+    const cy=305,gap=90+state.L*80,top=cy-gap/2,bottom=cy+gap/2;
+    const range=P.range;
+    const positionRatio=clamp(P.x/range,0,1);
+    const rodX=LINE.start+positionRatio*(LINE.end-LINE.start);
+    let markerMarkup="";
+    if(isPowered){
+      const cruiseRatio=clamp(P.cruiseStartX/range,0,1);
+      const stableRatio=clamp(P.xEnd/range,0,1);
+      const cruiseX=LINE.start+cruiseRatio*(LINE.end-LINE.start);
+      const stableX=LINE.start+stableRatio*(LINE.end-LINE.start);
+      const cruiseLabelX=cruiseRatio>.82?cruiseX-8:cruiseRatio<.18?cruiseX+8:cruiseX;
+      const cruiseLabelAnchor=cruiseRatio>.82?"end":cruiseRatio<.18?"start":"middle";
+      const stableLabelX=stableRatio>.82?stableX-8:stableRatio<.18?stableX+8:stableX;
+      const stableLabelAnchor=stableRatio>.82?"end":stableRatio<.18?"start":"middle";
+      markerMarkup=`${P.starts?`<line x1="${cruiseX}" y1="${top}" x2="${cruiseX}" y2="${bottom}" stroke="rgba(166,98,29,.34)" stroke-width="1.4" stroke-dasharray="3 6"/>
+      <path d="M${cruiseX-4} ${top-7}L${cruiseX+4} ${top-7}L${cruiseX} ${top-13}Z" fill="rgba(166,98,29,.58)"/>
+      <text x="${cruiseLabelX}" y="${top-58}" fill="#a6621d" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="${cruiseLabelAnchor}">开始匀速</text>`:""}
+      <line x1="${stableX}" y1="${top}" x2="${stableX}" y2="${bottom}" stroke="rgba(89,85,75,.45)" stroke-width="1.6" stroke-dasharray="4 6"/>
+      <path d="M${stableX-5} ${top-8}L${stableX+5} ${top-8}L${stableX} ${top-15}Z" fill="rgba(89,85,75,.58)"/>
+      <text x="${stableLabelX}" y="${top-24}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="${stableLabelAnchor}">${P.starts?"匀速段终点":"无法启动"}</text>`;
+    }else{
+      const stopRatio=clamp(P.xMax/range,0,1);
+      const stopX=LINE.start+stopRatio*(LINE.end-LINE.start);
+      const stopLabelX=stopRatio>.82?stopX-8:stopRatio<.18?stopX+8:stopX;
+      const stopLabelAnchor=stopRatio>.82?"end":stopRatio<.18?"start":"middle";
+      markerMarkup=`<line x1="${stopX}" y1="${top}" x2="${stopX}" y2="${bottom}" stroke="rgba(89,85,75,.45)" stroke-width="1.6" stroke-dasharray="4 6"/>
+      <path d="M${stopX-5} ${top-8}L${stopX+5} ${top-8}L${stopX} ${top-15}Z" fill="rgba(89,85,75,.58)"/>
+      <text x="${stopLabelX}" y="${top-24}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="${stopLabelAnchor}">预计停止</text>`;
+    }
+    const sourceMarkup=isPowered?`
+      <line x1="${LINE.x0}" y1="${top}" x2="${LINE.x0}" y2="${cy-9}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${LINE.x0}" y1="${cy+1}" x2="${LINE.x0}" y2="${bottom}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${LINE.x0-12}" y1="${cy-9}" x2="${LINE.x0+12}" y2="${cy-9}" stroke="#a6621d" stroke-width="4"/>
+      <line x1="${LINE.x0-7}" y1="${cy+1}" x2="${LINE.x0+7}" y2="${cy+1}" stroke="#a6621d" stroke-width="2"/>
+      <text x="${LINE.x0+22}" y="${cy-2}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="13">E</text>`:`
+      <line x1="${LINE.x0}" y1="${top}" x2="${LINE.x0}" y2="${cy-35}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${LINE.x0}" y1="${cy+35}" x2="${LINE.x0}" y2="${bottom}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
+      <rect x="${LINE.x0-15}" y="${cy-35}" width="30" height="70" rx="4" fill="#eee3d2" stroke="#59554b" stroke-width="1.7"/>
+      <text x="${LINE.x0-20}" y="${cy+4}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="13" text-anchor="end">R<tspan dy="4" font-size="9">0</tspan></text>`;
+    const field=[];
+    for(let row=0;row<2;row++){
+      const y=top+gap*(row===0?.32:.68);
+      for(let x=230;x<=800;x+=76) field.push(`<text x="${x}" y="${y+5}" fill="rgba(36,35,31,.58)" font-family="Georgia,serif" font-size="20" text-anchor="middle">×</text>`);
+    }
+    apparatus.innerHTML=`
+      <line x1="${LINE.x0}" y1="${top}" x2="${LINE.x1}" y2="${top}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${LINE.x0}" y1="${bottom}" x2="${LINE.x1}" y2="${bottom}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      ${sourceMarkup}
+      ${field.join("")}
+      <line x1="${LINE.end}" y1="${top}" x2="${LINE.end}" y2="${bottom}" stroke="rgba(89,85,75,.22)" stroke-width="5" stroke-dasharray="5 7"/>
+      ${markerMarkup}
+      <line x1="${rodX}" y1="${top}" x2="${rodX}" y2="${bottom}" stroke="rgba(36,35,31,.17)" stroke-width="16" stroke-linecap="round" transform="translate(4 6)"/>
+      <line x1="${rodX}" y1="${top}" x2="${rodX}" y2="${bottom}" stroke="#151412" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="${rodX}" cy="${top}" r="5.5" fill="#fbf8f1" stroke="#151412" stroke-width="2"/>
+      <circle cx="${rodX}" cy="${bottom}" r="5.5" fill="#fbf8f1" stroke="#151412" stroke-width="2"/>
+      <text x="${rodX+13}" y="${bottom+18}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="11">导体杆</text>
+      <text x="820" y="55" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="end">B 入纸面 · ${isPowered?"电源驱动":"平行导轨"}</text>
+      ${P.progress>.01?`<line x1="${LINE.start}" y1="${bottom+42}" x2="${rodX}" y2="${bottom+42}" stroke="rgba(89,85,75,.42)" stroke-width="1.3" stroke-dasharray="4 5"/>`:""}
+      ${P.progress>.01?`<text x="${(LINE.start+rodX)/2}" y="${bottom+58}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="middle">当前 x = ${fmt(P.x,2)} m</text>`:""}
+    `;
+    const vScale=clamp(P.v*60,0,150);
+    const forceScale=clamp(P.force*100,0,180);
+    const frictionScale=clamp(P.friction*100,0,180);
+    const currentScale=clamp(P.current*55,0,Math.max(20,gap-70));
+    forceLayer.innerHTML=isPowered?`
+      ${P.v>.001?`<line x1="${rodX}" y1="${cy}" x2="${rodX+vScale}" y2="${cy}" stroke="#2d6f78" stroke-width="3" marker-end="url(#arrowBlue)" stroke-linecap="round"/>
+      <text x="${rodX+vScale+8}" y="${cy-8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="13">v ${fmt(P.v)}</text>`:""}
+      ${P.force>.001?`<line x1="${rodX}" y1="${cy+28}" x2="${rodX+forceScale}" y2="${cy+28}" stroke="#c9442f" stroke-width="3" marker-end="url(#arrowRed)" stroke-linecap="round"/>
+      <text x="${rodX+forceScale+8}" y="${cy+46}" fill="#a72f1e" font-family="Cascadia Mono,monospace" font-size="12">F<tspan dy="4" font-size="9">安</tspan> ${fmt(P.force)} N</text>`:""}
+      ${P.friction>.001?`<line x1="${rodX}" y1="${top+18}" x2="${rodX-frictionScale}" y2="${top+18}" stroke="#6f695d" stroke-width="3" marker-end="url(#arrowFriction)" stroke-linecap="round"/>
+      <text x="${rodX-frictionScale-8}" y="${top+36}" fill="#6f695d" font-family="Cascadia Mono,monospace" font-size="12" text-anchor="end">f ${fmt(P.friction)} N</text>`:""}
+      ${P.current>.001?`<line x1="${rodX+18}" y1="${top+32}" x2="${rodX+18}" y2="${top+32+currentScale}" stroke="#a6621d" stroke-width="2" marker-end="url(#arrowOchre)" stroke-linecap="round"/>
+      <text x="${rodX+25}" y="${top+50}" fill="#8f521b" font-family="Cascadia Mono,monospace" font-size="11">I</text>`:""}`:`
+      ${P.v>.001?`<line x1="${rodX}" y1="${cy}" x2="${rodX+vScale}" y2="${cy}" stroke="#2d6f78" stroke-width="3" marker-end="url(#arrowBlue)" stroke-linecap="round"/>
+      <text x="${rodX+vScale+8}" y="${cy-8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="13">v ${fmt(P.v)}</text>`:""}
+      ${P.force>.001?`<line x1="${rodX}" y1="${cy+28}" x2="${rodX-forceScale}" y2="${cy+28}" stroke="#c9442f" stroke-width="3" marker-end="url(#arrowRed)" stroke-linecap="round"/>
+      <text x="${rodX-forceScale-8}" y="${cy+46}" fill="#a72f1e" font-family="Cascadia Mono,monospace" font-size="12" text-anchor="end">F<tspan dy="4" font-size="9">安</tspan> ${fmt(P.force)} N</text>`:""}
+      ${P.friction>.001?`<line x1="${rodX}" y1="${top+18}" x2="${rodX-frictionScale}" y2="${top+18}" stroke="#6f695d" stroke-width="3" marker-end="url(#arrowFriction)" stroke-linecap="round"/>
+      <text x="${rodX-frictionScale-8}" y="${top+36}" fill="#6f695d" font-family="Cascadia Mono,monospace" font-size="12" text-anchor="end">f ${fmt(P.friction)} N</text>`:""}
+      ${P.current>.001?`<line x1="${rodX+18}" y1="${cy+18}" x2="${rodX+18}" y2="${cy+18-currentScale}" stroke="#a6621d" stroke-width="2" marker-end="url(#arrowOchre)" stroke-linecap="round"/>
+      <text x="${rodX+25}" y="${top+50}" fill="#8f521b" font-family="Cascadia Mono,monospace" font-size="11">I</text>`:""}`;
+    const CHART={x0:48,x1:350,yTop:52,yBottom:172};
+    const chartProgress=clamp(P.t/P.tEnd,0,1);
+    const pointX=CHART.x0+(CHART.x1-CHART.x0)*chartProgress;
+    if(isPowered){
+      const velocityCurve=[],forceCurve=[];
+      for(let i=0;i<=80;i++){
+        const progress=i/80,x=CHART.x0+(CHART.x1-CHART.x0)*progress;
+        const sampleT=P.tEnd*progress;
+        const riseT=Math.min(sampleT,P.approachTime);
+        const vRatio=P.starts?1-Math.exp(-riseT/P.tau):0;
+        const velocityY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*vRatio;
+        velocityCurve.push(`${i===0?"M":"L"}${x.toFixed(1)} ${velocityY.toFixed(1)}`);
+        const forceValue=P.friction+(P.drive0-P.friction)*Math.exp(-riseT/P.tau);
+        const forceRatio=Math.max(0,forceValue/Math.max(P.drive0,.0001));
+        const forceY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*forceRatio;
+        forceCurve.push(`${i===0?"M":"L"}${x.toFixed(1)} ${forceY.toFixed(1)}`);
+      }
+      chartCurve.setAttribute("d",velocityCurve.join(" "));
+      forceTimeCurve.setAttribute("d",forceCurve.join(" "));
+      const pointRiseT=Math.min(P.t,P.approachTime);
+      const vPointRatio=P.starts?1-Math.exp(-pointRiseT/P.tau):0;
+      const vPointY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*vPointRatio;
+      const forcePointValue=P.friction+(P.drive0-P.friction)*Math.exp(-pointRiseT/P.tau);
+      const forcePointY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*Math.max(0,forcePointValue/Math.max(P.drive0,.0001));
+      chartPoint.setAttribute("cx",pointX.toFixed(1));chartPoint.setAttribute("cy",vPointY.toFixed(1));
+      forceTimePoint.setAttribute("cx",pointX.toFixed(1));forceTimePoint.setAttribute("cy",forcePointY.toFixed(1));
+      chartCaption.textContent=P.starts?"速度趋稳后保持匀速":"启动电流不足以克服摩擦";
+    }else{
+      const dampingCurve=[];
+      for(let i=0;i<=80;i++){
+        const progress=i/80,x=CHART.x0+(CHART.x1-CHART.x0)*progress;
+        const y=CHART.yBottom-(CHART.yBottom-CHART.yTop)*Math.exp(-5*progress);
+        dampingCurve.push(`${i===0?"M":"L"}${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+      dampingChartCurve.setAttribute("d",dampingCurve.join(" "));
+      dampingForceTimeCurve.setAttribute("d",dampingCurve.join(" "));
+      const pointY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*Math.exp(-5*chartProgress);
+      dampingChartPoint.setAttribute("cx",pointX.toFixed(1));dampingChartPoint.setAttribute("cy",pointY.toFixed(1));
+      dampingForceTimePoint.setAttribute("cx",pointX.toFixed(1));dampingForceTimePoint.setAttribute("cy",pointY.toFixed(1));
+    }
+    primaryOut.textContent=fmt(isPowered?state.emf:state.v0);
+    massOut.textContent=fmt(state.m);bOut.textContent=fmt(state.B,1);lengthOut.textContent=fmt(state.L);resistanceOut.textContent=fmt(state.R,1);muOut.textContent=fmt(state.mu);
+    speedOut.textContent=fmt(P.v);positionOut.textContent=fmt(P.x);currentOut.textContent=fmt(P.current);forceOut.textContent=fmt(P.force);
+    auxiliaryOut.textContent=fmt(isPowered?P.motional:P.charge);accelerationOut.textContent=fmt(P.acceleration);
+    if(isPowered){
+      if(!P.starts)statusText.textContent="无法启动";
+      else if(state.phase==="finished")statusText.textContent="演示结束";
+      else if(state.running&&P.inCruise)statusText.textContent="匀速前进";
+      else if(state.running)statusText.textContent="电源驱动中";
+      else if(state.phase==="paused")statusText.textContent="已暂停";
+      else statusText.textContent="待接通";
+      runBtn.textContent=state.running?"暂停":state.phase==="paused"?"继续运动":state.phase==="finished"?"重新演示":"接通电源";
+    }else{
+      if(state.phase==="stopped")statusText.textContent=state.mu>0?"已停止":"基本停止";
+      else if(state.running)statusText.textContent=state.mu>0?"阻力减速中":"电磁阻尼中";
+      else if(state.phase==="paused")statusText.textContent="已暂停";
+      else statusText.textContent="待释放";
+      runBtn.textContent=state.running?"暂停":state.phase==="paused"?"继续运动":state.phase==="stopped"?"重新开始":"开始运动";
+    }
+    [primaryRange,massRange,bRange,lengthRange,resistanceRange,muRange].forEach(setFill);
+  }
+  function reset(){cancelAnimationFrame(raf);state.time=0;state.running=false;state.phase="ready";render();}
+  function tick(now){
+    if(!state.running)return;
+    if(!last){last=now;raf=requestAnimationFrame(tick);return;}
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    const P=derive();
+    state.time=Math.min(P.tEnd,state.time+dt*P.tEnd/SIM_SECONDS);
+    if(state.time>=P.tEnd-.0001){state.time=P.tEnd;state.running=false;state.phase=state.mode==="powered"?"finished":"stopped";render();return;}
+    render();raf=requestAnimationFrame(tick);
+  }
+  runBtn.addEventListener("click",()=>{
+    const P=derive();
+    if(state.mode==="powered"&&!P.starts){render();return;}
+    if(state.running){state.running=false;state.phase="paused";cancelAnimationFrame(raf);render();return;}
+    if(state.phase==="finished"||state.phase==="stopped")state.time=0;
+    state.running=true;state.phase="running";last=0;raf=requestAnimationFrame(tick);render();
+  });
+  resetBtn.addEventListener("click",reset);
+  const changed=()=>{
+    if(state.mode==="powered")state.emf=+primaryRange.value;else state.v0=+primaryRange.value;
+    state.m=+massRange.value;state.B=+bRange.value;state.L=+lengthRange.value;state.R=+resistanceRange.value;state.mu=+muRange.value;reset();
+  };
+  [primaryRange,massRange,bRange,lengthRange,resistanceRange,muRange].forEach(input=>input.addEventListener("input",changed));
+  function setMode(mode){
+    state.mode=mode;state.time=0;state.running=false;state.phase="ready";
+    const powered=mode==="powered";
+    modeDamping.classList.toggle("active",!powered);modePowered.classList.toggle("active",powered);
+    modeDamping.setAttribute("aria-pressed",String(!powered));modePowered.setAttribute("aria-pressed",String(powered));
+    dampingDerivation.hidden=powered;poweredDerivation.hidden=!powered;
+    if(powered){
+      document.title="电源驱动单杆 · 平行导轨";
+      kickerText.textContent="NEW MODEL · 10 / ELECTROMAGNETISM · 电源驱动";
+      modelTitle.textContent="电源驱动单杆";modelEnglish.textContent="BATTERY-DRIVEN RAIL";
+      introText.textContent="电源电动势 E 在闭合回路中驱动电流，导体杆受安培力向右加速。杆速增大后，动生电动势 BLv 逐渐抵消电源电动势，使电流与安培力减小，运动最终趋于稳定速度。";
+      formulaStamp.innerHTML='<span>CIRCUIT CURRENT</span><b>I = <span class="frac"><span>E − BLv</span><span>R<sub>0</sub></span></span></b>';
+      stageTag.innerHTML="<span>10</span>电源驱动 · 匀强磁场";
+      currentLegend.textContent="电源电流 I";
+      primaryName.innerHTML="电源电动势 <em>E</em>";primaryUnit.textContent="V";
+      positionLabel.textContent="位移 x";currentLabel.textContent="电源电流 I";auxiliaryLabel.textContent="动生电动势 BLv";auxiliaryUnit.textContent="V";
+      primaryRange.min=".2";primaryRange.max="5";primaryRange.step=".1";primaryRange.value=String(state.emf);primaryRange.setAttribute("aria-label","电源电动势");
+      $("svgTitle").textContent="电源驱动的平行导轨单杆模型";
+      $("svgDesc").textContent="电源在垂直纸面向里的匀强磁场中驱动导体杆向右加速，动生电动势与电源电动势相互抵消。";
+    }else{
+      document.title="单杆运动 · 平行导轨电磁阻尼";
+      kickerText.textContent="MODEL · 09 / ELECTROMAGNETISM · 电磁感应";
+      modelTitle.textContent="单杆运动";modelEnglish.textContent="DAMPED SINGLE ROD";
+      introText.textContent="平行导轨处于匀强磁场中，初始速度为 v0 的导体杆在安培力和轨道摩擦力共同阻碍下减速。调节磁场、杆长、质量、电阻、摩擦因数与初速度，观察阻力如何改变运动。";
+      formulaStamp.innerHTML='<span>MOTIONAL EMF</span><b>E = BLv　I = <span class="frac"><span>BLv</span><span>R<sub>0</sub></span></span></b>';
+      stageTag.innerHTML="<span>09</span>平行导轨 · 匀强磁场";
+      currentLegend.textContent="感应电流 I";
+      primaryName.innerHTML="初速度 <em>v<sub>0</sub></em>";primaryUnit.textContent="m/s";
+      positionLabel.textContent="总位移 x";currentLabel.textContent="感应电流 I";auxiliaryLabel.textContent="电荷量 q";auxiliaryUnit.textContent="C";
+      primaryRange.min=".5";primaryRange.max="5";primaryRange.step=".1";primaryRange.value=String(state.v0);primaryRange.setAttribute("aria-label","初速度");
+      $("svgTitle").textContent="平行导轨上的单杆电磁阻尼模型";
+      $("svgDesc").textContent="导体杆在垂直纸面向里的匀强磁场中沿平行导轨向右运动，安培力和可调摩擦力使速度逐渐减小。";
+    }
+    reset();
+  }
+  modeDamping.addEventListener("click",()=>setMode("damping"));
+  modePowered.addEventListener("click",()=>setMode("powered"));
+  function updateViewBox(){svg.setAttribute("viewBox",window.matchMedia("(max-width:820px)").matches?"20 30 850 560":"0 0 980 640");}
+  window.addEventListener("resize",updateViewBox);updateViewBox();setMode("powered");
+})();
+</script>
+</body>
+</html>
