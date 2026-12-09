@@ -61,7 +61,9 @@
   .panel{min-height:0;max-height:715px;overflow:auto;padding:22px;border-radius:26px;scrollbar-width:none}
   .panel::-webkit-scrollbar{display:none}
   .model-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:15px;padding:4px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(36,35,31,.035)}
-  .model-switch button{height:34px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.03em}
+  .model-switch button,.model-switch a{display:flex;align-items:center;justify-content:center;height:34px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.03em;text-decoration:none}
+  .model-switch a:hover{background:rgba(255,255,255,.5);color:var(--ink)}
+  .model-switch .wide{grid-column:1/-1}
   .model-switch button.active{background:var(--ink);color:#fbf8f1;box-shadow:0 5px 12px -9px rgba(36,35,31,.7)}
   .panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:13px}
   .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.22em;color:var(--red)}
@@ -175,6 +177,9 @@
       <div class="model-switch" role="group" aria-label="模型切换">
         <button id="modeDamping" type="button" data-model="damping">无电源阻尼</button>
         <button id="modePowered" class="active" type="button" data-model="powered">电源驱动</button>
+        <a href="capacitor-rod-initial-velocity.html">电容 · 初速度</a>
+        <a href="charged-capacitor-rod.html">预充电电容</a>
+        <a class="wide" href="constant-force-capacitor-rod.html">恒力牵引</a>
       </div>
       <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>实验参数</h2></div><span class="panel-note">实时计算</span></div>
       <label class="control"><span class="control-head"><span class="name" id="primaryName">电源电动势 <em>E</em></span><span class="value"><b id="primaryOut">1.00</b><small id="primaryUnit">V</small></span></span><input id="primaryRange" type="range" min=".2" max="5" step=".1" value="1" aria-label="电源电动势"></label>

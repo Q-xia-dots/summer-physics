@@ -7,7 +7,7 @@
 <meta name="description" content="summer物理是一个可操控的物理模型库。拖动、调参、实时观察，让公式开始运动。">
 <meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=20261208">
+<link rel="stylesheet" href="assets/site.css?v=20261209">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -278,7 +278,7 @@
 
     <article class="model-feature">
       <a class="feature-visual" href="models/single-rod.html" aria-label="打开单杆运动模型">
-        <img src="assets/single-rod-preview.webp" alt="单杆运动模型界面预览：平行导轨上的导体杆、均匀磁场、力矢量，以及电源电动势与摩擦参数控制" decoding="async" loading="lazy">
+        <img src="assets/single-rod-preview.webp" alt="单杆运动系列模型界面预览：平行导轨上的导体杆、均匀磁场、力矢量，以及电源电动势与运动参数控制" decoding="async" loading="lazy">
         <span class="feature-index">09</span>
       </a>
       <div class="feature-copy">
@@ -288,12 +288,17 @@
           <span class="status"><i></i>可交互</span>
         </div>
         <h3>单杆运动</h3>
-        <p>在无电源阻尼与电源驱动之间切换，调节电动势、磁场、电阻和摩擦因数，观察动生电动势、安培力、速度与匀速阶段的变化。</p>
+        <p>单杆运动系列涵盖无电源阻尼、电源驱动，以及电容杆的初速度、预充电和恒力牵引三种情形。可切换观察安培力、速度、电荷和加速度的变化。</p>
         <ul class="feature-list">
           <li>无电源 / 电源驱动</li>
-          <li>矢量长度与公式同步</li>
-          <li>v-t / F安-t 图像</li>
+          <li>3 种电容单杆情形</li>
+          <li>v-t / 受力 / 加速度图像</li>
         </ul>
+        <nav class="model-variants" aria-label="单杆运动变体">
+          <a href="models/capacitor-rod-initial-velocity.html">电容 + 初速度</a>
+          <a href="models/charged-capacitor-rod.html">预充电电容</a>
+          <a href="models/constant-force-capacitor-rod.html">恒力牵引</a>
+        </nav>
         <a class="btn primary" href="models/single-rod.html">打开模型 <span class="arrow">↗</span></a>
       </div>
     </article>

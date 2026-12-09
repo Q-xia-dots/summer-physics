@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恒力牵引电容单杆 · 从静止开始</title>
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9442f'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f3eee4;--paper-hi:#fbf8f1;--ink:#24231f;--ink-soft:#59554b;--muted:#8b8375;
+    --red:#c9442f;--red-deep:#a72f1e;--blue:#2d6f78;--ochre:#a6621d;--green:#47715d;
+    --line:rgba(36,35,31,.13);--line-soft:rgba(36,35,31,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);
+    background:
+      radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),
+      radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.19),transparent 62%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);background-size:3px 3px;opacity:.24;mix-blend-mode:multiply}
+  button,input{font:inherit;color:inherit}button{cursor:pointer}
+  .shell{position:relative;z-index:1;width:min(1600px,calc(100% - 56px));margin:auto;padding:28px 0 50px}
+
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 2px 17px}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
+  .kicker a{color:var(--red);text-decoration:none;letter-spacing:.08em;border-bottom:1px solid transparent}
+  .kicker a:hover{color:var(--red-deep);border-color:rgba(201,68,47,.45)}
+  .kicker-slash{color:var(--muted);opacity:.55;font-weight:400;letter-spacing:0}
+  .title-line{display:flex;align-items:baseline;gap:16px;margin:6px 0 5px}
+  h1{margin:0;font-family:var(--serif);font-size:clamp(42px,5vw,62px);line-height:1.03;font-weight:700;letter-spacing:.035em}
+  .en{font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:600;white-space:nowrap}
+  header p{max-width:790px;margin:0;color:var(--ink-soft);font-size:12.5px;line-height:1.7}
+  .formula-stamp{min-width:320px;padding:9px 0 8px 24px;border-left:1px solid var(--line);text-align:right}
+  .formula-stamp > span{display:block;margin-bottom:4px;color:var(--muted);font:8.5px/1 var(--mono);letter-spacing:.16em}
+  .formula-stamp b{font-family:var(--serif);font-size:19px;font-weight:500}
+  .series-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:2px 0 18px;padding:5px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.22)}
+  .series-nav .series-label{padding:0 9px;color:var(--muted);font:600 9px var(--mono);letter-spacing:.12em}
+  .series-nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid transparent;border-radius:9px;color:var(--ink-soft);font-size:10.5px;font-weight:600;text-decoration:none}
+  .series-nav a:hover{background:rgba(255,255,255,.55);color:var(--ink)}
+  .series-nav a.active{background:var(--ink);color:#fbf8f1}
+
+  .lab{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+  .stage,.panel,.derivation-card{border:1px solid rgba(36,35,31,.14);background:linear-gradient(168deg,rgba(255,253,248,.8),rgba(255,251,241,.58));box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 28px 70px -58px rgba(56,40,22,.62)}
+  .stage{position:relative;min-width:0;height:715px;overflow:hidden;border-radius:26px;background:var(--paper-hi)}
+  .stage::after{content:"";position:absolute;inset:8px;border:1px solid rgba(36,35,31,.045);border-radius:19px;pointer-events:none}
+  #stageSvg{display:block;width:100%;height:100%}
+  .stage-top{position:absolute;left:20px;right:20px;top:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+  .stage-tag{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.15em}
+  .stage-tag span:first-child{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font:8.5px var(--mono);color:var(--ink-soft);letter-spacing:0}
+  .status{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(250,247,239,.82);color:var(--ink-soft);font-size:10px}
+  .status i{width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .stage-bottom{position:absolute;left:20px;right:20px;bottom:15px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:9px;background:rgba(250,247,239,.82);color:var(--ink-soft);font-size:9.5px}
+  .legend span{display:flex;align-items:center;gap:5px}.legend i{width:13px;height:2px;border-radius:2px;display:block}
+  .legend .current{background:var(--ochre)}.legend .velocity{background:var(--blue)}.legend .force{background:var(--red)}.legend .capacitor{background:var(--green)}.legend .magnetic{background:#6f695d}
+
+  .panel{min-height:0;max-height:715px;overflow:auto;padding:22px;border-radius:26px;scrollbar-width:none}
+  .panel::-webkit-scrollbar{display:none}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:13px}
+  .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+  .panel h2{font-family:var(--serif);font-size:24px;line-height:1.2;margin:3px 0 0}
+  .panel-note{font:8.5px var(--mono);color:var(--muted);padding-top:4px}.panel-note::before{content:"";display:inline-block;width:4px;height:4px;margin-right:6px;border-radius:50%;background:var(--red);vertical-align:1px}
+  .control{display:block;margin-bottom:10px}.control-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .control-head .name{font-size:11.5px;color:var(--ink-soft)}.control-head em{font-family:var(--serif);font-size:14px;font-style:italic;color:var(--ink);margin-left:3px}
+  .control-head .value{font:11px var(--mono);white-space:nowrap}.control-head .value small{font:8.5px var(--sans);color:var(--muted);margin-left:2px}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:1px 0 0;background:transparent;outline:none;--fill:50%}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(36,35,31,.14) var(--fill) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi);box-shadow:0 2px 5px rgba(60,40,25,.2)}
+  input[type=range]::-moz-range-track{height:3px;background:rgba(36,35,31,.14)}input[type=range]::-moz-range-progress{height:3px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
+  .transport{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:14px}
+  .btn{display:flex;align-items:center;justify-content:center;height:40px;border:1px solid rgba(36,35,31,.17);border-radius:11px;background:rgba(255,255,255,.24);font-size:11.5px}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fbf8f1}.btn:hover{background:rgba(255,255,255,.55)}.btn.primary:hover{background:#12110e}
+  .rule{height:1px;margin:14px 0 10px;background:linear-gradient(90deg,var(--line),var(--line-soft) 72%,transparent)}
+  .equilibrium{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .equilibrium div{padding:9px 10px;border:1px solid rgba(71,113,93,.18);border-radius:11px;background:rgba(71,113,93,.045)}
+  .equilibrium span{display:block;margin-bottom:3px;color:var(--muted);font-size:8px}
+  .equilibrium b{font-family:var(--serif);font-size:16px;font-weight:600}.equilibrium small{margin-left:2px;color:var(--muted);font:8px var(--sans)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:var(--line-soft)}
+  .stat{min-width:0;padding:8px 10px;background:rgba(255,253,248,.62)}
+  .stat .k{display:block;margin-bottom:2px;color:var(--muted);font-size:8px}.stat .v{display:flex;align-items:baseline;gap:2px;font-family:var(--serif);white-space:nowrap}
+  .stat .v b{font-size:16px}.stat .v small{font:8px var(--sans);color:var(--muted)}
+
+  .derivation{width:min(1600px,calc(100% - 56px));margin:24px auto 0;position:relative;z-index:1}
+  .derivation-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 2px 16px}
+  .derivation-head h2{margin:0;font-family:var(--serif);font-size:32px;font-weight:700}
+  .derivation-head p{max-width:720px;margin:0;color:var(--ink-soft);font-size:12px;line-height:1.7;text-align:right}
+  .derivation-grid{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:16px}
+  .derivation-card{padding:20px;border-radius:20px}
+  .step{font:600 10px var(--mono);letter-spacing:.14em;color:var(--red)}
+  .derivation-card h3{margin:6px 0 11px;font-family:var(--serif);font-size:22px;font-weight:600}
+  .level-label{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 9px;border:1px solid rgba(45,111,120,.24);border-radius:999px;background:rgba(45,111,120,.065);color:var(--blue);font:600 10px/1.3 var(--mono);letter-spacing:.06em}
+  .level-label::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .level-label.college{border-color:rgba(166,98,29,.28);background:rgba(166,98,29,.065);color:var(--ochre)}
+  .equation{margin:8px 0;color:var(--ink);font:15px/1.8 Georgia,"Noto Serif SC",serif}
+  .equation.small{font-size:13px;color:var(--ink-soft)}
+  .delta-symbol{font-size:.7em;vertical-align:.1em;margin-right:.03em}
+  .final-sub{font-size:.6em;line-height:0;vertical-align:-.2em;margin-left:.04em}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:center;justify-content:center;line-height:1.08;margin:0 .14em;text-align:center}
+  .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .18em .06em}
+  .frac>span:last-child{padding:.07em .18em 0}
+  .exp{display:inline-flex;align-items:flex-start;vertical-align:middle;margin:0 .05em}
+  .exp .power{display:inline-flex;align-items:center;font-size:.66em;line-height:1;margin-left:.08em;transform:translateY(-1.15em)}
+  .derivation-card p{margin:8px 0 0;color:var(--ink-soft);font-size:11.5px;font-weight:600;line-height:1.75}
+  .emphasis{color:var(--red-deep);font-weight:600}
+  .note-box{margin-top:12px;padding:9px 11px;border-left:2px solid var(--green);background:rgba(71,113,93,.045);color:var(--ink-soft);font-size:10px;line-height:1.7}
+  .chain-box{margin-top:8px;padding:10px 11px;border:1px solid rgba(166,98,29,.16);border-radius:11px;background:rgba(166,98,29,.035)}
+  .chain-formulas,.chain-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+  .chain-formulas span{padding:3px 7px;border:1px solid var(--line-soft);border-radius:7px;background:rgba(255,255,255,.38);font:10px var(--mono);color:var(--ink-soft)}
+  .chain-flow{margin-top:8px;font:11px var(--mono);color:var(--ink-soft)}
+  .chain-flow b{font-weight:500;color:var(--red-deep)}
+  .chain-flow i{font-style:normal;color:var(--ochre)}
+  .chart-wrap{margin-top:10px;padding:8px 6px 2px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.2)}
+  .chart-wrap + .chart-wrap{margin-top:12px}
+  .chart-wrap svg{display:block;width:100%;height:190px}
+  #velocityChart{height:230px}
+  .chart-note{display:flex;justify-content:space-between;gap:10px;margin-top:3px;color:var(--muted);font:8.5px var(--mono)}
+  .university-extension{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}
+
+  @media(max-width:1050px){.lab{grid-template-columns:minmax(0,1fr) 344px}.derivation-grid{grid-template-columns:1fr 1fr}.derivation-card:last-child{grid-column:1/-1}}
+  @media(max-width:820px){
+    .shell{width:min(100% - 32px,760px);padding-top:20px}.derivation{width:min(100% - 32px,760px)}
+    header{display:block}.formula-stamp{display:none}.en{display:none}
+    .lab{grid-template-columns:1fr}.stage{height:560px}.panel{max-height:none}
+    .derivation-head{display:block}.derivation-head h2{margin-top:10px}.derivation-head p{text-align:left;margin-top:8px}
+    .derivation-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:540px){
+    .shell,.derivation{width:min(100% - 24px,520px)}h1{font-size:38px}header p{font-size:11px}
+    .stage{height:400px;border-radius:20px}.stage-top{left:14px;right:14px;top:12px}.stage-bottom{left:14px;right:14px;bottom:12px}
+    .panel{padding:18px 16px;border-radius:20px}.legend{font-size:8px;gap:8px}
+    .derivation-card{padding:16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span>SINGLE ROD · ELECTROMAGNETISM · 恒力牵引</span></div>
+      <div class="title-line"><h1>恒力牵引电容单杆</h1><span class="en">CONSTANT FORCE + CAPACITOR</span></div>
+      <p>电容初始不带电，金属杆从静止开始，受到大小、方向恒定的水平外力。杆向右运动后给电容充电，逐渐增大的安培力反向阻碍运动，使加速度由初始的 F/m 逐渐减小并趋于稳定值。</p>
+    </div>
+    <div class="formula-stamp"><span>ASYMPTOTIC ACCELERATION</span><b>a = <span class="frac"><span>F</span><span>m + B²L²C</span></span></b></div>
+  </header>
+
+  <nav class="series-nav" aria-label="单杆运动系列">
+    <span class="series-label">单杆运动</span>
+    <a href="single-rod.html">阻尼 / 电源</a>
+    <a href="capacitor-rod-initial-velocity.html">电容 · 初速度</a>
+    <a href="charged-capacitor-rod.html">预充电电容</a>
+    <a class="active" href="constant-force-capacitor-rod.html" aria-current="page">恒力牵引</a>
+  </nav>
+
+  <main class="lab">
+    <section class="stage" aria-label="恒力牵引电容单杆实验台">
+      <svg id="stageSvg" viewBox="0 0 980 640" role="img" aria-labelledby="svgTitle svgDesc">
+        <title id="svgTitle">恒定外力牵引下的电容单杆模型</title>
+        <desc id="svgDesc">金属杆从静止开始受恒定外力向右运动，电容逐渐充电，安培力反向增大。</desc>
+        <defs>
+          <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".85" fill="rgba(36,35,31,.10)"/></pattern>
+          <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#5b3e29" flood-opacity=".14"/></filter>
+          <marker id="arrowRed" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#c9442f"/></marker>
+          <marker id="arrowBlue" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#2d6f78"/></marker>
+          <marker id="arrowOchre" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#a6621d"/></marker>
+          <marker id="arrowMagnetic" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#6f695d"/></marker>
+        </defs>
+        <rect width="980" height="640" fill="#fbf8f1"/><rect width="980" height="640" fill="url(#dotGrid)"/>
+        <ellipse cx="520" cy="320" rx="370" ry="240" fill="rgba(166,98,29,.025)"/>
+        <g id="apparatus"></g>
+        <g id="forceLayer"></g>
+      </svg>
+      <div class="stage-top"><div class="stage-tag"><span>N</span>恒力牵引 · 杆初速为零</div><div class="status"><i></i><b id="statusText">待施力</b></div></div>
+      <div class="stage-bottom"><div class="legend"><span><i class="force"></i>外力 F</span><span><i class="magnetic"></i>安培力 F安</span><span><i class="velocity"></i>速度 v</span><span><i class="current"></i>充电电流 I</span></div></div>
+    </section>
+
+    <aside class="panel" aria-label="实验参数">
+      <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>实验参数</h2></div><span class="panel-note">实时计算</span></div>
+      <label class="control"><span class="control-head"><span class="name">恒定外力 <em>F</em></span><span class="value"><b id="forceInOut">1.00</b><small>N</small></span></span><input id="forceInRange" type="range" min=".1" max="3" step=".1" value="1" aria-label="恒定外力"></label>
+      <label class="control"><span class="control-head"><span class="name">电容 <em>C</em></span><span class="value"><b id="cOut">0.50</b><small>F</small></span></span><input id="cRange" type="range" min=".1" max="2" step=".05" value=".5" aria-label="电容"></label>
+      <label class="control"><span class="control-head"><span class="name">杆的质量 <em>m</em></span><span class="value"><b id="massOut">0.25</b><small>kg</small></span></span><input id="massRange" type="range" min=".1" max="1.5" step=".01" value=".25" aria-label="杆的质量"></label>
+      <label class="control"><span class="control-head"><span class="name">磁感应强度 <em>B</em></span><span class="value"><b id="bOut">1.0</b><small>T</small></span></span><input id="bRange" type="range" min=".2" max="2" step=".1" value="1" aria-label="磁感应强度"></label>
+      <label class="control"><span class="control-head"><span class="name">导轨间距 <em>L</em></span><span class="value"><b id="lengthOut">0.50</b><small>m</small></span></span><input id="lengthRange" type="range" min=".2" max="1.2" step=".05" value=".5" aria-label="导轨间距"></label>
+      <label class="control"><span class="control-head"><span class="name">回路总电阻 <em>R<sub>0</sub></em></span><span class="value"><b id="rOut">1.0</b><small>Ω</small></span></span><input id="rRange" type="range" min=".1" max="5" step=".1" value="1" aria-label="回路总电阻"></label>
+      <div class="transport"><button class="btn primary" id="runBtn" type="button">施加恒力</button><button class="btn" id="resetBtn" type="button">复位</button></div>
+      <div class="rule"></div>
+      <div class="equilibrium">
+        <div><span>渐近加速度 a</span><b id="accelFinalOut">2.67</b><small>m/s²</small></div>
+        <div><span>渐近充电电流 I∞</span><b id="currentFinalOut">0.67</b><small>A</small></div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span class="k">速度 v</span><span class="v"><b id="speedOut">0.00</b><small>m/s</small></span></div>
+        <div class="stat"><span class="k">位移 x</span><span class="v"><b id="positionOut">0.00</b><small>m</small></span></div>
+        <div class="stat"><span class="k">电容电压 U</span><span class="v"><b id="voltageOut">0.00</b><small>V</small></span></div>
+        <div class="stat"><span class="k">电容电荷 q</span><span class="v"><b id="chargeOut">0.00</b><small>C</small></span></div>
+        <div class="stat"><span class="k">充电电流 I</span><span class="v"><b id="currentOut">0.00</b><small>A</small></span></div>
+        <div class="stat"><span class="k">加速度 a</span><span class="v"><b id="accelerationOut">4.00</b><small>m/s²</small></span></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<section class="derivation" aria-labelledby="derivationTitle">
+  <div class="derivation-head"><div><div class="eyebrow">YOUR DERIVATION · 推导整理</div><h2 id="derivationTitle">恒力牵引电容单杆的推导</h2></div><p>取杆向右运动的方向为正方向。电容初始不带电、杆初速度为零，恒定外力 F 始终向右；杆运动产生的动生电动势使电容逐渐充电，安培力向左增大。</p></div>
+  <div class="derivation-grid">
+    <article class="derivation-card">
+      <span class="step">01 / 电路与受力</span>
+      <h3>加速度为什么会变小</h3>
+      <div class="level-label">高中阶段 · 电磁感应</div>
+      <div class="equation">E = BLv，　I = <span class="frac"><span>BLv − U</span><span>R<sub>0</sub></span></span></div>
+      <div class="equation">U = <span class="frac"><span>q</span><span>C</span></span>，　F<sub>安</sub> = BIL</div>
+      <div class="equation emphasis">mΔv = (F − BIL)Δt</div>
+      <p>刚开始时 v = 0、q = 0，因此充电电流和安培力都为零，加速度最大，a = F/m。杆运动后，动生电动势促使电容充电，电流和向左的安培力逐渐增大，加速度也随之减小。</p>
+      <div class="note-box">模型保留有限的回路电阻 R<sub>0</sub> &gt; 0，因此电流从零连续增加到渐近值，而不会发生理想零电阻电路中的瞬时突变。</div>
+    </article>
+
+    <article class="derivation-card">
+      <span class="step">02 / 稳定阶段</span>
+      <h3>加速度最终趋于多少</h3>
+      <div class="level-label">高中阶段 · 微元与稳定关系</div>
+      <div class="equation">U = BLv − R<sub>0</sub>I</div>
+      <div class="equation"><span class="frac"><span><span class="delta-symbol">Δ</span>U</span><span><span class="delta-symbol">Δ</span>t</span></span> = BL<span class="frac"><span><span class="delta-symbol">Δ</span>v</span><span><span class="delta-symbol">Δ</span>t</span></span> = BLa</div>
+      <div class="equation">I<sub class="final-sub">∞</sub> = C<span class="frac"><span><span class="delta-symbol">Δ</span>U</span><span><span class="delta-symbol">Δ</span>t</span></span> = CBL a</div>
+      <div class="equation">ma = F − B²L²C a</div>
+      <div class="equation emphasis">a = <span class="frac"><span>F</span><span>m + B²L²C</span></span></div>
+      <p>暂态结束后，电容持续充电，电流和安培力不再增大；杆继续保持加速运动，只是加速度降到稳定值。外力越大，渐近加速度和渐近电流越大。</p>
+    </article>
+
+    <article class="derivation-card">
+      <span class="step">03 / 变化过程</span>
+      <h3>速度、电流和加速度如何变化</h3>
+      <div class="level-label">高中阶段 · 定性推导</div>
+      <div class="chain-box">
+        <div class="chain-formulas"><span>E = BLv</span><span>I = (E − U) / R₀</span><span>F安 = BIL</span></div>
+        <div class="chain-flow"><b>v↑</b><i>→</i><b>I↑</b><i>→</i><b>F安↑</b><i>→</i><b>a↓</b><i>→</i><b>a 趋于稳定</b></div>
+      </div>
+      <p>速度从零开始增加，前期加速度较大；充电电流从零上升并逐渐趋于固定值。暂态结束后，杆近似做匀加速运动，而不是达到匀速。</p>
+      <div class="note-box">“渐近”表示经过足够长时间后趋近该值。电流和加速度不会严格在某个有限时刻停止变化。</div>
+      <div class="chart-wrap">
+        <svg id="velocityChart" viewBox="0 0 400 190" role="img" aria-label="速度从静止开始增加，斜率逐渐减小">
+          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
+          <line x1="48" y1="172" x2="350" y2="32" stroke="rgba(89,85,75,.3)" stroke-width="1.2" stroke-dasharray="5 6"/>
+          <path id="velocityCurve" fill="none" stroke="#2d6f78" stroke-width="2.2"/>
+          <circle id="velocityPoint" r="3.5" fill="#2d6f78"/>
+          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">v</text>
+        </svg>
+        <div class="chart-note"><span>曲线切线逐渐变平，斜率由 F/m 趋于稳定值</span><span>v-t</span></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="currentChart" viewBox="0 0 400 190" role="img" aria-label="充电电流从零开始增加并趋于稳定">
+          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
+          <path id="currentCurve" fill="none" stroke="#a6621d" stroke-width="2.2"/>
+          <circle id="currentPoint" r="3.5" fill="#a6621d"/>
+          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">I</text>
+        </svg>
+        <div class="chart-note"><span>电流趋近 I∞，安培力同步趋稳</span><span>I-t</span></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="accelerationChart" viewBox="0 0 400 190" role="img" aria-label="加速度从 F 除以 m 逐渐减小并趋于渐近加速度">
+          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
+          <line id="finalAccelerationLine" x1="48" x2="385" y1="90" y2="90" stroke="rgba(71,113,93,.48)" stroke-width="1.2" stroke-dasharray="4 5"/>
+          <path id="accelerationCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
+          <circle id="accelerationPoint" r="3.5" fill="#c9442f"/>
+          <text id="finalAccelerationLabel" x="382" y="84" fill="#47715d" font-size="9" font-family="Cascadia Mono,monospace" text-anchor="end">a</text>
+          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">a</text>
+        </svg>
+        <div class="chart-note"><span>加速度从 F/m 减小并趋于稳定值</span><span>a-t</span></div>
+      </div>
+      <div class="university-extension">
+        <div class="level-label college">大学拓展 · 指数过程</div>
+        <div class="equation">τ = <span class="frac"><span>mR<sub>0</sub>C</span><span>m + B²L²C</span></span></div>
+        <div class="equation">I(t) = CBL a(1 − e<sup>−t/τ</sup>)</div>
+        <div class="equation">v(t) = at + <span class="frac"><span>B²L²C aτ</span><span>m</span></span>(1 − e<sup>−t/τ</sup>)</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const svg = $("stageSvg");
+  const apparatus = $("apparatus");
+  const forceLayer = $("forceLayer");
+  const controls = {
+    F: $("forceInRange"),
+    C: $("cRange"),
+    m: $("massRange"),
+    B: $("bRange"),
+    L: $("lengthRange"),
+    R: $("rRange"),
+  };
+  const outputs = {
+    F: $("forceInOut"),
+    C: $("cOut"),
+    m: $("massOut"),
+    B: $("bOut"),
+    L: $("lengthOut"),
+    R: $("rOut"),
+  };
+  const statusText = $("statusText");
+  const runBtn = $("runBtn");
+  const resetBtn = $("resetBtn");
+  const velocityCurve = $("velocityCurve");
+  const velocityPoint = $("velocityPoint");
+  const currentCurve = $("currentCurve");
+  const currentPoint = $("currentPoint");
+  const accelerationCurve = $("accelerationCurve");
+  const accelerationPoint = $("accelerationPoint");
+  const finalAccelerationLine = $("finalAccelerationLine");
+  const finalAccelerationLabel = $("finalAccelerationLabel");
+  const state = {
+    F: 1,
+    C: 0.5,
+    m: 0.25,
+    B: 1,
+    L: 0.5,
+    R: 1,
+    time: 0,
+    running: false,
+    phase: "ready",
+  };
+  let raf = 0;
+  let last = 0;
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const fmt = (v, digits = 2) => Number.isFinite(v) ? v.toFixed(digits) : "—";
+  const SIM_SECONDS = 4;
+
+  function derive() {
+    const magneticFluxScale = state.B * state.L;
+    const effectiveMass = state.m + magneticFluxScale ** 2 * state.C;
+    const accelerationFinal = state.F / effectiveMass;
+    const currentFinal = state.C * magneticFluxScale * accelerationFinal;
+    const tau = state.m * state.R * state.C / effectiveMass;
+    // Three time constants keep the changing acceleration visually clear
+    // while the current is already above 95% of its asymptotic value.
+    const tEnd = 3 * tau;
+    const t = Math.min(state.time, tEnd);
+    const decay = Math.exp(-t / tau);
+    const charge = currentFinal * (t - tau * (1 - decay));
+    const voltage = charge / state.C;
+    const current = currentFinal * (1 - decay);
+    const magneticForce = magneticFluxScale * current;
+    const velocity = (state.F * t - magneticFluxScale * charge) / state.m;
+    const acceleration = (state.F - magneticForce) / state.m;
+    const transientDistanceFactor = magneticFluxScale ** 2 * state.C * accelerationFinal * tau / state.m;
+    const position = accelerationFinal * t ** 2 / 2 + transientDistanceFactor * (t - tau * (1 - decay));
+    const finalPosition = accelerationFinal * tEnd ** 2 / 2 + transientDistanceFactor * (tEnd - tau * (1 - Math.exp(-6)));
+    const chargeEnd = currentFinal * (tEnd - tau * (1 - Math.exp(-6)));
+    const velocityEnd = (state.F * tEnd - magneticFluxScale * chargeEnd) / state.m;
+    const visualRange = Math.max(finalPosition, 1);
+    return {
+      A: magneticFluxScale,
+      effectiveMass,
+      accelerationFinal,
+      currentFinal,
+      tau,
+      tEnd,
+      t,
+      decay,
+      velocity,
+      voltage,
+      charge,
+      current,
+      magneticForce,
+      acceleration,
+      velocityEnd,
+      position,
+      finalPosition,
+      visualRange,
+    };
+  }
+
+  function setFill(input) {
+    const min = Number(input.min);
+    const max = Number(input.max);
+    input.style.setProperty("--fill", `${(Number(input.value) - min) / (max - min) * 100}%`);
+  }
+
+  function updateCharts(P) {
+    const chart = { left: 48, right: 350, top: 32, bottom: 172 };
+    const velocityY = (ratio) => chart.bottom - (chart.bottom - chart.top) * ratio;
+
+    const velocityPath = [];
+    const currentPath = [];
+    const accelerationPath = [];
+    const initialAcceleration = state.F / state.m;
+    const finalAccelerationY = velocityY(P.accelerationFinal / initialAcceleration);
+    finalAccelerationLine.setAttribute("y1", finalAccelerationY.toFixed(1));
+    finalAccelerationLine.setAttribute("y2", finalAccelerationY.toFixed(1));
+    finalAccelerationLabel.setAttribute("y", (finalAccelerationY - 5).toFixed(1));
+    for (let i = 0; i <= 90; i++) {
+      const progress = i / 90;
+      const x = chart.left + (chart.right - chart.left) * progress;
+      const t = P.tEnd * progress;
+      const decay = Math.exp(-t / P.tau);
+      const charge = P.currentFinal * (t - P.tau * (1 - decay));
+      const velocity = (state.F * t - P.A * charge) / state.m;
+      const current = P.currentFinal * (1 - decay);
+      const acceleration = (state.F - P.A * current) / state.m;
+      velocityPath.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${velocityY(velocity / P.velocityEnd).toFixed(1)}`);
+      currentPath.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${velocityY(current / P.currentFinal).toFixed(1)}`);
+      accelerationPath.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${velocityY(acceleration / initialAcceleration).toFixed(1)}`);
+    }
+    velocityCurve.setAttribute("d", velocityPath.join(" "));
+    currentCurve.setAttribute("d", currentPath.join(" "));
+    accelerationCurve.setAttribute("d", accelerationPath.join(" "));
+
+    const progress = clamp(P.t / P.tEnd, 0, 1);
+    const pointX = chart.left + (chart.right - chart.left) * progress;
+    velocityPoint.setAttribute("cx", pointX.toFixed(1));
+    velocityPoint.setAttribute("cy", velocityY(P.velocity / P.velocityEnd).toFixed(1));
+    currentPoint.setAttribute("cx", pointX.toFixed(1));
+    currentPoint.setAttribute("cy", velocityY(P.current / P.currentFinal).toFixed(1));
+    accelerationPoint.setAttribute("cx", pointX.toFixed(1));
+    accelerationPoint.setAttribute("cy", velocityY(P.acceleration / initialAcceleration).toFixed(1));
+  }
+
+  function render() {
+    const P = derive();
+    const LINE = window.matchMedia("(max-width:820px)").matches
+      ? { x0: 155, start: 275, end: 825 }
+      : { x0: 170, start: 300, end: 790 };
+    const cy = 315;
+    const gap = 92 + state.L * 88;
+    const top = cy - gap / 2;
+    const bottom = cy + gap / 2;
+    const positionRatio = clamp(P.position / Math.max(P.visualRange, 0.001), 0, 1);
+    const rodX = LINE.start + positionRatio * (LINE.end - LINE.start);
+    const capacitorX = LINE.x0;
+    const plateGap = 12;
+    const plateWidth = 48;
+    const chargeRatio = P.charge / Math.max(P.chargeEnd, 0.001);
+    const currentNow = state.phase === "ready" ? 0 : P.current;
+    const externalForceNow = state.phase === "ready" ? 0 : state.F;
+    const magneticForceNow = state.phase === "ready" ? 0 : P.magneticForce;
+    const distanceTicks = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+      const x = LINE.start + ratio * (LINE.end - LINE.start);
+      const value = ratio * P.visualRange;
+      return `
+        <line x1="${x}" y1="${bottom + 7}" x2="${x}" y2="${bottom + 13}" stroke="rgba(89,85,75,.32)" stroke-width="1"/>
+        <text x="${x}" y="${bottom + 26}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="8" text-anchor="middle">${fmt(value, 1)} m</text>
+      `;
+    }).join("");
+
+    const field = [];
+    for (let row = 0; row < 2; row++) {
+      const y = top + gap * (row === 0 ? 0.32 : 0.68);
+      for (let x = 230; x <= 820; x += 76) {
+        field.push(`<text x="${x}" y="${y + 5}" fill="rgba(36,35,31,.58)" font-family="Georgia,serif" font-size="20" text-anchor="middle">×</text>`);
+      }
+    }
+
+    apparatus.innerHTML = `
+      <line x1="${capacitorX}" y1="${top}" x2="${LINE.end}" y2="${top}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${capacitorX}" y1="${bottom}" x2="${LINE.end}" y2="${bottom}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${capacitorX}" y1="${top}" x2="${capacitorX}" y2="${cy - plateGap - 20}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${capacitorX}" y1="${cy + plateGap + 20}" x2="${capacitorX}" y2="${bottom}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${capacitorX - plateWidth / 2}" y1="${cy - plateGap}" x2="${capacitorX + plateWidth / 2}" y2="${cy - plateGap}" stroke="#47715d" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${capacitorX - plateWidth / 2}" y1="${cy + plateGap}" x2="${capacitorX + plateWidth / 2}" y2="${cy + plateGap}" stroke="#47715d" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${capacitorX}" y1="${cy - plateGap - 20}" x2="${capacitorX}" y2="${cy - plateGap}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${capacitorX}" y1="${cy + plateGap + 20}" x2="${capacitorX}" y2="${cy + plateGap}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
+      <text x="${capacitorX - 35}" y="${cy - plateGap - 7}" fill="#47715d" font-family="Cascadia Mono,monospace" font-size="15" text-anchor="end">C</text>
+      ${chargeRatio > 0.015 ? `<text x="${capacitorX + 34}" y="${cy - plateGap + 4}" fill="#c9442f" font-family="Cascadia Mono,monospace" font-size="11">+</text>` : ""}
+      ${chargeRatio > 0.015 ? `<text x="${capacitorX + 34}" y="${cy + plateGap + 8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="12">−</text>` : ""}
+      <text x="${capacitorX + 62}" y="${top + 17}" fill="#47715d" font-family="Cascadia Mono,monospace" font-size="10">Q = ${fmt(P.charge)} C</text>
+      <text x="${capacitorX + 62}" y="${top + 32}" fill="#47715d" font-family="Cascadia Mono,monospace" font-size="9.5">U = ${fmt(P.voltage)} V</text>
+      <text x="${capacitorX - 35}" y="${cy + plateGap + 54}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="end">充电 ${Math.round(chargeRatio * 100)}%</text>
+      ${field.join("")}
+      <line x1="${LINE.end}" y1="${top}" x2="${LINE.end}" y2="${bottom}" stroke="rgba(89,85,75,.22)" stroke-width="5" stroke-dasharray="5 7"/>
+      ${distanceTicks}
+      <line x1="${rodX}" y1="${top}" x2="${rodX}" y2="${bottom}" stroke="rgba(36,35,31,.17)" stroke-width="16" stroke-linecap="round" transform="translate(4 6)"/>
+      <line x1="${rodX}" y1="${top}" x2="${rodX}" y2="${bottom}" stroke="#151412" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="${rodX}" cy="${top}" r="5.5" fill="#fbf8f1" stroke="#151412" stroke-width="2"/>
+      <circle cx="${rodX}" cy="${bottom}" r="5.5" fill="#fbf8f1" stroke="#151412" stroke-width="2"/>
+      <text x="${rodX + 14}" y="${bottom + 18}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="11">金属杆</text>
+      <text x="${LINE.end}" y="55" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="end">B 垂直纸面向里 · 光滑导轨</text>
+      ${P.position > 0.01 ? `<line x1="${LINE.start}" y1="${bottom + 42}" x2="${rodX}" y2="${bottom + 42}" stroke="rgba(89,85,75,.42)" stroke-width="1.3" stroke-dasharray="4 5"/>` : ""}
+      ${P.position > 0.01 ? `<text x="${(LINE.start + rodX) / 2}" y="${bottom + 58}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="middle">x = ${fmt(P.position)} m</text>` : ""}
+    `;
+
+    const speedScale = clamp(P.velocity * 24, 0, 150);
+    const externalForceScale = clamp(externalForceNow * 48, 0, 150);
+    const magneticForceScale = clamp(magneticForceNow * 150, 0, 160);
+    const currentScale = clamp(currentNow / Math.max(P.currentFinal, 0.001) * (gap - 60), 0, gap - 60);
+    forceLayer.innerHTML = `
+      ${P.velocity > 0.002 ? `<line x1="${rodX}" y1="${cy}" x2="${rodX + speedScale}" y2="${cy}" stroke="#2d6f78" stroke-width="3" marker-end="url(#arrowBlue)" stroke-linecap="round"/>` : ""}
+      <text x="${rodX + speedScale + 8}" y="${cy - 8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="13">v ${fmt(P.velocity)}</text>
+      ${externalForceNow > 0.002 ? `
+        <line x1="${rodX}" y1="${cy + 28}" x2="${rodX + externalForceScale}" y2="${cy + 28}" stroke="#c9442f" stroke-width="3" marker-end="url(#arrowRed)" stroke-linecap="round"/>
+        <text x="${rodX + externalForceScale + 8}" y="${cy + 46}" fill="#a72f1e" font-family="Cascadia Mono,monospace" font-size="12">F ${fmt(externalForceNow)} N</text>
+      ` : ""}
+      ${magneticForceNow > 0.002 ? `
+        <line x1="${rodX}" y1="${top + 18}" x2="${rodX - magneticForceScale}" y2="${top + 18}" stroke="#6f695d" stroke-width="3" marker-end="url(#arrowMagnetic)" stroke-linecap="round"/>
+        <text x="${rodX - magneticForceScale - 8}" y="${top + 36}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="12" text-anchor="end">F安 ${fmt(magneticForceNow)} N</text>
+      ` : ""}
+      ${currentNow > 0.002 ? `
+        <line x1="${rodX + 18}" y1="${top + 28 + currentScale}" x2="${rodX + 18}" y2="${top + 28}" stroke="#a6621d" stroke-width="2.2" marker-end="url(#arrowOchre)" stroke-linecap="round"/>
+        <text x="${rodX + 25}" y="${top + 44}" fill="#8f521b" font-family="Cascadia Mono,monospace" font-size="11">I</text>
+      ` : ""}
+    `;
+
+    updateCharts(P);
+    outputs.F.textContent = fmt(state.F);
+    outputs.C.textContent = fmt(state.C);
+    outputs.m.textContent = fmt(state.m);
+    outputs.B.textContent = fmt(state.B, 1);
+    outputs.L.textContent = fmt(state.L);
+    outputs.R.textContent = fmt(state.R, 1);
+    $("accelFinalOut").textContent = fmt(P.accelerationFinal);
+    $("currentFinalOut").textContent = fmt(P.currentFinal);
+    $("speedOut").textContent = fmt(P.velocity);
+    $("positionOut").textContent = fmt(P.position);
+    $("voltageOut").textContent = fmt(P.voltage);
+    $("chargeOut").textContent = fmt(P.charge);
+    $("currentOut").textContent = fmt(currentNow);
+    $("accelerationOut").textContent = fmt(state.phase === "ready" ? state.F / state.m : P.acceleration);
+
+    if (state.phase === "ready") {
+      statusText.textContent = "待施力";
+      runBtn.textContent = "施加恒力";
+    } else if (state.phase === "finished") {
+      statusText.textContent = "接近匀加速";
+      runBtn.textContent = "重新演示";
+    } else if (!state.running) {
+      statusText.textContent = "已暂停";
+      runBtn.textContent = "继续运动";
+    } else if (P.t > P.tEnd * 0.72 || P.current > P.currentFinal * 0.98) {
+      statusText.textContent = "加速度趋稳";
+      runBtn.textContent = "暂停";
+    } else {
+      statusText.textContent = "恒力牵引中";
+      runBtn.textContent = "暂停";
+    }
+
+    Object.values(controls).forEach(setFill);
+  }
+
+  function reset() {
+    cancelAnimationFrame(raf);
+    state.time = 0;
+    state.running = false;
+    state.phase = "ready";
+    render();
+  }
+
+  function tick(now) {
+    if (!state.running) return;
+    if (!last) {
+      last = now;
+      raf = requestAnimationFrame(tick);
+      return;
+    }
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const P = derive();
+    state.time = Math.min(P.tEnd, state.time + dt * P.tEnd / SIM_SECONDS);
+    if (state.time >= P.tEnd - 0.0001) {
+      state.time = P.tEnd;
+      state.running = false;
+      state.phase = "finished";
+      render();
+      return;
+    }
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+
+  runBtn.addEventListener("click", () => {
+    if (state.running) {
+      state.running = false;
+      state.phase = "paused";
+      cancelAnimationFrame(raf);
+      render();
+      return;
+    }
+    if (state.phase === "finished") state.time = 0;
+    state.running = true;
+    state.phase = "running";
+    last = 0;
+    raf = requestAnimationFrame(tick);
+    render();
+  });
+
+  resetBtn.addEventListener("click", reset);
+
+  Object.entries(controls).forEach(([key, input]) => {
+    input.addEventListener("input", () => {
+      state[key] = Number(input.value);
+      reset();
+    });
+  });
+
+  function updateViewBox() {
+    svg.setAttribute("viewBox", window.matchMedia("(max-width:820px)").matches ? "105 65 740 510" : "0 0 980 640");
+  }
+
+  window.addEventListener("resize", updateViewBox);
+  updateViewBox();
+  render();
+})();
+</script>
+</body>
+</html>

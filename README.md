@@ -18,6 +18,9 @@
 - `models/concurrent-forces.html`：站内共点力模型，包含活结/死结切换、滑轮绕绳、可旋转杆、共点力与平行四边形矢量关系。
 - `models/connected-bodies.html`：站内连接体模型，包含物块质量、平面摩擦因数、滑轮恒定阻力、实时加减速和不可伸长绳约束。
 - `models/single-rod.html`：站内单杆运动模型，包含无电源阻尼/电源驱动切换、电动势、磁场、电阻、摩擦、矢量与 v-t / F安-t 图像。
+- `models/capacitor-rod-initial-velocity.html`：电容单杆，金属杆具有初速度并向电容充电。
+- `models/charged-capacitor-rod.html`：预充电电容单杆，金属杆静止释放，电容放电驱动金属杆。
+- `models/constant-force-capacitor-rod.html`：恒力牵引电容单杆，电容从零开始充电，杆在恒定外力下趋近匀加速。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -34,7 +37,10 @@ summer-physics/
 │   ├── incline.html
 │   ├── concurrent-forces.html
 │   ├── connected-bodies.html
-│   └── single-rod.html
+│   ├── single-rod.html
+│   ├── capacitor-rod-initial-velocity.html
+│   ├── charged-capacitor-rod.html
+│   └── constant-force-capacitor-rod.html
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -141,5 +147,6 @@ summer-physics/
 3. 首页预览图：`assets/single-rod-preview.webp`
 4. 首页模型卡片与页脚导航中的“单杆运动”
 5. 模型包含无电源阻尼与电源驱动两种模式，切换按钮位于实验参数上方。
+6. 单杆运动系列另有三种电容情形：`capacitor-rod-initial-velocity.html`、`charged-capacitor-rod.html`、`constant-force-capacitor-rod.html`，通过模型切换区和首页单杆卡片进入。
 
 修改后检查：独立模型可操作、站内模型可操作、首页链接可达、Console 无错误。
