@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>预充电电容单杆 · 静止释放</title>
+<title>电容放电 · 单杆运动</title>
 <meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9442f'/%3E%3C/svg%3E">
 <style>
@@ -147,15 +147,15 @@
 <div class="shell">
   <header>
     <div>
-      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span>SINGLE ROD · ELECTROMAGNETISM · 预充电电容</span></div>
-      <div class="title-line"><h1>预充电电容单杆</h1><span class="en">CHARGED CAPACITOR + REST RELEASE</span></div>
-      <p>平行导轨上的金属杆起初静止，左侧电容带有初始电荷 Q₀。接通回路后，电容放电形成电流，安培力使金属杆向右加速；随着动生电动势增大，放电电流逐渐减小，杆最终趋于稳定速度。</p>
+      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span>SINGLE ROD · ELECTROMAGNETISM · 电容放电</span></div>
+      <div class="title-line"><h1>电容放电</h1><span class="en">CAPACITOR DISCHARGE + REST RELEASE</span></div>
+      <p>平行导轨上的金属杆起初静止，左侧电容带有初始电荷 Q₀。接通回路后，电容放电驱动金属杆向右加速；杆达到稳定速度后继续匀速前进，到达轨道右端时停止。</p>
     </div>
     <div class="formula-stamp"><span>FINAL STEADY SPEED</span><b>v<sub class="final-sub">末</sub> = <span class="frac"><span>BLQ<sub>0</sub></span><span>m + B²L²C</span></span></b></div>
   </header>
 
   <main class="lab">
-    <section class="stage" aria-label="预充电电容单杆实验台">
+    <section class="stage" aria-label="电容放电单杆实验台">
       <svg id="stageSvg" viewBox="0 0 980 640" role="img" aria-labelledby="svgTitle svgDesc">
         <title id="svgTitle">带初始电荷的电容与静止金属杆模型</title>
         <desc id="svgDesc">左侧电容带有初始电荷，放电电流流过金属杆，金属杆在安培力作用下向右加速。</desc>
@@ -175,10 +175,10 @@
         <a href="single-rod.html?mode=damping">无电源阻尼</a>
         <a href="single-rod.html?mode=powered">电源驱动</a>
         <a href="capacitor-rod-initial-velocity.html">电容 · 初速度</a>
-        <a class="active" href="charged-capacitor-rod.html" aria-current="page">预充电电容</a>
+        <a class="active" href="charged-capacitor-rod.html" aria-current="page">电容放电</a>
         <a href="constant-force-capacitor-rod.html">恒力牵引</a>
       </nav>
-      <div class="stage-top"><div class="stage-tag"><span>N</span>预充电电容 · 杆初速为零</div><div class="status"><i></i><b id="statusText">待接通</b></div></div>
+      <div class="stage-top"><div class="stage-tag"><span>N</span>电容放电 · 杆初速为零</div><div class="status"><i></i><b id="statusText">待接通</b></div></div>
       <div class="stage-bottom"><div class="legend"><span><i class="current"></i>放电电流 I</span><span><i class="velocity"></i>速度 v</span><span><i class="force"></i>安培力 F安</span><span><i class="capacitor"></i>电容放电</span></div></div>
     </section>
 
@@ -209,7 +209,7 @@
 </div>
 
 <section class="derivation" aria-labelledby="derivationTitle">
-  <div class="derivation-head"><div><div class="eyebrow">YOUR DERIVATION · 推导整理</div><h2 id="derivationTitle">预充电电容单杆的推导</h2></div><p>取杆向右运动的方向为正方向。电容初始电荷为 Q₀，金属杆初速度为零；放电电流产生的安培力使杆加速，杆运动后又产生与放电方向相反、逐渐增大的动生电动势。</p></div>
+  <div class="derivation-head"><div><div class="eyebrow">YOUR DERIVATION · 推导整理</div><h2 id="derivationTitle">电容放电单杆的推导</h2></div><p>取杆向右运动的方向为正方向。电容初始电荷为 Q₀，金属杆初速度为零；放电电流产生的安培力使杆加速，杆运动后又产生与放电方向相反、逐渐增大的动生电动势。</p></div>
   <div class="derivation-grid">
     <article class="derivation-card">
       <span class="step">01 / 电路与受力</span>
@@ -340,7 +340,11 @@
     const qFinal = state.C * magneticFluxScale * vFinal;
     const deltaQ = state.Q0 - qFinal;
     const tau = state.m * state.R * state.C / effectiveMass;
-    const tEnd = 6 * tau;
+    const visualRange = 12;
+    const uniformThreshold = 0.01;
+    const uniformTime = tau * Math.log(1 / uniformThreshold);
+    const uniformPosition = vFinal * (uniformTime - tau * (1 - uniformThreshold));
+    const tEnd = uniformTime + Math.max(0, visualRange - uniformPosition) / vFinal;
     const t = Math.min(state.time, tEnd);
     const decay = Math.exp(-t / tau);
     const velocity = vFinal * (1 - decay);
@@ -350,14 +354,9 @@
     const current = initialCurrent * decay;
     const force = magneticFluxScale * current;
     const acceleration = force / state.m;
-    const position = vFinal * (t - tau * (1 - decay));
-    const finalPosition = vFinal * (tEnd - tau * (1 - Math.exp(-6)));
-    const uniformThreshold = 0.01;
-    const uniformTime = tau * Math.log(1 / uniformThreshold);
-    const uniformPosition = vFinal * (uniformTime - tau * (1 - uniformThreshold));
-    // Keep the rail on a fixed distance scale so every parameter change maps
-    // to a real change in the marked starting position of uniform motion.
-    const visualRange = 12;
+    const formulaPosition = vFinal * (t - tau * (1 - decay));
+    const position = t >= tEnd - 1e-9 ? visualRange : formulaPosition;
+    const finalPosition = visualRange;
     return {
       A: magneticFluxScale,
       effectiveMass,
@@ -437,8 +436,10 @@
     const plateGap = 12;
     const plateWidth = 48;
     const dischargeRatio = 1 - P.charge / state.Q0;
-    const currentNow = state.phase === "ready" ? 0 : P.current;
-    const forceNow = state.phase === "ready" ? 0 : P.force;
+    const stopped = state.phase === "finished";
+    const velocityNow = stopped ? 0 : P.velocity;
+    const currentNow = state.phase === "ready" || stopped ? 0 : P.current;
+    const forceNow = state.phase === "ready" || stopped ? 0 : P.force;
     const distanceTicks = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
       const x = LINE.start + ratio * (LINE.end - LINE.start);
       const value = ratio * P.visualRange;
@@ -473,6 +474,8 @@
       <text x="${capacitorX - 35}" y="${cy + plateGap + 54}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="end">放电 ${Math.round(dischargeRatio * 100)}%</text>
       ${field.join("")}
       <line x1="${LINE.end}" y1="${top}" x2="${LINE.end}" y2="${bottom}" stroke="rgba(89,85,75,.22)" stroke-width="5" stroke-dasharray="5 7"/>
+      <path d="M${LINE.end - 5} ${top - 9}L${LINE.end + 5} ${top - 9}L${LINE.end} ${top - 16}Z" fill="rgba(89,85,75,.58)"/>
+      <text x="${LINE.end}" y="${top - 26}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="middle">轨道末端 · 停止</text>
       ${distanceTicks}
       <line x1="${uniformX}" y1="${top - 13}" x2="${uniformX}" y2="${bottom + 13}" stroke="rgba(71,113,93,.68)" stroke-width="1.8" stroke-dasharray="4 6"/>
       <path d="M${uniformX - 5} ${top - 9}L${uniformX + 5} ${top - 9}L${uniformX} ${top - 16}Z" fill="rgba(71,113,93,.66)"/>
@@ -487,12 +490,12 @@
       ${P.position > 0.01 ? `<text x="${(LINE.start + rodX) / 2}" y="${bottom + 58}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="middle">x = ${fmt(P.position)} m</text>` : ""}
     `;
 
-    const speedScale = clamp(P.velocity * 60, 0, 150);
+    const speedScale = clamp(velocityNow * 60, 0, 150);
     const forceScale = clamp(forceNow * 90, 0, 180);
     const currentScale = clamp(currentNow / Math.max(P.initialCurrent, 0.001) * (gap - 60), 0, gap - 60);
     forceLayer.innerHTML = `
-      ${P.velocity > 0.002 ? `<line x1="${rodX}" y1="${cy}" x2="${rodX + speedScale}" y2="${cy}" stroke="#2d6f78" stroke-width="3" marker-end="url(#arrowBlue)" stroke-linecap="round"/>` : ""}
-      <text x="${rodX + speedScale + 8}" y="${cy - 8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="13">v ${fmt(P.velocity)}</text>
+      ${velocityNow > 0.002 ? `<line x1="${rodX}" y1="${cy}" x2="${rodX + speedScale}" y2="${cy}" stroke="#2d6f78" stroke-width="3" marker-end="url(#arrowBlue)" stroke-linecap="round"/>` : ""}
+      <text x="${rodX + speedScale + 8}" y="${cy - 8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="13">v ${fmt(velocityNow)}</text>
       ${forceNow > 0.002 ? `
         <line x1="${rodX}" y1="${cy + 28}" x2="${rodX + forceScale}" y2="${cy + 28}" stroke="#c9442f" stroke-width="3" marker-end="url(#arrowRed)" stroke-linecap="round"/>
         <text x="${rodX + forceScale + 8}" y="${cy + 46}" fill="#a72f1e" font-family="Cascadia Mono,monospace" font-size="12">F安 ${fmt(forceNow)} N</text>
@@ -512,7 +515,7 @@
     outputs.R.textContent = fmt(state.R, 1);
     $("vFinalOut").textContent = fmt(P.vFinal);
     $("retainOut").textContent = fmt(P.qFinal / state.Q0 * 100, 1);
-    $("speedOut").textContent = fmt(P.velocity);
+    $("speedOut").textContent = fmt(velocityNow);
     $("positionOut").textContent = fmt(P.position);
     $("voltageOut").textContent = fmt(P.voltage);
     $("chargeOut").textContent = fmt(P.charge);
@@ -523,13 +526,13 @@
       statusText.textContent = "待接通";
       runBtn.textContent = "接通电路";
     } else if (state.phase === "finished") {
-      statusText.textContent = "速度已稳定";
+      statusText.textContent = "到达右端 · 已停止";
       runBtn.textContent = "重新演示";
     } else if (!state.running) {
       statusText.textContent = "已暂停";
       runBtn.textContent = "继续运动";
-    } else if (P.t > P.tEnd * 0.72 || P.current < P.initialCurrent * 0.018) {
-      statusText.textContent = "趋近匀速";
+    } else if (P.t >= P.uniformTime) {
+      statusText.textContent = "匀速前进";
       runBtn.textContent = "暂停";
     } else {
       statusText.textContent = "电容放电中";
