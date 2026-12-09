@@ -42,9 +42,9 @@
   .formula-stamp{min-width:320px;padding:9px 0 8px 24px;border-left:1px solid var(--line);text-align:right}
   .formula-stamp > span{display:block;margin-bottom:4px;color:var(--muted);font:8.5px/1 var(--mono);letter-spacing:.16em}
   .formula-stamp b{font-family:var(--serif);font-size:19px;font-weight:500}
-  .series-dock{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;max-width:calc(100% - 40px);padding:4px;overflow-x:auto;border:1px solid var(--line);border-radius:999px;background:rgba(251,248,241,.9);box-shadow:0 12px 30px -26px rgba(36,35,31,.7);backdrop-filter:blur(8px);scrollbar-width:none;white-space:nowrap}
+  .series-dock{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;width:366px;max-width:calc(100% - 40px);padding:4px;overflow-x:auto;border:1px solid var(--line);border-radius:999px;background:rgba(251,248,241,.9);box-shadow:0 12px 30px -26px rgba(36,35,31,.7);backdrop-filter:blur(8px);scrollbar-width:none;white-space:nowrap}
   .series-dock::-webkit-scrollbar{display:none}
-  .series-dock a{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:29px;padding:0 10px;border-radius:999px;color:var(--muted);font-size:9.5px;font-weight:600;text-decoration:none}
+  .series-dock a{display:inline-flex;flex:0 0 68px;align-items:center;justify-content:center;width:68px;min-height:29px;padding:0 3px;border-radius:999px;color:var(--muted);font-size:9.5px;font-weight:600;text-decoration:none}
   .series-dock a:hover{background:rgba(255,255,255,.62);color:var(--ink)}
   .series-dock a.active{background:var(--ink);color:#fbf8f1;box-shadow:0 5px 12px -9px rgba(36,35,31,.7)}
 
@@ -137,7 +137,7 @@
   @media(max-width:540px){
     .shell,.derivation{width:min(100% - 24px,520px)}h1{font-size:38px}header p{font-size:11px}
     .stage{height:400px;border-radius:20px}.stage-top{left:14px;right:14px;top:12px}.stage-bottom{left:14px;right:14px;bottom:12px}
-    .series-dock{max-width:calc(100% - 28px);gap:2px;padding:3px}.series-dock a{padding:0 6px;font-size:8px;min-height:28px}
+    .series-dock{width:calc(100% - 28px);max-width:calc(100% - 28px);gap:2px;padding:3px}.series-dock a{flex:1 1 0;width:auto;min-width:0;padding:0 2px;font-size:7.5px;min-height:28px}
     .panel{padding:18px 16px;border-radius:20px}.legend{font-size:8px;gap:8px}
     .derivation-card{padding:16px}
   }
@@ -174,7 +174,8 @@
         <g id="forceLayer"></g>
       </svg>
       <nav class="series-dock" aria-label="单杆运动系列">
-        <a href="single-rod.html">阻尼 / 电源</a>
+        <a href="single-rod.html?mode=damping">无电源阻尼</a>
+        <a href="single-rod.html?mode=powered">电源驱动</a>
         <a href="capacitor-rod-initial-velocity.html">电容 · 初速度</a>
         <a href="charged-capacitor-rod.html">预充电电容</a>
         <a class="active" href="constant-force-capacitor-rod.html" aria-current="page">恒力牵引</a>
