@@ -20,7 +20,7 @@
 - `models/single-rod.html`：站内单杆运动模型，包含无电源阻尼/电源驱动切换、电动势、磁场、电阻、摩擦、矢量与 v-t / F安-t 图像。
 - `models/capacitor-rod-initial-velocity.html`：初速度金属杆电容充电，金属杆具有初速度并向电容充电。
 - `models/charged-capacitor-rod.html`：电容放电单杆，金属杆静止释放，电容放电驱动金属杆，达到匀速后继续运动到轨道末端停止。
-- `models/constant-force-capacitor-rod.html`：恒力牵引电容单杆，电容从零开始充电，杆在恒定外力下趋近匀加速。
+- `models/constant-force-capacitor-rod.html`：恒力牵引电容充电，电容从零开始充电，杆在恒定外力下趋近匀加速。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
