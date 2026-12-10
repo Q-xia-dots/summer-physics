@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双杆运动 · 四种电磁感应模型</title>
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9442f'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f3eee4;--paper-hi:#fbf8f1;--ink:#24231f;--ink-soft:#59554b;--muted:#8b8375;
+    --red:#c9442f;--red-deep:#a72f1e;--blue:#2d6f78;--ochre:#a6621d;--green:#47715d;
+    --line:rgba(36,35,31,.13);--line-soft:rgba(36,35,31,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);
+    background:
+      radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),
+      radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.19),transparent 62%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);background-size:3px 3px;opacity:.24;mix-blend-mode:multiply}
+  button,input{font:inherit;color:inherit}button{cursor:pointer}
+  .shell{position:relative;z-index:1;width:min(1600px,calc(100% - 56px));margin:auto;padding:28px 0 50px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 2px 17px}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
+  .kicker a{color:var(--red);text-decoration:none;letter-spacing:.08em;border-bottom:1px solid transparent}
+  .kicker a:hover{color:var(--red-deep);border-color:rgba(201,68,47,.45)}
+  .kicker-slash{color:var(--muted);opacity:.55;font-weight:400;letter-spacing:0}
+  .title-line{display:flex;align-items:baseline;gap:16px;margin:6px 0 5px}
+  h1{margin:0;font-family:var(--serif);font-size:clamp(42px,5vw,62px);line-height:1.03;font-weight:700;letter-spacing:.035em}
+  .en{font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:600;white-space:nowrap}
+  header p{max-width:790px;margin:0;color:var(--ink-soft);font-size:12.5px;line-height:1.7}
+  .formula-stamp{min-width:320px;padding:9px 0 8px 24px;border-left:1px solid var(--line);text-align:right}
+  .formula-stamp > span{display:block;margin-bottom:4px;color:var(--muted);font:8.5px/1 var(--mono);letter-spacing:.16em}
+  .formula-stamp b{font-family:var(--serif);font-size:18px;font-weight:500}
+  .lab{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px;align-items:start}
+  .stage,.panel,.derivation-card{border:1px solid rgba(36,35,31,.14);background:linear-gradient(168deg,rgba(255,253,248,.8),rgba(255,251,241,.58));box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 28px 70px -58px rgba(56,40,22,.62)}
+  .stage{position:relative;min-width:0;height:715px;overflow:hidden;border-radius:26px;background:var(--paper-hi)}
+  .stage::after{content:"";position:absolute;inset:8px;border:1px solid rgba(36,35,31,.045);border-radius:19px;pointer-events:none}
+  #stageSvg{display:block;width:100%;height:100%}
+  .stage-top{position:absolute;left:20px;right:20px;top:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+  .stage-tag{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.15em}
+  .stage-tag span:first-child{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font:8.5px var(--mono);color:var(--ink-soft);letter-spacing:0}
+  .status{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(250,247,239,.82);color:var(--ink-soft);font-size:10px}
+  .status i{width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .stage-bottom{position:absolute;left:20px;right:20px;bottom:15px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:9px;background:rgba(250,247,239,.82);color:var(--ink-soft);font-size:9.5px}
+  .legend span{display:flex;align-items:center;gap:5px}.legend i{width:13px;height:2px;border-radius:2px;display:block}
+  .legend .current{background:var(--ochre)}.legend .velocity{background:var(--blue)}.legend .force{background:var(--red)}.legend .magnetic{background:#6f695d}.legend .friction{background:var(--green)}
+  .mode-dock{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;width:520px;max-width:calc(100% - 40px);padding:4px;overflow-x:auto;border:1px solid var(--line);border-radius:999px;background:rgba(251,248,241,.92);box-shadow:0 12px 30px -26px rgba(36,35,31,.7);backdrop-filter:blur(8px);scrollbar-width:none;white-space:nowrap}
+  .mode-dock::-webkit-scrollbar{display:none}
+  .mode-dock button{display:inline-flex;flex:0 0 122px;align-items:center;justify-content:center;width:122px;min-height:29px;padding:0 4px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.02em}
+  .mode-dock button:hover{background:rgba(255,255,255,.62);color:var(--ink)}
+  .mode-dock button.active{background:var(--ink);color:#fbf8f1;box-shadow:0 5px 12px -9px rgba(36,35,31,.7)}
+  .panel{min-height:0;max-height:715px;overflow:auto;padding:22px;border-radius:26px;scrollbar-width:none}
+  .panel::-webkit-scrollbar{display:none}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:13px}
+  .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+  .panel h2{font-family:var(--serif);font-size:24px;line-height:1.2;margin:3px 0 0}
+  .panel-note{font:8.5px var(--mono);color:var(--muted);padding-top:4px}.panel-note::before{content:"";display:inline-block;width:4px;height:4px;margin-right:6px;border-radius:50%;background:var(--red);vertical-align:1px}
+  .control{display:block;margin-bottom:10px}.control-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .control-head .name{font-size:11.5px;color:var(--ink-soft)}.control-head em{font-family:var(--serif);font-size:14px;font-style:italic;color:var(--ink);margin-left:3px}
+  .control-head .value{font:11px var(--mono);white-space:nowrap}.control-head .value small{font:8.5px var(--sans);color:var(--muted);margin-left:2px}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:1px 0 0;background:transparent;outline:none;--fill:50%}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(36,35,31,.14) var(--fill) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi);box-shadow:0 2px 5px rgba(60,40,25,.2)}
+  input[type=range]::-moz-range-track{height:3px;background:rgba(36,35,31,.14)}input[type=range]::-moz-range-progress{height:3px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
+  .transport{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:14px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid rgba(36,35,31,.17);border-radius:11px;background:rgba(255,255,255,.24);font-size:11.5px}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fbf8f1}.btn:hover{background:rgba(255,255,255,.55)}.btn.primary:hover{background:#12110e}
+  .rule{height:1px;margin:14px 0 10px;background:linear-gradient(90deg,var(--line),var(--line-soft) 72%,transparent)}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .result-grid div{padding:9px 10px;border:1px solid rgba(71,113,93,.18);border-radius:11px;background:rgba(71,113,93,.045)}
+  .result-grid span{display:block;margin-bottom:3px;color:var(--muted);font-size:8px}
+  .result-grid b{font-family:var(--serif);font-size:16px;font-weight:600}.result-grid small{margin-left:2px;color:var(--muted);font:8px var(--sans)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:var(--line-soft)}
+  .stat{min-width:0;padding:8px 10px;background:rgba(255,253,248,.62)}
+  .stat .k{display:block;margin-bottom:2px;color:var(--muted);font-size:8px}.stat .v{display:flex;align-items:baseline;gap:2px;font-family:var(--serif);white-space:nowrap}
+  .stat .v b{font-size:16px}.stat .v small{font:8px var(--sans);color:var(--muted)}
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:3px 0 12px}
+  .presets button{min-height:32px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.28);color:var(--ink-soft);font-size:9px}
+  .presets button:hover{background:rgba(255,255,255,.62);color:var(--ink)}
+  .derivation{width:min(1600px,calc(100% - 56px));margin:24px auto 0;position:relative;z-index:1}
+  .derivation-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 2px 16px}
+  .derivation-head h2{margin:0;font-family:var(--serif);font-size:32px;font-weight:700}
+  .derivation-head p{max-width:720px;margin:0;color:var(--ink-soft);font-size:12px;line-height:1.7;text-align:right}
+  .derivation-grid{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:16px}
+  .derivation-card{padding:20px;border-radius:20px}
+  .step{font:600 10px var(--mono);letter-spacing:.14em;color:var(--red)}
+  .derivation-card h3{margin:6px 0 11px;font-family:var(--serif);font-size:22px;font-weight:600}
+  .level-label{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 9px;border:1px solid rgba(45,111,120,.24);border-radius:999px;background:rgba(45,111,120,.065);color:var(--blue);font:600 10px/1.3 var(--mono);letter-spacing:.06em}
+  .level-label::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .level-label.college{border-color:rgba(166,98,29,.28);background:rgba(166,98,29,.065);color:var(--ochre)}
+  .equation{margin:8px 0;color:var(--ink);font:15px/1.8 Georgia,"Noto Serif SC",serif}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:center;justify-content:center;line-height:1.08;margin:0 .14em;text-align:center}
+  .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .18em .06em}
+  .frac>span:last-child{padding:.07em .18em 0}
+  .derivation-card p{margin:8px 0 0;color:var(--ink-soft);font-size:11.5px;font-weight:600;line-height:1.75}
+  .emphasis{color:var(--red-deep);font-weight:600}
+  .note-box{margin-top:12px;padding:9px 11px;border-left:2px solid var(--green);background:rgba(71,113,93,.045);color:var(--ink-soft);font-size:10px;line-height:1.7}
+  .chart-wrap{margin-top:10px;padding:8px 6px 2px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.2)}
+  .chart-wrap + .chart-wrap{margin-top:12px}
+  .chart-wrap svg{display:block;width:100%;height:190px}
+  #velocityChart,#currentChart{height:230px}
+  .rough-comparison{display:grid;grid-template-columns:1fr;gap:10px}
+  .rough-comparison.comparison-on{grid-template-columns:1fr 1fr}
+  .rough-comparison .chart-wrap{margin-top:0}
+  .rough-comparison .chart-wrap+.chart-wrap{margin-top:0}
+  .rough-comparison.comparison-on.reverse .chart-wrap:first-child{order:2}
+  .rough-comparison.comparison-on.reverse .chart-wrap:nth-child(2){order:1}
+  .chart-note{display:flex;justify-content:space-between;gap:10px;margin-top:3px;color:var(--muted);font:8.5px var(--mono)}
+  .reference-figure{margin:12px 0 0;padding:8px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.24)}
+  .reference-figure img{display:block;width:100%;height:auto;border-radius:7px}
+  .university-extension{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}
+  @media(max-width:1050px){.lab{grid-template-columns:minmax(0,1fr) 350px}.derivation-grid{grid-template-columns:1fr 1fr}.derivation-card:last-child{grid-column:1/-1}}
+  @media(max-width:820px){
+    .shell{width:min(100% - 32px,760px);padding-top:20px}.derivation{width:min(100% - 32px,760px)}
+    header{display:block;min-height:153px}.formula-stamp{display:none}.en{display:none}
+    .lab{grid-template-columns:1fr}.stage{height:520px}.panel{max-height:none}
+    .derivation-head{display:block}.derivation-head h2{margin-top:10px}.derivation-head p{text-align:left;margin-top:8px}
+    .derivation-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:540px){
+    .shell,.derivation{width:min(100% - 24px,520px)}h1{font-size:36px}header p{font-size:11px}
+    .stage{height:430px;border-radius:20px}.stage-top{left:14px;right:14px;top:12px}.stage-bottom{left:14px;right:14px;bottom:12px}
+    .mode-dock{width:calc(100% - 28px);max-width:calc(100% - 28px);gap:2px;padding:3px}
+    .mode-dock button{flex:1 1 0;width:auto;min-width:0;padding:0 2px;font-size:7.5px;min-height:29px}
+    .panel{padding:18px 16px;border-radius:20px}.legend{font-size:8px;gap:8px}
+    .rough-comparison.comparison-on{grid-template-columns:1fr}
+    .derivation-card{padding:16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span id="kickerText">DOUBLE ROD · ELECTROMAGNETIC INDUCTION · 01</span></div>
+      <div class="title-line"><h1 id="modelTitle">双杆运动</h1><span class="en" id="modelEnglish">TWO-ROD INTERACTION</span></div>
+      <p id="introText">平行导轨上两根导体杆通过回路电流相互作用。先选择四种典型情形，再调节初速度、恒定外力、磁场与回路电阻，观察两杆速度如何相互制约。</p>
+    </div>
+    <div class="formula-stamp" id="formulaStamp"><span>CIRCUIT CURRENT</span><b>I = <span class="frac"><span>BL(v<sub>1</sub> − v<sub>2</sub>)</span><span>R<sub>0</sub></span></span></b></div>
+  </header>
+
+  <main class="lab">
+    <section class="stage" aria-label="双杆运动实验台">
+      <svg id="stageSvg" viewBox="0 0 980 640" role="img" aria-labelledby="svgTitle svgDesc">
+        <title id="svgTitle">平行导轨上的双杆电磁感应模型</title>
+        <desc id="svgDesc">两根导体杆在磁场中运动，回路电流产生的安培力使两杆速度相互趋近或共同加速。</desc>
+        <defs>
+          <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".85" fill="rgba(36,35,31,.10)"/></pattern>
+          <marker id="arrowRed" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#c9442f"/></marker>
+          <marker id="arrowBlue" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#2d6f78"/></marker>
+          <marker id="arrowOchre" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#a6621d"/></marker>
+          <marker id="arrowGray" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#6f695d"/></marker>
+        </defs>
+        <rect width="980" height="640" fill="#fbf8f1"/><rect width="980" height="640" fill="url(#dotGrid)"/>
+        <ellipse cx="510" cy="320" rx="370" ry="240" fill="rgba(166,98,29,.025)"/>
+        <g id="apparatus"></g>
+        <g id="forceLayer"></g>
+      </svg>
+      <nav class="mode-dock" role="group" aria-label="双杆模型切换">
+        <button type="button" data-mode="equal" class="active">初速度·等距</button>
+        <button type="button" data-mode="unequal">初速度·不等距</button>
+        <button type="button" data-mode="smooth-force">恒力·光滑</button>
+        <button type="button" data-mode="rough-force">恒力·有摩擦</button>
+      </nav>
+      <div class="stage-top"><div class="stage-tag"><span id="stageIndex">01</span><b id="stageTagText">等距双杆 · 无外力</b></div><div class="status"><i></i><b id="statusText">待释放</b></div></div>
+      <div class="stage-bottom"><div class="legend"><span><i class="velocity"></i>速度 v<sub>1</sub> / v<sub>2</sub></span><span><i class="magnetic"></i>安培力</span><span><i class="current"></i>感应电流 I</span><span><i class="force"></i>外力 F</span></div></div>
+    </section>
+
+    <aside class="panel" aria-label="实验参数">
+      <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>实验参数</h2></div><span class="panel-note">实时计算</span></div>
+      <label class="control" id="v0Control"><span class="control-head"><span class="name">杆2初速度 <em>v<sub>0</sub></em></span><span class="value"><b id="v0Out">2.00</b><small>m/s</small></span></span><input id="v0Range" type="range" min=".2" max="4" step=".1" value="2" aria-label="杆2初速度"></label>
+      <label class="control" id="forceControl" hidden><span class="control-head"><span class="name">杆2恒定外力 <em>F</em></span><span class="value"><b id="forceOut">1.00</b><small>N</small></span></span><input id="forceRange" type="range" min=".1" max="3" step=".1" value="1" aria-label="杆2恒定外力"></label>
+      <label class="control"><span class="control-head"><span class="name">单杆质量 <em>m<sub>1</sub> = m<sub>2</sub></em></span><span class="value"><b id="massOut">0.25</b><small>kg</small></span></span><input id="massRange" type="range" min=".1" max="1.5" step=".01" value=".25" aria-label="杆的质量"></label>
+      <label class="control"><span class="control-head"><span class="name">磁感应强度 <em>B</em></span><span class="value"><b id="bOut">1.0</b><small>T</small></span></span><input id="bRange" type="range" min=".2" max="2" step=".1" value="1" aria-label="磁感应强度"></label>
+      <label class="control"><span class="control-head"><span class="name" id="lengthName">杆长 <em>L<sub>1</sub> = L<sub>2</sub> = L</em></span><span class="value"><b id="lengthOut">0.50</b><small>m</small></span></span><input id="lengthRange" type="range" min=".2" max="1.2" step=".05" value=".5" aria-label="杆长"></label>
+      <label class="control"><span class="control-head"><span class="name">回路总电阻 <em>R<sub>0</sub></em></span><span class="value"><b id="rOut">0.50</b><small>Ω</small></span></span><input id="rRange" type="range" min=".1" max="3" step=".05" value=".5" aria-label="回路总电阻"></label>
+      <label class="control" id="frictionControl" hidden><span class="control-head"><span class="name">每根杆摩擦阻力 <em>F<sub>f</sub></em></span><span class="value"><b id="frictionOut">0.30</b><small>N</small></span></span><input id="frictionRange" type="range" min=".1" max="1" step=".05" value=".3" aria-label="每根杆摩擦阻力"></label>
+      <div class="presets" id="roughPresets" hidden><button type="button" data-preset="weak">F ≤ 2Ff · MN静止</button><button type="button" data-preset="strong">F &gt; 2Ff · 共同加速</button></div>
+      <div class="transport"><button class="btn primary" id="runBtn" type="button">开始运动</button><button class="btn" id="resetBtn" type="button">复位</button></div>
+      <div class="rule"></div>
+      <div class="result-grid">
+        <div><span id="result1Label">杆1稳定速度</span><b id="result1Out">1.00</b><small id="result1Unit">m/s</small></div>
+        <div><span id="result2Label">杆2稳定速度</span><b id="result2Out">1.00</b><small id="result2Unit">m/s</small></div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span class="k">杆1速度 v1</span><span class="v"><b id="v1Out">0.00</b><small>m/s</small></span></div>
+        <div class="stat"><span class="k">杆2速度 v2</span><span class="v"><b id="v2Out">2.00</b><small>m/s</small></span></div>
+        <div class="stat"><span class="k">相对速度 Δv</span><span class="v"><b id="deltaOut">2.00</b><small>m/s</small></span></div>
+        <div class="stat"><span class="k">回路电流 I</span><span class="v"><b id="currentOut">0.00</b><small>A</small></span></div>
+        <div class="stat"><span class="k">杆1加速度 a1</span><span class="v"><b id="a1Out">0.00</b><small>m/s²</small></span></div>
+        <div class="stat"><span class="k">杆2加速度 a2</span><span class="v"><b id="a2Out">0.00</b><small>m/s²</small></span></div>
+        <div class="stat"><span class="k">通过回路电荷量 q</span><span class="v"><b id="chargeOut">0.00</b><small>C</small></span></div>
+        <div class="stat"><span class="k">杆1路程 x1</span><span class="v"><b id="x1Out">0.00</b><small>m</small></span></div>
+        <div class="stat"><span class="k">杆2路程 x2</span><span class="v"><b id="x2Out">0.00</b><small>m</small></span></div>
+        <div class="stat"><span class="k">两杆间距差 |x2−x1|</span><span class="v"><b id="separationOut">0.00</b><small>m</small></span></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<section class="derivation" aria-labelledby="derivationTitle">
+  <div class="derivation-head"><div><div class="eyebrow">YOUR DERIVATION · 推导整理</div><h2 id="derivationTitle">双杆模型的共同规律</h2></div><p id="derivationLead">两根导体杆与导轨组成闭合回路。两杆速度不同会产生感应电流，安培力总是使两杆相对速度减小；有恒定外力时，还要比较外力与摩擦力的启动条件。</p></div>
+  <div class="derivation-grid">
+    <article class="derivation-card" id="derivationCard1">
+      <span class="step">01 / 回路与相互作用</span>
+      <h3>两杆为什么会互相牵连</h3>
+      <div class="level-label">四类模型共同规律</div>
+      <div class="equation">E = B(L<sub>1</sub>v<sub>1</sub> − L<sub>2</sub>v<sub>2</sub>)，　I = <span class="frac"><span>E</span><span>R<sub>0</sub></span></span></div>
+      <div class="equation">F<sub>安1</sub> = BIL<sub>1</sub>，　F<sub>安2</sub> = BIL<sub>2</sub></div>
+      <div class="equation">mΔv<sub>快</sub> = −BIL<sub>快</sub>Δt，　mΔv<sub>慢</sub> = BIL<sub>慢</sub>Δt</div>
+      <div class="equation">取极短时间 Δt：　Δq = IΔt，　Δx<sub>1</sub> = v<sub>1</sub>Δt，　Δx<sub>2</sub> = v<sub>2</sub>Δt</div>
+      <div class="equation emphasis">q = ΣΔq = ΣIΔt，　x<sub>1</sub> = ΣΔx<sub>1</sub> = Σv<sub>1</sub>Δt，　x<sub>2</sub> = Σv<sub>2</sub>Δt</div>
+      <div class="equation">无外力时：q = <span class="frac"><span>mv<sub>1</sub></span><span>BL<sub>1</sub></span></span> = <span class="frac"><span>m(v<sub>0</sub> − v<sub>2</sub>)</span><span>BL<sub>2</sub></span></span></div>
+      <p>两杆速度差越大，回路电流和安培力越大。无外力时，安培力使快杆减速、慢杆加速；恒力模型中，安培力则限制两杆的相对运动。</p>
+      <div class="note-box">电荷量等于 I-t 图像面积，路程等于各杆 v-t 图像面积。图中实时显示 q、x1、x2，可直接用来核对微元累加结果。</div>
+    </article>
+    <article class="derivation-card" id="derivationCard2">
+      <span class="step">02 / 初速度模型</span>
+      <h3>无外力时最终怎样运动</h3>
+      <div class="level-label">高中阶段 · 动量与微元</div>
+      <div class="equation emphasis">等距：v<sub>1末</sub> = v<sub>2末</sub> = <span class="frac"><span>v<sub>0</sub></span><span>2</span></span></div>
+      <div class="equation">不等距：v<sub>1末</sub> : v<sub>2末</sub> = L<sub>2</sub> : L<sub>1</sub> = 1 : 2</div>
+      <div class="equation">稳定条件：I = 0，因此 L<sub>1</sub>v<sub>1末</sub> = L<sub>2</sub>v<sub>2末</sub></div>
+      <p>等距两杆最终同速匀速；不等距导轨上，两杆仍保持各自匀速，但速度比与杆长成反比。</p>
+      <div class="note-box">初速度模型中没有外力做功，一部分初始动能转化为回路焦耳热。</div>
+    </article>
+    <article class="derivation-card">
+      <div id="derivationCard3Top">
+      <span class="step">03 / 恒力模型与图像</span>
+      <h3>光滑与有摩擦时怎样加速</h3>
+      <div class="level-label">高中阶段 · 临界条件与稳定阶段</div>
+      <div class="equation">光滑：a<sub>1</sub> = a<sub>2</sub> → <span class="frac"><span>F</span><span>2m</span></span></div>
+      <div class="equation">有摩擦：F ≤ F<sub>f</sub> 时两杆均不启动</div>
+      <div class="equation">F<sub>f</sub> &lt; F ≤ 2F<sub>f</sub>：PQ加速至匀速，MN静止</div>
+      <div class="equation">F &gt; 2F<sub>f</sub>：MN先静止，随后两杆共同加速</div>
+      <p>速度图中，无外力模型两曲线趋于水平；恒力光滑模型最终两曲线斜率相同；有摩擦模型的启动时间和末态由 F 与 Ff 的比较决定。</p>
+      </div>
+      <figure class="reference-figure" id="roughReferenceFigure" hidden>
+        <img src="../assets/rough-double-rod-reference.png" alt="有摩擦双杆模型：弱拉力时PQ匀速、MN静止；强拉力时MN延迟启动并与PQ共同加速">
+      </figure>
+      <div class="rough-comparison" id="roughComparison">
+      <div class="chart-wrap" id="velocityChartWrap">
+        <svg id="velocityChart" viewBox="0 0 400 240" role="img" aria-label="两根杆的速度随时间变化">
+          <path d="M48 215H385M48 215V14" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M48 164H385M48 114H385M48 64H385" fill="none" stroke="rgba(36,35,31,.07)" stroke-width="1" stroke-dasharray="3 5"/>
+          <path d="M385 210L394 215L385 220Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 14L48 6L53 14Z" fill="rgba(36,35,31,.55)"/>
+          <line id="velocityPhaseMarker" x1="48" x2="48" y1="14" y2="215" stroke="rgba(71,113,93,.5)" stroke-width="1.2" stroke-dasharray="4 5"/>
+          <text id="velocityPhaseLabel" x="54" y="29" fill="#47715d" font-size="8" font-family="Cascadia Mono,monospace"></text>
+          <path id="v1Curve" fill="none" stroke="#2d6f78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="v2Curve" fill="none" stroke="#c9442f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="v1Point" r="3.5" fill="#2d6f78"/><circle id="v2Point" r="3.5" fill="#c9442f"/>
+          <text id="mainV1EndLabel" x="355" y="180" fill="#2d6f78" font-size="8" font-family="Cascadia Mono,monospace" visibility="hidden">1</text>
+          <text id="mainV2EndLabel" x="355" y="50" fill="#c9442f" font-size="8" font-family="Cascadia Mono,monospace" visibility="hidden">2</text>
+          <text x="44" y="230" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="207" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="22" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">v</text>
+          <line x1="320" y1="27" x2="335" y2="27" stroke="#2d6f78" stroke-width="2.2"/><text x="339" y="30" fill="#2d6f78" font-size="8" font-family="Cascadia Mono,monospace">v1</text>
+          <line x1="352" y1="27" x2="367" y2="27" stroke="#c9442f" stroke-width="2.2"/><text x="371" y="30" fill="#c9442f" font-size="8" font-family="Cascadia Mono,monospace">v2</text>
+        </svg>
+        <div class="chart-note"><span id="velocityCaption">两杆速度随时间变化</span><span>v-t</span></div>
+      </div>
+      <div class="chart-wrap" id="velocityComparisonWrap" hidden>
+        <svg id="velocityComparisonChart" viewBox="0 0 400 240" role="img" aria-label="另一种摩擦条件下的两杆速度图像">
+          <path d="M48 215H385M48 215V14" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M48 164H385M48 114H385M48 64H385" fill="none" stroke="rgba(36,35,31,.07)" stroke-width="1" stroke-dasharray="3 5"/>
+          <path d="M385 210L394 215L385 220Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 14L48 6L53 14Z" fill="rgba(36,35,31,.55)"/>
+          <line id="comparisonPhaseMarker" x1="48" x2="48" y1="14" y2="215" stroke="rgba(71,113,93,.45)" stroke-width="1.1" stroke-dasharray="4 5"/>
+          <path id="comparisonV1Curve" fill="none" stroke="#2d6f78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="comparisonV2Curve" fill="none" stroke="#c9442f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text id="comparisonV1EndLabel" x="355" y="180" fill="#2d6f78" font-size="8" font-family="Cascadia Mono,monospace">1</text>
+          <text id="comparisonV2EndLabel" x="355" y="50" fill="#c9442f" font-size="8" font-family="Cascadia Mono,monospace">2</text>
+          <line x1="320" y1="27" x2="335" y2="27" stroke="#2d6f78" stroke-width="2.2"/><text x="339" y="30" fill="#2d6f78" font-size="8" font-family="Cascadia Mono,monospace">v1</text>
+          <line x1="352" y1="27" x2="367" y2="27" stroke="#c9442f" stroke-width="2.2"/><text x="371" y="30" fill="#c9442f" font-size="8" font-family="Cascadia Mono,monospace">v2</text>
+          <text x="44" y="230" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="207" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="22" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">v</text>
+        </svg>
+        <div class="chart-note"><span id="comparisonCaption">另一种摩擦条件</span><span>v-t</span></div>
+      </div>
+      </div>
+      <div class="chart-wrap" id="currentChartWrap">
+        <svg id="currentChart" viewBox="0 0 400 240" role="img" aria-label="回路电流随时间变化，曲线下面积表示通过回路的电荷量">
+          <defs><linearGradient id="currentAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6621d" stop-opacity=".18"/><stop offset="1" stop-color="#a6621d" stop-opacity=".035"/></linearGradient></defs>
+          <path d="M48 215H385M48 215V14" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
+          <path d="M48 148H385M48 82H385" fill="none" stroke="rgba(36,35,31,.07)" stroke-width="1" stroke-dasharray="3 5"/>
+          <path d="M385 210L394 215L385 220Z" fill="rgba(36,35,31,.55)"/>
+          <path d="M43 14L48 6L53 14Z" fill="rgba(36,35,31,.55)"/>
+          <line id="currentPhaseMarker" x1="48" x2="48" y1="14" y2="215" stroke="rgba(71,113,93,.42)" stroke-width="1.1" stroke-dasharray="4 5"/>
+          <path id="currentArea" fill="url(#currentAreaFill)"/>
+          <path id="currentCurve" fill="none" stroke="#a6621d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="currentPoint" r="3.5" fill="#a6621d"/>
+          <text x="44" y="230" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
+          <text x="376" y="207" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
+          <text x="12" y="22" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">I</text>
+          <text x="58" y="33" fill="#a6621d" font-size="8.5" font-family="Cascadia Mono,monospace">阴影面积 = q</text>
+        </svg>
+        <div class="chart-note"><span id="currentCaption">回路电流随两杆速度差变化</span><span>I-t</span></div>
+      </div>
+      <div class="university-extension" id="derivationFooter">
+        <div class="level-label college">统一特征时间</div>
+        <div class="equation">无外力：τ = <span class="frac"><span>mR<sub>0</sub></span><span>B²(L₁² + L₂²)</span></span></div>
+        <div class="equation">光滑恒力：Δv<sub>∞</sub> = <span class="frac"><span>FR<sub>0</sub></span><span>2B²L²</span></span>，　a<sub>∞</sub> = <span class="frac"><span>F</span><span>2m</span></span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const svg = $("stageSvg");
+  const apparatus = $("apparatus");
+  const forceLayer = $("forceLayer");
+  const modeButtons = [...document.querySelectorAll("[data-mode]")];
+  const controls = {
+    v0: $("v0Range"),
+    F: $("forceRange"),
+    m: $("massRange"),
+    B: $("bRange"),
+    L: $("lengthRange"),
+    R: $("rRange"),
+    friction: $("frictionRange"),
+  };
+  const outputs = {
+    v0: $("v0Out"),
+    F: $("forceOut"),
+    m: $("massOut"),
+    B: $("bOut"),
+    L: $("lengthOut"),
+    R: $("rOut"),
+    friction: $("frictionOut"),
+  };
+  const state = {
+    mode: "equal",
+    v0: 2,
+    F: 1,
+    m: 0.25,
+    B: 1,
+    L: 0.5,
+    R: 0.5,
+    friction: 0.3,
+    time: 0,
+    running: false,
+    phase: "ready",
+  };
+  let raf = 0;
+  let last = 0;
+  const SIM_SECONDS = 4;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const fmt = (v, digits = 2) => Number.isFinite(v) ? v.toFixed(digits) : "—";
+  const isInitialMode = () => state.mode === "equal" || state.mode === "unequal";
+  const isUnequal = () => state.mode === "unequal";
+
+  const MODE_META = {
+    equal: {
+      index: "01",
+      kicker: "DOUBLE ROD · INITIAL VELOCITY · EQUAL",
+      english: "EQUAL SPACING",
+      stage: "等距双杆 · 无外力",
+      intro: "杆2以初速度 v0 向右运动，杆1起初静止。感应电流使杆2减速、杆1加速，最终两杆以相同速度匀速运动。",
+      formula: '<span>STEADY STATE</span><b>v<sub>1末</sub> = v<sub>2末</sub> = <span class="frac"><span>v<sub>0</sub></span><span>2</span></span></b>'
+    },
+    unequal: {
+      index: "02",
+      kicker: "DOUBLE ROD · INITIAL VELOCITY · UNEQUAL",
+      english: "UNEQUAL SPACING",
+      stage: "不等距双杆 · L1 = 2L2",
+      intro: "两根杆长度满足 L1=2L2，杆2具有初速度。稳定时回路电流为零，两杆速度比 v1末:v2末=L2:L1=1:2。",
+      formula: '<span>STEADY STATE</span><b>v<sub>1末</sub> : v<sub>2末</sub> = L<sub>2</sub> : L<sub>1</sub> = 1 : 2</b>'
+    },
+    "smooth-force": {
+      index: "03",
+      kicker: "DOUBLE ROD · CONSTANT FORCE · SMOOTH",
+      english: "SMOOTH RAILS",
+      stage: "恒力双杆 · 光滑导轨",
+      intro: "两杆从静止开始，恒定外力作用在杆2上。开始阶段两杆做变加速运动，随后两杆的加速度都趋近 F/(2m)。",
+      formula: '<span>LONG-TIME ACCELERATION</span><b>a<sub>1</sub> = a<sub>2</sub> = <span class="frac"><span>F</span><span>2m</span></span></b>'
+    },
+    "rough-force": {
+      index: "04",
+      kicker: "DOUBLE ROD · CONSTANT FORCE · FRICTION",
+      english: "ROUGH RAILS",
+      stage: "恒力双杆 · 有摩擦",
+      intro: "两杆从静止开始，每根杆受到相同摩擦阻力 Ff。根据 F 与 2Ff 的大小关系，会出现杆2单独匀速或两杆共同加速两种结果。",
+      formula: '<span>MOTION THRESHOLD</span><b>F ≤ 2F<sub>f</sub>　或　F &gt; 2F<sub>f</sub></b>'
+    }
+  };
+
+  function getDerivation(mode) {
+    if (mode === "equal") {
+      return {
+        title: "等距双杆：动量分配",
+        lead: "杆2具有初速度，杆1静止。两杆长度、质量和电阻相同，感应电流使杆2减速、杆1加速。",
+        card1: `
+          <span class="step">01 / 回路与受力</span>
+          <h3>杆2如何带动杆1</h3>
+          <div class="level-label">高中阶段 · 电磁感应</div>
+          <div class="equation">E = BL(v<sub>2</sub> − v<sub>1</sub>)，　I = <span class="frac"><span>E</span><span>R<sub>0</sub></span></span></div>
+          <div class="equation">F<sub>安1</sub> = F<sub>安2</sub> = BIL</div>
+          <div class="equation emphasis">mΔv<sub>1</sub> = BILΔt，　mΔv<sub>2</sub> = −BILΔt</div>
+          <div class="equation">取极短时间 Δt：　Δq = IΔt，　Δx<sub>1</sub> = v<sub>1</sub>Δt</div>
+          <div class="equation emphasis">q = ΣΔq，　x<sub>1</sub> = ΣΔx<sub>1</sub>，　x<sub>2</sub> = Σv<sub>2</sub>Δt</div>
+          <p>杆2先向右运动，产生的电流使杆2受到向左安培力、杆1受到向右安培力，所以两杆速度差不断减小。</p>
+          <div class="note-box">电荷量等于 I-t 图像面积；MN、PQ 的路程分别等于各自 v-t 图像面积。</div>`,
+        card2: `
+          <span class="step">02 / 末态与电荷</span>
+          <h3>稳定速度怎么求</h3>
+          <div class="level-label">高中阶段 · 动量定理</div>
+          <div class="equation">取微元 Δt：　mΔv<sub>1</sub> = BILΔt，　mΔv<sub>2</sub> = −BILΔt</div>
+          <div class="equation">对全部微元求和：　mv<sub>1</sub> = BLΣIΔt = BLq</div>
+          <div class="equation">m(v<sub>0</sub> − v<sub>2</sub>) = BLΣIΔt = BLq</div>
+          <div class="equation">mv<sub>1</sub> = BLq，　m(v<sub>0</sub> − v<sub>2</sub>) = BLq</div>
+          <div class="equation">I = 0 ⇒ BL(v<sub>2</sub> − v<sub>1</sub>) = 0</div>
+          <div class="equation emphasis">v<sub>1末</sub> = v<sub>2末</sub> = <span class="frac"><span>v<sub>0</sub></span><span>2</span></span></div>
+          <div class="equation">q = <span class="frac"><span>mv<sub>0</sub></span><span>2BL</span></span></div>
+          <p>稳定后两杆速度相同，间距不再变化。右杆到达轨道右端时，两杆在同一时刻停止。</p>`,
+        card3: `
+          <span class="step">03 / 能量关系</span>
+          <h3>能量与图像面积</h3>
+          <div class="level-label">高中阶段 · 能量关系</div>
+          <div class="equation emphasis">Q<sub>电</sub> = <span class="frac"><span>1</span><span>2</span></span>mv<sub>0</sub>² − mv<sub>末</sub>²</div>
+          <div class="equation">I-t 面积给出 q；v<sub>1</sub>-t、v<sub>2</sub>-t 面积分别给出 x<sub>1</sub>、x<sub>2</sub></div>
+          <p>达到匀速前，杆2速度较大，两杆间距增大；达到匀速后两杆同速，间距保持不变。</p>`,
+        footer: `
+          <div class="level-label college">大学拓展 · 指数过程</div>
+          <div class="equation">v<sub>1</sub> = <span class="frac"><span>v<sub>0</sub></span><span>2</span></span>(1 − e<sup>−t/τ</sup>)，　v<sub>2</sub> = <span class="frac"><span>v<sub>0</sub></span><span>2</span></span>(1 + e<sup>−t/τ</sup>)</div>
+          <div class="equation">τ = <span class="frac"><span>mR<sub>0</sub></span><span>2B²L²</span></span></div>`
+      };
+    }
+    if (mode === "unequal") {
+      return {
+        title: "不等距双杆：长度决定末速度",
+        lead: "杆2具有初速度，且 L1=2L2。两杆最终仍匀速，但速度并不相等。",
+        card1: `
+          <span class="step">01 / 不等距回路</span>
+          <h3>感应电动势由两杆共同决定</h3>
+          <div class="level-label">高中阶段 · 电磁感应</div>
+          <div class="equation">L<sub>1</sub> = 2L<sub>2</sub> = 2L</div>
+          <div class="equation">E = B(L<sub>2</sub>v<sub>2</sub> − L<sub>1</sub>v<sub>1</sub>) = BL(v<sub>2</sub> − 2v<sub>1</sub>)</div>
+          <div class="equation">I = <span class="frac"><span>E</span><span>R<sub>0</sub></span></span>，　F<sub>安1</sub> = 2BIL，　F<sub>安2</sub> = BIL</div>
+          <p>杆2向右运动，安培力使杆2减速、杆1加速；由于两杆长度不同，两者的动量变化不相同。</p>`,
+        card2: `
+          <span class="step">02 / 末态与电荷</span>
+          <h3>为什么末速度比是 1:2</h3>
+          <div class="level-label">高中阶段 · 动量与微元</div>
+          <div class="equation">取微元 Δt：　mΔv<sub>1</sub> = 2BILΔt，　mΔv<sub>2</sub> = −BILΔt</div>
+          <div class="equation">对全部微元求和：　mv<sub>1</sub> = 2BLΣIΔt = 2BLq</div>
+          <div class="equation">m(v<sub>0</sub> − v<sub>2</sub>) = BLΣIΔt = BLq</div>
+          <div class="equation">mv<sub>1</sub> = 2BLq，　m(v<sub>0</sub> − v<sub>2</sub>) = BLq</div>
+          <div class="equation">v<sub>1</sub> = 2(v<sub>0</sub> − v<sub>2</sub>)</div>
+          <div class="equation">稳定时 I=0 ⇒ v<sub>2末</sub> = 2v<sub>1末</sub></div>
+          <div class="equation emphasis">v<sub>1末</sub> = <span class="frac"><span>2v<sub>0</sub></span><span>5</span></span>，　v<sub>2末</sub> = <span class="frac"><span>4v<sub>0</sub></span><span>5</span></span></div>
+          <div class="equation">q = <span class="frac"><span>mv<sub>0</sub></span><span>5BL</span></span></div>`,
+        card3: `
+          <span class="step">03 / 能量、电荷和路程</span>
+          <h3>不等距时如何求能量、电荷和路程</h3>
+          <div class="level-label">高中阶段 · 能量与图像面积</div>
+          <div class="equation emphasis">Q<sub>电</sub> = <span class="frac"><span>1</span><span>2</span></span>mv<sub>0</sub>² − <span class="frac"><span>1</span><span>2</span></span>m(v<sub>1末</sub>² + v<sub>2末</sub>²)</div>
+          <div class="equation">取极短时间 Δt：　Δq = IΔt，　Δx<sub>1</sub> = v<sub>1</sub>Δt，　Δx<sub>2</sub> = v<sub>2</sub>Δt</div>
+          <div class="equation emphasis">q = ΣΔq，　x<sub>1</sub> = ΣΔx<sub>1</sub>，　x<sub>2</sub> = ΣΔx<sub>2</sub></div>
+          <p>达到匀速后，v2末=2v1末，因此两杆间距仍会继续增大；这与等距模型末态同速不同。</p>`,
+        footer: `
+          <div class="level-label college">大学拓展 · 指数过程</div>
+          <div class="equation">v<sub>1</sub> = <span class="frac"><span>2v<sub>0</sub></span><span>5</span></span>(1 − e<sup>−t/τ</sup>)，　v<sub>2</sub> = <span class="frac"><span>v<sub>0</sub></span><span>5</span></span>(4 + e<sup>−t/τ</sup>)</div>
+          <div class="equation">τ = <span class="frac"><span>mR<sub>0</sub></span><span>B²(L<sub>1</sub>² + L<sub>2</sub>²)</span></span> = <span class="frac"><span>mR<sub>0</sub></span><span>5B²L²</span></span></div>`
+      };
+    }
+    if (mode === "smooth-force") {
+      return {
+        title: "光滑恒力双杆：共同加速度",
+        lead: "杆2受到恒定向右外力，杆1只受安培力。两杆速度差最终稳定，因此最终具有相同加速度。",
+        card1: `
+          <span class="step">01 / 外力与安培力</span>
+          <h3>两杆为什么最终共同加速</h3>
+          <div class="level-label">高中阶段 · 电磁感应</div>
+          <div class="equation">E = BL(v<sub>2</sub> − v<sub>1</sub>)，　I = <span class="frac"><span>E</span><span>R<sub>0</sub></span></span></div>
+          <div class="equation">mΔv<sub>1</sub> = BILΔt，　mΔv<sub>2</sub> = (F − BIL)Δt</div>
+          <p>安培力使杆1向右加速，同时阻碍杆2向右运动。两杆相对速度增大后，回路电流和安培力随之增大。</p>`,
+        card2: `
+          <span class="step">02 / 稳定加速度</span>
+          <h3>为什么 a1 = a2 = F/2m</h3>
+          <div class="level-label">高中阶段 · 稳定关系</div>
+          <div class="equation">稳定时 Δv 恒定 ⇒ I<sub>∞</sub> = <span class="frac"><span>BLΔv<sub>∞</sub></span><span>R<sub>0</sub></span></span></div>
+          <div class="equation">ma<sub>1</sub> = BLI<sub>∞</sub>，　ma<sub>2</sub> = F − BLI<sub>∞</sub></div>
+          <div class="equation emphasis">a<sub>1</sub> = a<sub>2</sub> = <span class="frac"><span>F</span><span>2m</span></span></div>
+          <div class="equation">I<sub>∞</sub> = <span class="frac"><span>F</span><span>2BL</span></span>，　Δv<sub>∞</sub> = <span class="frac"><span>FR<sub>0</sub></span><span>2B²L²</span></span></div>`,
+        card3: `
+          <span class="step">03 / 图像、电荷和路程</span>
+          <h3>速度与路程如何变化</h3>
+          <div class="level-label">高中阶段 · 图像面积</div>
+          <div class="equation">取极短时间 Δt：　Δq = IΔt，　Δx<sub>1</sub> = v<sub>1</sub>Δt，　Δx<sub>2</sub> = v<sub>2</sub>Δt</div>
+          <div class="equation emphasis">q = ΣΔq，　x<sub>1</sub> = ΣΔx<sub>1</sub>，　x<sub>2</sub> = ΣΔx<sub>2</sub></div>
+          <div class="equation">两杆速度曲线最终平行，二者间距按 Δv<sub>∞</sub> 持续增大</div>
+          <p>外力做功一部分转化为两杆动能，另一部分成为回路焦耳热。</p>`,
+        footer: `
+          <div class="level-label college">指数暂态</div>
+          <div class="equation">τ = <span class="frac"><span>mR<sub>0</sub></span><span>2B²L²</span></span></div>
+          <div class="equation">Δv(t) = Δv<sub>∞</sub>(1 − e<sup>−t/τ</sup>)</div>
+          <div class="equation">q(t) = ∫I dt，　x<sub>i</sub>(t) = ∫v<sub>i</sub> dt</div>`
+      };
+    }
+    return {
+      title: "有摩擦恒力双杆：启动判据",
+      lead: "每根杆受到相同摩擦阻力。根据 F 与 Ff、2Ff 的关系，会出现静止、单杆匀速和两杆共同加速三种状态。",
+      card1: `
+        <span class="step">01 / 启动与受力</span>
+        <h3>先比较外力与摩擦阻力</h3>
+        <div class="level-label">高中阶段 · 临界条件</div>
+        <div class="equation">F<sub>f1</sub> = F<sub>f2</sub> = F<sub>f</sub></div>
+        <div class="equation">I = <span class="frac"><span>BL(v<sub>2</sub> − v<sub>1</sub>)</span><span>R<sub>0</sub></span></span></div>
+        <div class="equation">F ≤ F<sub>f</sub>：两杆都不能启动</div>
+        <div class="equation">F<sub>f</sub> &lt; F ≤ 2F<sub>f</sub>：PQ运动，MN保持静止</div>
+        <div class="equation">F &gt; 2F<sub>f</sub>：MN延迟启动，随后两杆共同加速</div>`,
+      card2: `
+        <span class="step">02 / 弱拉力与强拉力</span>
+        <h3>两种稳定状态怎么求</h3>
+        <div class="level-label">高中阶段 · 平衡与动量</div>
+        <div class="equation">弱拉力稳定：F = F<sub>f</sub> + BLI<sub>∞</sub></div>
+        <div class="equation">v<sub>2∞</sub> = <span class="frac"><span>(F − F<sub>f</sub>)R<sub>0</sub></span><span>B²L²</span></span>，　v<sub>1</sub> = 0</div>
+        <div class="equation">强拉力稳定：ma = BLI<sub>∞</sub> − F<sub>f</sub> = F − F<sub>f</sub> − BLI<sub>∞</sub></div>
+        <div class="equation emphasis">a = <span class="frac"><span>F − 2F<sub>f</sub></span><span>2m</span></span>，　I<sub>∞</sub> = <span class="frac"><span>F</span><span>2BL</span></span></div>`,
+      card3: `
+        <span class="step">03 / 图像、电荷和路程</span>
+        <h3>电流、电荷和位移的求法</h3>
+        <div class="level-label">高中阶段 · I-t 与 v-t 面积</div>
+        <div class="equation">取极短时间 Δt：　Δq = IΔt，　Δx<sub>1</sub> = v<sub>1</sub>Δt，　Δx<sub>2</sub> = v<sub>2</sub>Δt</div>
+        <div class="equation emphasis">q = ΣΔq，　x<sub>1</sub> = ΣΔx<sub>1</sub>，　x<sub>2</sub> = ΣΔx<sub>2</sub></div>
+        <p>弱拉力时，MN路程为零；PQ的 v-t 图达到水平后，电流恒定，q-t 曲线继续上升。</p>
+        <p>强拉力时，MN启动前路程为零；启动后两杆 v-t 曲线最终平行，电流和电荷量继续积累。</p>`,
+      footer: `
+        <div class="level-label college">有摩擦能量关系</div>
+        <div class="equation">W<sub>F</sub> = ΔE<sub>k</sub> + Q<sub>电</sub> + Q<sub>f</sub></div>
+        <div class="equation">Q<sub>电</sub> = ∫I²R<sub>0</sub>dt，　Q<sub>f</sub> = F<sub>f</sub>(x<sub>1</sub> + x<sub>2</sub>)</div>`
+    };
+  }
+
+  function derive(at = state.time, forceOverride = null) {
+    const A = state.B * state.L;
+    const A1 = isUnequal() ? 2 * A : A;
+    const A2 = A;
+    const m = state.m;
+    const R = state.R;
+    let tEnd = 1;
+    let v1 = 0, v2 = 0, x1 = 0, x2 = 0;
+    let current = 0, charge = 0, fMag1 = 0, fMag2 = 0, a1 = 0, a2 = 0;
+    let t = 0, decay = 1;
+    let regime = "ready";
+    let velocityMax = 0.1;
+    let currentMax = 0.01;
+    let x1End = 0, x2End = 0;
+    let uniformTime = null, uniformPosition1 = null, uniformPosition2 = null;
+    let accelerationEqualTime = null;
+    let phaseChangeTime = null, phaseChangeLabel = "";
+
+    if (isInitialMode()) {
+      const S = A1 * A1 + A2 * A2;
+      const tau = m * R / S;
+      const vFinal1 = state.v0 * A1 * A2 / S;
+      const vFinal2 = state.v0 * A1 * A1 / S;
+      const travelTarget = 10;
+      uniformTime = tau * Math.log(100);
+      phaseChangeTime = uniformTime;
+      phaseChangeLabel = "开始匀速";
+      uniformPosition1 = state.v0 * A1 * A2 * (uniformTime - tau * 0.99) / S;
+      uniformPosition2 = state.v0 * (A1 * A1 * uniformTime + A2 * A2 * tau * 0.99) / S;
+      tEnd = Math.max(uniformTime + 4 * tau, uniformTime + (travelTarget - uniformPosition1) / vFinal1);
+      t = Math.min(at, tEnd);
+      decay = Math.exp(-t / tau);
+      v1 = state.v0 * A1 * A2 * (1 - decay) / S;
+      v2 = state.v0 * (A1 * A1 + A2 * A2 * decay) / S;
+      x1 = state.v0 * A1 * A2 * (t - tau * (1 - decay)) / S;
+      x2 = state.v0 * (A1 * A1 * t + A2 * A2 * tau * (1 - decay)) / S;
+      current = A2 * state.v0 * decay / R;
+      charge = A2 * state.v0 * tau * (1 - decay) / R;
+      fMag1 = A1 * current;
+      fMag2 = A2 * current;
+      a1 = -fMag1 / m;
+      a2 = fMag2 / m;
+      x1End = travelTarget;
+      x2End = state.v0 * (A1 * A1 * tEnd + A2 * A2 * tau * (1 - Math.exp(-tEnd / tau))) / S;
+      velocityMax = state.v0;
+      currentMax = A2 * state.v0 / R;
+      if (t >= tEnd - 1e-9) {
+        v1 = vFinal1;
+        v2 = vFinal2;
+        x1 = x1End;
+        x2 = x2End;
+        current = 0;
+        fMag1 = 0;
+        fMag2 = 0;
+        a1 = 0;
+        a2 = 0;
+      }
+      regime = state.phase === "finished" ? "steady" : "interacting";
+    } else {
+      const f = state.friction;
+      const F = forceOverride ?? state.F;
+      if (state.mode === "smooth-force") {
+        const tau = m * R / (2 * A * A);
+        const uInf = F * R / (2 * A * A);
+        accelerationEqualTime = 5 * tau;
+        phaseChangeTime = accelerationEqualTime;
+        phaseChangeLabel = "共同加速";
+        tEnd = 10 * tau;
+        t = Math.min(at, tEnd);
+        decay = Math.exp(-t / tau);
+        const u = uInf * (1 - decay);
+        const cm = F * t / (2 * m);
+        v1 = cm - u / 2;
+        v2 = cm + u / 2;
+        x1 = F * t * t / (4 * m) - 0.5 * uInf * (t - tau * (1 - decay));
+        x2 = F * t * t / (4 * m) + 0.5 * uInf * (t - tau * (1 - decay));
+        current = A * u / R;
+        charge = A * uInf * (t - tau * (1 - decay)) / R;
+        fMag1 = A * current;
+        fMag2 = A * current;
+        a1 = fMag1 / m;
+        a2 = (F - fMag2) / m;
+        x1End = F * tEnd * tEnd / (4 * m) - 0.5 * uInf * (tEnd - tau * (1 - Math.exp(-tEnd / tau)));
+        x2End = F * tEnd * tEnd / (4 * m) + 0.5 * uInf * (tEnd - tau * (1 - Math.exp(-tEnd / tau)));
+        velocityMax = F * tEnd / (2 * m) + uInf / 2;
+        currentMax = F / (2 * A);
+        regime = state.phase === "finished" ? "co-accelerating" : "force-smooth";
+      } else {
+        const tau0 = m * R / (A * A);
+        t = Math.min(at, tEnd);
+        if (F <= f) {
+          tEnd = 1;
+          t = Math.min(at, tEnd);
+          regime = "stalled";
+        } else if (F <= 2 * f) {
+          const vSteady = (F - f) * R / (A * A);
+          tEnd = 5 * tau0;
+          t = Math.min(at, tEnd);
+          decay = Math.exp(-t / tau0);
+          v2 = vSteady * (1 - decay);
+          x2 = vSteady * (t - tau0 * (1 - decay));
+          x2End = vSteady * (tEnd - tau0 * (1 - Math.exp(-tEnd / tau0)));
+          velocityMax = vSteady;
+          currentMax = (F - f) / A;
+          current = A * v2 / R;
+          charge = A * vSteady * (t - tau0 * (1 - decay)) / R;
+          fMag1 = A * current;
+          fMag2 = A * current;
+          a1 = 0;
+          a2 = (F - f - fMag2) / m;
+          regime = state.phase === "finished" ? "single-cruise" : "weak-force";
+        } else {
+          const vThreshold = f * R / (A * A);
+          const tStart = tau0 * Math.log((F - f) / (F - 2 * f));
+          const tauBoth = m * R / (2 * A * A);
+          const uInf = F * R / (2 * A * A);
+          accelerationEqualTime = tStart + 5 * tauBoth;
+          tEnd = tStart + 9 * tauBoth;
+          phaseChangeTime = tStart;
+          phaseChangeLabel = "MN启动";
+          t = Math.min(at, tEnd);
+          const phaseADecay = Math.exp(-t / tau0);
+          const x2AtStart = vThreshold * (tStart - tau0 * (1 - Math.exp(-tStart / tau0)));
+          const phaseAEnd = Math.min(t, tStart);
+          const chargeA = A / R * vThreshold * (phaseAEnd - tau0 * (1 - Math.exp(-phaseAEnd / tau0)));
+          if (t <= tStart) {
+            v2 = vThreshold * (1 - phaseADecay);
+            x2 = vThreshold * (t - tau0 * (1 - phaseADecay));
+            current = A * v2 / R;
+            fMag1 = A * current;
+            fMag2 = A * current;
+            a1 = 0;
+            a2 = (F - f - fMag2) / m;
+            charge = chargeA;
+            regime = "waiting-mn";
+          } else {
+            const s = t - tStart;
+            const relDecay = Math.exp(-s / tauBoth);
+            const u = uInf + (vThreshold - uInf) * relDecay;
+            const cm = vThreshold / 2 + (F - 2 * f) * s / (2 * m);
+            const uIntegral = uInf * s + (vThreshold - uInf) * tauBoth * (1 - relDecay);
+            v1 = cm - u / 2;
+            v2 = cm + u / 2;
+            x1 = (vThreshold / 2) * s + (F - 2 * f) * s * s / (4 * m) - 0.5 * uIntegral;
+            x2 = x2AtStart + (vThreshold / 2) * s + (F - 2 * f) * s * s / (4 * m) + 0.5 * uIntegral;
+            current = A * u / R;
+            fMag1 = A * current;
+            fMag2 = A * current;
+            a1 = (fMag1 - f) / m;
+            a2 = (F - f - fMag2) / m;
+            charge = chargeA + A / R * uIntegral;
+            regime = state.phase === "finished" ? "co-accelerating" : "both-moving";
+          }
+          const endS = tEnd - tStart;
+          const endU = uInf + (vThreshold - uInf) * Math.exp(-endS / tauBoth);
+          const endCm = vThreshold / 2 + (F - 2 * f) * endS / (2 * m);
+          const endUIntegral = uInf * endS + (vThreshold - uInf) * tauBoth * (1 - Math.exp(-endS / tauBoth));
+          v1 = t >= tEnd - 1e-9 ? endCm - endU / 2 : v1;
+          v2 = t >= tEnd - 1e-9 ? endCm + endU / 2 : v2;
+          x1 = t >= tEnd - 1e-9 ? endCm * endS - 0.5 * endUIntegral : x1;
+          x2 = t >= tEnd - 1e-9 ? x2AtStart + endCm * endS + 0.5 * endUIntegral : x2;
+          x1End = endCm * endS - 0.5 * endUIntegral;
+          x2End = x2AtStart + endCm * endS + 0.5 * endUIntegral;
+          velocityMax = endCm + endU / 2;
+          currentMax = F / (2 * A);
+        }
+      }
+    }
+    const sep = 1.15;
+    velocityMax = Math.max(0.1, velocityMax * 1.03);
+    currentMax = Math.max(0.01, currentMax * 1.03);
+    const visualRange = isInitialMode() ? 10 : Math.max(4, sep + x1End + 0.5, sep + x2End + 0.5);
+    return { A, A1, A2, tau0: m * R / (A * A), tEnd, t, decay, v1, v2, x1, x2, x1End, x2End, uniformTime, uniformPosition1, uniformPosition2, accelerationEqualTime, phaseChangeTime, phaseChangeLabel, current, charge, fMag1, fMag2, a1, a2, regime, sep, velocityMax, currentMax, visualRange };
+  }
+
+  function setFill(input) {
+    const min = +input.min, max = +input.max;
+    input.style.setProperty("--fill", `${(+input.value - min) / (max - min) * 100}%`);
+  }
+
+  function updateCharts(P) {
+    const chart = { left: 48, right: 350, top: 20, bottom: 215 };
+    const y = (value, max) => chart.bottom - (chart.bottom - chart.top) * clamp(value / Math.max(max, 0.001), 0, 1);
+    const v1p = [], v2p = [], currentPoints = [];
+    for (let i = 0; i <= 90; i++) {
+      const progress = i / 90;
+      const x = chart.left + (chart.right - chart.left) * progress;
+      const sample = derive(P.tEnd * progress);
+      v1p.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y(sample.v1, P.velocityMax).toFixed(1)}`);
+      v2p.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y(sample.v2, P.velocityMax).toFixed(1)}`);
+      currentPoints.push([x, y(sample.current, P.currentMax)]);
+    }
+    $("v1Curve").setAttribute("d", v1p.join(" "));
+    $("v2Curve").setAttribute("d", v2p.join(" "));
+    const currentLine = currentPoints.map(([x, py], index) => `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${py.toFixed(1)}`).join(" ");
+    const currentArea = [
+      `M${chart.left} ${chart.bottom}`,
+      ...currentPoints.map(([x, py]) => `L${x.toFixed(1)} ${py.toFixed(1)}`),
+      `L${chart.right} ${chart.bottom}Z`
+    ].join(" ");
+    $("currentCurve").setAttribute("d", currentLine);
+    $("currentArea").setAttribute("d", currentArea);
+    const progress = clamp(P.t / P.tEnd, 0, 1);
+    const px = chart.left + (chart.right - chart.left) * progress;
+    $("v1Point").setAttribute("cx", px); $("v1Point").setAttribute("cy", y(P.v1, P.velocityMax));
+    $("v2Point").setAttribute("cx", px); $("v2Point").setAttribute("cy", y(P.v2, P.velocityMax));
+    $("currentPoint").setAttribute("cx", px); $("currentPoint").setAttribute("cy", y(P.current, P.currentMax));
+    if (P.phaseChangeTime > 0 && P.phaseChangeTime < P.tEnd) {
+      const phaseX = chart.left + (chart.right - chart.left) * clamp(P.phaseChangeTime / P.tEnd, 0, 1);
+      $("velocityPhaseMarker").setAttribute("x1", phaseX);
+      $("velocityPhaseMarker").setAttribute("x2", phaseX);
+      $("currentPhaseMarker").setAttribute("x1", phaseX);
+      $("currentPhaseMarker").setAttribute("x2", phaseX);
+      $("velocityPhaseMarker").setAttribute("visibility", "visible");
+      $("currentPhaseMarker").setAttribute("visibility", "visible");
+      $("velocityPhaseLabel").setAttribute("x", Math.min(phaseX + 5, 335));
+      $("velocityPhaseLabel").textContent = P.phaseChangeLabel;
+      $("velocityPhaseLabel").setAttribute("visibility", "visible");
+    } else {
+      $("velocityPhaseMarker").setAttribute("visibility", "hidden");
+      $("currentPhaseMarker").setAttribute("visibility", "hidden");
+      $("velocityPhaseLabel").setAttribute("visibility", "hidden");
+    }
+
+    const roughMode = state.mode === "rough-force";
+    $("roughComparison").classList.toggle("comparison-on", roughMode);
+    $("velocityComparisonWrap").hidden = !roughMode;
+    $("currentChartWrap").hidden = roughMode;
+    $("roughComparison").hidden = roughMode;
+    $("roughReferenceFigure").hidden = !roughMode;
+    $("derivationFooter").hidden = roughMode;
+    if (roughMode) {
+      const currentStrong = state.F > 2 * state.friction;
+      const compareForce = currentStrong ? 1.5 * state.friction : 3 * state.friction;
+      const compareBase = derive(0, compareForce);
+      const compareY = (value) => chart.bottom - (chart.bottom - chart.top) * clamp(value / Math.max(compareBase.velocityMax, 0.001), 0, 1);
+      const compare1 = [], compare2 = [];
+      for (let i = 0; i <= 90; i++) {
+        const progress = i / 90;
+        const x = chart.left + (chart.right - chart.left) * progress;
+        const sample = derive(compareBase.tEnd * progress, compareForce);
+        compare1.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${compareY(sample.v1).toFixed(1)}`);
+        compare2.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${compareY(sample.v2).toFixed(1)}`);
+      }
+      $("comparisonV1Curve").setAttribute("d", compare1.join(" "));
+      $("comparisonV2Curve").setAttribute("d", compare2.join(" "));
+      const compareEnd = derive(compareBase.tEnd, compareForce);
+      $("comparisonV1EndLabel").setAttribute("y", compareY(compareEnd.v1));
+      $("comparisonV2EndLabel").setAttribute("y", compareY(compareEnd.v2));
+      const currentEnd = derive(P.tEnd);
+      $("mainV1EndLabel").setAttribute("y", y(currentEnd.v1, P.velocityMax));
+      $("mainV2EndLabel").setAttribute("y", y(currentEnd.v2, P.velocityMax));
+      $("mainV1EndLabel").setAttribute("visibility", "visible");
+      $("mainV2EndLabel").setAttribute("visibility", "visible");
+      $("comparisonCaption").textContent = currentStrong ? "F ≤ 2Ff：PQ匀速，MN静止" : "F > 2Ff：两杆共同加速";
+      $("roughComparison").classList.toggle("reverse", currentStrong);
+      if (compareBase.phaseChangeTime > 0 && compareBase.phaseChangeTime < compareBase.tEnd) {
+        const cx = chart.left + (chart.right - chart.left) * clamp(compareBase.phaseChangeTime / compareBase.tEnd, 0, 1);
+        $("comparisonPhaseMarker").setAttribute("x1", cx);
+        $("comparisonPhaseMarker").setAttribute("x2", cx);
+        $("comparisonPhaseMarker").setAttribute("visibility", "visible");
+      } else {
+        $("comparisonPhaseMarker").setAttribute("visibility", "hidden");
+      }
+    } else {
+      $("roughComparison").classList.remove("reverse");
+      $("mainV1EndLabel").setAttribute("visibility", "hidden");
+      $("mainV2EndLabel").setAttribute("visibility", "hidden");
+    }
+  }
+
+  function setResult(index, label, value, unit) {
+    $(`result${index}Label`).textContent = label;
+    $(`result${index}Out`).textContent = value;
+    $(`result${index}Unit`).textContent = unit;
+  }
+
+  function render() {
+    const P = derive();
+    const LINE = matchMedia("(max-width:820px)").matches ? { start: 210, end: 855 } : { start: 220, end: 845 };
+    const cy = 320, unequal = isUnequal();
+    const equalTop = cy - 65, equalBottom = cy + 65;
+    const wideTop = cy - 118, wideBottom = cy + 118;
+    const narrowTop = cy - 59, narrowBottom = cy + 59;
+    const railLeft = 170, railSplit1 = 500, railSplit2 = 555, railRight = 850;
+    const ratio1 = isInitialMode() ? clamp(P.x1 / Math.max(P.x1End, 0.001), 0, 1) : clamp(P.x1 / P.visualRange, 0, 1);
+    const ratio2 = isInitialMode() ? clamp(P.x2 / Math.max(P.x2End, 0.001), 0, 1) : clamp((P.sep + P.x2) / P.visualRange, 0, 1);
+    const initialEqual = isInitialMode() && !unequal;
+    const initialGap = 32;
+    const equalTrackWidth = LINE.end - LINE.start - initialGap;
+    const equalScale = equalTrackWidth / Math.max(P.x2End, 0.001);
+    const unequalLongScale = 140 / Math.max(P.x1End, 0.001);
+    const unequalShortScale = 280 / Math.max(P.x2End, 0.001);
+    const uniformGapPhysical = Math.max(0, P.uniformPosition2 - P.uniformPosition1);
+    const activeGapPhysical = P.t >= P.uniformTime
+      ? uniformGapPhysical
+      : Math.max(0, P.x2 - P.x1);
+    const x2 = initialEqual
+      ? LINE.start + initialGap + clamp(P.x2 / Math.max(P.x2End, 0.001), 0, 1) * equalTrackWidth
+      : unequal
+      ? 570 + P.x2 * unequalShortScale
+      : LINE.start + 32 + ratio2 * (LINE.end - LINE.start - 32);
+    const x1 = initialEqual
+      ? x2 - initialGap - activeGapPhysical * equalScale
+      : unequal
+      ? 320 + P.x1 * unequalLongScale
+      : LINE.start + ratio1 * (LINE.end - LINE.start - 32);
+    const uniformRatio1 = isInitialMode() ? clamp(P.uniformPosition1 / Math.max(P.x1End, 0.001), 0, 1) : 0;
+    const uniformRatio2 = isInitialMode() ? clamp(P.uniformPosition2 / Math.max(P.x2End, 0.001), 0, 1) : 0;
+    const uniformX2 = initialEqual
+      ? LINE.start + initialGap + clamp(P.uniformPosition2 / Math.max(P.x2End, 0.001), 0, 1) * equalTrackWidth
+      : unequal
+      ? 570 + P.uniformPosition2 * unequalShortScale
+      : LINE.start + 32 + uniformRatio2 * (LINE.end - LINE.start - 32);
+    const uniformX1 = initialEqual
+      ? uniformX2 - initialGap - uniformGapPhysical * equalScale
+      : unequal
+      ? 320 + P.uniformPosition1 * unequalLongScale
+      : LINE.start + uniformRatio1 * (LINE.end - LINE.start - 32);
+    const top = unequal ? wideTop : equalTop;
+    const bottom = unequal ? wideBottom : equalBottom;
+    const currentNow = state.phase === "ready" ? 0 : P.current;
+    const fMag1Now = state.phase === "ready" ? 0 : P.fMag1;
+    const fMag2Now = state.phase === "ready" ? 0 : P.fMag2;
+    const field = [];
+    for (let row = 0; row < 2; row++) {
+      const fy = cy - 42 + row * 84;
+      for (let fx = 260; fx <= 820; fx += 72) field.push(`<text x="${fx}" y="${fy + 5}" fill="rgba(36,35,31,.55)" font-family="Georgia,serif" font-size="19" text-anchor="middle">×</text>`);
+    }
+    const rod = (x, label, width, rodTop, rodBottom, labelX = x + 13, labelAnchor = "start") => `
+      <line x1="${x}" y1="${rodTop}" x2="${x}" y2="${rodBottom}" stroke="rgba(36,35,31,.17)" stroke-width="${width + 5}" stroke-linecap="round" transform="translate(4 6)"/>
+      <line x1="${x}" y1="${rodTop}" x2="${x}" y2="${rodBottom}" stroke="#151412" stroke-width="${width}" stroke-linecap="round"/>
+      <circle cx="${x}" cy="${rodTop}" r="5.5" fill="#fbf8f1" stroke="#151412" stroke-width="2"/>
+      <circle cx="${x}" cy="${rodBottom}" r="5.5" fill="#fbf8f1" stroke="#151412" stroke-width="2"/>
+      <text x="${labelX}" y="${rodBottom + 19}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="${labelAnchor}">${label}</text>`;
+    const rails = unequal ? `
+      <line x1="${railLeft}" y1="${wideTop}" x2="${railSplit1}" y2="${wideTop}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${railSplit1}" y1="${wideTop}" x2="${railSplit2}" y2="${narrowTop}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${railSplit2}" y1="${narrowTop}" x2="${railRight}" y2="${narrowTop}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${railLeft}" y1="${wideBottom}" x2="${railSplit1}" y2="${wideBottom}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${railSplit1}" y1="${wideBottom}" x2="${railSplit2}" y2="${narrowBottom}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${railSplit2}" y1="${narrowBottom}" x2="${railRight}" y2="${narrowBottom}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+    ` : `
+      <line x1="${LINE.start - 100}" y1="${equalTop}" x2="${LINE.end}" y2="${equalTop}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${LINE.start - 100}" y1="${equalBottom}" x2="${LINE.end}" y2="${equalBottom}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
+    `;
+    apparatus.innerHTML = `
+      ${rails}
+      ${field.join("")}
+      <text x="${LINE.end - 44}" y="88" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="end">B 垂直纸面向里 · ${isUnequal() ? "L1 = 2L2" : "L1 = L2"}</text>
+      ${isInitialMode() ? `
+        <line x1="${uniformX1}" y1="${unequal ? wideTop - 12 : equalTop - 12}" x2="${uniformX1}" y2="${unequal ? wideBottom + 12 : equalBottom + 12}" stroke="rgba(71,113,93,.5)" stroke-width="1.4" stroke-dasharray="4 5"/>
+        <line x1="${uniformX2}" y1="${unequal ? narrowTop - 12 : equalTop - 12}" x2="${uniformX2}" y2="${unequal ? narrowBottom + 12 : equalBottom + 12}" stroke="rgba(71,113,93,.5)" stroke-width="1.4" stroke-dasharray="4 5"/>
+        <text x="${uniformX1}" y="${(unequal ? wideTop : equalTop) - 27}" fill="#47715d" font-family="Cascadia Mono,monospace" font-size="8" text-anchor="middle">MN匀速起点</text>
+        <text x="${uniformX2}" y="${(unequal ? narrowTop : equalTop) - 14}" fill="#47715d" font-family="Cascadia Mono,monospace" font-size="8" text-anchor="middle">PQ匀速起点</text>
+        <line x1="${unequal ? railRight : LINE.end}" y1="${(unequal ? narrowTop : equalTop) - 12}" x2="${unequal ? railRight : LINE.end}" y2="${(unequal ? narrowBottom : equalBottom) + 12}" stroke="rgba(89,85,75,.4)" stroke-width="1.4" stroke-dasharray="4 5"/>
+        <text x="${unequal ? railRight : LINE.end}" y="${(unequal ? narrowTop : equalTop) - 19}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="8" text-anchor="middle">两杆同时停止</text>
+      ` : ""}
+      ${rod(x1, "MN", isUnequal() ? 14 : 11, unequal ? wideTop : equalTop, unequal ? wideBottom : equalBottom, initialEqual && state.phase === "finished" ? x1 - 8 : x1 + 13, initialEqual && state.phase === "finished" ? "end" : "start")}
+      ${rod(x2, "PQ", isUnequal() ? 9 : 11, unequal ? narrowTop : equalTop, unequal ? narrowBottom : equalBottom, x2 + 13, "start")}
+      <line x1="${railLeft}" y1="${bottom + 44}" x2="${x1}" y2="${bottom + 44}" stroke="rgba(89,85,75,.36)" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <line x1="${railLeft}" y1="${bottom + 58}" x2="${x2}" y2="${bottom + 58}" stroke="rgba(89,85,75,.23)" stroke-width="1.2" stroke-dasharray="4 5"/>
+    `;
+    const arrowLen = (v) => clamp(Math.abs(v) * 45, 0, 140);
+    const forceLen = (f) => clamp(Math.abs(f) * 90, 0, 150);
+    const stoppedAtEnd = isInitialMode() && state.phase === "finished";
+    const velocityNow1 = stoppedAtEnd ? 0 : P.v1;
+    const velocityNow2 = stoppedAtEnd ? 0 : P.v2;
+    const drawVelocity = (x, v, label) => v > .001 ? `<line x1="${x}" y1="${cy}" x2="${x + arrowLen(v)}" y2="${cy}" stroke="#2d6f78" stroke-width="2.8" marker-end="url(#arrowBlue)"/><text x="${x + arrowLen(v) + 7}" y="${cy - 8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="11">${label} ${fmt(v)}</text>` : `<text x="${x + 10}" y="${cy - 8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="10">${label} 0.00</text>`;
+    const magnetic1Right = true;
+    const magnetic2Right = false;
+    let forces = `
+      ${drawVelocity(x1, velocityNow1, "v1")}${drawVelocity(x2, velocityNow2, "v2")}
+      ${fMag1Now > .001 ? `<line x1="${x1}" y1="${cy + 30}" x2="${x1 + (magnetic1Right ? forceLen(fMag1Now) : -forceLen(fMag1Now))}" y2="${cy + 30}" stroke="#6f695d" stroke-width="2.8" marker-end="url(#arrowGray)"/><text x="${x1 + (magnetic1Right ? forceLen(fMag1Now) + 8 : -32)}" y="${cy + 47}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="${magnetic1Right ? "start" : "end"}">F安1</text>` : ""}
+      ${fMag2Now > .001 ? `<line x1="${x2}" y1="${cy + 30}" x2="${x2 + (magnetic2Right ? forceLen(fMag2Now) : -forceLen(fMag2Now))}" y2="${cy + 30}" stroke="#6f695d" stroke-width="2.8" marker-end="url(#arrowGray)"/><text x="${x2 + (magnetic2Right ? forceLen(fMag2Now) + 8 : -32)}" y="${cy + 47}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="${magnetic2Right ? "start" : "end"}">F安2</text>` : ""}
+    `;
+    if (!isInitialMode() && state.phase !== "ready") {
+      const fl = forceLen(state.F);
+      forces += `<line x1="${x2}" y1="${cy - 28}" x2="${x2 + fl}" y2="${cy - 28}" stroke="#c9442f" stroke-width="3" marker-end="url(#arrowRed)"/><text x="${x2 + fl + 8}" y="${cy - 18}" fill="#a72f1e" font-family="Cascadia Mono,monospace" font-size="11">F ${fmt(state.F)}</text>`;
+    }
+    if (state.mode === "rough-force" && state.phase !== "ready") {
+      if (P.v1 > .001) forces += `<line x1="${x1}" y1="${top + 20}" x2="${x1 - forceLen(state.friction)}" y2="${top + 20}" stroke="#47715d" stroke-width="2.4" marker-end="url(#arrowGray)"/><text x="${x1 - forceLen(state.friction) - 8}" y="${top + 37}" fill="#47715d" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="end">Ff</text>`;
+      if (P.v2 > .001) forces += `<line x1="${x2}" y1="${top + 20}" x2="${x2 - forceLen(state.friction)}" y2="${top + 20}" stroke="#47715d" stroke-width="2.4" marker-end="url(#arrowGray)"/><text x="${x2 - forceLen(state.friction) - 8}" y="${top + 37}" fill="#47715d" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="end">Ff</text>`;
+    }
+    forceLayer.innerHTML = forces;
+    updateCharts(P);
+    Object.entries(outputs).forEach(([key, el]) => { el.textContent = fmt(state[key], key === "B" || key === "R" ? 1 : 2); });
+    const a1Now = state.phase === "ready" ? 0 : P.a1;
+    const a2Now = state.phase === "ready" ? 0 : P.a2;
+    $("v1Out").textContent = fmt(velocityNow1);
+    $("v2Out").textContent = fmt(velocityNow2);
+    $("deltaOut").textContent = fmt(velocityNow2 - velocityNow1);
+    $("currentOut").textContent = fmt(currentNow);
+    $("a1Out").textContent = fmt(a1Now);
+    $("a2Out").textContent = fmt(a2Now);
+    $("chargeOut").textContent = fmt(P.charge);
+    $("x1Out").textContent = fmt(P.x1);
+    $("x2Out").textContent = fmt(P.x2);
+    $("separationOut").textContent = fmt(Math.abs(P.x2 - P.x1));
+    if (isInitialMode()) {
+      const endState = derive(P.tEnd);
+      setResult(1, "杆1末速度", fmt(endState.v1), "m/s");
+      setResult(2, "杆2末速度", fmt(endState.v2), "m/s");
+      $("velocityCaption").textContent = isUnequal() ? "两杆最终速度比为 1 : 2" : "两杆最终以相同速度匀速运动";
+      $("currentCaption").textContent = "I-t 图面积等于通过回路的电荷量 q";
+    } else if (state.mode === "smooth-force") {
+      setResult(1, "共同加速度", fmt(state.F / (2 * state.m)), "m/s²");
+      const A = state.B * state.L;
+      setResult(2, "渐近相对速度", fmt(state.F * state.R / (2 * A * A)), "m/s");
+      $("velocityCaption").textContent = "两曲线斜率最终相同";
+      $("currentCaption").textContent = "电流趋于稳定，I-t 图面积持续增加";
+    } else {
+      const f = state.friction, F = state.F;
+      if (F <= f) {
+        setResult(1, "系统状态", "未启动", "");
+        setResult(2, "启动条件", "F > Ff", "");
+        $("velocityCaption").textContent = "外力不足以克服摩擦";
+        $("currentCaption").textContent = "两杆均静止，回路电流与电荷量均为零";
+      } else if (F <= 2 * f) {
+        const A = state.B * state.L;
+        setResult(1, "PQ稳定速度", fmt((F - f) * state.R / (A * A)), "m/s");
+        setResult(2, "MN速度", "0.00", "m/s");
+        $("velocityCaption").textContent = "PQ加速至匀速，MN保持静止";
+        $("currentCaption").textContent = "PQ匀速后电流恒定，电荷量继续增加";
+      } else {
+        const A = state.B * state.L;
+        setResult(1, "共同加速度", fmt((F - 2 * f) / (2 * state.m)), "m/s²");
+        setResult(2, "渐近相对速度", fmt(F * state.R / (2 * A * A)), "m/s");
+        $("velocityCaption").textContent = "MN延迟启动，随后两杆共同加速";
+        $("currentCaption").textContent = "MN启动后电流趋稳，I-t 图面积继续增加";
+      }
+    }
+    const roughFriction = state.friction;
+    const roughForce = state.F;
+    if (state.phase === "ready") {
+      statusText.textContent = isInitialMode() ? "待释放" : "待施力";
+      runBtn.textContent = isInitialMode() ? "释放两杆" : "施加外力";
+    } else if (state.phase === "finished") {
+      statusText.textContent = isInitialMode()
+        ? "两杆同时到达右端 · 停止"
+        : (state.mode === "smooth-force" || (state.mode === "rough-force" && roughForce > 2 * roughFriction))
+          ? "共同匀加速阶段结束"
+          : "演示结束";
+      runBtn.textContent = "重新演示";
+    } else if (!state.running) {
+      statusText.textContent = "已暂停";
+      runBtn.textContent = "继续运动";
+    } else if (isInitialMode() && P.t >= P.uniformTime) {
+      statusText.textContent = "两杆匀速前进";
+    } else if (P.accelerationEqualTime !== null && P.t >= P.accelerationEqualTime) {
+      statusText.textContent = "两杆共同匀加速";
+    } else if (state.mode === "rough-force" && roughForce <= roughFriction) {
+      statusText.textContent = "未启动";
+    } else if (state.mode === "rough-force" && roughForce > 2 * roughFriction && P.regime === "waiting-mn") {
+      statusText.textContent = "MN尚未启动";
+    } else if (state.mode === "rough-force" && roughForce > 2 * roughFriction) {
+      statusText.textContent = "两杆共同加速";
+    } else if (state.mode === "rough-force") {
+      statusText.textContent = P.t >= P.tEnd * .72 ? "PQ匀速运动" : "PQ变加速";
+    } else {
+      statusText.textContent = "双杆相互作用中";
+    }
+    Object.values(controls).forEach(setFill);
+  }
+
+  function reset() {
+    cancelAnimationFrame(raf);
+    state.time = 0;
+    state.running = false;
+    state.phase = "ready";
+    render();
+  }
+
+  function tick(now) {
+    if (!state.running) return;
+    if (!last) { last = now; raf = requestAnimationFrame(tick); return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const P = derive();
+    state.time = Math.min(P.tEnd, state.time + dt * P.tEnd / SIM_SECONDS);
+    if (state.time >= P.tEnd - 1e-4) {
+      state.time = P.tEnd;
+      state.running = false;
+      state.phase = "finished";
+      render();
+      return;
+    }
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function updateDerivation(mode) {
+    const content = getDerivation(mode);
+    $("derivationTitle").textContent = content.title;
+    $("derivationLead").textContent = content.lead;
+    $("derivationCard1").innerHTML = content.card1;
+    $("derivationCard2").innerHTML = content.card2;
+    $("derivationCard3Top").innerHTML = content.card3;
+    $("derivationFooter").innerHTML = content.footer;
+  }
+
+  function setMode(mode) {
+    cancelAnimationFrame(raf);
+    state.mode = mode;
+    state.time = 0;
+    state.running = false;
+    state.phase = "ready";
+    modeButtons.forEach((button) => button.classList.toggle("active", button.dataset.mode === mode));
+    const meta = MODE_META[mode];
+    $("kickerText").textContent = meta.kicker;
+    $("modelTitle").textContent = "双杆运动";
+    $("modelEnglish").textContent = meta.english;
+    $("introText").textContent = meta.intro;
+    $("formulaStamp").innerHTML = meta.formula;
+    $("stageIndex").textContent = meta.index;
+    $("stageTagText").textContent = meta.stage;
+    $("v0Control").hidden = !isInitialMode();
+    $("forceControl").hidden = isInitialMode();
+    $("frictionControl").hidden = mode !== "rough-force";
+    $("roughPresets").hidden = mode !== "rough-force";
+    $("lengthName").innerHTML = isUnequal()
+      ? "杆长 <em>L<sub>1</sub> = 2L，L<sub>2</sub> = L</em>"
+      : "杆长 <em>L<sub>1</sub> = L<sub>2</sub> = L</em>";
+    try { history.replaceState(null, "", `${location.pathname}?mode=${mode}`); } catch {}
+    updateDerivation(mode);
+    render();
+  }
+
+  modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+  runBtn.addEventListener("click", () => {
+    if (state.running) {
+      state.running = false; state.phase = "paused"; cancelAnimationFrame(raf); render(); return;
+    }
+    if (state.phase === "finished") state.time = 0;
+    if (state.mode === "rough-force" && state.F <= state.friction) { render(); return; }
+    state.running = true; state.phase = "running"; last = 0;
+    raf = requestAnimationFrame(tick); render();
+  });
+  resetBtn.addEventListener("click", reset);
+  Object.entries(controls).forEach(([key, input]) => input.addEventListener("input", () => {
+    state[key] = +input.value;
+    reset();
+  }));
+  document.querySelectorAll("[data-preset]").forEach((button) => button.addEventListener("click", () => {
+    const f = state.friction;
+    state.F = button.dataset.preset === "weak" ? Math.min(3, 1.5 * f) : Math.min(3, 3 * f);
+    controls.F.value = String(state.F);
+    reset();
+  }));
+  addEventListener("resize", () => {
+    svg.setAttribute("viewBox", matchMedia("(max-width:820px)").matches ? "100 60 760 520" : "0 0 980 640");
+  });
+  svg.setAttribute("viewBox", matchMedia("(max-width:820px)").matches ? "100 60 760 520" : "0 0 980 640");
+  const requestedMode = new URLSearchParams(location.search).get("mode");
+  setMode(MODE_META[requestedMode] ? requestedMode : "equal");
+})();
+</script>
+</body>
+</html>
