@@ -67,6 +67,10 @@ summer-physics/
 └── README.md
 ```
 
+## 夏老师寄语
+
+首页寄语位于 `index.html` 的 `TEACHER MESSAGE START` 与 `TEACHER MESSAGE END` 注释之间。以后只需修改 `id="teacherMessage"` 的 `<p>` 标签内文字，不必改动其他页面结构。
+
 ## 背景音乐
 
 首页进入时默认静音，不自动播放。访客想听时点击页面右上角音乐按钮，手动播放或暂停网易云音乐曲目《莫扎特 - 小步舞曲》（id `495823193`）。
