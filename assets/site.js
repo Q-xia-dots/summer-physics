@@ -317,17 +317,8 @@
   audio.addEventListener("pause", sync);
   audio.addEventListener("ended", sync);
 
-  // Entering the page: try immediately. If the browser blocks audible autoplay,
-  // the first tap/keypress starts it, unless the visitor has deliberately stopped it.
-  play();
-  const unlock = (event) => {
-    if (event && event.target && event.target.closest && event.target.closest("#bgm-toggle")) return;
-    if (!userStopped && audio.paused) play();
-    document.removeEventListener("pointerdown", unlock, true);
-    document.removeEventListener("keydown", unlock, true);
-  };
-  document.addEventListener("pointerdown", unlock, true);
-  document.addEventListener("keydown", unlock, true);
+  // Stay silent on entry. Visitors explicitly start playback with the music button.
+  sync();
 })();
 
 (() => {
