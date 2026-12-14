@@ -140,13 +140,27 @@
     .derivation-card{padding:16px}
   }
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  .kicker{flex-wrap:wrap;row-gap:6px}
+  .kicker .category-return{
+    display:inline-flex;align-items:center;justify-content:center;min-height:28px;
+    padding:0 11px;border:1px solid rgba(201,68,47,.28);border-radius:999px;
+    background:rgba(201,68,47,.065);color:var(--red-deep);
+    font-size:10px;font-weight:700;line-height:1;letter-spacing:.02em;
+    text-transform:none;white-space:nowrap;
+  }
+  .kicker .category-return:hover{
+    border-color:rgba(201,68,47,.45);background:rgba(201,68,47,.12);color:var(--red-deep);
+  }
+  @media(max-width:600px){
+    .kicker .category-return{min-height:26px;padding:0 9px;font-size:9px}
+  }
 </style>
 </head>
 <body>
 <div class="shell">
   <header>
     <div>
-      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span id="kickerText">DOUBLE ROD · ELECTROMAGNETIC INDUCTION · 01</span></div>
+      <div class="kicker"><a class="category-return" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块模型">← 返回电磁学板块</a><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span id="kickerText">DOUBLE ROD · ELECTROMAGNETIC INDUCTION · 01</span></div>
       <div class="title-line"><h1 id="modelTitle">双杆运动</h1><span class="en" id="modelEnglish">TWO-ROD INTERACTION</span></div>
       <p id="introText">平行导轨上两根导体杆通过回路电流相互作用。先选择四种典型情形，再调节初速度、恒定外力、磁场与回路电阻，观察两杆速度如何相互制约。</p>
     </div>

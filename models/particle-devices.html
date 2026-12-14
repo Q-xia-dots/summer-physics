@@ -98,13 +98,27 @@
     .view-options small {display:none}
     .view-options output {font-size:9.5px}
   }
+  .kicker{flex-wrap:wrap;row-gap:6px}
+  .kicker .category-return{
+    display:inline-flex;align-items:center;justify-content:center;min-height:28px;
+    padding:0 11px;border:1px solid rgba(201,68,47,.28);border-radius:999px;
+    background:rgba(201,68,47,.065);color:var(--red-deep);
+    font-size:10px;font-weight:700;line-height:1;letter-spacing:.02em;
+    text-transform:none;white-space:nowrap;
+  }
+  .kicker .category-return:hover{
+    border-color:rgba(201,68,47,.45);background:rgba(201,68,47,.12);color:var(--red-deep);
+  }
+  @media(max-width:600px){
+    .kicker .category-return{min-height:26px;padding:0 9px;font-size:9px}
+  }
 </style>
 </head>
 <body>
 <div class="shell">
   <header>
     <div>
-      <div class="kicker"><a href="https://q-xia-dots.github.io/summer-physics/">← summer物理</a><span class="kicker-slash">/</span><span>PARTICLE DYNAMICS · MASS SPECTROMETER / CYCLOTRON</span></div>
+      <div class="kicker"><a class="category-return" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块模型">← 返回电磁学板块</a><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span>PARTICLE DYNAMICS · MASS SPECTROMETER / CYCLOTRON</span></div>
       <div class="title-line"><h1>质谱仪与回旋加速器</h1><span class="en">MASS SPECTROMETER / CYCLOTRON</span></div>
       <p>从电场加速、速度选择到磁场偏转，观察质谱仪如何筛选粒子；再进入回旋加速器，看粒子在两个 D 形盒中逐圈增大半径。</p>
     </div>

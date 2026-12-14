@@ -143,13 +143,27 @@
     .derivation-card{padding:16px}
   }
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  .kicker{flex-wrap:wrap;row-gap:6px}
+  .kicker .category-return{
+    display:inline-flex;align-items:center;justify-content:center;min-height:28px;
+    padding:0 11px;border:1px solid rgba(201,68,47,.28);border-radius:999px;
+    background:rgba(201,68,47,.065);color:var(--red-deep);
+    font-size:10px;font-weight:700;line-height:1;letter-spacing:.02em;
+    text-transform:none;white-space:nowrap;
+  }
+  .kicker .category-return:hover{
+    border-color:rgba(201,68,47,.45);background:rgba(201,68,47,.12);color:var(--red-deep);
+  }
+  @media(max-width:600px){
+    .kicker .category-return{min-height:26px;padding:0 9px;font-size:9px}
+  }
 </style>
 </head>
 <body>
 <div class="shell">
   <header>
     <div>
-      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span>SINGLE ROD · 恒力牵引</span></div>
+      <div class="kicker"><a class="category-return" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块模型">← 返回电磁学板块</a><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span>SINGLE ROD · 恒力牵引</span></div>
       <div class="title-line"><h1>恒力牵引电容充电</h1><span class="en">CONSTANT FORCE CHARGES CAPACITOR</span></div>
       <p>电容初始不带电，金属杆从静止开始，受到大小、方向恒定的水平外力。杆向右运动后给电容充电，逐渐增大的安培力反向阻碍运动，使加速度由初始的 F/m 逐渐减小并趋于稳定值。</p>
     </div>

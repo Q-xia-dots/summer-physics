@@ -213,13 +213,27 @@
     .panel{padding:16px 14px 14px;border-radius:20px}
   }
   @media (prefers-reduced-motion:reduce){.status i{animation:none}}
+  .kicker{flex-wrap:wrap;row-gap:6px}
+  .kicker .category-return{
+    display:inline-flex;align-items:center;justify-content:center;min-height:28px;
+    padding:0 11px;border:1px solid rgba(201,68,47,.28);border-radius:999px;
+    background:rgba(201,68,47,.065);color:var(--red-deep);
+    font-size:10px;font-weight:700;line-height:1;letter-spacing:.02em;
+    text-transform:none;white-space:nowrap;
+  }
+  .kicker .category-return:hover{
+    border-color:rgba(201,68,47,.45);background:rgba(201,68,47,.12);color:var(--red-deep);
+  }
+  @media(max-width:600px){
+    .kicker .category-return{min-height:26px;padding:0 9px;font-size:9px}
+  }
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <div>
-      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span>MECHANICS · 动量与碰撞</div>
+      <div class="kicker"><a class="category-return" href="../index.html#category-mechanics" aria-label="返回力学板块模型">← 返回力学板块</a><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span>MECHANICS · 动量与碰撞</div>
       <div class="title-line"><h1>动量守恒</h1><span class="en">MOMENTUM &amp; COLLISION</span></div>
       <p>两球一维碰撞：弹性、非弹性、完全非弹性。观察碰撞前后动量与动能如何变化。</p>
     </div>

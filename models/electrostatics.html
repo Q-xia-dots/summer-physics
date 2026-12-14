@@ -227,13 +227,27 @@
   @media (prefers-reduced-motion:reduce){
     .status i{animation:none}
   }
+  .kicker{flex-wrap:wrap;row-gap:6px}
+  .kicker .category-return{
+    display:inline-flex;align-items:center;justify-content:center;min-height:28px;
+    padding:0 11px;border:1px solid rgba(201,68,47,.28);border-radius:999px;
+    background:rgba(201,68,47,.065);color:var(--red-deep);
+    font-size:10px;font-weight:700;line-height:1;letter-spacing:.02em;
+    text-transform:none;white-space:nowrap;
+  }
+  .kicker .category-return:hover{
+    border-color:rgba(201,68,47,.45);background:rgba(201,68,47,.12);color:var(--red-deep);
+  }
+  @media(max-width:600px){
+    .kicker .category-return{min-height:26px;padding:0 9px;font-size:9px}
+  }
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <div>
-      <div class="kicker"><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span>ELECTROMAGNETISM · 静电场</div>
+      <div class="kicker"><a class="category-return" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块模型">← 返回电磁学板块</a><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span>ELECTROMAGNETISM · 静电场</div>
       <div class="title-line"><h1>静电场</h1><span class="en">ELECTRIC FIELD &amp; POTENTIAL</span></div>
       <p>点电荷、等量异种、等量同种与电极板：观察电场线、等势线，移动鼠标测量场强，拖动试探电荷看库仑力。</p>
     </div>
