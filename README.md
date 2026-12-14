@@ -23,7 +23,7 @@
 - `models/constant-force-capacitor-rod.html`：恒力牵引电容充电，电容从零开始充电，杆在恒定外力下趋近匀加速。
 - `models/double-rod.html`：双杆运动，包含等距/不等距初速度模型及光滑/有摩擦恒力模型。
 - `models/dynamic-circle.html`：动态圆与磁聚焦，包含平移圆、旋转圆、放缩圆、磁聚焦、磁发散和对应例题。
-- `models/particle-devices.html`：粒子加速与偏转，包含质谱仪三区联动模型和可旋转视角的三维回旋加速器。
+- `models/particle-devices.html`：质谱仪与回旋加速器，包含质谱仪三区联动模型和可旋转视角的三维回旋加速器。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -173,7 +173,7 @@ summer-physics/
 3. 首页预览图：`assets/dynamic-circle-preview.webp`
 4. 旋转圆与磁聚焦模式分别包含一道例题；磁场边界固定，轨迹半径按 `r=mv/(qB)` 更新。
 
-### 粒子加速与偏转
+### 质谱仪与回旋加速器
 
 1. 站内模型页：`models/particle-devices.html`
 2. 质谱仪通过 `?mode=mass`、回旋加速器通过 `?mode=cyclotron` 直达。
