@@ -329,3 +329,135 @@
   document.addEventListener("pointerdown", unlock, true);
   document.addEventListener("keydown", unlock, true);
 })();
+
+(() => {
+  const catalog = document.getElementById("modelCatalog");
+  if (!catalog) return;
+
+  const categories = [
+    {
+      id: "mechanics",
+      index: "01",
+      name: "力学",
+      description: "运动、受力、振动与守恒规律",
+    },
+    {
+      id: "electromagnetism",
+      index: "02",
+      name: "电磁学",
+      description: "电场、磁场、电路与带电粒子",
+    },
+    {
+      id: "optics",
+      index: "03",
+      name: "光学",
+      description: "几何光学与波动光学",
+    },
+    {
+      id: "thermal",
+      index: "04",
+      name: "热学",
+      description: "分子动理论、气体与热力学",
+    },
+    {
+      id: "modern",
+      index: "05",
+      name: "近代物理",
+      description: "量子、原子与相对论",
+    },
+  ];
+
+  const mechanicsRoutes = [
+    "pendulum.html",
+    "spring.html",
+    "orbit.html",
+    "collision.html",
+    "incline.html",
+    "concurrent-forces.html",
+    "connected-bodies.html",
+  ];
+  const electromagnetismRoutes = [
+    "electrostatics.html",
+    "single-rod.html",
+    "double-rod.html",
+    "dynamic-circle.html",
+    "particle-devices.html",
+  ];
+
+  const cards = [...catalog.querySelectorAll(":scope > .model-feature")];
+  const sectionById = new Map();
+
+  categories.forEach((category) => {
+    const section = document.createElement("section");
+    section.className = "model-category";
+    section.dataset.category = category.id;
+    section.setAttribute("aria-labelledby", `category-${category.id}`);
+    section.innerHTML = `
+      <header class="category-heading">
+        <span class="category-index">${category.index}</span>
+        <div>
+          <h3 id="category-${category.id}">${category.name}</h3>
+          <p>${category.description}</p>
+        </div>
+        <span class="category-count">0 个模型</span>
+      </header>
+      <div class="category-models"></div>
+    `;
+    sectionById.set(category.id, section);
+    catalog.append(section);
+  });
+
+  const assignedCount = new Map(categories.map((category) => [category.id, 0]));
+
+  cards.forEach((card) => {
+    const href = card.querySelector(".feature-visual")?.getAttribute("href") || "";
+    let categoryId = "modern";
+    if (mechanicsRoutes.some((route) => href.includes(route))) categoryId = "mechanics";
+    else if (electromagnetismRoutes.some((route) => href.includes(route))) {
+      categoryId = "electromagnetism";
+    }
+    card.dataset.category = categoryId;
+    assignedCount.set(categoryId, (assignedCount.get(categoryId) || 0) + 1);
+    sectionById.get(categoryId).querySelector(".category-models").append(card);
+  });
+
+  categories.forEach((category) => {
+    const count = assignedCount.get(category.id) || 0;
+    const section = sectionById.get(category.id);
+    section.querySelector(".category-count").textContent = `${count} 个模型`;
+    if (count === 0) {
+      section.querySelector(".category-models").innerHTML = `
+        <div class="category-empty">
+          <span class="empty-mark" aria-hidden="true">＋</span>
+          <b>该板块正在整理中</b>
+          <p>后续完成的交互模型会继续追加到“${category.name}”板块。</p>
+        </div>
+      `;
+    }
+  });
+
+  const buttons = [...document.querySelectorAll(".category-nav [data-category]")];
+  const descriptions = new Map(categories.map((category) => [category.id, category]));
+
+  function showCategory(categoryId) {
+    const selected = categoryId === "all" ? "all" : descriptions.has(categoryId) ? categoryId : "all";
+    buttons.forEach((button) => {
+      const active = button.dataset.category === selected;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      const count = button.dataset.category === "all"
+        ? cards.length
+        : assignedCount.get(button.dataset.category) || 0;
+      const countNode = button.querySelector("span");
+      if (countNode) countNode.textContent = String(count);
+    });
+    sectionById.forEach((section, id) => {
+      section.hidden = selected !== "all" && selected !== id;
+    });
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => showCategory(button.dataset.category));
+  });
+  showCategory("all");
+})();
