@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>质谱仪与回旋加速器 · 粒子动态模型</title>
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9442f'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f3eee4;--paper-hi:#fbf8f1;--ink:#24231f;--ink-soft:#59554b;--muted:#8b8375;
+    --red:#c9442f;--red-deep:#a72f1e;--blue:#2d6f78;--ochre:#a6621d;--green:#47715d;
+    --line:rgba(36,35,31,.14);--line-soft:rgba(36,35,31,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);font-family:var(--sans);background:radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.19),transparent 62%),var(--paper);-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);background-size:3px 3px;opacity:.24;mix-blend-mode:multiply}
+  button,input{font:inherit;color:inherit}button{cursor:pointer}
+  .shell{position:relative;z-index:1;width:min(1600px,calc(100% - 56px));margin:auto;padding:28px 0 50px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 2px 17px}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}.kicker a{color:var(--red);text-decoration:none}.kicker-slash{color:var(--muted);opacity:.55}
+  .title-line{display:flex;align-items:baseline;gap:16px;margin:7px 0 6px}h1{margin:0;font-family:var(--serif);font-size:clamp(40px,4.6vw,60px);line-height:1.04;font-weight:700;letter-spacing:.035em}.en{font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:600;white-space:nowrap}
+  header p{max-width:830px;margin:0;color:var(--ink-soft);font-size:12.5px;line-height:1.7}
+  .formula-stamp{min-width:290px;padding:9px 0 8px 24px;border-left:1px solid var(--line);text-align:right}.formula-stamp>span{display:block;margin-bottom:5px;color:var(--muted);font:8.5px/1 var(--mono);letter-spacing:.16em}.formula-stamp b{display:inline-flex;align-items:center;gap:4px;font-family:var(--serif);font-size:20px;font-weight:500}.formula-stamp em{font-style:italic}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;margin:0 .12em;font-size:.82em;line-height:1.05;vertical-align:middle}.frac>span{padding:0 .18em}.frac>span:first-child{padding-bottom:.15em}.frac>span:last-child{padding-top:.15em;border-top:1px solid currentColor}
+  .sqrt{display:inline-flex;align-items:flex-start;margin:0 .08em}.sqrt::before{content:"√";font-family:Georgia,"Noto Serif SC",serif;line-height:1.2}.sqrt>span{padding:0 .12em;margin-left:-.08em;border-top:1px solid currentColor;line-height:1.15}
+  .lab{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+  .stage,.panel,.example-card{border:1px solid rgba(36,35,31,.14);background:linear-gradient(168deg,rgba(255,253,248,.82),rgba(255,251,241,.6));box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 28px 70px -58px rgba(56,40,22,.62)}
+  .stage{position:relative;min-width:0;height:700px;overflow:hidden;border-radius:26px;background:var(--paper-hi)}.stage::after{content:"";position:absolute;inset:8px;border:1px solid rgba(36,35,31,.045);border-radius:19px;pointer-events:none}
+  #deviceCanvas{display:block;width:100%;height:100%}
+  .mode-dock{position:absolute;z-index:5;top:51px;left:50%;transform:translateX(-50%);display:flex;gap:5px;width:330px;max-width:calc(100% - 40px);padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(251,248,241,.93);box-shadow:0 12px 30px -26px rgba(36,35,31,.7);backdrop-filter:blur(8px)}
+  .mode-dock button{flex:1;min-height:32px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:10px;font-weight:600}.mode-dock button.active{background:var(--ink);color:var(--paper-hi)}
+  .stage-top{position:absolute;left:20px;right:20px;top:15px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.stage-tag{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.1em}.stage-tag span{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font:8.5px var(--mono);color:var(--ink-soft)}.status{display:flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(250,247,239,.86);font-size:9.5px}.status i{width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .stage-bottom{position:absolute;left:20px;right:20px;bottom:15px;pointer-events:none}.legend{display:inline-flex;flex-wrap:wrap;gap:13px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:9px;background:rgba(250,247,239,.86);font-size:9px;color:var(--ink-soft)}.legend span{display:flex;align-items:center;gap:5px}.legend i{display:block;width:13px;height:2px;background:var(--blue)}
+  .panel{max-height:700px;overflow:auto;padding:22px;border-radius:26px;scrollbar-width:none}.panel::-webkit-scrollbar{display:none}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:13px}.eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.22em;color:var(--red)}.panel h2{font-family:var(--serif);font-size:24px;margin:3px 0 0}.panel-note{font:8.5px var(--mono);color:var(--muted);padding-top:4px}
+  .control{display:block;margin-bottom:11px}.control-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.control-head .name{font-size:11.5px;color:var(--ink-soft)}.control-head em{font-family:var(--serif);font-size:14px;font-style:italic;margin-left:3px}.control-head .value{font:11px var(--mono);white-space:nowrap}.control-head small{font:8.5px var(--sans);color:var(--muted);margin-left:2px}
+  .charge-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}.charge-toggle button{min-height:31px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.24);color:var(--muted);font:600 10px var(--mono)}.charge-toggle button.active{border-color:var(--red);background:rgba(201,68,47,.08);color:var(--red)}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:1px 0 0;background:transparent;outline:none;--fill:50%}input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(36,35,31,.14) var(--fill) 100%)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
+  .transport{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:14px}.btn{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid rgba(36,35,31,.17);border-radius:11px;background:rgba(255,255,255,.24);font-size:11.5px}.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper-hi)}.sync-btn{width:100%;min-height:34px;margin:-2px 0 10px;font-size:10.5px}
+  .rule{height:1px;margin:15px 0 12px;background:linear-gradient(90deg,var(--line),var(--line-soft) 72%,transparent)}.mode-summary{padding:11px 12px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.24)}.mode-summary span{display:block;margin-bottom:4px;color:var(--muted);font-size:8px;letter-spacing:.08em}.mode-summary b{font-family:var(--serif);font-size:16px}.mode-summary p{margin:7px 0 0;color:var(--ink-soft);font-size:10.5px;line-height:1.65}
+  .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:11px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:var(--line-soft)}.metric{background:rgba(255,253,248,.7);padding:9px 10px}.metric span{display:block;margin-bottom:2px;color:var(--muted);font-size:8px}.metric b{font-family:var(--serif);font-size:15px}
+  .examples{width:100%;margin-top:24px}.example-panel[hidden]{display:none}.example-card{border-radius:24px;overflow:hidden}.example-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:20px 22px 16px;border-bottom:1px solid var(--line-soft)}.example-head h2{margin:4px 0 0;font-family:var(--serif);font-size:26px}.answer-chip{flex:none;padding:7px 12px;border:1px solid rgba(201,68,47,.25);border-radius:999px;background:rgba(201,68,47,.07);color:var(--red);font:700 11px var(--mono)}
+  #cyclotronExample .example-head p {margin:9px 0 0;color:var(--ink-soft);font-size:13px;line-height:1.75}
+  #cyclotronExample .region-card {display:flex;flex-direction:column;min-width:0;padding:18px}
+  #cyclotronExample .region-kicker {font-size:11px}
+  #cyclotronExample h3 {margin:12px 0 6px;line-height:1.5}
+  #cyclotronExample .region-card p {margin:0 0 14px;font-size:13px;line-height:1.8}
+  #cyclotronExample .region-card p:last-child {margin:12px 0 0}
+  #cyclotronExample .region-card strong {color:var(--blue);font-weight:600}
+  #cyclotronExample .region-formulas {gap:12px;padding:15px 6px;margin-top:auto;grid-template-rows:repeat(3,52px);align-items:center}
+  #cyclotronExample math {font-family:"Cambria Math","STIX Two Math",math;font-size:19px;color:var(--ink)}
+  @media(min-width:1051px) {
+    #cyclotronExample .region-card p:last-child {min-height:5.4em}
+  }
+  @media(max-width:540px) {
+    #cyclotronExample .region-grid {padding:14px}
+    #cyclotronExample .region-card {padding:14px}
+    #cyclotronExample h3 {font-size:17px}
+    #cyclotronExample math {font-size:18px}
+  }
+  @media(max-width:360px) {
+    #cyclotronExample math {font-size:16px}
+  }
+  .formula-inline{font-family:Georgia,"Noto Serif SC",serif;color:var(--ink);white-space:nowrap}
+  .region-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 22px 22px}.region-card{padding:15px 15px 14px;border:1px solid var(--line-soft);border-radius:13px;background:rgba(255,255,255,.25)}.region-kicker{display:flex;align-items:center;gap:8px;color:var(--red);font:700 9px var(--mono);letter-spacing:.12em}.region-kicker span{display:grid;place-items:center;width:22px;height:22px;border:1px solid rgba(201,68,47,.28);border-radius:50%;background:rgba(201,68,47,.06)}.region-card h3{margin:9px 0 10px;font-family:var(--serif);font-size:18px}.region-formulas{display:grid;gap:10px;padding:12px 10px;border-radius:9px;background:rgba(45,111,120,.055)}.region-formula{display:flex;align-items:center;justify-content:center;font:17px/1.35 Georgia,"Noto Serif SC",serif;color:var(--ink);text-align:center}.region-formula sup{font-size:.58em;position:relative;top:-.55em}.region-card p{margin:9px 0 0;color:var(--ink-soft);font-size:10.5px;line-height:1.7}
+  @media(max-width:1050px){.lab{grid-template-columns:minmax(0,1fr) 335px}.region-grid{grid-template-columns:1fr}.panel{max-height:none}}
+  @media(max-width:820px){.shell{width:min(100% - 32px,760px);padding-top:20px}header{display:block;min-height:145px}.formula-stamp,.en{display:none}.lab{grid-template-columns:1fr}.stage{height:550px}.example-head{display:block}.answer-chip{display:inline-flex;margin-top:10px}}
+  @media(max-width:540px){.shell{width:min(100% - 24px,520px)}h1{font-size:36px}header p{font-size:11px}.stage{height:480px;border-radius:20px}.mode-dock{top:50px;width:calc(100% - 28px)}.stage-top,.stage-bottom{left:14px;right:14px}.panel{padding:18px 16px;border-radius:20px}.example-head{padding-left:16px;padding-right:16px}.example-head h2{font-size:22px}}
+  .stage.cyclotron #deviceCanvas {cursor:grab;touch-action:none}
+  .stage.cyclotron #deviceCanvas.dragging {cursor:grabbing}
+  .stage.cyclotron .stage-bottom {display:none}
+  .stage.cyclotron .mode-dock {top:18px;width:296px}
+  .stage.cyclotron .stage-top {top:26px}
+  .view-options {position:absolute;left:22px;right:22px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .view-options[hidden] {display:none}
+  .view-options output {font:12px var(--mono);color:var(--blue);font-weight:600}
+  .view-buttons {display:flex;align-items:center;gap:5px}
+  .view-buttons button {font-size:11px;min-height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#fffdf7}
+  .view-buttons button[aria-pressed=true] {background:#f3e6d6;color:#87441b;border-color:#dfc3a6}
+  .view-buttons button:hover {border-color:var(--ochre)}
+  .view-options small {color:#756e63;font-size:10px;margin-right:6px}
+  .stage.cyclotron {container-type:inline-size}
+  @container (max-width:740px){
+    .view-options {flex-direction:column;gap:12px;bottom:16px;left:6px;right:6px}
+    .view-options output {font-size:11px}
+    .view-buttons button {min-height:32px;padding:0 10px}
+  }
+  @container (max-width:559px){
+    .stage.cyclotron .stage-top {top:13px}
+    .stage.cyclotron .mode-dock {top:48px;width:calc(100% - 32px)}
+    .view-options output {font-size:10.5px}
+  }
+  @container (max-width:340px){
+    .view-options small {display:none}
+    .view-options output {font-size:9.5px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <div class="kicker"><a href="https://q-xia-dots.github.io/summer-physics/">← summer物理</a><span class="kicker-slash">/</span><span>PARTICLE DYNAMICS · MASS SPECTROMETER / CYCLOTRON</span></div>
+      <div class="title-line"><h1>粒子加速与偏转</h1><span class="en">MASS SPECTROMETER / CYCLOTRON</span></div>
+      <p>从电场加速、速度选择到磁场偏转，观察质谱仪如何筛选粒子；再进入回旋加速器，看粒子在两个 D 形盒中逐圈增大半径。</p>
+    </div>
+    <div class="formula-stamp"><span>PARTICLE MOTION</span><b><em>qU</em> = <span class="frac"><span>1</span><span>2</span></span><em>mv</em><sup>2</sup></b></div>
+  </header>
+
+  <main class="lab">
+    <section class="stage" aria-label="质谱仪与回旋加速器动态实验台">
+      <canvas id="deviceCanvas" role="img" aria-label="带电粒子在质谱仪或回旋加速器中的动态轨迹"></canvas>
+      <nav class="mode-dock" role="group" aria-label="粒子模型切换">
+        <button type="button" data-mode="mass" class="active">质谱仪</button>
+        <button type="button" data-mode="cyclotron">回旋加速器</button>
+      </nav>
+      <div class="stage-top"><div class="stage-tag"><span id="stageIndex">01</span><b id="stageName">质谱仪</b></div><div class="status"><i></i><b id="statusText">播放中</b></div></div>
+      <div class="view-options" id="viewOptions" hidden>
+        <output id="orbitReadout" aria-live="off"></output>
+        <div class="view-buttons" role="group" aria-label="回旋加速器视角">
+          <small>拖动旋转</small>
+          <button type="button" id="normalView" aria-pressed="true">立体视角</button>
+          <button type="button" id="topView" aria-pressed="false">俯视</button>
+          <button type="button" id="showField" aria-pressed="true">磁场</button>
+        </div>
+      </div>
+      <div class="stage-bottom"><div class="legend"><span><i></i>粒子轨迹</span><span><i style="background:var(--ochre)"></i>磁场区域</span><span><i style="background:var(--red)"></i>加速度/场区</span></div></div>
+    </section>
+
+    <aside class="panel" aria-label="实验参数">
+      <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>动态参数</h2></div><span class="panel-note">实时计算</span></div>
+      <div id="massControls">
+        <label class="control"><span class="control-head"><span class="name">粒子质量 <em>m</em></span><span class="value"><b id="massMOut">1.00</b><small>相对值</small></span></span><input id="massM" type="range" min=".8" max="2" step=".1" value="1"></label>
+        <div class="control"><span class="control-head"><span class="name">电荷性质 <em>q</em></span><span class="value"><b id="chargeSignOut">+q</b></span></span><div class="charge-toggle" role="group" aria-label="粒子电荷性质"><button type="button" data-charge="1" class="active">正电荷 +q</button><button type="button" data-charge="-1">负电荷 −q</button></div></div>
+        <label class="control"><span class="control-head"><span class="name">加速电压 <em>U₁</em></span><span class="value"><b id="accelUOut">1.00</b><small>相对值</small></span></span><input id="accelU" type="range" min=".8" max="1.5" step=".05" value="1"></label>
+        <label class="control"><span class="control-head"><span class="name">选择器磁场 <em>B₁</em></span><span class="value"><b id="selectorBOut">1.00</b><small>相对值</small></span></span><input id="selectorB" type="range" min=".8" max="1.4" step=".05" value="1"></label>
+        <label class="control"><span class="control-head"><span class="name">选择器电压 <em>U</em></span><span class="value"><b id="selectorUOut">1.41</b><small>相对值</small></span></span><input id="selectorU" type="range" min=".8" max="2.2" step=".02" value="1.41"></label>
+        <button class="btn sync-btn" id="syncSelector" type="button">匹配速度选择器</button>
+        <label class="control"><span class="control-head"><span class="name">分离器磁场 <em>B₂</em></span><span class="value"><b id="separatorBOut">1.00</b><small>相对值</small></span></span><input id="separatorB" type="range" min=".8" max="1.6" step=".05" value="1"></label>
+      </div>
+      <div id="cyclotronControls" hidden>
+        <label class="control"><span class="control-head"><span class="name">D 形盒半径 <em>R</em></span><span class="value"><b id="cycROut">4.00</b><small>相对值</small></span></span><input id="cycR" type="range" min="3" max="5" step=".1" value="4"></label>
+        <label class="control"><span class="control-head"><span class="name">磁感应强度 <em>B</em></span><span class="value"><b id="cycBOut">1.00</b><small>相对值</small></span></span><input id="cycB" type="range" min=".8" max="1.4" step=".05" value="1"></label>
+        <label class="control"><span class="control-head"><span class="name">狭缝电压 <em>U</em></span><span class="value"><b id="cycUOut">1.00</b><small>相对值</small></span></span><input id="cycU" type="range" min=".6" max="1.4" step=".05" value="1"></label>
+        <label class="control"><span class="control-head"><span class="name">粒子质量 <em>m</em></span><span class="value"><b id="cycMOut">1.00</b><small>相对值</small></span></span><input id="cycM" type="range" min=".8" max="1.5" step=".05" value="1"></label>
+        <label class="control"><span class="control-head"><span class="name">电荷量 <em>q</em></span><span class="value"><b id="cycQOut">1.00</b><small>相对值</small></span></span><input id="cycQ" type="range" min=".5" max="1.5" step=".05" value="1"></label>
+      </div>
+      <div class="transport"><button class="btn primary" id="playBtn" type="button">暂停</button><button class="btn" id="resetBtn" type="button">复位</button></div>
+      <div class="rule"></div>
+      <div class="mode-summary"><span id="summaryKicker">CASE 01</span><b id="summaryTitle">加速、筛选、磁偏转</b><p id="summaryText">粒子先由电场加速，再通过正交电磁场成为速度选择器，最后在 B₂ 中做圆周运动。</p></div>
+      <div class="metric-grid" id="metricGrid"></div>
+    </aside>
+  </main>
+
+  <section class="examples">
+    <article class="example-panel" id="massExample" aria-labelledby="massExampleTitle">
+      <div class="example-card">
+        <div class="example-head"><div><div class="eyebrow">MASS SPECTROMETER · 三区推导</div><h2 id="massExampleTitle">三个区域的公式推导</h2></div><div class="answer-chip">Ⅰ → Ⅱ → Ⅲ</div></div>
+        <div class="region-grid">
+          <article class="region-card">
+            <div class="region-kicker"><span>Ⅰ</span>加速区</div>
+            <h3>电场做功，获得速度</h3>
+            <div class="region-formulas">
+              <div class="region-formula">qU<sub>1</sub> = <span class="frac"><span>1</span><span>2</span></span>mv<sup>2</sup></div>
+              <div class="region-formula">v = <span class="sqrt"><span><span class="frac"><span>2qU<sub>1</sub></span><span>m</span></span></span></span></div>
+            </div>
+            <p>粒子从静止开始，电场力做正功，电势能转化为动能。</p>
+          </article>
+          <article class="region-card">
+            <div class="region-kicker"><span>Ⅱ</span>速度选择区</div>
+            <h3>电场力与洛伦兹力平衡</h3>
+            <div class="region-formulas">
+              <div class="region-formula">qE = qvB<sub>1</sub></div>
+              <div class="region-formula">U = Ed = B<sub>1</sub>dv</div>
+              <div class="region-formula">U = B<sub>1</sub>d<span class="sqrt"><span><span class="frac"><span>2qU<sub>1</sub></span><span>m</span></span></span></span></div>
+            </div>
+            <p>只有速度满足 <span class="formula-inline">v=E/B₁</span> 的粒子能够沿直线通过；速度偏大或偏小都会发生偏转。</p>
+          </article>
+          <article class="region-card">
+            <div class="region-kicker"><span>Ⅲ</span>磁偏转分离区</div>
+            <h3>洛伦兹力提供向心力</h3>
+            <div class="region-formulas">
+              <div class="region-formula">qvB<sub>2</sub> = <span class="frac"><span>mv<sup>2</sup></span><span>r</span></span></div>
+              <div class="region-formula">r = <span class="frac"><span>mv</span><span>qB<sub>2</sub></span></span></div>
+            </div>
+            <p>通过选择器的粒子速度相同，因此在 B₂ 中按 m/q 分离；质量越大，轨道半径越大。</p>
+          </article>
+        </div>
+      </div>
+    </article>
+
+    <article class="example-panel" id="cyclotronExample" hidden aria-labelledby="cyclotronExampleTitle">
+      <div class="example-card">
+        <div class="example-head">
+          <div>
+            <div class="eyebrow">CYCLOTRON · 公式推导</div>
+            <h2 id="cyclotronExampleTitle">回旋加速器的速度、周期与动能</h2>
+            <p>设粒子质量为 m，电荷量的大小为 q，从静止开始运动。每次过缝的加速电压均为 U，盒内匀强磁场垂直于运动平面。忽略过缝时间和相对论效应。</p>
+          </div>
+        </div>
+        <div class="region-grid">
+          <article class="region-card">
+            <div class="region-kicker"><span>Ⅰ</span>动能定理</div>
+            <h3>过缝 n 次，速度和半径怎样变？</h3>
+            <p>每次过缝，电场力做功 qU。盒内洛伦兹力只改变速度方向，所以过缝 n 次后，动能共增加 nqU。</p>
+            <div class="region-formulas">
+              <math display="block" aria-label="n q U 等于二分之一 m 乘第 n 次加速后速度的平方">
+                <mi>n</mi><mi>q</mi><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mi>n</mi><mn>2</mn></msubsup>
+              </math>
+              <math display="block">
+                <msub><mi>v</mi><mi>n</mi></msub><mo>=</mo>
+                <msqrt><mfrac><mrow><mn>2</mn><mi>n</mi><mi>q</mi><mi>U</mi></mrow><mi>m</mi></mfrac></msqrt>
+              </math>
+              <math display="block">
+                <msub><mi>r</mi><mi>n</mi></msub><mo>=</mo>
+                <mfrac><mrow><mi>m</mi><msub><mi>v</mi><mi>n</mi></msub></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac>
+                <mo>=</mo><msub><mi>r</mi><mn>1</mn></msub><msqrt><mi>n</mi></msqrt>
+              </math>
+            </div>
+            <p>在图中，粒子前两次进入 D₂ 分别是第 1、3 次加速后，所以两次的轨道半径之比为 <strong>1∶√3</strong>。</p>
+          </article>
+          <article class="region-card">
+            <div class="region-kicker"><span>Ⅱ</span>洛伦兹力与向心力</div>
+            <h3>为什么每个半圆用时相同？</h3>
+            <p>在 D 形盒内，洛伦兹力提供向心力。由受力关系求出半径，再用半圆弧长除以速率。</p>
+            <div class="region-formulas">
+              <math display="block">
+                <mi>q</mi><mi>v</mi><mi>B</mi><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>r</mi></mfrac>
+                <mo>⇒</mo><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac>
+              </math>
+              <math display="block">
+                <mfrac><mi>T</mi><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi><mi>r</mi></mrow><mi>v</mi></mfrac>
+                <mo>=</mo><mfrac><mrow><mi>π</mi><mi>m</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac>
+              </math>
+              <math display="block">
+                <mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac>
+                <mspace width="1em"/><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mo>=</mo>
+                <mfrac><mrow><mi>q</mi><mi>B</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow></mfrac>
+              </math>
+            </div>
+            <p>半径与速率成正比，两者相除后速率消去。交流电压每隔 <strong>半个周期</strong> 反向一次，粒子每次过缝都能加速。</p>
+          </article>
+          <article class="region-card">
+            <div class="region-kicker"><span>Ⅲ</span>轨道半径的限制</div>
+            <h3>最大动能由什么决定？</h3>
+            <p>在高中常用的理想模型中，最大轨道半径等于 D 形盒半径 R。将 r = R 代入半径公式，先求最大速率。</p>
+            <div class="region-formulas">
+              <math display="block">
+                <mi>R</mi><mo>=</mo><mfrac><mrow><mi>m</mi><msub><mi>v</mi><mi>m</mi></msub></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac>
+                <mo>⇒</mo><msub><mi>v</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><mi>q</mi><mi>B</mi><mi>R</mi></mrow><mi>m</mi></mfrac>
+              </math>
+              <math display="block">
+                <msub><mi>E</mi><mrow><mi>k</mi><mi>m</mi></mrow></msub><mo>=</mo>
+                <mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mi>m</mi><mn>2</mn></msubsup>
+                <mo>=</mo><mfrac><mrow><msup><mi>q</mi><mn>2</mn></msup><msup><mi>B</mi><mn>2</mn></msup><msup><mi>R</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac>
+              </math>
+              <math display="block">
+                <mi>n</mi><mo>≈</mo><mfrac><msub><mi>E</mi><mrow><mi>k</mi><mi>m</mi></mrow></msub><mrow><mi>q</mi><mi>U</mi></mrow></mfrac>
+                <mo>=</mo><mfrac><mrow><mi>q</mi><msup><mi>B</mi><mn>2</mn></msup><msup><mi>R</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>m</mi><mi>U</mi></mrow></mfrac>
+              </math>
+            </div>
+            <p>对同一种粒子，B 和 R 一定时，增大 U 会减少达到同一动能所需的加速次数，<strong>理论最大动能与 U 无关</strong>。</p>
+          </article>
+        </div>
+      </div>
+    </article>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const canvas = document.getElementById("deviceCanvas");
+  const ctx = canvas.getContext("2d");
+  const $ = id => document.getElementById(id);
+  const modes = [...document.querySelectorAll("[data-mode]")];
+  const TAU = Math.PI * 2;
+  const colors = ["#2d6f78", "#c9442f", "#a6621d", "#47715d", "#7b5d8d", "#3f6f92"];
+  const state = {
+    mode: "mass", playing: true, time: 0, last: 0, raf: 0,
+    massM: 1, massQ: 1, accelU: 1, selectorB: 1, selectorU: 1.41, separatorB: 1,
+    cycR: 4, cycB: 1, cycU: 1, cycM: 1, cycQ: 1
+  };
+  let W = 1000, H = 700, DPR = 1;
+  const meta = {
+    mass: { index: "01", name: "质谱仪", title: "加速、筛选、磁偏转", text: "粒子先由电场加速，再通过正交电磁场成为速度选择器，最后在 B₂ 中做圆周运动。" },
+    cyclotron: { index: "02", name: "回旋加速器", title: "两个 D 形盒中的逐圈加速", text: "正粒子从 A 出发，每次穿过狭缝获得能量 qU。盒内磁场垂直向下，半径逐次增大，半圆用时相同。虚线表示后续轨迹，狭缝宽度和穿越时间作示意放大。" }
+  };
+  const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+  const setFill = input => {
+    const min=+input.min,max=+input.max;
+    input.style.setProperty("--fill",`${(+input.value-min)/(max-min)*100}%`);
+  };
+  function resize(){
+    const rect=canvas.getBoundingClientRect();
+    W=rect.width;H=rect.height;DPR=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    draw();
+  }
+  function arrow(a,b,color,width=1.5,size=9){
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    const angle=Math.atan2(b.y-a.y,b.x-a.x);
+    ctx.beginPath();ctx.moveTo(b.x,b.y);
+    ctx.lineTo(b.x-size*Math.cos(angle-.48),b.y-size*Math.sin(angle-.48));
+    ctx.lineTo(b.x-size*Math.cos(angle+.48),b.y-size*Math.sin(angle+.48));
+    ctx.closePath();ctx.fill();
+  }
+  function dot(p,color,r=5){
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,TAU);ctx.fillStyle=color;ctx.fill();
+    ctx.strokeStyle="rgba(251,248,241,.95)";ctx.lineWidth=2;ctx.stroke();
+  }
+  function crosses(x0,y0,x1,y1,spacing=42){
+    ctx.save();ctx.fillStyle="rgba(166,98,29,.55)";ctx.font="16px Georgia";
+    for(let y=y0;y<y1;y+=spacing){for(let x=x0;x<x1;x+=spacing)ctx.fillText("×",x,y);}
+    ctx.restore();
+  }
+  function panelText(lines,x,y,color="#2d6f78"){
+    ctx.save();ctx.font="11px Cascadia Mono";
+    const w=Math.max(...lines.map(line=>ctx.measureText(line).width));
+    ctx.fillStyle="rgba(251,248,241,.93)";ctx.fillRect(x-6,y-13,w+12,lines.length*16+8);
+    ctx.strokeStyle="rgba(45,111,120,.18)";ctx.strokeRect(x-6,y-13,w+12,lines.length*16+8);
+    ctx.fillStyle=color;lines.forEach((line,i)=>ctx.fillText(line,x,y+i*16));ctx.restore();
+  }
+  function massPhysics(){
+    const q=1,d=1;
+    const v=Math.sqrt(2*q*state.accelU/state.massM);
+    const requiredU=state.selectorB*d*v;
+    const matched=Math.abs(state.selectorU-requiredU)<=.018*Math.max(1,requiredU);
+    const r=state.massM*v/(q*state.separatorB);
+    return {v,requiredU,matched,r,difference:state.selectorU-requiredU};
+  }
+  function drawMass(){
+    ctx.clearRect(0,0,W,H);
+    const ph=massPhysics();
+    const cx=W*.5;
+    const topPlateY=H*.2,selectorTop=H*.3,selectorBottom=H*.58,sepBottom=H*.92;
+    const plateHalf=Math.min(W*.24,190);
+    const selectorHalf=Math.min(W*.14,100);
+    const sectionX=Math.max(18,W*.055);
+
+    ctx.save();ctx.font="12px Cascadia Mono";ctx.fillStyle="#59554b";
+    ctx.fillText("Ⅰ",sectionX,topPlateY-20);
+    ctx.fillText("Ⅱ",sectionX,(selectorTop+selectorBottom)/2);
+    ctx.fillText("Ⅲ",sectionX,(selectorBottom+sepBottom)/2);
+    ctx.restore();
+
+    ctx.strokeStyle="#24231f";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(cx-plateHalf,topPlateY);ctx.lineTo(cx+plateHalf,topPlateY);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx-plateHalf,selectorTop);ctx.lineTo(cx-18,selectorTop);ctx.moveTo(cx+18,selectorTop);ctx.lineTo(cx+plateHalf,selectorTop);ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,topPlateY-10,7,0,TAU);ctx.strokeStyle="#24231f";ctx.lineWidth=1.5;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx-4,topPlateY-10);ctx.lineTo(cx+4,topPlateY-10);if(state.massQ>0){ctx.moveTo(cx,topPlateY-14);ctx.lineTo(cx,topPlateY-6);}ctx.stroke();
+    ctx.fillStyle="#a72f1e";ctx.font="11px Cascadia Mono";ctx.fillText(state.massQ>0?"+q":"−q",cx+14,topPlateY-8);ctx.fillText("U₁",cx+plateHalf-18,topPlateY-8);
+    ctx.fillText("+",cx-plateHalf+12,topPlateY-8);
+    for(const fraction of [-.76,-.38,.38,.76]){
+      const x=cx+plateHalf*fraction;
+      arrow({x,y:topPlateY+10},{x,y:selectorTop-9},"rgba(201,68,47,.25)",1,5);
+    }
+    ctx.fillStyle="#a72f1e";ctx.fillText("E₁ ↓",cx-plateHalf+10,topPlateY+22);
+
+    ctx.strokeStyle="#24231f";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(cx-selectorHalf,selectorTop);ctx.lineTo(cx-selectorHalf,selectorBottom);ctx.moveTo(cx+selectorHalf,selectorTop);ctx.lineTo(cx+selectorHalf,selectorBottom);ctx.stroke();
+    ctx.fillStyle="#a72f1e";ctx.font="11px Cascadia Mono";
+    ctx.fillText("−",cx-selectorHalf-15,selectorTop+12);ctx.fillText("+",cx+selectorHalf+10,selectorTop+12);
+    for(let i=0;i<4;i++){
+      const y=selectorTop+32+i*(selectorBottom-selectorTop-48)/3;
+      arrow({x:cx+selectorHalf-20,y},{x:cx-selectorHalf+20,y},"rgba(201,68,47,.35)",1,5);
+    }
+    crosses(cx-selectorHalf+24,selectorTop+27,cx+selectorHalf-10,selectorBottom-12,42);
+    ctx.fillStyle="#a72f1e";ctx.fillText("B₁ ×  E ←",cx-selectorHalf+10,selectorTop+18);
+
+    ctx.save();ctx.beginPath();ctx.rect(W*.08,selectorBottom,W*.84,sepBottom-selectorBottom);ctx.clip();
+    crosses(W*.08+24,selectorBottom+28,W*.92-8,sepBottom-8,44);ctx.restore();
+    ctx.strokeStyle="rgba(166,98,29,.55)";ctx.lineWidth=1.2;ctx.setLineDash([4,5]);
+    ctx.strokeRect(W*.08,selectorBottom,W*.84,sepBottom-selectorBottom);ctx.setLineDash([]);
+    ctx.fillStyle="#a72f1e";ctx.font="11px Cascadia Mono";ctx.fillText("B₂ ×",W*.08+12,selectorBottom+18);
+
+    ctx.strokeStyle="rgba(45,111,120,.22)";ctx.lineWidth=1.2;ctx.setLineDash([4,5]);
+    ctx.beginPath();ctx.moveTo(cx,topPlateY);ctx.lineTo(cx,selectorBottom);ctx.stroke();ctx.setLineDash([]);
+
+    let particle={x:cx,y:topPlateY};
+    const cycle=state.playing?(state.time/7.6)%1:0;
+    const difference=state.selectorU-ph.requiredU;
+    const side=(difference>0?-1:1)*state.massQ;
+    const mismatch=clamp((state.selectorU-ph.requiredU)/Math.max(.3,ph.requiredU),-1,1);
+    const selectorExitX=cx+side*Math.abs(mismatch)*selectorHalf*.92;
+    const drawOrbit=(center,rPx,a0,aEnd,color,width,dashed=false)=>{
+      ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;if(dashed)ctx.setLineDash([4,5]);
+      ctx.beginPath();
+      for(let i=0;i<=80;i++){const angle=a0+(aEnd-a0)*i/80;const px=center.x+rPx*Math.cos(angle),py=center.y+rPx*Math.sin(angle);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+      ctx.stroke();ctx.restore();
+    };
+    if(cycle<.2){
+      const p=cycle/.2;
+      particle={x:cx,y:topPlateY+(selectorTop-topPlateY)*p*p};
+      ctx.save();ctx.strokeStyle="rgba(45,111,120,.32)";ctx.lineWidth=1.2;ctx.setLineDash([3,4]);
+      ctx.beginPath();ctx.moveTo(cx,topPlateY);ctx.lineTo(particle.x,particle.y);ctx.stroke();ctx.restore();
+      arrow({x:particle.x+9,y:particle.y},{x:particle.x+9,y:particle.y+16+34*p},"#2d6f78",1.4,6);
+      ctx.fillStyle="#2d6f78";ctx.font="10px Cascadia Mono";ctx.fillText("v 增大",particle.x+16,particle.y+23+18*p);
+    }else if(cycle<.48){
+      const p=(cycle-.2)/.28;
+      particle={x:cx+side*Math.abs(mismatch)*selectorHalf*.92*p,y:selectorTop+(selectorBottom-selectorTop)*p};
+    }else if(cycle<.9){
+      const p=(cycle-.48)/.42;
+      const rPx=clamp(ph.r*62,34,Math.min(W*.23,H*.2));
+      const entryX=ph.matched?cx:selectorExitX;
+      const turn=ph.matched?0:side*Math.min(.72,Math.abs(mismatch)*.95);
+      const velocityAngle=Math.PI/2-turn;
+      const centerAngle=velocityAngle-state.massQ*Math.PI/2;
+      const center={x:entryX+rPx*Math.cos(centerAngle),y:selectorBottom+rPx*Math.sin(centerAngle)};
+      const a0=centerAngle+Math.PI;
+      const aEnd=a0-state.massQ*Math.PI*(ph.matched?.94:.62);
+      const a=a0+(aEnd-a0)*p;
+      particle={x:center.x+rPx*Math.cos(a),y:center.y+rPx*Math.sin(a)};
+      const orbitColor=ph.matched?"#2d6f78":"#c9442f";
+      drawOrbit(center,rPx,a0,aEnd,ph.matched?"rgba(45,111,120,.2)":"rgba(201,68,47,.16)",1.2,true);
+      drawOrbit(center,rPx,a0,a,orbitColor,2.2);
+      ctx.fillStyle=orbitColor;ctx.font="10px Cascadia Mono";ctx.fillText("r = mv/(qB₂)",center.x-rPx*.35,center.y+rPx+16);
+    }else{
+      const entryX=ph.matched?cx:selectorExitX;
+      const rPx=clamp(ph.r*62,34,Math.min(W*.23,H*.2));
+      const turn=ph.matched?0:side*Math.min(.72,Math.abs(mismatch)*.95);
+      const velocityAngle=Math.PI/2-turn;
+      const centerAngle=velocityAngle-state.massQ*Math.PI/2;
+      const center={x:entryX+rPx*Math.cos(centerAngle),y:selectorBottom+rPx*Math.sin(centerAngle)};
+      const a0=centerAngle+Math.PI;
+      const aEnd=a0-state.massQ*Math.PI*(ph.matched?.94:.62);
+      drawOrbit(center,rPx,a0,aEnd,ph.matched?"#2d6f78":"#c9442f",2.2);
+      particle={x:center.x+rPx*Math.cos(aEnd),y:center.y+rPx*Math.sin(aEnd)};
+    }
+    if(!ph.matched&&cycle>=.2){
+      ctx.fillStyle="#a72f1e";ctx.font="10px Cascadia Mono";
+      ctx.fillText(side<0?"← 向左偏转":"向右偏转 →",cx+(side<0?-92:20),selectorTop+54);
+    }
+    dot(particle,ph.matched?"#2d6f78":"#c9442f",5);
+    if(cycle>=.25&&cycle<.55){
+      ctx.fillStyle="#a72f1e";ctx.font="10px Cascadia Mono";ctx.fillText("+q",particle.x+7,particle.y-7);
+    }
+    panelText([
+      `v = ${ph.v.toFixed(2)}   选择器需要 U = ${ph.requiredU.toFixed(2)}`,
+      ph.matched ? "速度匹配：竖直通过" : (ph.difference>0 ? `电场力较大：向${side>0?"右":"左"}板偏转` : `洛伦兹力较大：向${side>0?"右":"左"}板偏转`)
+    ],Math.max(38,W*.09),selectorBottom+54,ph.matched?"#2d6f78":"#a72f1e");
+  }
+  // A positive charge moves in the xy plane. B points towards negative z.
+  // The slit is drawn wider than its ideal, negligible physical width.
+  const camera = { yaw: .36, elevation: .53, field: true };
+  const halfGap = .048;
+  const beamLength = .72; // Length shown outside the magnetic field, in units of R.
+  let cyclotronOrbit, housing, housingKey;
+
+  function buildCyclotron(){
+    const {cycM:m,cycQ:q,cycB:B,cycU:U,cycR:R}=state;
+    const firstRadius=Math.sqrt(2*m*U/q)/B;
+    const halfPeriod=Math.PI*m/(q*B);
+    const arcs=[];
+    // Place A just off centre to keep successive semicircles centred on
+    // the aperture. The offset is the limiting centre of alternating arcs.
+    let y=-.76021*firstRadius;
+    for(let n=1; n<=Math.ceil((R/firstRadius)**2)+2; n++){
+      const side=n%2 ? 1 : -1;
+      const r=firstRadius*Math.sqrt(n);
+      const cy=y+side*r;
+      const endY=cy+side*r;
+      const atEdge=Math.abs(endY)>=R-1e-9;
+      // Intersect x²+y²=R² with this orbit, including a partial last arc.
+      const angle=atEdge ? Math.acos(clamp((r*r+cy*cy-R*R)/(2*side*r*cy),-1,1)) : Math.PI;
+      arcs.push({n,side,r,cy,y,angle});
+      if(atEdge) break;
+      y=endY;
+    }
+    const last=arcs.at(-1);
+    const sine=Math.sin(last.angle),cosine=Math.cos(last.angle);
+    // The port sits at the circle intersection. The outgoing velocity is
+    // the tangent to the last orbit, not the tangent to the housing.
+    const exit={
+      x:last.side*(halfGap+last.r*sine/R),
+      y:(last.cy-last.side*last.r*cosine)/R,
+      dx:last.side*cosine,
+      dy:last.side*sine
+    };
+    return {arcs,halfPeriod,sourceY:arcs[0].y,exit};
+  }
+
+  function cyclotronFrame(){
+    const {arcs,halfPeriod}=cyclotronOrbit;
+    const duration=halfPeriod*.34;
+    const last=arcs[arcs.length-1];
+    const runTime=(arcs.length-1+last.angle/Math.PI)*duration;
+    const flightTime=.90*duration*beamLength*state.cycR/(Math.PI*last.r);
+    const time=state.time%(runTime+flightTime+1.25);
+    const flight=clamp((time-runTime)/flightTime,0,1);
+    const position=Math.min(time,runTime)/duration;
+    const index=Math.min(arcs.length-1,Math.floor(position));
+    const arc=arcs[index];
+    // Reserve a short part of each animation step to make the crossing visible.
+    const phase=clamp((position-index)*Math.PI/arc.angle,0,1);
+    const crossing=phase<.10;
+    const angle=arc.angle*clamp((phase-.10)/.90,0,1);
+    const polarity=phase<.55 ? arc.side : -arc.side;
+    const arrival=Math.sqrt(arc.n-1);
+    const departure=Math.sqrt(arc.n);
+    const fraction=clamp(phase/.10,0,1);
+    const velocity=arrival+(departure-arrival)*fraction;
+    const speed=velocity*Math.sqrt(2*state.cycQ*state.cycU/state.cycM);
+    const crossFraction=fraction*(arrival+velocity)/(arrival+departure);
+    return {arc,angle,crossing,crossFraction,speed,polarity,flight};
+  }
+
+  function projectDevice(){
+    const {yaw,elevation}=camera;
+    const c=Math.cos(yaw),s=Math.sin(yaw);
+    const flat=Math.sin(elevation),up=Math.cos(elevation);
+    const compact=W<560;
+    const top=compact ? 106 : 89;
+    const bottom=H-(W<=740 ? 121 : 92);
+    // Keep the camera scale steady when hiding the field. Allow room for
+    // the longest vertical vector at low elevations and the leads in plan.
+    const extent=Math.max(flat+.11*up,.88*flat+.52*up);
+    const x0=W/2;
+    const y0=top+(bottom-top-19)/2;
+    const exit=cyclotronOrbit.exit;
+    const tipX=exit.x+beamLength*exit.dx,tipY=exit.y+beamLength*exit.dy;
+    const beamX=tipX*c+tipY*s,beamY=(tipY*c-tipX*s)*flat+.086*up;
+    const scale=Math.min(
+      Math.min(W*.443,(bottom-top-4)/(2*extent),(bottom-top-43)/(2.08*flat+.22*up))
+        *(.88+.12*(state.cycR-3)/2),
+      (x0-17)/Math.abs(beamX),
+      (beamY>0?y0-top-6:bottom-y0-12)/Math.abs(beamY)
+    );
+    const point=(x,y,z=0)=>({
+      x:x0+scale*(x*c+y*s),
+      y:y0-scale*((y*c-x*s)*flat+z*up)
+    });
+    return {point,scale,flat,up,x0,y0,compact,top,bottom};
+  }
+
+  function path3(points,stroke,width=1,fill=null,close=false){
+    ctx.beginPath();
+    points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+    if(close) ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke();}
+  }
+
+  function caption(text,p,font,color,align="center"){
+    ctx.save();
+    ctx.font=font;
+    ctx.textAlign=align;
+    ctx.textBaseline="middle";
+    ctx.lineJoin="round";
+    ctx.lineWidth=4;
+    ctx.strokeStyle="rgba(252,249,242,.91)";
+    ctx.strokeText(text,p.x,p.y);
+    ctx.fillStyle=color;
+    ctx.fillText(text,p.x,p.y);
+    ctx.restore();
+  }
+
+  function metalGradient(a,b,stops){
+    const gradient=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+    for(const [offset,color] of stops) gradient.addColorStop(offset,color);
+    return gradient;
+  }
+
+  function drawDee(view,side){
+    const {point,scale}=view;
+    const halfHeight=.085;
+    const edge=(angle,z,radius=1)=>point(side*(halfGap+radius*Math.cos(angle)),radius*Math.sin(angle),z);
+    function rim(z,radius=1){
+      return Array.from({length:121},(_,i)=>edge(Math.PI*(i/120-.5),z,radius));
+    }
+    const lower=rim(-halfHeight);
+    const upper=rim(halfHeight);
+    const boundary=Math.atan(side*Math.tan(camera.yaw));
+    const nearStart=.5+boundary/Math.PI;
+    const brass=metalGradient({x:view.x0-scale,y:0},{x:view.x0+scale,y:0},[
+      [0,"#836043"],[.08,"#d4ae79"],[.19,"#f1dcb5"],[.33,"#b1804e"],
+      [.49,"#805431"],[.60,"#ad804e"],[.82,"#f2dcb1"],[.95,"#b38960"],[1,"#866044"]
+    ]);
+    // Rear plate, the open straight mouth, then the near part of the curved wall.
+    path3(lower,"#816043",1.25,"#e2c598",true);
+    path3([lower[0],lower[120],upper[120],upper[0]],"#835e40",1,"#815838",true);
+    const mouth=(y,z)=>point(side*halfGap,y,z);
+    path3([mouth(-.973,-.061),mouth(.973,-.061),mouth(.973,.061),mouth(-.973,.061)],
+      "#563d2c",.7,"#453428",true);
+    const first=Math.round(120*nearStart);
+    const visible=Math.cos(camera.yaw)>=0 ? [0,first] : [first,120];
+    const wall=(ring)=>ring.slice(visible[0],visible[1]+1);
+    const face=wall(upper).concat(wall(lower).reverse());
+    path3(face,"#846342",1,brass,true);
+    path3(wall(rim(-.064)),"rgba(255,245,217,.68)",1);
+    path3(wall(rim(.057)),"rgba(80,44,19,.36)",.8);
+    const top=metalGradient(point(-1,.85,.085),point(.72,-1,.085),[
+      [0,"#e4c49a"],[.23,"#fff5dc"],[.44,"#f5e4c5"],[.60,"#ecd0a2"],[.86,"#fff1d3"],[1,"#dcc197"]
+    ]);
+    path3(upper,"#815f3d",1.45,top,true);
+    path3(rim(.086,.986),"#fffcf2",1.4);
+    path3(rim(.086,.959),"rgba(133,86,38,.46)",.85);
+    path3(rim(.086,.945),"rgba(255,255,255,.68)",.9);
+    // Fine, recessed fasteners around the rim.
+    for(let i=-3;i<=3;i++){
+      const p=edge(i*.47,.086,.974);
+      ctx.fillStyle="#957046";
+      ctx.beginPath();ctx.ellipse(p.x,p.y,scale*.0075,scale*.0075*view.flat,0,0,TAU);ctx.fill();
+      ctx.fillStyle="#fff4d6";
+      ctx.beginPath();ctx.arc(p.x-.5,p.y-.6,.6,0,TAU);ctx.fill();
+    }
+    const lipX=side*(halfGap+.009);
+    path3([point(lipX,-.98,.086),point(lipX,.98,.086)],"#fff9ea",1.25);
+  }
+
+  function fieldLines(view,above){
+    if(!camera.field) return;
+    const {point,scale,up,compact}=view;
+    const positions=[[-.85,.05],[-.46,.65],[.36,.68],[.82,.14],[-.51,-.59],[.49,-.61]];
+    const tone="#945716";
+    if(up<.12){
+      if(!above) return;
+      for(const [x,y] of positions){
+        const p=point(x,y,.09);
+        ctx.beginPath();ctx.arc(p.x,p.y,compact?6:8,0,TAU);
+        ctx.strokeStyle=tone;ctx.lineWidth=1.1;ctx.stroke();
+        ctx.fillStyle=tone;ctx.font=compact?"12px Georgia":"16px Georgia";
+        ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("×",p.x,p.y);
+      }
+      return;
+    }
+    for(const [x,y] of positions){
+      const start=point(x,y,above?.49:-.085);
+      const end=point(x,y,above?.108:-.52);
+      arrow(start,end,tone,compact?1.05:1.35,clamp(scale*.033,5,9));
+    }
+    if(above){
+      const p=positions.map(([x,y])=>point(x,y,.49)).sort((a,b)=>a.y-b.y)[0];
+      caption("B",{x:p.x+13,y:p.y+3},compact?"italic 17px Georgia":"italic 23px Georgia",tone);
+    }
+  }
+
+  function drawHousing(view){
+    const {point,flat,scale,x0,y0,up}=view;
+    ctx.save();
+    ctx.clearRect(0,0,W,H);
+    const shadowY=y0+scale*.19*up;
+    ctx.translate(x0,shadowY);ctx.scale(1,flat+.07);
+    const shade=ctx.createRadialGradient(0,0,scale*.38,0,0,scale*1.16);
+    shade.addColorStop(0,"rgba(79,52,20,.18)");
+    shade.addColorStop(.76,"rgba(79,52,20,.10)");
+    shade.addColorStop(1,"rgba(79,52,20,0)");
+    ctx.fillStyle=shade;ctx.fillRect(-scale*1.2,-scale*1.2,scale*2.4,scale*2.4);
+    ctx.restore();
+    fieldLines(view,false);
+    const near=Math.sin(camera.yaw)>=0 ? 1 : -1;
+    drawDee(view,-near);drawDee(view,near);
+    drawExitPort(view);
+    const source=point(0,cyclotronOrbit.sourceY/state.cycR,.086);
+    dot(source,"#262720",view.compact?3.5:4.6);
+    caption("A",{x:source.x-14,y:source.y-9},"italic "+(view.compact?15:20)+"px Georgia","#292820");
+  }
+
+  function beamPoint(view,distance,offset=0,z=.086){
+    const {x,y,dx,dy}=cyclotronOrbit.exit;
+    return view.point(x+distance*dx-offset*dy,y+distance*dy+offset*dx,z);
+  }
+
+  function drawExitPort(view){
+    const {scale,compact}=view;
+    const width=clamp(10/scale,.048,.084);
+    const port=(along,across,z)=>beamPoint(view,along,across*width,z);
+    const start=-.082,end=.25;
+    // A recessed channel with raised lips on each side of the beam.
+    path3([port(start,-1),port(end,-1),port(end,1),port(start,1)],"#60452f",1,"#402e26",true);
+    for(const side of [-1,1]){
+      const rail=(t,z)=>port(t,side,z);
+      path3([rail(start,.036),rail(end,.036),rail(end,.115),rail(start,.115)],
+        "#755336",1,"#996d42",true);
+      const bevel=[rail(start,.115),rail(end,.115),port(end,side*.61,.115),port(start,side*.61,.115)];
+      path3(bevel,"#735133",.9,"#f8d496",true);
+      path3([rail(.16,.116),rail(.22,.116)],"#b13721",compact?2:3);
+    }
+    ctx.save();
+    ctx.setLineDash([4,4]);
+    path3([port(0,0),port(beamLength,0)],"#bf4a2e",1.6);
+    ctx.restore();
+    arrow(port(beamLength-.09,0),port(beamLength,0),"#bf4a2e",1.5,compact?6:8);
+
+    const anchor=port(.08,0);
+    const dx=anchor.x-view.x0,dy=anchor.y-view.y0;
+    const direction=dx<0?-1:1;
+    const vertical=dy<0?-1:1;
+    const labelWidth=compact?44:52;
+    const besideLeads=cyclotronOrbit.exit.y*Math.sign(Math.cos(camera.yaw))<-.89;
+    const labelOffset=besideLeads ? scale*.49 : (compact?33:56);
+    const labelX=clamp(anchor.x+direction*labelOffset,labelWidth/2+12,W-labelWidth/2-12);
+    const gap=compact?31:46;
+    let labelY=anchor.y+vertical*gap;
+    if(labelY<view.top+3 || labelY>view.bottom-32) labelY=anchor.y-vertical*gap;
+    const tip=port(beamLength,0);
+    if((tip.y-anchor.y)*(labelY-anchor.y)>0 && Math.abs(dx)>scale*.70){
+      labelY=clamp(anchor.y-Math.sign(tip.y-anchor.y)*gap,view.top+3,view.bottom-20);
+    }
+    const joint={x:labelX,y:labelY+Math.sign(anchor.y-labelY)*10};
+    const outer=port(.08,-1,.115);
+    path3([outer,joint],"#a03d24",1);
+    caption("粒子出口",{x:labelX,y:labelY},"600 "+(compact?11:13)+"px Microsoft YaHei","#a5321f");
+  }
+
+  function drawCircuit(view,polarity){
+    const {point,compact,bottom,scale}=view;
+    const size=compact?12:16;
+    const front=Math.cos(camera.yaw)>=0 ? -1 : 1;
+    const exit=cyclotronOrbit.exit;
+    // Leave space around the port when the final orbit ends beside the slit.
+    const nearLeads=exit.y*front>.89;
+    const spread=nearLeads ? Math.abs(exit.x)-halfGap+.31 : .058;
+    const terminal=side=>point(side*(halfGap+spread),front*Math.sqrt(1-spread*spread),0);
+    const left=terminal(front),right=terminal(-front);
+    const circuitShift=nearLeads ? -Math.sign(exit.x*Math.cos(camera.yaw))*scale*.13 : 0;
+    const x=clamp((left.x+right.x)/2+circuitShift,compact?60:85,W-(compact?60:85));
+    const y=bottom-12;
+    for(const side of [-1,1]){
+      const p=side<0?left:right;
+      const end=x+side*size;
+      const sign=(side<0?front:-front)*polarity<0 ? "+" : "−";
+      const color=sign==="+"?"#b53723":"#285b69";
+      ctx.beginPath();ctx.moveTo(p.x,p.y);
+      const length=Math.max(10,y-p.y);
+      ctx.bezierCurveTo(p.x+side*4,p.y+length*.48,end+side*Math.min(48,length*.52),y,end,y);
+      ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke();
+      dot(p,color,compact?3.4:4.2);
+      caption(sign,{x:end+side*(compact?26:34),y:y-13},"bold 16px Georgia",color);
+    }
+    ctx.fillStyle="#fffbf1";ctx.strokeStyle="#403c36";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.arc(x,y,size,0,TAU);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-size*.66,y);ctx.bezierCurveTo(x-size*.25,y-size,x+size*.25,y+size,x+size*.66,y);ctx.stroke();
+    caption("交流电源",{x,y:y+size+12},(compact?10:12)+"px Microsoft YaHei","#534c41");
+  }
+
+  function drawOrbit(view,frame){
+    const {point,compact}=view;
+    const R=state.cycR;
+    const {arc,angle,crossing}=frame;
+    // Trace the orbit on the transparent lid so the rim cannot hide it at low angles.
+    const onLid=(x,y)=>point(x,y,.086);
+    const scenePoint=(track,t)=>onLid(track.side*(halfGap+track.r*Math.sin(t)/R),
+      (track.cy-track.side*track.r*Math.cos(t))/R);
+    function trace(track,start,end,stroke,width){
+      const count=Math.max(2,Math.ceil((end-start)*30));
+      const points=Array.from({length:count+1},(_,i)=>scenePoint(track,start+(end-start)*i/count));
+      path3(points,stroke,width);
+    }
+    ctx.save();
+    ctx.lineCap="round";
+    // The field across the slit reverses between consecutive crossings.
+    for(const y of [-.81,-.55,.08,.42,.78]){
+      const x=frame.polarity*halfGap*.85;
+      arrow(point(-x,y,.091),point(x,y,.091),"#b63b23",compact?1:1.6,compact?4:6);
+    }
+    for(const track of cyclotronOrbit.arcs){
+      const x=track.side*halfGap;
+      const y=track.y/R;
+      const past=track.n<arc.n;
+      const current=track===arc;
+      ctx.setLineDash([]);
+      const initial=onLid(track.n===1?0:-x,y);
+      const entry=onLid(x,y);
+      if(past||current) path3([initial,entry],"#b93c26",compact?1.6:2.2);
+      if(!past){
+        ctx.setLineDash([3,4]);
+        trace(track,current?angle:0,track.angle,"rgba(32,93,100,.40)",compact?1:1.28);
+        ctx.setLineDash([]);
+      }
+      if(past||current){
+        trace(track,0,current?angle:track.angle,past?"#36828a":"#005d69",compact?1.7:2.45);
+      }
+    }
+    const startX=arc.n===1?0:-arc.side*halfGap;
+    let pos=crossing ? onLid(startX+(arc.side*halfGap-startX)*frame.crossFraction,arc.y/R) : scenePoint(arc,angle);
+    if(frame.flight>0){
+      pos=beamPoint(view,beamLength*frame.flight);
+      path3([beamPoint(view,0),pos],"#cf4022",compact?2:2.6);
+    }else if(angle>.35){
+      arrow(scenePoint(arc,angle-.27),scenePoint(arc,angle-.15),"#005d69",1.3,compact?6:8);
+    }
+    ctx.restore();
+    return pos;
+  }
+
+  function drawParticle(pos,compact){
+    const radius=compact?5.3:7;
+    const glow=ctx.createRadialGradient(pos.x,pos.y,1,pos.x,pos.y,radius*3);
+    glow.addColorStop(0,"rgba(229,75,27,.55)");glow.addColorStop(1,"rgba(229,75,27,0)");
+    ctx.fillStyle=glow;ctx.beginPath();ctx.arc(pos.x,pos.y,radius*3,0,TAU);ctx.fill();
+    dot(pos,"#d63d20",radius);
+  }
+
+  function drawCyclotron(){
+    if(!cyclotronOrbit) cyclotronOrbit=buildCyclotron();
+    const view=projectDevice();
+    const frame=cyclotronFrame();
+    const key=[W,H,DPR,camera.yaw,camera.elevation,camera.field,state.cycR,cyclotronOrbit.sourceY].join();
+    ctx.save();
+    if(housingKey!==key){
+      drawHousing(view);
+      if(!housing) housing=document.createElement("canvas");
+      housing.width=canvas.width;housing.height=canvas.height;
+      housing.getContext("2d").drawImage(canvas,0,0);
+      housingKey=key;
+    }
+    ctx.clearRect(0,0,W,H);
+    ctx.drawImage(housing,0,0,W,H);
+    drawCircuit(view,frame.polarity);
+    const particle=drawOrbit(view,frame);
+    fieldLines(view,true);
+    for(const side of [-1,1]){
+      const p=view.point(side*.73,-.36,.089);
+      caption(side===-1?"D₁":"D₂",p,"italic "+(view.compact?19:27)+"px Georgia","#3e3025");
+    }
+    drawParticle(particle,view.compact);
+    ctx.restore();
+    const speed=frame.speed;
+    const stage=frame.flight>0?"沿切线射出":frame.crossing?"狭缝加速":frame.arc.side>0?"D₂ 内偏转":"D₁ 内偏转";
+    const radius=frame.crossing||frame.flight>0?"—":frame.arc.r.toFixed(2);
+    const readout=stage+"　·　第 "+frame.arc.n+" 次加速　　r = "+radius+"　 v = "+speed.toFixed(2);
+    if($("orbitReadout").textContent!==readout) $("orbitReadout").textContent=readout;
+  }
+
+  function setCamera(yaw,elevation){
+    camera.yaw=yaw;
+    camera.elevation=clamp(elevation,.20,Math.PI/2);
+    $("topView").setAttribute("aria-pressed",camera.elevation===Math.PI/2);
+    $("normalView").setAttribute("aria-pressed",camera.elevation===.53 && yaw===.36);
+    drawCyclotron();
+  }
+  $("normalView").addEventListener("click",()=>setCamera(.36,.53));
+  $("topView").addEventListener("click",()=>setCamera(0,Math.PI/2));
+  $("showField").addEventListener("click",()=>{
+    camera.field=!camera.field;
+    $("showField").setAttribute("aria-pressed",camera.field);
+    drawCyclotron();
+  });
+  let drag=null;
+  canvas.addEventListener("pointerdown",event=>{
+    if(state.mode!=="cyclotron"||!event.isPrimary||event.button!==0) return;
+    canvas.setPointerCapture(event.pointerId);
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw:camera.yaw,elevation:camera.elevation};
+    canvas.classList.add("dragging");
+  });
+  canvas.addEventListener("pointermove",event=>{
+    if(!drag||drag.id!==event.pointerId) return;
+    setCamera(drag.yaw+(event.clientX-drag.x)*Math.PI/W,
+      drag.elevation+(event.clientY-drag.y)*Math.PI/H);
+  });
+  canvas.addEventListener("lostpointercapture",()=>{
+    drag=null;
+    canvas.classList.remove("dragging");
+  });
+  canvas.addEventListener("keydown",event=>{
+    if(state.mode!=="cyclotron")return;
+    const step={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.10],ArrowDown:[0,-.10]}[event.key];
+    if(!step) return;
+    event.preventDefault();
+    setCamera(camera.yaw+step[0],camera.elevation+step[1]);
+  });
+
+  function draw(){
+    if(state.mode==="mass")drawMass();else drawCyclotron();
+    updateMetrics();
+  }
+  function updateMetrics(){
+    const grid=$("metricGrid");
+    if(state.mode==="mass"){
+      const p=massPhysics();
+      grid.innerHTML=`<div class="metric"><span>加速后速度 v</span><b>${p.v.toFixed(2)}</b></div><div class="metric"><span>所需选择电压</span><b>${p.requiredU.toFixed(2)}</b></div><div class="metric"><span>分离轨道半径 r</span><b>${p.r.toFixed(2)}</b></div><div class="metric"><span>选择器状态</span><b>${p.matched?"匹配":"偏离"}</b></div>`;
+    }else{
+      const vmax=state.cycQ*state.cycB*state.cycR/state.cycM;
+      const frequency=state.cycQ*state.cycB/(TAU*state.cycM);
+      grid.innerHTML=`<div class="metric"><span>理论最大速度 vₘ</span><b>${vmax.toFixed(2)}</b></div><div class="metric"><span>回旋频率 f</span><b>${frequency.toFixed(3)}</b></div><div class="metric"><span>半圆时间 T/2</span><b>${(Math.PI*state.cycM/(state.cycQ*state.cycB)).toFixed(2)}</b></div><div class="metric"><span>前两次进入 D₂ 的半径比</span><b>1 : √3</b></div>`;
+    }
+  }
+  function tick(now){
+    if(!state.playing){state.raf=0;return;}
+    if(!state.last)state.last=now;
+    state.time+=(now-state.last)/1000;state.last=now;
+    if(state.mode==="cyclotron") drawCyclotron();
+    else drawMass();
+    state.raf=requestAnimationFrame(tick);
+  }
+  function play(){
+    if(state.playing){state.playing=false;cancelAnimationFrame(state.raf);state.raf=0;$("playBtn").textContent="播放";$("statusText").textContent="已暂停";}
+    else{state.playing=true;state.last=0;$("playBtn").textContent="暂停";$("statusText").textContent="播放中";state.raf=requestAnimationFrame(tick);}
+  }
+  function setMode(mode){
+    state.mode=mode;state.time=0;state.last=0;
+    const isCyclotron=mode==="cyclotron";
+    canvas.closest(".stage").classList.toggle("cyclotron",isCyclotron);
+    canvas.tabIndex=isCyclotron?0:-1;
+    canvas.setAttribute("aria-label",isCyclotron?"回旋加速器三维模型，可拖动或按方向键旋转":"带电粒子在质谱仪中的动态轨迹");
+    $("viewOptions").hidden=!isCyclotron;
+    modes.forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+    $("massControls").hidden=mode!=="mass";$("cyclotronControls").hidden=mode!=="cyclotron";
+    $("massExample").hidden=mode!=="mass";$("cyclotronExample").hidden=mode!=="cyclotron";
+    const m=meta[mode];$("stageIndex").textContent=m.index;$("stageName").textContent=m.name;$("summaryKicker").textContent=`CASE 0${mode==="mass"?1:2}`;$("summaryTitle").textContent=m.title;$("summaryText").textContent=m.text;
+    draw();
+  }
+  function syncSelector(){
+    const p=massPhysics();
+    state.selectorU=clamp(p.requiredU,+$("selectorU").min,+$("selectorU").max);
+    $("selectorU").value=state.selectorU;$("selectorUOut").textContent=state.selectorU.toFixed(2);setFill($("selectorU"));draw();
+  }
+  const controls=[
+    ["massM","massM","massMOut"],["accelU","accelU","accelUOut"],["selectorB","selectorB","selectorBOut"],["selectorU","selectorU","selectorUOut"],["separatorB","separatorB","separatorBOut"],
+    ["cycR","cycR","cycROut"],["cycB","cycB","cycBOut"],["cycU","cycU","cycUOut"],["cycM","cycM","cycMOut"],["cycQ","cycQ","cycQOut"]
+  ];
+  controls.forEach(([id,key,out])=>{
+    const input=$(id);
+    input.addEventListener("input",()=>{
+      state[key]=+input.value;
+      $(out).textContent=state[key].toFixed(2);
+      setFill(input);
+      if(state.mode==="cyclotron"){
+        cyclotronOrbit=null;
+        state.time=0;
+        state.last=0;
+      }
+      draw();
+    });
+    setFill(input);
+  });
+  document.querySelectorAll("[data-charge]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      state.massQ=+button.dataset.charge;
+      document.querySelectorAll("[data-charge]").forEach(item=>item.classList.toggle("active",item===button));
+      $("chargeSignOut").textContent=state.massQ>0?"+q":"−q";
+      draw();
+    });
+  });
+  modes.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+  $("syncSelector").addEventListener("click",syncSelector);
+  $("playBtn").addEventListener("click",play);
+  $("resetBtn").addEventListener("click",()=>{state.time=0;state.last=0;draw();});
+  new ResizeObserver(resize).observe(canvas);
+  const requestedMode=new URLSearchParams(location.search).get("mode");
+  setMode(requestedMode==="cyclotron"?"cyclotron":"mass");
+  resize();
+  state.raf=requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
