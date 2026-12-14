@@ -22,6 +22,7 @@
 - `models/charged-capacitor-rod.html`：电容放电单杆，金属杆静止释放，电容放电驱动金属杆，达到匀速后继续运动到轨道末端停止。
 - `models/constant-force-capacitor-rod.html`：恒力牵引电容充电，电容从零开始充电，杆在恒定外力下趋近匀加速。
 - `models/double-rod.html`：双杆运动，包含等距/不等距初速度模型及光滑/有摩擦恒力模型。
+- `models/dynamic-circle.html`：动态圆与磁聚焦，包含平移圆、旋转圆、放缩圆、磁聚焦、磁发散和对应例题。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -42,7 +43,8 @@ summer-physics/
 │   ├── capacitor-rod-initial-velocity.html
 │   ├── charged-capacitor-rod.html
 │   ├── constant-force-capacitor-rod.html
-│   └── double-rod.html
+│   ├── double-rod.html
+│   └── dynamic-circle.html
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -57,6 +59,7 @@ summer-physics/
 │   ├── connected-bodies-preview.png / .webp
 │   ├── single-rod-preview.webp
 │   ├── double-rod-preview.webp
+│   ├── dynamic-circle-preview.webp
 │   └── rough-double-rod-reference.png
 └── README.md
 ```
@@ -159,5 +162,12 @@ summer-physics/
 2. 四个模式通过 `?mode=equal`、`?mode=unequal`、`?mode=smooth-force`、`?mode=rough-force` 直达。
 3. 首页预览图：`assets/double-rod-preview.webp`
 4. 有摩擦模式的讲义图示：`assets/rough-double-rod-reference.png`
+
+### 动态圆与磁聚焦
+
+1. 站内模型页：`models/dynamic-circle.html`
+2. 五个模式通过 `?mode=translate`、`?mode=rotate`、`?mode=scale`、`?mode=focus`、`?mode=diverge` 直达。
+3. 首页预览图：`assets/dynamic-circle-preview.webp`
+4. 旋转圆与磁聚焦模式分别包含一道例题；磁场边界固定，轨迹半径按 `r=mv/(qB)` 更新。
 
 修改后检查：独立模型可操作、站内模型可操作、首页链接可达、Console 无错误。
