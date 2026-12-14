@@ -333,6 +333,10 @@
 (() => {
   const catalog = document.getElementById("modelCatalog");
   if (!catalog) return;
+  const portal = document.getElementById("modelCategoryPortal");
+  const viewBar = document.getElementById("categoryViewBar");
+  const activeCategoryName = document.getElementById("activeCategoryName");
+  const backButton = document.getElementById("categoryBack");
 
   const categories = [
     {
@@ -436,28 +440,55 @@
     }
   });
 
-  const buttons = [...document.querySelectorAll(".category-nav [data-category]")];
   const descriptions = new Map(categories.map((category) => [category.id, category]));
+  const entryButtons = [...portal.querySelectorAll("[data-category-entry]")];
 
-  function showCategory(categoryId) {
-    const selected = categoryId === "all" ? "all" : descriptions.has(categoryId) ? categoryId : "all";
-    buttons.forEach((button) => {
-      const active = button.dataset.category === selected;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
-      const count = button.dataset.category === "all"
-        ? cards.length
-        : assignedCount.get(button.dataset.category) || 0;
-      const countNode = button.querySelector("span");
-      if (countNode) countNode.textContent = String(count);
-    });
-    sectionById.forEach((section, id) => {
-      section.hidden = selected !== "all" && selected !== id;
-    });
+  entryButtons.forEach((button) => {
+    const count = assignedCount.get(button.dataset.categoryEntry) || 0;
+    const countNode = button.querySelector(".portal-count");
+    const enterNode = button.querySelector(".portal-enter");
+    if (countNode) countNode.textContent = `${count} 个模型`;
+    if (enterNode && count === 0) enterNode.textContent = "查看板块";
+  });
+
+  function updateHash(hash) {
+    if (location.hash !== hash) history.replaceState(null, "", hash);
   }
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => showCategory(button.dataset.category));
+  function showPortal(updateLocation = true) {
+    portal.hidden = false;
+    catalog.hidden = true;
+    viewBar.hidden = true;
+    sectionById.forEach((section) => { section.hidden = false; });
+    if (updateLocation) updateHash("#models");
+  }
+
+  function showCategory(categoryId, updateLocation = true) {
+    if (!descriptions.has(categoryId)) {
+      showPortal(updateLocation);
+      return;
+    }
+    const category = descriptions.get(categoryId);
+    portal.hidden = true;
+    catalog.hidden = false;
+    viewBar.hidden = false;
+    activeCategoryName.textContent = category.name;
+    sectionById.forEach((section, id) => {
+      section.hidden = id !== categoryId;
+    });
+    if (updateLocation) updateHash(`#category-${categoryId}`);
+  }
+
+  function showFromHash() {
+    const match = location.hash.match(/^#category-([a-z-]+)$/);
+    if (match && descriptions.has(match[1])) showCategory(match[1], false);
+    else showPortal(false);
+  }
+
+  entryButtons.forEach((button) => {
+    button.addEventListener("click", () => showCategory(button.dataset.categoryEntry));
   });
-  showCategory("all");
+  backButton?.addEventListener("click", () => showPortal());
+  window.addEventListener("hashchange", showFromHash);
+  showFromHash();
 })();
