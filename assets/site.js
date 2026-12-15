@@ -370,6 +370,7 @@
     "incline.html",
     "concurrent-forces.html",
     "connected-bodies.html",
+    "waves.html",
   ];
   const electromagnetismRoutes = [
     "electrostatics.html",
@@ -378,6 +379,7 @@
     "dynamic-circle.html",
     "particle-devices.html",
   ];
+  const opticsRoutes = ["optics.html"];
 
   const cards = [...catalog.querySelectorAll(":scope > .model-feature")];
   const sectionById = new Map();
@@ -410,6 +412,8 @@
     if (mechanicsRoutes.some((route) => href.includes(route))) categoryId = "mechanics";
     else if (electromagnetismRoutes.some((route) => href.includes(route))) {
       categoryId = "electromagnetism";
+    } else if (opticsRoutes.some((route) => href.includes(route))) {
+      categoryId = "optics";
     }
     card.dataset.category = categoryId;
     assignedCount.set(categoryId, (assignedCount.get(categoryId) || 0) + 1);

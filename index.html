@@ -64,7 +64,7 @@
         <a class="btn ghost" href="#models">浏览模型库</a>
       </div>
       <div class="hero-facts" aria-label="网站信息">
-        <div><b>12</b><span>可交互模型</span></div>
+        <div><b>14</b><span>可交互模型</span></div>
         <div><b>04</b><span>可调实验参数</span></div>
         <div><b>实时</b><span>物理计算</span></div>
       </div>
@@ -106,7 +106,7 @@
         <span class="portal-num">01</span>
         <h3>力学</h3>
         <p>运动、受力、振动与守恒规律</p>
-        <span class="portal-foot"><span class="portal-count">7 个模型</span><span class="portal-enter">进入板块</span></span>
+        <span class="portal-foot"><span class="portal-count">8 个模型</span><span class="portal-enter">进入板块</span></span>
       </button>
       <button class="category-entry" type="button" data-category-entry="electromagnetism">
         <span class="portal-num">02</span>
@@ -118,7 +118,7 @@
         <span class="portal-num">03</span>
         <h3>光学</h3>
         <p>几何光学与波动光学</p>
-        <span class="portal-foot"><span class="portal-count">0 个模型</span><span class="portal-enter">查看板块</span></span>
+        <span class="portal-foot"><span class="portal-count">1 个模型</span><span class="portal-enter">进入板块</span></span>
       </button>
       <button class="category-entry" type="button" data-category-entry="thermal">
         <span class="portal-num">04</span>
@@ -427,15 +427,71 @@
       </div>
     </article>
 
+    <article class="model-feature">
+      <a class="feature-visual" href="models/waves.html?mode=wave" aria-label="打开振动与波模型">
+        <img src="assets/waves-preview.webp" alt="振动与波模型界面预览：三维弹簧振子与绳波传播，右侧为振幅、周期、波长和观察点控制" decoding="async" loading="lazy">
+        <span class="feature-index">13</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>力学</span>
+          <span>振动与波</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>振动与波</h3>
+        <p>在三维实验台中观察单点振动、波的形成与波的叠加，调节振幅、周期、波长和观察点，比较振动图像与波形图像。</p>
+        <ul class="feature-list">
+          <li>单点振动 / 波的形成 / 波的叠加</li>
+          <li>行波传播与质点振动</li>
+          <li>可旋转三维视角与公式推导</li>
+        </ul>
+        <nav class="model-variants" aria-label="振动与波模式">
+          <a href="models/waves.html?mode=single">单点振动</a>
+          <a href="models/waves.html?mode=wave">波的形成</a>
+          <a href="models/waves.html?mode=sum">波的叠加</a>
+        </nav>
+        <a class="btn primary" href="models/waves.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
+    <article class="model-feature">
+      <a class="feature-visual" href="models/optics.html?mode=double" aria-label="打开光的干涉与衍射模型">
+        <img src="assets/optics-preview.webp" alt="光的干涉与衍射模型界面预览：三维双缝干涉装置、红色干涉图样和光强曲线，右侧为波长、双缝间距与屏距控制" decoding="async" loading="lazy">
+        <span class="feature-index">14</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>光学</span>
+          <span>波动光学</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>光的干涉与衍射</h3>
+        <p>在同一实验台中切换双缝干涉、劈尖干涉、牛顿环、单缝衍射和圆孔衍射，实时观察三维装置、图样、光强曲线与公式推导。</p>
+        <ul class="feature-list">
+          <li>5 种波动光学模型</li>
+          <li>三维装置与光路原理</li>
+          <li>图样探针、光强曲线与公式推导</li>
+        </ul>
+        <nav class="model-variants" aria-label="光的干涉与衍射模式">
+          <a href="models/optics.html?mode=double">双缝干涉</a>
+          <a href="models/optics.html?mode=wedge">劈尖干涉</a>
+          <a href="models/optics.html?mode=newton">牛顿环</a>
+          <a href="models/optics.html?mode=single">单缝衍射</a>
+          <a href="models/optics.html?mode=circle">圆孔衍射</a>
+        </nav>
+        <a class="btn primary" href="models/optics.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
     </div>
 
     <div class="roadmap" aria-label="后续模型计划">
       <span class="label">接下来</span>
       <ul>
         <li>平抛运动</li>
-        <li>磁场与洛伦兹力</li>
         <li>圆周运动</li>
-        <li>机械波</li>
+        <li>几何光学</li>
+        <li>热学规律</li>
       </ul>
       <span class="more">持续更新 · 每个模型都可操控</span>
     </div>
@@ -504,6 +560,8 @@
       <a href="models/double-rod.html">双杆运动</a>
       <a href="models/dynamic-circle.html">动态圆与磁聚焦</a>
       <a href="models/particle-devices.html">质谱仪与回旋加速器</a>
+      <a href="models/waves.html">振动与波</a>
+      <a href="models/optics.html">光的干涉与衍射</a>
       <a href="#top">回到顶部</a>
     </div>
   </div>
