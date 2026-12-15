@@ -380,8 +380,8 @@
   const persistentToken = localStorage.getItem(TOKEN_KEY);
   const savedToken = persistentToken || sessionStorage.getItem(TOKEN_KEY);
   if (savedToken) {
-    $("rememberDevice").checked = Boolean(persistentToken);
-    enterDashboard(savedToken, Boolean(persistentToken));
+    $("rememberDevice").checked = true;
+    enterDashboard(savedToken, true);
   }
 })();
 </script>
