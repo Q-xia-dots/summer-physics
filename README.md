@@ -10,7 +10,6 @@
 
 - `index.html`：首页，包含实时单摆预览、“力学、电磁学、光学、热学、近代物理”五大板块入口与右上角背景音乐开关；点击板块后才进入对应模型列表。
 - `models/pendulum.html`：站内单摆模型，来自单文件交互模型，保留了完整物理与控件。
-- `models/spring.html`：站内弹簧振子模型，包含振动图像/方程与波动图像/方程。
 - `models/orbit.html`：站内天体轨道模型，包含可拖动小球、圆轨道、转移椭圆、A、B 切点与 a、v、ω 推导。
 - `models/electrostatics.html`：站内静电场模型，包含点电荷、等量异种、等量同种、电极板、场强探针与可拖动试探电荷。
 - `models/collision.html`：站内动量守恒模型，包含弹性、非弹性、完全非弹性碰撞与动量/动能对比。
@@ -35,7 +34,6 @@ summer-physics/
 ├── index.html
 ├── models/
 │   ├── pendulum.html
-│   ├── spring.html
 │   ├── orbit.html
 │   ├── electrostatics.html
 │   ├── collision.html
@@ -56,7 +54,6 @@ summer-physics/
 │   ├── site.js
 │   ├── favicon.svg
 │   ├── pendulum-preview.png
-│   ├── spring-preview.png
 │   ├── orbit-preview.png
 │   ├── electrostatics-preview.png
 │   ├── collision-preview.png
@@ -91,7 +88,7 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库先展示五大物理板块入口，点击后进入对应板块，并可返回板块入口。当前 14 个模型中，力学 8 个（单摆、弹簧振子、天体轨道、动量守恒、木块斜面、共点力、连接体、振动与波），电磁学 5 个（静电场、单杆运动、双杆运动、动态圆与磁聚焦、质谱仪与回旋加速器），光学 1 个（光的干涉与衍射）；热学和近代物理保留板块与空状态，后续模型继续追加。
+首页模型库先展示五大物理板块入口，点击后进入对应板块，并可返回板块入口。当前 13 个模型中，力学 7 个（单摆、天体轨道、动量守恒、木块斜面、共点力、连接体、振动与波），电磁学 5 个（静电场、单杆运动、双杆运动、动态圆与磁聚焦、质谱仪与回旋加速器），光学 1 个（光的干涉与衍射）；热学和近代物理保留板块与空状态，后续模型继续追加。
 
 所有模型页左上角都保留“← 返回力学板块”或“← 返回电磁学板块”按钮，点击后通过 `#category-mechanics` / `#category-electromagnetism` 直接返回所属模型列表，同时保留原来的 `← summer物理` 首页链接。
 
@@ -114,13 +111,6 @@ summer-physics/
 2. 站内模型页：`models/pendulum.html`（保留顶部的 `← summer物理` 返回链接）
 3. 首页预览图：`assets/pendulum-preview.png`（重新截取最新界面）
 4. 如果功能或文案变化，同步更新 `index.html` 中的模型卡片说明
-
-### 弹簧振子
-
-1. 独立模型：`../physics-anim/弹簧振子-可操控模型.html`
-2. 站内模型页：`models/spring.html`（保留顶部的 `← summer物理` 返回链接）
-3. 首页预览图：`assets/spring-preview.png`（重新截取最新界面）
-4. 如果功能或文案变化，同步更新 `index.html` 中的弹簧振子卡片
 
 ### 天体轨道
 

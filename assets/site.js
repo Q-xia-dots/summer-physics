@@ -364,7 +364,6 @@
 
   const mechanicsRoutes = [
     "pendulum.html",
-    "spring.html",
     "orbit.html",
     "collision.html",
     "incline.html",
