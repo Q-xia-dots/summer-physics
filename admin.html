@@ -26,6 +26,7 @@
   .login-wrap{min-height:calc(100vh - 120px);display:grid;place-items:center;padding:36px 0}.login-card{width:min(560px,100%);padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(255,253,248,.9),rgba(255,249,238,.72));box-shadow:0 28px 70px -56px rgba(56,40,22,.75)}
   .eyebrow{color:var(--red);font:700 9px var(--mono);letter-spacing:.18em}.login-card h1{margin:8px 0 10px;font-family:var(--serif);font-size:38px;line-height:1.1}.login-card>p{margin:0;color:var(--ink-soft);font-size:12px;line-height:1.8}
   .field{display:block;margin-top:22px}.field span{display:block;margin-bottom:7px;color:var(--ink-soft);font-size:10.5px;font-weight:600}.field input,.field textarea{width:100%;border:1px solid rgba(36,35,31,.18);border-radius:11px;background:rgba(255,255,255,.52);padding:11px 12px;outline:none}.field input:focus,.field textarea:focus{border-color:rgba(201,68,47,.52);box-shadow:0 0 0 3px rgba(201,68,47,.08)}
+  .remember{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink-soft);font-size:10.5px;cursor:pointer}.remember input{width:15px;height:15px;accent-color:var(--red)}
   .primary{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border:1px solid var(--ink);border-radius:11px;background:var(--ink);color:var(--paper-hi);font-size:11.5px;font-weight:600}.primary:hover{background:#34322d}.primary:disabled{opacity:.55;cursor:wait}
   .login-actions{display:flex;align-items:center;gap:12px;margin-top:16px}.status-text{color:var(--muted);font-size:10px;line-height:1.6}.status-text.error{color:var(--red-deep)}.status-text.success{color:var(--green)}
   .help{margin-top:22px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(166,98,29,.055);color:var(--ink-soft);font-size:10px;line-height:1.75}.help b{display:block;margin-bottom:4px;color:var(--ink);font-family:var(--serif);font-size:12px}.help a{color:var(--red)}
@@ -51,7 +52,8 @@
       <h1>管理后台</h1>
       <p>后台只允许 GitHub 账号 <strong>Q-xia-dots</strong> 登录。登录后可查看全站浏览次数、当前寄语和修改历史，并可直接更新首页寄语。</p>
       <label class="field"><span>GitHub 访问令牌</span><input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub Personal Access Token"></label>
-      <div class="login-actions"><button class="primary" id="loginBtn" type="button">验证并进入</button><span class="status-text" id="loginStatus">令牌只保存在当前标签页会话中</span></div>
+      <label class="remember"><input id="rememberDevice" type="checkbox" checked><span>记住这台设备，下次打开后台无需再次输入令牌</span></label>
+      <div class="login-actions"><button class="primary" id="loginBtn" type="button">验证并进入</button><span class="status-text" id="loginStatus">令牌仅保存在当前设备浏览器中，直到退出登录</span></div>
       <div class="help"><b>需要什么权限？</b>建议创建 Fine-grained personal access token：Repository access 只选择 <strong>Q-xia-dots/summer-physics</strong>；Repository permissions 中把 <strong>Contents</strong> 设为 <strong>Read and write</strong>。然后在 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 令牌页面 ↗</a> 创建并粘贴到上方。</div>
     </div>
   </section>
@@ -222,12 +224,44 @@
     $("charCount").textContent = currentMessage.length;
     renderHistory(historyData.history, currentMessage);
   }
-  async function enterDashboard(candidate, remember = true) {
+  async function waitForPagesBuild(commitSha) {
+    if (!commitSha) return false;
+    const deadline = Date.now() + 90000;
+    let apiFailures = 0;
+    while (Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 4000));
+      try {
+        const response = await fetch(`https://api.github.com/repos/${REPO}/pages/builds/latest`, {
+          cache: "no-store",
+          headers: {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${token}`,
+            "X-GitHub-Api-Version": "2022-11-28",
+          },
+        });
+        if (!response.ok) throw new Error(`Pages API ${response.status}`);
+        const build = await response.json();
+        apiFailures = 0;
+        if (build.commit === commitSha && build.status === "built") return true;
+        if (build.commit === commitSha && build.status === "errored") {
+          throw new Error("GitHub Pages 构建失败");
+        }
+      } catch (error) {
+        if (String(error.message || "").includes("构建失败")) throw error;
+        apiFailures += 1;
+        if (apiFailures >= 3) return false;
+      }
+    }
+    return false;
+  }
+  async function enterDashboard(candidate, remember = $("rememberDevice").checked) {
     setStatus($("loginStatus"), "正在验证 GitHub 权限…");
     $("loginBtn").disabled = true;
     try {
       const user = await verifyToken(candidate);
-      if (remember) sessionStorage.setItem(TOKEN_KEY, token);
+      sessionStorage.setItem(TOKEN_KEY, token);
+      if (remember) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
       localStorage.setItem(OWNER_EXCLUDED_KEY, "1");
       $("ownerName").textContent = user.login;
       $("loginView").hidden = true;
@@ -237,6 +271,7 @@
     } catch (error) {
       token = "";
       sessionStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(TOKEN_KEY);
       setStatus($("loginStatus"), `验证失败：${error.message}`, "error");
     } finally {
       $("loginBtn").disabled = false;
@@ -245,6 +280,7 @@
   function showLogin() {
     token = "";
     sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
     $("loginView").hidden = false;
     $("dashboard").hidden = true;
     $("logoutBtn").hidden = true;
@@ -301,7 +337,7 @@
         branch: BRANCH,
       };
       if (historySha) historyPayload.sha = historySha;
-      await github(`/repos/${REPO}/contents/data/teacher-message-history.json`, {
+      const historyResult = await github(`/repos/${REPO}/contents/data/teacher-message-history.json`, {
         method: "PUT",
         body: JSON.stringify(historyPayload),
       });
@@ -314,7 +350,15 @@
       loadedState.historyData = historyData;
       loadedState.currentMessage = nextMessage;
       renderHistory(historyData.history, nextMessage);
-      setStatus($("saveStatus"), "已提交到 GitHub，网站通常会在约 20–60 秒后更新。", "success");
+      setStatus($("saveStatus"), "已提交到 GitHub，正在等待 GitHub Pages 发布上线…");
+      const published = await waitForPagesBuild(historyResult.commit?.sha);
+      setStatus(
+        $("saveStatus"),
+        published
+          ? "已发布上线，刷新首页即可看到新寄语。"
+          : "已提交到 GitHub，GitHub Pages 可能仍在构建，请稍后刷新首页查看。",
+        "success"
+      );
     } catch (error) {
       setStatus($("saveStatus"), `保存失败：${error.message}`, "error");
     } finally {
@@ -322,9 +366,9 @@
     }
   }
 
-  $("loginBtn").addEventListener("click", () => enterDashboard($("tokenInput").value));
+  $("loginBtn").addEventListener("click", () => enterDashboard($("tokenInput").value, $("rememberDevice").checked));
   $("tokenInput").addEventListener("keydown", (event) => {
-    if (event.key === "Enter") enterDashboard($("tokenInput").value);
+    if (event.key === "Enter") enterDashboard($("tokenInput").value, $("rememberDevice").checked);
   });
   $("logoutBtn").addEventListener("click", showLogin);
   $("refreshBtn").addEventListener("click", () => loadDashboard().catch((error) => {
@@ -333,8 +377,12 @@
   $("messageInput").addEventListener("input", () => { $("charCount").textContent = $("messageInput").value.length; });
   $("saveBtn").addEventListener("click", saveMessage);
 
-  const savedToken = sessionStorage.getItem(TOKEN_KEY);
-  if (savedToken) enterDashboard(savedToken, false);
+  const persistentToken = localStorage.getItem(TOKEN_KEY);
+  const savedToken = persistentToken || sessionStorage.getItem(TOKEN_KEY);
+  if (savedToken) {
+    $("rememberDevice").checked = Boolean(persistentToken);
+    enterDashboard(savedToken, Boolean(persistentToken));
+  }
 })();
 </script>
 </body>
