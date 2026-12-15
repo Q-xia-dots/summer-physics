@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>管理后台 · summer物理</title>
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#f3eee4;--paper-hi:#fbf8f1;--ink:#24231f;--ink-soft:#59554b;--muted:#8b8375;
+    --red:#c9442f;--red-deep:#a72f1e;--blue:#2d6f78;--green:#47715d;--gold:#a6621d;
+    --line:rgba(36,35,31,.14);--line-soft:rgba(36,35,31,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:var(--sans);background:radial-gradient(1000px 650px at 8% -8%,rgba(255,255,255,.78),transparent 65%),radial-gradient(900px 700px at 98% 102%,rgba(188,158,108,.2),transparent 62%),var(--paper);-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);background-size:3px 3px;opacity:.22}
+  button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+  .admin-shell{position:relative;z-index:1;width:min(1180px,calc(100% - 40px));margin:auto;padding:30px 0 56px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--red);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.brand::before{content:"";width:28px;height:1px;background:var(--red)}
+  .top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.top-actions a,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.24);color:var(--ink-soft);font-size:10px;text-decoration:none}.top-actions a:hover,.btn-ghost:hover{background:rgba(255,255,255,.62);color:var(--ink)}
+  .login-wrap{min-height:calc(100vh - 120px);display:grid;place-items:center;padding:36px 0}.login-card{width:min(560px,100%);padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(255,253,248,.9),rgba(255,249,238,.72));box-shadow:0 28px 70px -56px rgba(56,40,22,.75)}
+  .eyebrow{color:var(--red);font:700 9px var(--mono);letter-spacing:.18em}.login-card h1{margin:8px 0 10px;font-family:var(--serif);font-size:38px;line-height:1.1}.login-card>p{margin:0;color:var(--ink-soft);font-size:12px;line-height:1.8}
+  .field{display:block;margin-top:22px}.field span{display:block;margin-bottom:7px;color:var(--ink-soft);font-size:10.5px;font-weight:600}.field input,.field textarea{width:100%;border:1px solid rgba(36,35,31,.18);border-radius:11px;background:rgba(255,255,255,.52);padding:11px 12px;outline:none}.field input:focus,.field textarea:focus{border-color:rgba(201,68,47,.52);box-shadow:0 0 0 3px rgba(201,68,47,.08)}
+  .primary{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border:1px solid var(--ink);border-radius:11px;background:var(--ink);color:var(--paper-hi);font-size:11.5px;font-weight:600}.primary:hover{background:#34322d}.primary:disabled{opacity:.55;cursor:wait}
+  .login-actions{display:flex;align-items:center;gap:12px;margin-top:16px}.status-text{color:var(--muted);font-size:10px;line-height:1.6}.status-text.error{color:var(--red-deep)}.status-text.success{color:var(--green)}
+  .help{margin-top:22px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(166,98,29,.055);color:var(--ink-soft);font-size:10px;line-height:1.75}.help b{display:block;margin-bottom:4px;color:var(--ink);font-family:var(--serif);font-size:12px}.help a{color:var(--red)}
+  #dashboard[hidden],#loginView[hidden]{display:none}.dashboard-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:28px 0 22px}.dashboard-head h1{margin:7px 0 6px;font-family:var(--serif);font-size:38px}.dashboard-head p{margin:0;color:var(--ink-soft);font-size:11px}
+  .owner{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid rgba(71,113,93,.25);border-radius:999px;background:rgba(71,113,93,.07);color:var(--green);font:10px var(--mono)}.owner i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}.stat{padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.55)}.stat span{display:block;color:var(--muted);font-size:9px;letter-spacing:.06em}.stat b{display:block;margin-top:8px;font-family:var(--serif);font-size:32px;line-height:1.1}.stat small{display:block;margin-top:8px;color:var(--muted);font-size:9px;line-height:1.6}
+  .dashboard-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;margin-top:16px}.card{padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(255,253,248,.83),rgba(255,250,240,.6));box-shadow:0 24px 60px -56px rgba(56,40,22,.62)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.card h2{margin:0;font-family:var(--serif);font-size:22px}.card .hint{color:var(--muted);font-size:9px}
+  .current-quote{margin:18px 0 0;padding:17px 18px;border-left:2px solid var(--red);background:rgba(201,68,47,.045);font-family:var(--serif);font-size:18px;line-height:1.7}.editor{margin-top:18px}.field textarea{min-height:92px;resize:vertical;font-family:var(--serif);font-size:15px;line-height:1.7}.editor-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.character-count{color:var(--muted);font:9px var(--mono)}
+  .history-list{display:grid;gap:10px;margin-top:17px}.history-item{position:relative;padding:13px 14px 13px 18px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.3)}.history-item::before{content:"";position:absolute;left:7px;top:18px;width:5px;height:5px;border-radius:50%;background:var(--gold)}.history-item.current{border-color:rgba(71,113,93,.3);background:rgba(71,113,93,.06)}.history-item.current::before{background:var(--green)}.history-message{margin:0;font-family:var(--serif);font-size:14px;line-height:1.65}.history-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:var(--muted);font:8.5px var(--mono)}.history-current{color:var(--green);font-weight:700}.empty-history{padding:17px;color:var(--muted);font-size:10px}
+  @media(max-width:800px){.stats{grid-template-columns:1fr}.dashboard-grid{grid-template-columns:1fr}.dashboard-head{display:block}.owner{margin-top:14px}.login-card{padding:26px 21px}.login-card h1,.dashboard-head h1{font-size:31px}}
+</style>
+</head>
+<body>
+<div class="admin-shell">
+  <div class="topbar">
+    <div class="brand">summer物理 · 管理后台</div>
+    <div class="top-actions"><a href="index.html">查看网站 ↗</a><button class="btn-ghost" id="logoutBtn" type="button" hidden>退出登录</button></div>
+  </div>
+
+  <section class="login-wrap" id="loginView">
+    <div class="login-card">
+      <div class="eyebrow">OWNER ONLY · 仅限本人</div>
+      <h1>管理后台</h1>
+      <p>后台只允许 GitHub 账号 <strong>Q-xia-dots</strong> 登录。登录后可查看全站浏览次数、当前寄语和修改历史，并可直接更新首页寄语。</p>
+      <label class="field"><span>GitHub 访问令牌</span><input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub Personal Access Token"></label>
+      <div class="login-actions"><button class="primary" id="loginBtn" type="button">验证并进入</button><span class="status-text" id="loginStatus">令牌只保存在当前标签页会话中</span></div>
+      <div class="help"><b>需要什么权限？</b>建议创建 Fine-grained personal access token：Repository access 只选择 <strong>Q-xia-dots/summer-physics</strong>；Repository permissions 中把 <strong>Contents</strong> 设为 <strong>Read and write</strong>。然后在 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 令牌页面 ↗</a> 创建并粘贴到上方。</div>
+    </div>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="dashboard-head">
+      <div><div class="eyebrow">DASHBOARD · 网站后台</div><h1>网站数据与寄语管理</h1><p>浏览次数来自全站共享计数器；寄语历史保存在 GitHub 仓库中。</p></div>
+      <span class="owner"><i></i><span id="ownerName">Q-xia-dots</span></span>
+    </div>
+
+    <div class="stats">
+      <article class="stat"><span>网站浏览次数</span><b id="viewCount">—</b><small id="viewNote">每个浏览器标签会话首次进入首页计 1 次</small></article>
+      <article class="stat"><span>当前寄语字数</span><b id="messageLength">—</b><small>首页“夏老师寄语”正文长度</small></article>
+      <article class="stat"><span>历史修改记录</span><b id="historyCount">—</b><small id="historyUpdated">—</small></article>
+    </div>
+
+    <div class="dashboard-grid">
+      <article class="card">
+        <div class="card-head"><h2>夏老师寄语</h2><span class="hint">修改后会自动提交到 GitHub</span></div>
+        <div class="current-quote" id="currentMessage">加载中…</div>
+        <div class="editor">
+          <label class="field"><span>新的寄语内容</span><textarea id="messageInput" maxlength="200" placeholder="输入新的寄语"></textarea></label>
+          <div class="editor-actions"><span class="character-count"><span id="charCount">0</span> / 200</span><button class="primary" id="saveBtn" type="button">保存并发布</button></div>
+          <p class="status-text" id="saveStatus"></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h2>寄语修改历史</h2><button class="btn-ghost" id="refreshBtn" type="button">刷新数据</button></div>
+        <div class="history-list" id="historyList"><div class="empty-history">正在加载历史记录…</div></div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const OWNER = "Q-xia-dots";
+  const REPO = "Q-xia-dots/summer-physics";
+  const BRANCH = "main";
+  const TOKEN_KEY = "summer-physics-admin-token";
+  const COUNTER = "https://abacus.jasoncameron.dev/get/summer-physics-q-xia-dots/homepage-views";
+  const $ = (id) => document.getElementById(id);
+  let token = "";
+  let loadedState = null;
+
+  const decodeBase64 = (value) => {
+    const binary = atob(value.replace(/\s/g, ""));
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  };
+  const encodeBase64 = (text) => {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  };
+  const escapeHtml = (text) => text.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[char]));
+  const formatTime = (iso) => {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return iso || "时间未知";
+    return new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit",
+    }).format(date);
+  };
+  const setStatus = (node, text, type = "") => {
+    node.textContent = text;
+    node.className = `status-text${type ? ` ${type}` : ""}`;
+  };
+  async function github(path, options = {}) {
+    const response = await fetch(`https://api.github.com${path}`, {
+      ...options,
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
+        ...(options.headers || {}),
+      },
+    });
+    if (!response.ok) {
+      let detail = "";
+      try { detail = (await response.json()).message || ""; } catch {}
+      throw new Error(detail || `GitHub API ${response.status}`);
+    }
+    return response.json();
+  }
+  async function verifyToken(candidate) {
+    token = candidate.trim();
+    if (!token) throw new Error("请先输入 GitHub 访问令牌");
+    const user = await github("/user");
+    if ((user.login || "").toLowerCase() !== OWNER.toLowerCase()) {
+      throw new Error(`当前账号是 ${user.login}，只有 ${OWNER} 可以进入后台`);
+    }
+    const repo = await github(`/repos/${REPO}`);
+    const canWrite = repo.permissions?.push || ["admin", "write"].includes(repo.permission);
+    if (!canWrite) throw new Error("令牌没有该仓库的 Contents 写入权限");
+    return user;
+  }
+  async function getRepoFile(path) {
+    const file = await github(`/repos/${REPO}/contents/${path}?ref=${BRANCH}`);
+    return { sha: file.sha, text: decodeBase64(file.content), name: file.name };
+  }
+  async function readViews() {
+    try {
+      const response = await fetch(COUNTER, { cache: "no-store" });
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      return Number.isFinite(Number(data.value)) ? Number(data.value) : 0;
+    } catch {
+      return null;
+    }
+  }
+  function renderHistory(history, currentMessage) {
+    const list = $("historyList");
+    const rows = Array.isArray(history) ? history.slice().reverse() : [];
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty-history">还没有修改记录。</div>';
+      return;
+    }
+    list.innerHTML = rows.map((item, index) => `
+      <div class="history-item${index === 0 ? " current" : ""}">
+        <p class="history-message">${escapeHtml(item.message || "")}</p>
+        <div class="history-meta">
+          <span>${escapeHtml(formatTime(item.changedAt))}</span>
+          <span>${index === 0 ? '<b class="history-current">当前</b>' : escapeHtml(item.note || "修改记录")}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+  async function loadDashboard() {
+    $("saveStatus").textContent = "";
+    $("historyList").innerHTML = '<div class="empty-history">正在加载历史记录…</div>';
+    const [views, indexFile, historyFile] = await Promise.all([
+      readViews(),
+      getRepoFile("index.html"),
+      getRepoFile("data/teacher-message-history.json").catch(() => null),
+    ]);
+    const match = indexFile.text.match(/<p id="teacherMessage">([\s\S]*?)<\/p>/);
+    if (!match) throw new Error("首页中未找到 teacherMessage 寄语标记");
+    const currentMessage = match[1].trim();
+    let historyData = { updatedAt: new Date().toISOString(), currentMessage, history: [] };
+    if (historyFile) {
+      try {
+        const parsed = JSON.parse(historyFile.text);
+        if (parsed && Array.isArray(parsed.history)) historyData = parsed;
+      } catch {}
+    }
+    historyData.currentMessage = currentMessage;
+    loadedState = { indexFile, historyFile, historyData, currentMessage };
+    $("viewCount").textContent = views === null ? "暂不可用" : views.toLocaleString("zh-CN");
+    $("messageLength").textContent = `${currentMessage.length} 字`;
+    $("historyCount").textContent = historyData.history.length;
+    $("historyUpdated").textContent = `最近更新：${formatTime(historyData.updatedAt)}`;
+    $("currentMessage").textContent = currentMessage;
+    $("messageInput").value = currentMessage;
+    $("charCount").textContent = currentMessage.length;
+    renderHistory(historyData.history, currentMessage);
+  }
+  async function enterDashboard(candidate, remember = true) {
+    setStatus($("loginStatus"), "正在验证 GitHub 权限…");
+    $("loginBtn").disabled = true;
+    try {
+      const user = await verifyToken(candidate);
+      if (remember) sessionStorage.setItem(TOKEN_KEY, token);
+      $("ownerName").textContent = user.login;
+      $("loginView").hidden = true;
+      $("dashboard").hidden = false;
+      $("logoutBtn").hidden = false;
+      await loadDashboard();
+    } catch (error) {
+      token = "";
+      sessionStorage.removeItem(TOKEN_KEY);
+      setStatus($("loginStatus"), `验证失败：${error.message}`, "error");
+    } finally {
+      $("loginBtn").disabled = false;
+    }
+  }
+  function showLogin() {
+    token = "";
+    sessionStorage.removeItem(TOKEN_KEY);
+    $("loginView").hidden = false;
+    $("dashboard").hidden = true;
+    $("logoutBtn").hidden = true;
+    $("tokenInput").value = "";
+  }
+  async function saveMessage() {
+    const nextMessage = $("messageInput").value.replace(/\s+/g, " ").trim();
+    if (!nextMessage) return setStatus($("saveStatus"), "请输入寄语内容。", "error");
+    if (nextMessage.length > 200) return setStatus($("saveStatus"), "寄语不能超过 200 字。", "error");
+    if (nextMessage === loadedState.currentMessage) return setStatus($("saveStatus"), "寄语内容没有变化。");
+    $("saveBtn").disabled = true;
+    setStatus($("saveStatus"), "正在提交到 GitHub…");
+    try {
+      const indexFile = await getRepoFile("index.html");
+      const currentMatch = indexFile.text.match(/<p id="teacherMessage">([\s\S]*?)<\/p>/);
+      if (!currentMatch) throw new Error("首页寄语标记不存在");
+      const previousMessage = currentMatch[1].trim();
+      const updatedHtml = indexFile.text.replace(
+        /(<p id="teacherMessage">)([\s\S]*?)(<\/p>)/,
+        `$1${escapeHtml(nextMessage)}$3`
+      );
+      await github(`/repos/${REPO}/contents/index.html`, {
+        method: "PUT",
+        body: JSON.stringify({
+          message: "Update teacher message from admin",
+          content: encodeBase64(updatedHtml),
+          sha: indexFile.sha,
+          branch: BRANCH,
+        }),
+      });
+
+      let historyData;
+      let historySha = null;
+      try {
+        const historyFile = await getRepoFile("data/teacher-message-history.json");
+        historySha = historyFile.sha;
+        historyData = JSON.parse(historyFile.text);
+      } catch {
+        historyData = { updatedAt: new Date().toISOString(), currentMessage: previousMessage, history: [] };
+      }
+      const now = new Date().toISOString();
+      historyData.currentMessage = nextMessage;
+      historyData.updatedAt = now;
+      historyData.history = Array.isArray(historyData.history) ? historyData.history : [];
+      historyData.history.push({
+        message: nextMessage,
+        previousMessage,
+        changedAt: now,
+        note: "管理后台更新",
+      });
+      const historyPayload = {
+        message: "Record teacher message change",
+        content: encodeBase64(`${JSON.stringify(historyData, null, 2)}\n`),
+        branch: BRANCH,
+      };
+      if (historySha) historyPayload.sha = historySha;
+      await github(`/repos/${REPO}/contents/data/teacher-message-history.json`, {
+        method: "PUT",
+        body: JSON.stringify(historyPayload),
+      });
+
+      $("currentMessage").textContent = nextMessage;
+      $("messageLength").textContent = `${nextMessage.length} 字`;
+      $("historyCount").textContent = historyData.history.length;
+      $("historyUpdated").textContent = `最近更新：${formatTime(now)}`;
+      $("charCount").textContent = nextMessage.length;
+      loadedState.historyData = historyData;
+      loadedState.currentMessage = nextMessage;
+      renderHistory(historyData.history, nextMessage);
+      setStatus($("saveStatus"), "已提交到 GitHub，网站通常会在约 20–60 秒后更新。", "success");
+    } catch (error) {
+      setStatus($("saveStatus"), `保存失败：${error.message}`, "error");
+    } finally {
+      $("saveBtn").disabled = false;
+    }
+  }
+
+  $("loginBtn").addEventListener("click", () => enterDashboard($("tokenInput").value));
+  $("tokenInput").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") enterDashboard($("tokenInput").value);
+  });
+  $("logoutBtn").addEventListener("click", showLogin);
+  $("refreshBtn").addEventListener("click", () => loadDashboard().catch((error) => {
+    setStatus($("saveStatus"), `刷新失败：${error.message}`, "error");
+  }));
+  $("messageInput").addEventListener("input", () => { $("charCount").textContent = $("messageInput").value.length; });
+  $("saveBtn").addEventListener("click", saveMessage);
+
+  const savedToken = sessionStorage.getItem(TOKEN_KEY);
+  if (savedToken) enterDashboard(savedToken, false);
+})();
+</script>
+</body>
+</html>

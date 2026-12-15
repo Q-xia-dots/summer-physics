@@ -487,3 +487,29 @@
   window.addEventListener("hashchange", showFromHash);
   showFromHash();
 })();
+
+(() => {
+  const namespace = "summer-physics-q-xia-dots";
+  const key = "homepage-views";
+  const storageKey = `summer-view-counted:${namespace}:${key}`;
+  let counted = false;
+  try {
+    counted = sessionStorage.getItem(storageKey) === "1";
+  } catch {}
+
+  if (!counted) {
+    try {
+      sessionStorage.setItem(storageKey, "1");
+    } catch {}
+  }
+
+  const action = counted ? "get" : "hit";
+  fetch(`https://abacus.jasoncameron.dev/${action}/${namespace}/${key}`, { cache: "no-store" })
+    .then((response) => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
+    .then((data) => {
+      window.dispatchEvent(new CustomEvent("summer:views", { detail: { value: data.value } }));
+    })
+    .catch(() => {
+      // View counting is optional; failure must never interrupt the physics site.
+    });
+})();

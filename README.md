@@ -83,6 +83,13 @@ summer-physics/
 
 音乐通过网易云音乐官方外链地址流式播放，不把音频文件打包进站点；无网络或曲目下架时无法播放。
 
+## 管理后台
+
+- 后台地址：`admin.html`，页面带 `noindex`，不从前台导航公开链接。
+- 仅 GitHub 账号 `Q-xia-dots` 可使用带仓库 Contents 读写权限的令牌进入；令牌只保存在当前标签页的 `sessionStorage`，不会写入源码或 `localStorage`。
+- 全站浏览次数使用 Abacus 共享计数器：`summer-physics-q-xia-dots / homepage-views`。每个浏览器标签会话首次进入首页计 1 次，刷新不重复计数。
+- 寄语历史保存在 `data/teacher-message-history.json`；后台修改寄语时会同时更新首页 `index.html` 和历史文件，并提交到 GitHub `main`。
+
 ## 部署
 
 这是一个纯静态站点，没有构建步骤。把 `summer-physics` 整个目录放到任意静态服务器根目录即可；保持目录内相对路径不变。
