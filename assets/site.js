@@ -492,18 +492,21 @@
   const namespace = "summer-physics-q-xia-dots";
   const key = "homepage-views";
   const storageKey = `summer-view-counted:${namespace}:${key}`;
+  const ownerStorageKey = "summer-physics-owner-excluded";
+  let ownerExcluded = false;
   let counted = false;
   try {
+    ownerExcluded = localStorage.getItem(ownerStorageKey) === "1";
     counted = sessionStorage.getItem(storageKey) === "1";
   } catch {}
 
-  if (!counted) {
+  if (!ownerExcluded && !counted) {
     try {
       sessionStorage.setItem(storageKey, "1");
     } catch {}
   }
 
-  const action = counted ? "get" : "hit";
+  const action = ownerExcluded || counted ? "get" : "hit";
   fetch(`https://abacus.jasoncameron.dev/${action}/${namespace}/${key}`, { cache: "no-store" })
     .then((response) => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
     .then((data) => {

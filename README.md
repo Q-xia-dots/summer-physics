@@ -87,7 +87,7 @@ summer-physics/
 
 - 后台地址：`admin.html`，页面带 `noindex`，不从前台导航公开链接。
 - 仅 GitHub 账号 `Q-xia-dots` 可使用带仓库 Contents 读写权限的令牌进入；令牌只保存在当前标签页的 `sessionStorage`，不会写入源码或 `localStorage`。
-- 全站浏览次数使用 Abacus 共享计数器：`summer-physics-q-xia-dots / homepage-views`。每个浏览器标签会话首次进入首页计 1 次，刷新不重复计数。
+- 全站浏览次数使用 Abacus 共享计数器：`summer-physics-q-xia-dots / homepage-views`。普通访客每个浏览器标签会话首次进入首页计 1 次，刷新不重复计数；站长成功登录一次后台后，该浏览器会保存非敏感的排除标记，以后本人访问首页均只读取计数、不再增加浏览次数。
 - 寄语历史保存在 `data/teacher-message-history.json`；后台修改寄语时会同时更新首页 `index.html` 和历史文件，并提交到 GitHub `main`。
 
 ## 部署
