@@ -378,6 +378,7 @@
     "dynamic-circle.html",
     "particle-devices.html",
     "cycloid.html",
+    "generator.html",
   ];
   const opticsRoutes = ["optics.html"];
 

@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f2e9"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><title>交流发电机 · summer物理</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f0e6;--ivory:#fffcf6;--ink:#292c27;--soft:#6d695e;--line:#ded5c6;--red:#be422c;--sea:#106d69;--mono:Consolas,"Courier New",monospace;--song:"Songti SC","STSong","SimSun",serif}
+body{margin:0;background:radial-gradient(ellipse at 16% 4%,#fffdf7,transparent 55%),var(--paper);color:var(--ink);font:14px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(95%,1470px);margin:auto;padding:22px 0 36px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--song);line-height:1.25}h1{font-size:clamp(34px,3.25vw,52px);letter-spacing:.035em;font-weight:600}h2{font-size:21px}
+header,.intro a,.toolbar,.tools,.seg,.layers,.run,.bar,.param,.actions,.layers label,#ticks,.eq{display:flex;align-items:center}
+header,.toolbar,.bar,.param,#ticks{justify-content:space-between;gap:8px}
+header{margin-bottom:18px;align-items:flex-end}
+.intro a{gap:8px;text-decoration:none;color:var(--red);font-weight:600;font-size:12px;margin-bottom:6px;width:fit-content}
+.intro i{font:bold italic 18px Georgia}.intro span{letter-spacing:.09em}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--ivory);border-radius:8px;padding:6px 11px;white-space:nowrap}
+button:hover,select:hover{background:#f2ebdd}button:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.seg{border-radius:11px;background:#eae4d8;padding:4px;gap:3px}.seg button{border:0;background:none}
+
+
+
+
+.grid,.bottom{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,25.5vw,367px);gap:15px}
+.box{background:#fdfaf3;border-radius:15px;border:1px solid #dcd2c2;box-shadow:0 4px 15px #46351d06;min-width:0}
+.lab{display:flex;flex-direction:column;overflow:hidden;container-type:inline-size}
+.toolbar{padding:14px 18px 4px}.toolbar h2{display:flex;align-items:center;gap:11px;font-size:20px}.toolbar h2 span{color:var(--red);font:20px Georgia}
+.tools,.run,.actions{gap:7px}.tools button,.bar button,.actions button{font-size:13px;padding:5px 10px}
+.seg{padding:3px;border-radius:9px}.seg button[aria-pressed=true]{background:#fffcf6;box-shadow:0 2px 5px #38251216;font-weight:600;color:var(--red)}
+.scene{flex:1;min-height:clamp(410px,32vw,560px);position:relative;background:radial-gradient(ellipse at 50% 60%,#f1f1e680,transparent 70%)}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#machine{touch-action:none;cursor:move}#machine.hot{cursor:grab}#machine.held{cursor:grabbing}
+#angleTag,#stageHint,.hints{position:absolute;pointer-events:none}
+#angleTag{font:italic 19px Georgia;top:9px;left:20px;color:var(--sea)}#angleTag b{font:600 23px var(--mono)}
+#stageHint{right:19px;top:12px;color:var(--soft);font-size:13px}.hints{bottom:4px;left:19px;font-size:12px;color:var(--soft)}
+.layers{justify-content:center;gap:8px 21px;flex-wrap:wrap;margin:12px 10px 15px;font-size:13px}.layers label{cursor:pointer;gap:6px}
+input[type=checkbox]{margin:0;accent-color:currentColor;width:15px;height:15px;cursor:pointer}
+.field{color:var(--sea)}.flow{color:#ac5604}.vector{color:#784485}
+.transport{border-top:1px solid var(--line);padding:14px 20px 12px;background:#faf7ee}
+.run button,.run select{height:36px}.run select{font:14px var(--mono);padding:5px}
+button.primary{background:var(--red);color:white;border-color:transparent;min-width:86px;font-weight:bold}button.primary:hover{background:#a63523}
+#clock{margin-left:auto;font:15px var(--mono);white-space:nowrap}
+input[type=range]{appearance:none;width:100%;height:17px;cursor:pointer;background:none;margin:0;display:block;--accent:var(--sea)}
+input[type=range]::-webkit-slider-runnable-track{border-radius:4px;height:4px;background:linear-gradient(to right,var(--accent) 0 var(--f),#ded7ca var(--f))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent);border:2px solid var(--ivory);margin-top:-5.5px;box-shadow:0 0 0 1px #231c1628}
+input[type=range]::-moz-range-thumb{background:var(--accent);border:2px solid var(--ivory);border-radius:50%}input[type=range]::-moz-range-track{background:#d9d3c7;height:4px}
+#slider{--accent:var(--red);margin:10px 0 0}
+#ticks button{padding:1px 2px;border:0;background:none;font:14px var(--mono);color:var(--soft)}#ticks button:hover,#ticks button.active{color:var(--red);text-decoration:underline}
+aside,.waves,.extra,.theory{padding:18px 20px}
+aside{display:flex;flex-direction:column;gap:12px}.dial{height:137px;position:relative;background:#f6f2e8;border-radius:10px;border:1px solid #e4dcca}
+#params{display:grid;gap:9px}.param{font-size:13px}.param output{font:600 15px var(--mono);color:var(--sea)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.actions button{padding:6px 3px}.actions button[aria-pressed=true]{color:var(--sea);background:#e6f0ea;border-color:#9abeb4}
+.note{border-left:3px solid var(--red);padding-left:12px;margin-top:auto;font-size:13px;line-height:1.75;min-height:70px}.note strong{color:var(--red);display:block}
+.bottom{margin-top:15px;grid-template-columns:1.47fr 1fr}.plot{position:relative;height:350px;margin-top:12px}#graph{cursor:crosshair;touch-action:none}
+small{font-size:12px;color:var(--soft)}.eq{min-height:69px;border-bottom:1px solid var(--line);gap:12px;font-size:20px;color:var(--sea)}
+.eq span{font:13px "Microsoft YaHei",sans-serif;color:var(--soft);width:72px}.eq svg,.derive svg{display:block;max-width:100%;height:auto}
+.derive{line-height:1.75;margin-top:12px;font-size:13px}.derive svg{font-size:19px;color:var(--red);margin-bottom:7px}
+.extra{margin-top:15px}#table{overflow:auto}table{margin:14px 0 10px;border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:center;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f2eee4;font-weight:500}td{font-family:var(--mono)}td:first-child{font-family:inherit}#assumption{color:var(--soft);font-size:13px;line-height:1.85}
+#lab:fullscreen,.expanded{background:#fdfaf3;width:100%;height:100dvh;border-radius:0;overflow:auto}.expanded{position:fixed;inset:0;z-index:10}#lab:fullscreen .scene,.expanded .scene{min-height:230px}
+[hidden]{display:none!important}
+@media(max-width:1080px){.grid{grid-template-columns:minmax(0,1fr) 286px}.bottom{grid-template-columns:1.22fr 1fr}aside,.waves,.extra,.theory{padding:14px}.eq{font-size:18px;gap:6px}.eq span{width:63px}}
+@media(max-width:890px){.grid,.bottom{grid-template-columns:1fr;gap:12px}.scene{min-height:clamp(340px,55vw,466px)}#params{grid-template-columns:repeat(2,1fr);gap:10px 23px}.actions{display:flex;flex-wrap:wrap}.actions button{flex:1;min-width:110px}.note{min-height:0}.dial{height:130px}.bottom,.extra{margin-top:12px}.eq{gap:15px;font-size:20px}}
+@media(max-width:660px){main{width:96%;padding:11px 0 20px}header{display:block;margin:0 0 10px}.intro a{margin-bottom:4px}.intro i{font-size:16px}h1{font-size:30px}h2{font-size:18px}.bar{flex-wrap:wrap}.scene{min-height:clamp(280px,68vw,360px)}#params{gap:9px 16px}.param{flex-wrap:wrap;gap:0 6px;font-size:12px}.param output{font-size:13px}.actions{display:grid}.eq{font-size:18px;gap:6px}.eq span{font-size:12px;width:58px}.plot{height:322px}.dial{height:122px}small{font-size:11px}td,th{font-size:12px;padding:8px}.extra{padding:12px}}
+@container(max-width:620px){.toolbar{padding:10px 10px 4px;flex-wrap:wrap}.toolbar h2{font-size:16px;gap:4px}.tools{gap:4px}.tools button{padding:5px 7px;font-size:12px}.transport{padding:10px}.run{gap:5px;flex-wrap:wrap}.run button,.run select{font-size:12px;height:33px;padding:4px 6px}.run .primary{min-width:61px}#clock{font-size:12px}#angleTag{left:12px;top:6px;font-size:15px}#angleTag b{font-size:18px}#stageHint{right:12px;top:7px;font-size:12px}.hints{bottom:2px;left:10px;font-size:11px}.layers{gap:6px 10px;font-size:12px;margin:7px 6px 11px}.layers label{gap:4px}.layers input{width:13px;height:13px}#ticks button{font-size:12px}}
+@container(max-width:388px){.toolbar h2{font-size:14px}.tools button{padding:4px 6px}.run{justify-content:space-between}#clock{width:100%;text-align:center;margin:3px 0 0}}
+.eq span{width:76px;flex:none}
+@media(max-width:390px){.eq{font-size:16px}.eq span{width:66px}.derive svg{font-size:17px}}
+.layers input{color:inherit}
+.tune{display:grid;grid-template-columns:auto 1fr 89px;align-items:center;gap:12px;margin:12px 0 5px}
+.tune select,#axes button,.key button{font-size:12px;padding:5px 8px}
+.tune output{font:600 14px var(--mono);color:var(--sea);text-align:right;white-space:nowrap}
+.key{margin:3px 0 6px;flex-wrap:wrap}.key small{white-space:nowrap}.key i{display:inline-block;vertical-align:middle;width:17px;border-top:2px solid var(--sea);margin-right:5px}
+#compareKey i{border-top:2px dashed #908576;margin-left:13px}
+#period{font:13px var(--mono);color:var(--ink)}
+#plotHelp{display:block;line-height:1.6}
+@media(max-width:520px){.tune{grid-template-columns:auto 1fr 76px;gap:6px}.tune select,#axes button,.key button{padding:5px 4px}.tune output,#period{font-size:12px}.waves .bar{gap:5px}#compareKey i{margin-left:8px}}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:15px 0 0}.comparison h3{margin:0;color:var(--sea);font:600 17px var(--song)}.comparison p{margin:8px 0;line-height:1.8}.comparison button{font-size:13px;padding:6px 9px}
+@media(max-width:670px){.comparison{grid-template-columns:1fr;gap:16px;font-size:13px}.comparison button{font-size:12px;padding:5px 7px}}
+
+.intro a{display:inline-flex;vertical-align:middle}
+.intro .category-return{min-height:28px;padding:0 10px;margin-right:10px;border:1px solid #c9442f47;border-radius:999px;background:#c9442f10;font-size:11px;white-space:nowrap}
+.intro .category-return:hover{border-color:var(--red);background:#c9442f1a}
+</style></head>
+<body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><path id="MJX-TEX-N-3A6" d="M312 622Q310 623 307 625T303 629T297 631T286 634T270 635T246 636T211 637H184V683H196Q220 680 361 680T526 683H538V637H511Q468 637 447 635T422 631T411 622V533L425 531Q525 519 595 466T665 342Q665 301 642 267T583 209T506 172T425 152L411 150V61Q417 55 421 53T447 48T511 46H538V0H526Q502 3 361 3T196 0H184V46H211Q231 46 245 46T270 47T286 48T297 51T303 54T307 57T312 61V150H310Q309 151 289 153T232 166T160 195Q149 201 136 210T103 238T69 284T56 342Q56 414 128 467T294 530Q309 532 310 533H312V622ZM170 342Q170 207 307 188H312V495H309Q301 495 282 491T231 469T186 423Q170 389 170 342ZM415 188Q487 199 519 236T551 342Q551 384 539 414T507 459T470 481T434 491T415 495H410V188H415Z"></path><path id="MJX-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path id="MJX-TEX-I-1D435" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path id="MJX-TEX-I-1D446" d="M308 24Q367 24 416 76T466 197Q466 260 414 284Q308 311 278 321T236 341Q176 383 176 462Q176 523 208 573T273 648Q302 673 343 688T407 704H418H425Q521 704 564 640Q565 640 577 653T603 682T623 704Q624 704 627 704T632 705Q645 705 645 698T617 577T585 459T569 456Q549 456 549 465Q549 471 550 475Q550 478 551 494T553 520Q553 554 544 579T526 616T501 641Q465 662 419 662Q362 662 313 616T263 510Q263 480 278 458T319 427Q323 425 389 408T456 390Q490 379 522 342T554 242Q554 216 546 186Q541 164 528 137T492 78T426 18T332 -20Q320 -22 298 -22Q199 -22 144 33L134 44L106 13Q83 -14 78 -18T65 -22Q52 -22 52 -14Q52 -11 110 221Q112 227 130 227H143Q149 221 149 216Q149 214 148 207T144 186T142 153Q144 114 160 87T203 47T255 29T308 24Z"></path><path id="MJX-TEX-N-63" d="M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z"></path><path id="MJX-TEX-N-6F" d="M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z"></path><path id="MJX-TEX-N-73" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z"></path><path id="MJX-TEX-N-2061" d=""></path><path id="MJX-TEX-I-1D703" d="M35 200Q35 302 74 415T180 610T319 704Q320 704 327 704T339 705Q393 701 423 656Q462 596 462 495Q462 380 417 261T302 66T168 -10H161Q125 -10 99 10T60 63T41 130T35 200ZM383 566Q383 668 330 668Q294 668 260 623T204 521T170 421T157 371Q206 370 254 370L351 371Q352 372 359 404T375 484T383 566ZM113 132Q113 26 166 26Q181 26 198 36T239 74T287 161T335 307L340 324H145Q145 321 136 286T120 208T113 132Z"></path><path id="MJX-TEX-I-1D452" d="M39 168Q39 225 58 272T107 350T174 402T244 433T307 442H310Q355 442 388 420T421 355Q421 265 310 237Q261 224 176 223Q139 223 138 221Q138 219 132 186T125 128Q125 81 146 54T209 26T302 45T394 111Q403 121 406 121Q410 121 419 112T429 98T420 82T390 55T344 24T281 -1T205 -11Q126 -11 83 42T39 168ZM373 353Q367 405 305 405Q272 405 244 391T199 357T170 316T154 280T149 261Q149 260 169 260Q282 260 327 284T373 353Z"></path><path id="MJX-TEX-I-1D441" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z"></path><path id="MJX-TEX-I-1D714" d="M495 384Q495 406 514 424T555 443Q574 443 589 425T604 364Q604 334 592 278T555 155T483 38T377 -11Q297 -11 267 66Q266 68 260 61Q201 -11 125 -11Q15 -11 15 139Q15 230 56 325T123 434Q135 441 147 436Q160 429 160 418Q160 406 140 379T94 306T62 208Q61 202 61 187Q61 124 85 100T143 76Q201 76 245 129L253 137V156Q258 297 317 297Q348 297 348 261Q348 243 338 213T318 158L308 135Q309 133 310 129T318 115T334 97T358 83T393 76Q456 76 501 148T546 274Q546 305 533 325T508 357T495 384Z"></path><path id="MJX-TEX-N-69" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z"></path><path id="MJX-TEX-N-6E" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path id="MJX-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-I-1D445" d="M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z"></path><path id="MJX-TEX-N-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path id="MJX-TEX-I-1D45F" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-I-1D462" d="M21 287Q21 295 30 318T55 370T99 420T158 442Q204 442 227 417T250 358Q250 340 216 246T182 105Q182 62 196 45T238 27T291 44T328 78L339 95Q341 99 377 247Q407 367 413 387T427 416Q444 431 463 431Q480 431 488 421T496 402L420 84Q419 79 419 68Q419 43 426 35T447 26Q469 29 482 57T512 145Q514 153 532 153Q551 153 551 144Q550 139 549 130T540 98T523 55T498 17T462 -8Q454 -10 438 -10Q372 -10 347 46Q345 45 336 36T318 21T296 6T267 -6T233 -11Q189 -11 155 7Q103 38 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-I-1D438" d="M492 213Q472 213 472 226Q472 230 477 250T482 285Q482 316 461 323T364 330H312Q311 328 277 192T243 52Q243 48 254 48T334 46Q428 46 458 48T518 61Q567 77 599 117T670 248Q680 270 683 272Q690 274 698 274Q718 274 718 261Q613 7 608 2Q605 0 322 0H133Q31 0 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H757Q764 676 764 669Q764 664 751 557T737 447Q735 440 717 440H705Q698 445 698 453L701 476Q704 500 704 528Q704 558 697 578T678 609T643 625T596 632T532 634H485Q397 633 392 631Q388 629 386 622Q385 619 355 499T324 377Q347 376 372 376H398Q464 376 489 391T534 472Q538 488 540 490T557 493Q562 493 565 493T570 492T572 491T574 487T577 483L544 351Q511 218 508 216Q505 213 492 213Z"></path><path id="MJX-TEX-I-1D45A" d="M21 287Q22 293 24 303T36 341T56 388T88 425T132 442T175 435T205 417T221 395T229 376L231 369Q231 367 232 367L243 378Q303 442 384 442Q401 442 415 440T441 433T460 423T475 411T485 398T493 385T497 373T500 364T502 357L510 367Q573 442 659 442Q713 442 746 415T780 336Q780 285 742 178T704 50Q705 36 709 31T724 26Q752 26 776 56T815 138Q818 149 821 151T837 153Q857 153 857 145Q857 144 853 130Q845 101 831 73T785 17T716 -10Q669 -10 648 17T627 73Q627 92 663 193T700 345Q700 404 656 404H651Q565 404 506 303L499 291L466 157Q433 26 428 16Q415 -11 385 -11Q372 -11 364 -4T353 8T350 18Q350 29 384 161L420 307Q423 322 423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 181Q151 335 151 342Q154 357 154 369Q154 405 129 405Q107 405 92 377T69 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-N-2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path><path id="MJX-TEX-N-72" d="M36 46H50Q89 46 97 60V68Q97 77 97 91T98 122T98 161T98 203Q98 234 98 269T98 328L97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 60 434T96 436Q112 437 131 438T160 441T171 442H174V373Q213 441 271 441H277Q322 441 343 419T364 373Q364 352 351 337T313 322Q288 322 276 338T263 372Q263 381 265 388T270 400T273 405Q271 407 250 401Q234 393 226 386Q179 341 179 207V154Q179 141 179 127T179 101T180 81T180 66V61Q181 59 183 57T188 54T193 51T200 49T207 48T216 47T225 47T235 46T245 46H276V0H267Q249 3 140 3Q37 3 28 0H20V46H36Z"></path><path id="MJX-TEX-N-6D" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path id="MJX-TEX-N-221A" d="M95 178Q89 178 81 186T72 200T103 230T169 280T207 309Q209 311 212 311H213Q219 311 227 294T281 177Q300 134 312 108L397 -77Q398 -77 501 136T707 565T814 786Q820 800 834 800Q841 800 846 794T853 782V776L620 293L385 -193Q381 -200 366 -200Q357 -200 354 -197Q352 -195 256 15L160 225L144 214Q129 202 113 190T95 178Z"></path><path id="MJX-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></defs></svg>
+<main>
+<header>
+<div class="intro"><a class="category-return" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块模型">← 返回电磁学板块</a><a href="../index.html" title="返回 summer物理首页" target="_top"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path stroke="currentColor" stroke-width="1.6" d="M12 0v4m0 16v4M0 12h4m16 0h4M3.5 3.5l3 3m11 11 3 3m0-17-3 3m-11 11-3 3"/></svg><i>summer 物理</i> <span>／　电磁学</span></a>
+<h1>交流发电机</h1></div>
+</header>
+<div class="grid">
+<section class="box lab" id="lab">
+<div class="toolbar"><h2 id="energy"></h2><div class="tools">
+<div class="seg"><button id="three">三维</button><button id="end">轴视</button></div>
+<button id="fit" title="恢复默认视角" aria-label="恢复默认视角">↺</button>
+<button id="full">全屏</button></div></div>
+<div class="scene"><canvas id="machine" tabindex="0" aria-label="拖动铜线圈改变转角，拖动背景旋转视角，左右键调角度，空格播放"></canvas>
+<div id="angleTag"><i>θ</i> <b id="degrees"></b></div>
+<div id="stageHint"></div>
+<div class="hints" id="gesture">拖动线圈调角度　·　拖动空白处旋转视角</div>
+</div>
+<div class="layers">
+<label class="field"><input type="checkbox" id="field" checked>磁感线 B</label>
+<label class="flow"><input type="checkbox" id="flow" checked>电流 i</label>
+<label class="vector"><input type="checkbox" id="vectors" checked><span id="vectorName"></span></label>
+<label><input type="checkbox" id="marks" checked>部件标注</label>
+<label><input type="checkbox" id="plane">中性面</label>
+</div>
+<div class="transport">
+<div class="run"><button class="primary" id="play"></button><button id="zero" title="回到起点">归零</button><button id="back" aria-label="后退十五度">−15°</button><button id="forth" aria-label="前进十五度">+15°</button>
+<select id="rate" aria-label="演示速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+<output id="clock"></output></div>
+<input id="slider" type="range" aria-label="线圈转角" min="0" max="360" step=".1">
+<div id="ticks"></div>
+</div></section>
+<aside class="box">
+<div class="bar"><h2>实验条件</h2><button id="reset">重置参数</button></div>
+<div class="dial"><canvas id="dial" aria-label="动态指针表"></canvas></div>
+<div id="params"></div>
+<div id="actions" class="actions"></div>
+<div class="note"><strong id="state"></strong><p id="why"></p></div>
+</aside>
+</div>
+<div class="bottom">
+<section class="box waves"><div class="bar"><h2 id="plotTitle"></h2>
+<div class="seg" id="axes" aria-label="波形横轴"><button id="seconds" aria-pressed="true">固定 1 秒</button><button id="cycle" aria-pressed="false">单周期</button></div></div>
+<div class="tune"><select id="variable" aria-label="调节参数"></select><input type="range" id="tuner" aria-label="波形调参"><output id="tuned"></output></div>
+<div class="plot"><canvas id="graph" aria-label="各物理量随时间或转角的变化，拖动图像定位"></canvas></div>
+<div class="bar key"><small><i></i>当前<span id="compareKey"><i></i>对照</span></small><small id="period"></small><button id="remember" title="记录当前波形，下一次调参时以虚线显示">设为对照</button></div>
+<small id="plotHelp">拖动波形定位。调整参数后，虚线保留对照波形。</small>
+</section>
+<section class="box theory"><div class="bar"><h2 id="theoryTitle"></h2><small id="model"></small></div><div id="eqs"></div>
+<div class="derive" id="derive"></div></section>
+</div>
+<section class="box extra" id="positions"><div class="bar"><h2>线圈的两个特殊位置</h2><small>点击转角，观察线圈和指针</small></div>
+<div class="comparison">
+<div><h3>中性面</h3><p>线圈平面垂直于磁场。每匝磁通量的绝对值为 BS，磁通量的瞬时变化率为零。电动势和电流都为零。</p>
+<button data-jump="0">0°　计时起点</button> <button data-jump="180">180°　半周</button></div>
+<div><h3>与中性面垂直</h3><p>线圈平面平行于磁场。磁通量为零，磁通量的瞬时变化率绝对值为 BSω。电动势绝对值达到 NBSω。</p>
+<button data-jump="90">90°　四分之一周</button> <button data-jump="270">270°　四分之三周</button></div></div></section>
+<section class="box extra"><div class="bar"><h2 id="extraTitle"></h2><small id="extraNote"></small></div>
+<div id="table"></div><p id="assumption"></p></section>
+</main><script> 'use strict';
+const equations={"flux":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"5.638em\" height=\"0.793em\" role=\"img\" focusable=\"false\" viewBox=\"0 -705 5599.9 787\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"equation\" aria-label=\"磁通量等于 BS 乘转角的余弦\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><use data-c=\"3A6\" xlink:href=\"#MJX-TEX-N-3A6\"></use></g><g data-mml-node=\"mo\" transform=\"translate(999.8,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"mi\" transform=\"translate(2055.6,0)\"><use data-c=\"1D435\" xlink:href=\"#MJX-TEX-I-1D435\"></use></g><g data-mml-node=\"mi\" transform=\"translate(2814.6,0)\"><use data-c=\"1D446\" xlink:href=\"#MJX-TEX-I-1D446\"></use></g><g data-mml-node=\"mi\" transform=\"translate(3626.2,0)\"><use data-c=\"63\" xlink:href=\"#MJX-TEX-N-63\"></use><use data-c=\"6F\" xlink:href=\"#MJX-TEX-N-6F\" transform=\"translate(444,0)\"></use><use data-c=\"73\" xlink:href=\"#MJX-TEX-N-73\" transform=\"translate(944,0)\"></use></g><g data-mml-node=\"mo\" transform=\"translate(4964.2,0)\"><use data-c=\"2061\" xlink:href=\"#MJX-TEX-N-2061\"></use></g><g data-mml-node=\"mi\" transform=\"translate(5130.9,0)\"><use data-c=\"1D703\" xlink:href=\"#MJX-TEX-I-1D703\"></use></g></g></g></svg>","emf":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"6.790em\" height=\"0.793em\" role=\"img\" focusable=\"false\" viewBox=\"0 -705 6743.9 787\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"equation\" aria-label=\"感应电动势等于 NBSω 乘转角的正弦\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><use data-c=\"1D452\" xlink:href=\"#MJX-TEX-I-1D452\"></use></g><g data-mml-node=\"mo\" transform=\"translate(743.8,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"mi\" transform=\"translate(1799.6,0)\"><use data-c=\"1D441\" xlink:href=\"#MJX-TEX-I-1D441\"></use></g><g data-mml-node=\"mi\" transform=\"translate(2687.6,0)\"><use data-c=\"1D435\" xlink:href=\"#MJX-TEX-I-1D435\"></use></g><g data-mml-node=\"mi\" transform=\"translate(3446.6,0)\"><use data-c=\"1D446\" xlink:href=\"#MJX-TEX-I-1D446\"></use></g><g data-mml-node=\"mi\" transform=\"translate(4091.6,0)\"><use data-c=\"1D714\" xlink:href=\"#MJX-TEX-I-1D714\"></use></g><g data-mml-node=\"mi\" transform=\"translate(4880.2,0)\"><use data-c=\"73\" xlink:href=\"#MJX-TEX-N-73\"></use><use data-c=\"69\" xlink:href=\"#MJX-TEX-N-69\" transform=\"translate(394,0)\"></use><use data-c=\"6E\" xlink:href=\"#MJX-TEX-N-6E\" transform=\"translate(672,0)\"></use></g><g data-mml-node=\"mo\" transform=\"translate(6108.2,0)\"><use data-c=\"2061\" xlink:href=\"#MJX-TEX-N-2061\"></use></g><g data-mml-node=\"mi\" transform=\"translate(6274.9,0)\"><use data-c=\"1D703\" xlink:href=\"#MJX-TEX-I-1D703\"></use></g></g></g></svg>","current":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4.582em\" height=\"1.899em\" role=\"img\" focusable=\"false\" viewBox=\"0 -1118 4551 1886\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"equation\" aria-label=\"电流等于感应电动势除以总电阻\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><use data-c=\"1D456\" xlink:href=\"#MJX-TEX-I-1D456\"></use></g><g data-mml-node=\"mo\" transform=\"translate(622.8,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"mfrac\" transform=\"translate(1678.6,0)\"><g data-mml-node=\"mi\" transform=\"translate(1203.2,676)\"><use data-c=\"1D452\" xlink:href=\"#MJX-TEX-I-1D452\"></use></g><g data-mml-node=\"mrow\" transform=\"translate(220,-686)\"><g data-mml-node=\"mi\"><use data-c=\"1D445\" xlink:href=\"#MJX-TEX-I-1D445\"></use></g><g data-mml-node=\"mo\" transform=\"translate(981.2,0)\"><use data-c=\"2B\" xlink:href=\"#MJX-TEX-N-2B\"></use></g><g data-mml-node=\"mi\" transform=\"translate(1981.4,0)\"><use data-c=\"1D45F\" xlink:href=\"#MJX-TEX-I-1D45F\"></use></g></g><rect width=\"2632.4\" height=\"60\" x=\"120\" y=\"220\"></rect></g></g></g></svg>","voltage":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"7.902em\" height=\"2.141em\" role=\"img\" focusable=\"false\" viewBox=\"0 -1359 7848.6 2127\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"equation\" aria-label=\"负载电压等于 iR\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><use data-c=\"1D462\" xlink:href=\"#MJX-TEX-I-1D462\"></use></g><g data-mml-node=\"mo\" transform=\"translate(849.8,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"mi\" transform=\"translate(1905.6,0)\"><use data-c=\"1D456\" xlink:href=\"#MJX-TEX-I-1D456\"></use></g><g data-mml-node=\"mi\" transform=\"translate(2250.6,0)\"><use data-c=\"1D445\" xlink:href=\"#MJX-TEX-I-1D445\"></use></g><g data-mml-node=\"mo\" transform=\"translate(3287.3,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"mfrac\" transform=\"translate(4343.1,0)\"><g data-mml-node=\"mi\" transform=\"translate(1056.7,676)\"><use data-c=\"1D445\" xlink:href=\"#MJX-TEX-I-1D445\"></use></g><g data-mml-node=\"mrow\" transform=\"translate(220,-686)\"><g data-mml-node=\"mi\"><use data-c=\"1D445\" xlink:href=\"#MJX-TEX-I-1D445\"></use></g><g data-mml-node=\"mo\" transform=\"translate(981.2,0)\"><use data-c=\"2B\" xlink:href=\"#MJX-TEX-N-2B\"></use></g><g data-mml-node=\"mi\" transform=\"translate(1981.4,0)\"><use data-c=\"1D45F\" xlink:href=\"#MJX-TEX-I-1D45F\"></use></g></g><rect width=\"2632.4\" height=\"60\" x=\"120\" y=\"220\"></rect></g><g data-mml-node=\"mstyle\" transform=\"translate(7215.6,0)\"><g data-mml-node=\"mspace\"></g></g><g data-mml-node=\"mi\" transform=\"translate(7382.6,0)\"><use data-c=\"1D452\" xlink:href=\"#MJX-TEX-I-1D452\"></use></g></g></g></svg>","peak":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12.399em\" height=\"2.392em\" role=\"img\" focusable=\"false\" viewBox=\"0 -1356 12315.3 2376\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"equation\" aria-label=\"正弦电动势的有效值等于峰值除以根号二\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D438\" xlink:href=\"#MJX-TEX-I-1D438\"></use></g><g data-mml-node=\"mi\" transform=\"translate(771,-150) scale(0.707)\"><use data-c=\"1D45A\" xlink:href=\"#MJX-TEX-I-1D45A\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(1719.6,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"mi\" transform=\"translate(2775.4,0)\"><use data-c=\"1D441\" xlink:href=\"#MJX-TEX-I-1D441\"></use></g><g data-mml-node=\"mi\" transform=\"translate(3663.4,0)\"><use data-c=\"1D435\" xlink:href=\"#MJX-TEX-I-1D435\"></use></g><g data-mml-node=\"mi\" transform=\"translate(4422.4,0)\"><use data-c=\"1D446\" xlink:href=\"#MJX-TEX-I-1D446\"></use></g><g data-mml-node=\"mi\" transform=\"translate(5067.4,0)\"><use data-c=\"1D714\" xlink:href=\"#MJX-TEX-I-1D714\"></use></g><g data-mml-node=\"mo\" transform=\"translate(5689.4,0)\"><use data-c=\"2C\" xlink:href=\"#MJX-TEX-N-2C\"></use></g><g data-mml-node=\"mstyle\" transform=\"translate(5967.4,0)\"><g data-mml-node=\"mspace\"></g></g><g data-mml-node=\"msub\" transform=\"translate(7134.1,0)\"><g data-mml-node=\"mi\"><use data-c=\"1D438\" xlink:href=\"#MJX-TEX-I-1D438\"></use></g><g data-mml-node=\"TeXAtom\" transform=\"translate(771,-150) scale(0.707)\" data-mjx-texclass=\"ORD\"><g data-mml-node=\"mi\"><use data-c=\"72\" xlink:href=\"#MJX-TEX-N-72\"></use></g><g data-mml-node=\"mi\" transform=\"translate(392,0)\"><use data-c=\"6D\" xlink:href=\"#MJX-TEX-N-6D\"></use></g><g data-mml-node=\"mi\" transform=\"translate(1225,0)\"><use data-c=\"73\" xlink:href=\"#MJX-TEX-N-73\"></use></g></g></g><g data-mml-node=\"mo\" transform=\"translate(9377.6,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"mfrac\" transform=\"translate(10433.4,0)\"><g data-mml-node=\"msub\" transform=\"translate(220,676)\"><g data-mml-node=\"mi\"><use data-c=\"1D438\" xlink:href=\"#MJX-TEX-I-1D438\"></use></g><g data-mml-node=\"mi\" transform=\"translate(771,-150) scale(0.707)\"><use data-c=\"1D45A\" xlink:href=\"#MJX-TEX-I-1D45A\"></use></g></g><g data-mml-node=\"msqrt\" transform=\"translate(264.4,-920.5)\"><g transform=\"translate(853,0)\"><g data-mml-node=\"mn\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(0,100.5)\"><use data-c=\"221A\" xlink:href=\"#MJX-TEX-N-221A\"></use></g><rect width=\"500\" height=\"60\" x=\"853\" y=\"840.5\"></rect></g><rect width=\"1641.8\" height=\"60\" x=\"120\" y=\"220\"></rect></g></g></g></svg>"};
+const $=s=>document.getElementById(s),{sin,cos,abs,max,min,PI,hypot,sign}=Math,rad=PI/180,tau=PI*2;
+const clamp=(x,a,b)=>max(a,min(b,x)),wrap=x=>((x%360)+360)%360;
+const fmt=(v,d=2)=>(abs(v)<.5*10**-d?0:v).toFixed(d).replace('-','−');
+const red='#be422c',teal='#106d69',gold='#ac5604',violet='#824490',blue='#245c9c',ink='#292c27',grey='#736a5d',paper='#fdfaf3';
+const query=new URLSearchParams(location.search);
+let endView=false,playing=false,angle=30;
+let yaw=.48,pitch=.46,fieldSign=1,closed=true,params={},state,grab=null,hit=[],pivot;
+const configs={
+ B:['磁感应强度 B',.1,1,.05,.5,'T',2],
+ N:['线圈匝数 N',10,100,5,50,'匝',0],
+ S:['线圈面积 S',100,600,20,400,'cm²',0],
+ f:['转动频率 f',.25,3,.25,1,'Hz',2],
+ R:['负载电阻 R',2,40,1,10,'Ω',0],
+ r:['线圈内阻 r',0,10,1,2,'Ω',0],
+};
+function updateParams(){
+ for(const k of Object.keys(configs)){
+  const el=$(k);if(!el)continue;
+  params[k]=+el.value;
+  $('out'+k).textContent=fmt(+el.value,configs[k][6])+' '+configs[k][5];
+  fill(el)
+ }
+ const p=params;
+ p.A=p.S*.0001;p.Bs=p.B*fieldSign;p.W=tau*p.f;p.phi=p.Bs*p.A;p.K=p.N*p.phi;
+ p.peak=p.K*p.W;p.im=closed?p.peak/(p.R+p.r):0;p.um=closed?p.im*p.R:p.peak;
+}
+function sample(a){
+ const p=params,t=a*rad,s=abs(sin(t))<1e-10?0:sin(t),c=abs(cos(t))<1e-10?0:cos(t);
+ const phi=p.phi*c;
+  const e=p.peak*s,i=p.im*s||0,u=p.um*s;
+  return {s,c,phi,e,i,u,wire:-i,T:-p.K*s*i,data:[phi*1000,e,i,u]};
+}
+function advance(dt){
+ const next=angle+360*params.f*dt;
+ // Repeat only after a whole number of turns and a whole number of seconds.
+ const span=[1,2,4].find(v=>Number.isInteger(params.f*v));
+ turns=(turns+Math.floor(next/360))%(params.f*span);
+ angle=wrap(next)
+}
+function setup(){
+ params=Object.fromEntries(Object.entries(configs).map(([k,c])=>[k,c[4]]));
+ fieldSign=1;closed=true;angle=30;turns=0;reference=null;
+ $('params').innerHTML=Object.keys(configs).map(k=>{
+ const [label,lo,hi,step,v]=configs[k];
+ return '<label><span class="param">'+label+'<output id="out'+k+'"></output></span><input id="'+k+'" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+v+'"></label>'
+ }).join('');
+ $('variable').innerHTML=Object.keys(configs).map(k=>'<option value="'+k+'">'+configs[k][0]+'</option>').join('');
+ $('params').oninput=e=>{$('variable').value=e.target.id;configure()};
+ $('variable').onchange=syncTuner;
+ $('tuner').oninput=()=>{$($('variable').value).value=$('tuner').value;configure()};
+ $('actions').innerHTML='<button id="circuit"></button><button id="swapB">反转磁场</button>';
+ $('swapB').onclick=()=>{fieldSign*=-1;configure()};
+ $('circuit').onclick=()=>{closed=!closed;configure()};
+ $('energy').innerHTML='机械能 <span>→</span> 电能';
+ $('vectorName').textContent='速度 v';
+ $('plotTitle').textContent='交变电流的产生';
+ $('theoryTitle').textContent='从中性面开始计时';
+ $('extraTitle').textContent='正弦交流电的四个值';
+ $('model').textContent='θ = ωt';
+ $('eqs').innerHTML=[['flux','每匝磁通量'],['emf','感应电动势'],['current','回路电流'],['voltage','负载电压']].map(([key,title])=>'<div class="eq" id="eq'+key+'"><span>'+title+'</span>'+equations[key]+'</div>').join('');
+ $('rate').value='0.25';
+ $('ticks').innerHTML=[0,90,180,270,360].map(a=>'<button data-a="'+a+'">'+a+'°</button>').join('');
+ for(const b of $('ticks').children)b.onclick=()=>seek(+b.dataset.a);
+ for(const k of ['flow','vectors','marks','field','plane'])$(k).checked=k!=='plane';
+ run(false);camera(false);configure();
+}
+function configure(){
+ const oldF=params.f;
+ updateParams();const p=params;
+ if(oldF!==p.f)turns=0;
+ syncTuner();
+ if(!reference)reference=traceParams();
+ updateChartSettings();
+ $('circuit').textContent=closed?('断开负载'):('接入负载');
+ $('swapB').setAttribute('aria-pressed',fieldSign<0);
+ $('circuit').setAttribute('aria-pressed',!closed);
+ $('extraNote').textContent='平均值取第一个半周期';
+ const table=(head,rows)=>'<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  $('eqcurrent').hidden=$('eqvoltage').hidden=!closed;
+  const rows=[['电动势 / V',p.peak],['电流 / A',p.im],[closed?'负载电压 / V':'开路电压 / V',p.um]];
+  $('table').innerHTML=table(['物理量','瞬时值','峰值','有效值','半周期平均值'],rows.map(([name,x],i)=>[name,'<span id="instant'+i+'"></span>',fmt(abs(x),3),fmt(abs(x)/Math.SQRT2,3),fmt(2*x/PI,3)]));
+  $('derive').innerHTML=equations.peak+'转动周期 T = '+fmt(1/p.f,3)+' s，角速度 ω = '+fmt(p.W)+' rad/s。'+(closed?'纯电阻回路中，电流与电动势同相。':'回路断开时 i = 0，电刷间的开路电压等于感应电动势。');
+  $('assumption').textContent='线圈绕垂直于匀强磁场的轴匀速转动，忽略自感。正向磁场从左向右，正电流在线圈内沿 D → C → B → A 流动。反转磁场时公式中的 B 取负值，峰值取绝对值。每转一周，闭合回路的电流在两次经过中性面时改变方向，整周期平均值为零。';
+ render()
+}
+function readings(){
+ const p=params,{s,c,phi,e,i,u}=state,dead=!s;
+ $('degrees').textContent=fmt(angle,1)+'°';
+ $('slider').value=angle;fill($('slider'));
+ for(const b of $('ticks').children)b.classList.toggle('active',abs(+b.dataset.a-angle)<.05);
+ $('stageHint').textContent=(dead?'中性面':!c?'垂直于中性面':closed?'双滑环 · 闭合回路':'双滑环 · 开路');
+ const elapsed=(timeAxis?turns:0)+angle/360;
+ $('clock').textContent=fmt(elapsed/p.f,3)+' s　'+fmt(elapsed)+' T';
+  [e,i,u].forEach((v,j)=>$('instant'+j).textContent=fmt(v,3));
+  $('state').textContent=dead?'中性面 · 电动势为零':!c?'磁通量为零 · 电动势绝对值最大':(phi*e>0?'磁通量绝对值减小':'磁通量绝对值增大');
+  $('why').textContent=dead?'线圈平面垂直于磁场，磁通量绝对值最大，瞬时变化率为零。':(!c?'线圈平面平行于磁场，磁通量变化最快。':'每匝磁通量为 '+fmt(phi*1000)+' mWb。')+(closed?'电流沿 '+(i>0?'D → C → B → A':'A → B → C → D')+'。':'开路时有感应电动势，无感应电流。')
+}
+
+function pen(key){
+ const el=$(key),W=el.clientWidth,H=el.clientHeight,d=min(2.5,devicePixelRatio||1);
+ if(el.width!==Math.round(d*W)||el.height!==Math.round(d*H)){el.width=Math.round(d*W);el.height=Math.round(d*H)}
+ const c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);c.lineJoin=c.lineCap='round';
+ function path(pts,color,width=1,dash=[],fill){
+  c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+  if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+  if(color){c.setLineDash(dash);c.lineWidth=width;c.strokeStyle=color;c.stroke();c.setLineDash([])}
+ }
+ function dot([x,y],r,fill,col,w=1){
+  c.beginPath();c.arc(x,y,r,0,tau);if(fill){c.fillStyle=fill;c.fill()}if(col){c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+ }
+ function text([x,y],str,color=ink,font='13px "Microsoft YaHei"',align='center',halo=0){
+  c.font=font;c.textAlign=align;c.textBaseline='middle';
+  if(halo){c.lineWidth=halo;c.strokeStyle='#fffcf5ee';c.strokeText(str,x,y)}
+  c.fillStyle=color;c.fillText(str,x,y)
+ }
+ function arrow(a,b,col,w=2,size=10){
+  let dx=b[0]-a[0],dy=b[1]-a[1],l=hypot(dx,dy);if(l<1)return;
+  dx/=l;dy/=l;size=min(size,l*.7);const v=size*.46,x=b[0]-dx*size,y=b[1]-dy*size;
+  path([a,[x+.3*size*dx,y+.3*size*dy]],col,w);
+  path([b,[x+v*dy,y-v*dx],[x-v*dy,y+v*dx]],null,0,[],col)
+ }
+ function grad(a,b,colors){
+  const g=c.createLinearGradient(...a,...b);colors.forEach((v,j)=>g.addColorStop(j/(colors.length-1),v));return g
+ }
+ return {W,H,c,path,dot,text,arrow,grad}
+}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),add=(a,x,y)=>[a[0]+x,a[1]+y];
+const points=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+function drawMachine(){
+ const {W,H,c,path,dot,text,arrow,grad}=pen('machine');
+ if(W<100||H<100)return;
+ const small=W<580,marks=$('marks').checked,showI=$('flow').checked,showV=$('vectors').checked;
+ const {s,c:co,wire}=state,cy=cos(yaw),sy=sin(yaw),ct=cos(pitch),st=sin(pitch);
+ const r=124,z=155,ax=endView?0:yaw,tilt=endView?0:pitch;
+ const project=(x,y,z=0)=>[cos(ax)*x-sin(ax)*z,-cos(tilt)*y+sin(tilt)*(sin(ax)*x+cos(ax)*z)];
+ const gap=endView?222:315,outer=gap+127,depthM=100;
+ const sizeX=endView?755:2*(outer*cy+depthM*abs(sy)+12);
+ const sizeY=endView?455:2*max(112*ct+st*(outer*abs(sy)+depthM*cy),146*ct+st*(r*abs(sy)+z*cy),st*(320*cy+72*abs(sy)))+78;
+ const scale=min((W-20)/sizeX,(H-(small?57:55))/sizeY);
+ const center=[W/2,H*.5-(endView?0:30)*scale+5];
+ const P=(x,y,z=0)=>{const a=project(x,y,z);return add(center,a[0]*scale,a[1]*scale)};
+ const L=v=>v*scale,fs=small?11:13,tx=fs+'px "Microsoft YaHei"',it='italic bold '+(fs+4)+'px Georgia';
+ const A=P(-r*s,r*co,z),B=P(-r*s,r*co,-z),C=P(r*s,-r*co,-z),D=P(r*s,-r*co,z);
+ const midA=mix(A,B,.5),midD=mix(D,C,.5);
+ hit=[[A,B],[B,C],[C,D],...(endView?[]:[[A,mix(A,D,.44)],[D,mix(D,A,.44)]])];
+ pivot={center,scale,ax,tilt,r,z,pts:[A,B,C,D]};
+ function metal(a,b,w,colors){
+  const x=b[1]-a[1],y=a[0]-b[0],len=hypot(x,y);if(len<.5)return;
+  const dx=x*w/len/2,dy=y*w/len/2;
+  path([a,b],grad(add(a,-dx,-dy),add(a,dx,dy),colors),w)
+ }
+ const steel=['#47504f','#d3d9d5','#f8f9ec','#88938e','#515d58'],copper=['#763719','#be6026','#ffcc7d','#e39447','#813c1a'];
+ function magnet(side){
+  const north=side*fieldSign<0,colors=north?['#ea8872','#cc4d37','#ac3325','#8a3024']:['#76b1dc','#397eb6','#245894','#1d4774'];
+  const a=side*gap,b=side*outer,h=108,d=depthM;
+  const rect=(y,z)=>[P(a,y,z),P(b,y,z)],face=[...rect(h,d),...rect(-h,d).reverse()];
+  const top=[...rect(h,-d),...rect(h,d).reverse()];
+  const edge=sy*side<0?a:b;
+  c.save();c.shadowColor='#422f2124';c.shadowBlur=L(20);c.shadowOffsetY=L(12);
+  path(face,null,0,[],colors[2]);c.restore();
+  if(!endView){
+   path(top,colors[2],1,[],grad(top[0],top[3],[colors[0],colors[1]]));
+   const sideface=[P(edge,h,d),P(edge,h,-d),P(edge,-h,-d),P(edge,-h,d)];
+   path(sideface,colors[3],1,[],grad(sideface[0],sideface[2],[colors[2],colors[3]]));
+   path([top[0],top[1]],'#ffffff73',1.3)
+  }
+  path(face,colors[3],1.1,[],grad(face[0],face[2],[colors[1],colors[2]]));
+  path([face[0],face[1]],'#ffffff9a',1.6);
+  const p=P(side*(gap+outer)/2,0,d);
+  c.save();c.translate(...p);c.transform(cos(ax),sin(tilt)*sin(ax),0,cos(tilt),0,0);
+  text([0,1],north?'N':'S','#fff9ec','bold '+max(19,L(51))+'px Georgia');c.restore()
+ }
+ // Fine dashed field lines are drawn in the actual plane of the rotating sides.
+ function field(){
+  if(!$('field').checked)return;
+  for(const y of [-79,0,79])for(const depth of endView?[0]:[-90,90]){
+   const f=v=>P(v*fieldSign,y,depth);
+   const color=depth<0?'#1b7e7780':'#1c7c75bb';
+   path([f(-gap),f(gap)],color,max(1,L(1.8)),[L(7),L(5)]);
+   for(const x of [-gap*.7,gap*.76])arrow(f(x-24),f(x),color,max(1,L(2)),max(6,L(12)))
+  }
+  const a=endView?P(-48,166):P(-254,140,-55),b=endView?P(48,166):P(-151,140,-55);
+  arrow(fieldSign>0?a:b,fieldSign>0?b:a,teal,2,max(8,L(11)));
+  text(add(mix(a,b,.5),0,-13),'B',teal,it,'center',4)
+ }
+ function coil(a,b){
+  const w=max(5,L(11));
+  path([a,b],'#713615',w+1.6);
+  metal(a,b,w,copper);
+ }
+ function current(a,b,dir,f=.5){
+  if(!showI||!dir)return;
+  if(dir<0){[a,b]=[b,a];f=1-f}
+  const u=mix(a,b,f-.125),v=mix(a,b,f+.125),h=max(11,L(18));
+  arrow(u,v,'#fffbe7',max(4,L(7)),h+4);arrow(u,v,'#a34400',max(2.1,L(3.8)),h);
+ }
+ function vector(origin,side){
+  if(!showV)return;
+  const dx=-co*side,dy=-s*side;
+  const v=project(dx,dy,0),f=max(27,L(70)),end=add(origin,f*v[0],f*v[1]);
+  arrow(origin,end,paper,5,14);arrow(origin,end,violet,2.6,12);
+  text(add(end,12*v[0],12*v[1]),'v',violet,it,'center',4)
+ }
+ function into(p,direction){
+  const R=max(8,L(13));dot(p,R,'#fff1d4','#9e4d20',2);
+  if(!showI||!direction)return;
+  if(direction>0)dot(p,R*.42,gold);
+  else for(let a of [-1,1])path([add(p,-.52*R,a*.52*R),add(p,.52*R,-a*.52*R)],gold,2)
+ }
+ function arc(ctr,r,a,b,col,w,head=false){
+  const line=points(50,t=>add(ctr,r*cos(a+t*(b-a)),-r*sin(a+t*(b-a))));
+  path(line,col,w);if(head)arrow(line[44],line[50],col,w,11)
+ }
+ const far=sy>=0?-1:1;
+ magnet(far);field();
+ if($('plane').checked){
+  if(endView)path([P(0,170),P(0,-170)],teal,1.8,[6,4]);
+  else path([P(0,145,-z),P(0,-145,-z),P(0,-145,z),P(0,145,z)],'#457d7680',1.3,[6,4],'#279e8b18')
+ }
+ if(endView){
+  arc(center,L(r),0,tau,'#a6a08d',1.1);
+  path([P(0,155),P(0,-155)],'#73655499',1,[4,4]);
+  const a=PI/2+angle*rad;
+  if(angle>0)arc(center,L(53),PI/2,a,teal,1.8);
+  coil(A,D);dot(center,max(5,L(9)),ink,'#fffdf5',2);
+  vector(A,1);vector(D,-1);
+  into(A,-sign(wire));into(D,sign(wire));
+  if(marks){
+   const dx=-s*28+(abs(s)<.45?24:0),dy=-co*24;
+   text(add(A,dx,dy),'AB',ink,it,'center',4);
+   text(add(D,-dx,-dy),'CD',ink,it,'center',4);
+   text([W/2,H-39],showI?'⊙ 电流朝向观察者　　⊗ 电流背向观察者':'沿转轴从电刷端观察',grey,tx,'center',4)
+  }
+ }else{
+  const axis=(depth)=>P(0,0,depth);
+  path([axis(-248),axis(365)],'#66716e',1,[6,4]);
+  const nearA=-sy*s*ct+co*st;
+  path([A,B,C,D],null,0,[],'#d6923214');
+  coil(B,C);current(B,C,wire);
+  const sideA=()=>{coil(A,B);current(A,B,wire,.73)},sideD=()=>{coil(C,D);current(C,D,wire,.27)};
+  if(nearA>0)sideD();else sideA();
+  metal(axis(-207),axis(325),max(6,L(12)),steel);
+  if(nearA>0)sideA();else sideD();
+  const lead=(side,t,d)=>P(-side*s*t,side*co*t,d);
+  for(const side of [-1,1]){
+   const t=side>0?A:D,depth=side>0?269:220;
+   const p=lead(side,18,z),q=lead(side,18,depth);
+   coil(t,p);metal(p,q,max(3,L(6)),copper)
+  }
+  function section(depth,radius,a,b,thick){
+   const at=(a,d)=>P(radius*cos(a),radius*sin(a),d);
+   const front=points(60,f=>at(a+(b-a)*f,depth+thick/2)),back=points(60,f=>at(a+(b-a)*f,depth-thick/2));
+   const cols=['#855026','#fbd58c','#b57934','#714125'];
+   path([...back,...front.slice().reverse()],'#754524',.7,[],grad(P(0,radius,depth),P(0,-radius,depth),cols));
+   path(front,cols[0],max(5,L(11)));path(front,cols[1],max(3,L(7)));
+  }
+  const brushes=[];
+  for(const side of [-1,1]){
+   const d=side<0?269:220;
+   brushes.push([P(side*41,0,d),P(side*73,0,d)])
+  }
+  for(const d of [220,269])section(d,33,0,tau,24);
+  dot(axis(325),max(3,L(6)),'#83908a','#4e5149',1);
+  const ends=brushes.map(p=>p[1]),bottom=min(H-33,center[1]+L(sizeY*.5+9));
+  const x1=ends[0][0]-L(38),x2=ends[1][0]+L(39),xc=(x1+x2)/2;
+  const left=[x1,bottom],right=[x2,bottom],w=max(16,L(31)),col='#4c5651';
+  const flowDir=sign(state.i);
+  for(let j=0;j<2;j++){
+   const [a,b]=brushes[j],u=[j?x2:x1,b[1]],v=j?right:left;
+   path([a,b],ink,max(7,L(16)));path([a,b],'#505752',max(4,L(12)));
+   path([b,u,v,[xc+(j?w:-w),bottom]],paper,max(4,L(7)));
+   path([b,u,v,[xc+(j?w:-w),bottom]],col,max(1.7,L(3)));
+   if(showI&&state.i)arrow(mix(u,v,j===(flowDir>0?0:1)?.48:.88),mix(u,v,j===(flowDir>0?0:1)?.84:.44),gold,2.4,11)
+  }
+   c.fillStyle='#f7e4b9';c.fillRect(xc-w,bottom-7,2*w,14);c.strokeStyle=col;c.lineWidth=1.8;c.strokeRect(xc-w,bottom-7,2*w,14);
+   text([xc,bottom],'R',ink,'italic bold 13px Georgia')
+  if(!closed){
+   const x=x2,y=(bottom+ends[1][1])/2;
+   path([[x,y-7],[x,y+7]],paper,6);path([[x,y+7],[x+10,y-7]],col,2);dot([x,y-7],2.6,ink);dot([x,y+7],2.6,ink)
+  }
+  if(marks){
+   const base=axis(275),p=add(base,-L(136),L(72));
+   path([add(base,-12,9),add(p,8,0),p],grey,1.1);
+   text(add(p,-3,0),'双滑环',ink,tx,'right',4);
+   const a=mix(...brushes[1],.5),b=[x2+L(121),bottom-L(57)];
+   path([a,add(b,-16,0),b],grey,1.1);text(add(b,4,0),'电刷',ink,tx,'left',4);
+  }
+  vector(midA,1);vector(midD,-1);
+  // Rotation around the same z axis, shown at the free shaft end.
+  if(marks){
+   const line=points(36,t=>{
+    const a=(t-.5)*PI*1.5;
+    return P(31*cos(a),31*sin(a),-242)
+   });
+   path(line,paper,4);path(line,ink,1.8);arrow(line[30],line[36],ink,2,10);
+   text(add(P(32,14,-242),12,-7),'ω',ink,it,'center',4)
+  }
+  if(marks){
+   for(const [p,str,side,depth] of [[A,'A',1,1],[B,'B',1,-1],[C,'C',-1,-1],[D,'D',-1,1]]){
+    const dest=add(p,-s*side*12-depth*10,-co*side*12+depth*11);
+    dot(p,max(3,L(5)),'#ffdf98','#904618',1);
+    text(dest,str,ink,it,'center',4)
+   }
+  }
+ }
+ magnet(-far);
+ if(grab?.kind==='rotor'||$('machine').classList.contains('hot')){
+  for(let p of [midA,midD])dot(p,max(7,L(10)),'#fff7d54a','#ac571b',2)
+ }
+}
+
+
+function meter(){
+ const {W,H,c,path,dot,text}=pen('dial');if(W<20)return;
+ const p=params,span=abs(p.peak),value=state.e,unit="V";
+ const x=W/2,y=H-17,R=min(H*.95,W*.54),color=value<0?blue:red;
+ function pt(v,r=1){return [x+R*r*sin(.94*v),y-R*r*cos(.94*v)]}
+ path(points(72,t=>pt(t*2-1,.84)),'#d2c8b8',4);
+ path(points(45,t=>pt(t*value/span,.84)),color,3);
+ for(let i=-10;i<=10;i++){
+  const a=i/10;
+  path([pt(a,.84),pt(a,i%5?.88:.92)],i%5?'#a1937e':ink,i%5?1:1.5);
+  if(i%10===0)text(pt(a,1.01),i===0?'0':fmt(a*span,1),grey,'12px Consolas')
+ }
+ const pivot=[x,y-11],end=pt(value/span,.82);
+ path([pivot,end],color,2.6);dot(pivot,5,ink,paper,1);dot(pivot,1.8,paper);
+ text([x,y+2],fmt(value)+' '+unit,color,'bold 17px Consolas','center',3);
+ text([12,15],'感应电动势',grey,'12px "Microsoft YaHei"','left')
+}
+// Compare both traces on the same physical scales. Keep the scale fixed
+// near the reference and leave headroom if a new peak exceeds it.
+let timeAxis=true,turns=0,reference=null,plotConfig;
+function syncTuner(){
+ const k=$('variable').value,control=$(k),copy=$('tuner');
+ for(const name of ['min','max','step','value'])copy[name]=control[name];
+ copy.setAttribute('aria-label',configs[k][0]);
+ $('tuned').textContent=$('out'+k).textContent;fill(copy)
+}
+function traceParams(){
+ const p=params;
+ return {f:p.f,peaks:[p.phi*1000,p.peak,p.im,p.um],currentScale:abs(p.peak/(p.R+p.r))}
+}
+function plotSize(w){
+ const left=w<430?81:108;
+ return {left,width:w-left-17}
+}
+function plotWindow(){
+ const seconds=(turns+angle/360)/params.f;
+ return max(0,Math.ceil(seconds-1e-10)-1)
+}
+function updateChartSettings(){
+ const now=traceParams(),ref=reference;
+ const different=now.peaks.map((v,j)=>abs(v-ref.peaks[j])>1e-10||(timeAxis&&now.f!==ref.f&&abs(v)>0));
+ const ranges=now.peaks.map((v,j)=>{
+  const base=abs(ref.peaks[j])||ref.currentScale;
+  return max(abs(v),base)+base*.42
+ });
+ plotConfig={now,ranges,different};
+ $('seconds').setAttribute('aria-pressed',timeAxis);
+ $('cycle').setAttribute('aria-pressed',!timeAxis);
+ $('period').textContent='T = '+fmt(1/now.f,3)+' s';
+ $('plotHelp').textContent=different.some(Boolean)?'实线与虚线共用纵轴刻度。拖动波形可定位线圈。':'拖动波形定位。调参后，虚线保留对照波形。';
+ $('compareKey').hidden=!different.some(Boolean);
+}
+$('remember').onclick=()=>{
+ reference=traceParams();updateChartSettings();charts();
+ $('plotHelp').textContent='已记录当前波形。继续调参即可比较。'
+};
+for(const k of ['seconds','cycle'])$(k).onclick=()=>{
+ timeAxis=k==='seconds';turns=0;updateChartSettings();render()
+};
+function charts(){
+ const {W,H,c,path,dot,text}=pen('graph');if(W<60||H<60)return;
+ const labels=['Φ / mWb','e / V','i / A','u / V'];
+ const {now,ranges,different}=plotConfig,colors=[teal,red,gold,blue];
+ const {left,width}=plotSize(W),right=left+width,foot=timeAxis?30:42,dy=(H-foot)/4;
+ const start=timeAxis?(dragWindow??plotWindow()):0;
+ const X=t=>left+width*t;
+ const pos=timeAxis?clamp((turns+angle/360)/params.f-start,0,1):angle/360;
+ for(let k=0;k<=4;k++){
+  const x=X(k/4);
+  path([[x,3],[x,H-foot]],'#d9d1c3',1,k===0?[]:[4,4]);
+  if(timeAxis){
+   text([x,H-13],String(start+k/4)+(k===4?' s':''),grey,'12px Consolas')
+  }else{
+   text([x,H-foot+15],(90*k)+'°',grey,'12px Consolas');
+   text([x,H-10],['0','T/4','T/2','3T/4','T'][k],teal,'italic 13px Georgia')
+  }
+ }
+ const a=X(pos);
+ for(let j=0;j<4;j++){
+  const y=dy*(j+.5),amp=dy*.415,col=colors[j],range=ranges[j];
+  const Y=v=>y-amp*v/range;
+  text([2,y-12],labels[j],col,'italic bold '+(W<430?13:15)+'px Georgia','left');
+  text([2,y+11],fmt(state.data[j],3),ink,(W<430?13:15)+'px Consolas','left');
+  path([[left,y],[right,y]],'#968f80',1);
+  for(const side of [-1,1]){
+   path([[left,y+side*amp],[right,y+side*amp]],'#e4ddce',.8,[2,5]);
+   if(W>490)text([left-7,y+side*amp],fmt(-side*range,range<.1?3:2),grey,'10px Consolas','right')
+  }
+  const wave=trace=>points(360,t=>{
+   const phase=tau*(timeAxis?(start+t)*trace.f:t);
+   return [X(t),Y(trace.peaks[j]*(j===0?cos(phase):sin(phase)))]
+  });
+  if(different[j])path(wave(reference),'#8e8376',1.5,[5,5]);
+  const data=wave(now);
+  c.save();c.beginPath();c.rect(left-2,0,a-left+2,H);c.clip();
+  path([...data,[right,y],[left,y]],null,0,[],col+'15');c.restore();
+  path(data,col,2.2)
+ }
+ path([[a,0],[a,H-foot]],ink,1.2,[4,4]);
+ state.data.forEach((v,j)=>dot([a,dy*(j+.5)-dy*.415*v/ranges[j]],5,colors[j],paper,1.8))
+}
+
+
+let raf=0,last=0;
+function fill(el){el.style.setProperty('--f',(el.value-el.min)/(el.max-el.min)*100+'%')}
+function render(){state=sample(angle);readings();drawMachine();meter();charts()}
+function frame(now){
+ if(!playing)return;
+ const dt=clamp((now-last)/1000,0,.08)*+$('rate').value;last=now;
+ advance(dt);render();raf=requestAnimationFrame(frame)
+}
+function run(on){
+ playing=on;cancelAnimationFrame(raf);$('play').textContent=on?'Ⅱ 暂停':'▶ 播放';
+ if(on){last=performance.now();raf=requestAnimationFrame(frame)}
+}
+function seek(a){run(false);turns=0;angle=clamp(a,0,360);render()}
+function camera(end){
+ endView=end;yaw=.48;pitch=.46;
+ $('three').setAttribute('aria-pressed',!endView);$('end').setAttribute('aria-pressed',endView);
+ $('gesture').textContent=endView?'拖动线圈调角度':'拖动线圈调角度　·　拖动空白处旋转视角'
+}
+$('reset').onclick=setup;$('play').onclick=()=>run(!playing);$('zero').onclick=()=>seek(0);
+$('back').onclick=()=>seek(wrap(angle-15));$('forth').onclick=()=>seek(angle===345?360:wrap(angle+15));
+$('slider').oninput=e=>seek(+e.target.value);
+for(const b of document.querySelectorAll('[data-jump]'))b.onclick=()=>{seek(+b.dataset.jump);$('lab').scrollIntoView({block:'start'})};
+for(const key of ['three','end','fit'])$(key).onclick=()=>{camera(key==='end');render()};
+for(const key of ['field','flow','vectors','plane','marks'])$(key).onchange=drawMachine;
+function local(el,e){
+ const r=el.getBoundingClientRect();return [(e.clientX-r.left)*el.clientWidth/r.width,(e.clientY-r.top)*el.clientHeight/r.height]
+}
+const machine=$('machine');
+function pick(p){
+ let distance=machine.clientWidth<600?22:16,selected=null;
+ hit.forEach(([a,b],index)=>{
+  const x=b[0]-a[0],y=b[1]-a[1],t=clamp(((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1),0,1);
+  const point=mix(a,b,t),d=hypot(point[0]-p[0],point[1]-p[1]);
+  if(d>distance)return;
+  distance=d;
+  const z=endView?0:[1-2*t,-1,2*t-1,1,1][index]*pivot.z;
+  selected={z,point}
+ });return selected
+}
+function polar(p,z){
+ const {center,scale,ax,tilt}=pivot;
+ const x=((p[0]-center[0])/scale+sin(ax)*z)/cos(ax);
+ const y=(-(p[1]-center[1])/scale+sin(tilt)*(sin(ax)*x+cos(ax)*z))/cos(tilt);
+ return hypot(x,y)<8?null:Math.atan2(-x,y)/rad
+}
+machine.onpointerdown=e=>{
+ if(!e.isPrimary||grab)return;
+ const p=local(machine,e),sel=pick(p);
+ machine.setPointerCapture(e.pointerId);
+ if(sel||endView){
+  run(false);machine.classList.add('held');
+  const z=sel?sel.z:0;
+  grab={kind:'rotor',id:e.pointerId,z,start:polar(p,z),angle,x:p[0]};render();
+ }else grab={kind:'view',id:e.pointerId,p,yaw,pitch}
+};
+machine.onpointermove=e=>{
+ const p=local(machine,e);
+ if(!grab){
+  const on=!!pick(p);if(machine.classList.contains('hot')!==on){machine.classList.toggle('hot',on);drawMachine()}
+  return
+ }
+ if(grab.id!==e.pointerId)return;
+ if(grab.kind==='view'){
+  yaw=clamp(grab.yaw+.006*(p[0]-grab.p[0]),-.78,.78);
+  pitch=clamp(grab.pitch+.006*(p[1]-grab.p[1]),.2,.84);drawMachine()
+ }else{
+  const t=polar(p,grab.z);
+  let a=wrap(grab.angle+(grab.start===null?(grab.x-p[0])*.8:(t??grab.start)-grab.start));
+  if(abs(a-90*Math.round(a/90))<1.25)a=90*Math.round(a/90);
+  seek(a)
+ }
+};
+machine.onpointerleave=()=>{machine.classList.remove('hot');drawMachine()};
+machine.onlostpointercapture=machine.onpointerup=machine.onpointercancel=e=>{
+ if(grab?.id!==e.pointerId)return;
+ grab=null;machine.classList.remove('held','hot');drawMachine()
+};
+machine.onkeydown=e=>{
+ if(['ArrowRight','ArrowLeft',' '].includes(e.key)){
+  e.preventDefault();if(e.key===' ')run(!playing);else seek(wrap(angle+(e.key==='ArrowRight'?1:-1)))
+ }
+};
+const graph=$('graph');
+let dragWindow=null;
+function graphSeek(e){
+ const {left,width}=plotSize(graph.clientWidth);
+ const fraction=clamp((local(graph,e)[0]-left)/width,0,1);
+ if(!timeAxis){const a=fraction*360;seek(abs(a-90*Math.round(a/90))<1.7?90*Math.round(a/90):a);return}
+ run(false);
+ const total=(dragWindow+fraction)*params.f;
+ const snapped=Math.round(total*4)/4;
+ const f=abs(total-snapped)<.0045?snapped:total;
+ turns=max(0,Math.ceil(f)-1);angle=(f-turns)*360;render()
+}
+graph.onpointerdown=e=>{if(!e.isPrimary)return;dragWindow=plotWindow();graph.setPointerCapture(e.pointerId);graphSeek(e)};
+graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))graphSeek(e)};
+graph.onlostpointercapture=()=>{dragWindow=null;charts()};
+const lab=$('lab');
+function updateFull(){const active=document.fullscreenElement||lab.classList.contains('expanded');$('full').textContent=active?'退出全屏':'全屏';document.body.style.overflow=active?'hidden':''}
+$('full').onclick=async()=>{
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else if(lab.classList.contains('expanded'))lab.classList.remove('expanded');
+ else{try{await lab.requestFullscreen()}catch{lab.classList.add('expanded')}}
+ updateFull()
+};
+document.addEventListener('fullscreenchange',updateFull);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lab.classList.remove('expanded');updateFull()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)run(false)});
+if(query.get('embed')==='1')document.querySelector('header').hidden=true;
+setup();
+const observer=new ResizeObserver(render);
+for(const id of ['machine','graph','dial'])observer.observe($(id));
+
+</script></body></html>
