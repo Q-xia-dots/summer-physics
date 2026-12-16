@@ -11,7 +11,7 @@
 - `index.html`：首页，包含实时单摆预览、“力学、电磁学、光学、热学、近代物理”五大板块入口与右上角背景音乐开关；点击板块后才进入对应模型列表。
 - `models/pendulum.html`：站内单摆模型，来自单文件交互模型，保留了完整物理与控件。
 - `models/orbit.html`：站内天体轨道模型，包含可拖动小球、圆轨道、转移椭圆、A、B 切点与 a、v、ω 推导。
-- `models/electrostatics.html`：站内静电场模型，包含点电荷、等量异种、等量同种、电极板、场强探针与可拖动试探电荷。
+- `models/electrostatics.html`：静电场的三维视图与正视图，包含点电荷、等量异种电荷、等量同种电荷、电极板、探针与可拖动试探电荷。
 - `models/collision.html`：站内动量守恒模型，包含弹性、非弹性、完全非弹性碰撞与动量/动能对比。
 - `models/incline.html`：站内木块斜面模型，包含倾角、摩擦因数、初速度与三种运动情况。
 - `models/concurrent-forces.html`：站内共点力模型，包含活结/死结切换、滑轮绕绳、可旋转杆、共点力与平行四边形矢量关系。
@@ -59,7 +59,7 @@ summer-physics/
 │   ├── favicon.svg
 │   ├── pendulum-preview.png
 │   ├── orbit-preview.png
-│   ├── electrostatics-preview.png
+│   ├── electrostatics-preview.webp
 │   ├── collision-preview.png
 │   ├── incline-preview.png
 │   ├── concurrent-forces-preview.png / .webp
@@ -134,10 +134,10 @@ summer-physics/
 
 ### 静电场
 
-1. 独立模型：`../physics-anim/静电场-可操控模型.html`
+1. 拖动空白区域旋转三维视角，滚轮或双指缩放。正视图显示 xOy 中心截面。切换视图时保留金球位置和场源参数。
 2. 站内模型页：`models/electrostatics.html`（保留顶部的 `← summer物理` 返回链接）
-3. 首页预览图：`assets/electrostatics-preview.png`（重新截取最新界面）
-4. 如果功能或文案变化，同步更新 `index.html` 中的静电场卡片
+3. 首页预览图：`assets/electrostatics-preview.webp`（重新截取最新界面）
+4. 金球与探针都位于 xOy 截面。移动鼠标或轻触可测量场强和电势，方向键移动金球，Shift 加方向键旋转视角。圆形极板用同轴圆盘电势叠加近似求解，方向演示的光点仅表示场强方向。
 
 ### 动量守恒
 

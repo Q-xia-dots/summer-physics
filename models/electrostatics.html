@@ -3,1077 +3,1219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e8">
+<meta name="description" content="旋转观察点电荷、等量异种电荷、等量同种电荷和电极板的三维电场，切换正视图观察等势线，拖动试探电荷测量场强、电势和库仑力。">
 <title>静电场 · summer物理</title>
-<meta name="description" content="静电场交互模型：点电荷、等量异种、等量同种与电极板；观察电场线、等势线，移动鼠标测场强，拖动试探电荷看库仑力。">
-<meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
-  :root{
-    --paper:#f3eee4;
-    --paper-hi:#fbf8f1;
-    --ink:#24231f;
-    --ink-soft:#59554b;
-    --muted:#8b8375;
-    --red:#c9442f;
-    --red-deep:#a72f1e;
-    --gold:#b78310;
-    --gold-deep:#93670a;
-    --teal:#2f7580;
-    --teal-deep:#1f5f68;
-    --line:rgba(36,35,31,.13);
-    --line-soft:rgba(36,35,31,.075);
-    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
-    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
-    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
-  body{
-    margin:0;overflow:hidden;color:var(--ink);font-family:var(--sans);
-    background:
-      radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),
-      radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.18),transparent 62%),
-      var(--paper);
-    -webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);
-    background-size:3px 3px;opacity:.22;mix-blend-mode:multiply;
-  }
-  button,input{font:inherit;color:inherit}
-  button{cursor:pointer}
-  #app{
-    position:relative;z-index:1;height:100dvh;max-width:1780px;margin:0 auto;
-    display:grid;grid-template-columns:minmax(0,1fr) 386px;
-    grid-template-rows:auto minmax(0,1fr) 194px;
-    gap:14px 22px;padding:24px 30px 24px 38px;
-  }
-
-  /* ---------------------------------------------------------- header */
-  header{grid-column:1/-1;grid-row:1;display:flex;align-items:flex-end;justify-content:space-between;gap:26px;min-width:0;padding:1px 2px 0}
-  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
-  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
-  .kicker a{color:var(--red);text-decoration:none;text-transform:none;letter-spacing:.08em;border-bottom:1px solid transparent;transition:border-color .18s,color .18s}
-  .kicker a:hover{color:var(--red-deep);border-color:rgba(201,68,47,.45)}
-  .kicker .kicker-slash{color:var(--muted);opacity:.55;font-weight:400;letter-spacing:0;margin:0 1px}
-  .title-line{display:flex;align-items:baseline;gap:16px;margin:6px 0 4px}
-  h1{margin:0;font-family:var(--serif);font-size:clamp(38px,4.3vw,56px);line-height:1.06;font-weight:700;letter-spacing:.04em}
-  .title-line .en{font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:600;white-space:nowrap}
-  header p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-soft);letter-spacing:.012em}
-  .formula-stamp{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:22px;border-left:1px solid var(--line);white-space:nowrap;margin-bottom:3px}
-  .formula-stamp span{font-size:8.5px;letter-spacing:.17em;color:var(--muted);font-weight:600}
-  .formula-stamp b{font-family:var(--serif);font-style:italic;font-size:18px;font-weight:500;letter-spacing:.01em}
-
-  /* ---------------------------------------------------------- stage */
-  .stage{
-    grid-column:1;grid-row:2;position:relative;min-width:0;min-height:0;overflow:hidden;
-    border:1px solid rgba(36,35,31,.15);border-radius:25px;background:var(--paper-hi);
-    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 26px 60px -48px rgba(56,40,22,.7);
-  }
-  .stage::after{content:"";position:absolute;inset:8px;border-radius:18px;border:1px solid rgba(36,35,31,.045);pointer-events:none}
-  #canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
-  .stage-top{position:absolute;left:19px;right:19px;top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
-  .stage-tag{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600}
-  .stage-tag span{display:inline-grid;place-items:center;width:21px;height:21px;border:1px solid var(--line);border-radius:50%;font-family:var(--mono);font-size:8.5px;letter-spacing:0;color:var(--ink-soft)}
-  .status{display:flex;align-items:center;gap:7px;padding:5px 10px 5px 9px;border:1px solid rgba(36,35,31,.12);border-radius:999px;background:rgba(250,247,239,.72);backdrop-filter:blur(8px);font-size:10px;color:var(--ink-soft);letter-spacing:.04em}
-  .status i{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(201,68,47,.45);animation:pulse 1.9s ease-out infinite}
-  .status b{font-weight:500}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,68,47,.4)}70%{box-shadow:0 0 0 6px rgba(201,68,47,0)}100%{box-shadow:0 0 0 0 rgba(201,68,47,0)}}
-  .stage-bottom{position:absolute;left:19px;right:19px;bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
-  .legend{display:flex;align-items:center;gap:14px;padding:6px 10px;border:1px solid rgba(36,35,31,.09);border-radius:9px;background:rgba(250,247,239,.72);backdrop-filter:blur(6px);font-size:9px;color:var(--ink-soft)}
-  .legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
-  .legend i{display:block;width:14px;height:2px;border-radius:2px;position:relative}
-  .legend .field{background:var(--red);color:var(--red)}
-  .legend .equi{background:none;border-top:1px dashed var(--teal);height:0;color:var(--teal)}
-  .legend .test{width:8px;height:8px;border-radius:50%;background:rgba(183,131,16,.2);border:1.5px solid var(--gold);color:var(--gold)}
-  .hint{display:flex;align-items:center;gap:7px;margin-left:auto;padding:6px 11px;border:1px solid rgba(36,35,31,.1);border-radius:999px;background:rgba(250,247,239,.76);backdrop-filter:blur(6px);font-size:9.5px;color:var(--ink-soft);letter-spacing:.03em}
-  .hint::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--red);box-shadow:inset 0 0 0 1.5px rgba(201,68,47,.25)}
-
-  .probe-tip{
-    position:absolute;z-index:5;min-width:120px;padding:8px 10px;border:1px solid rgba(36,35,31,.16);border-radius:9px;
-    background:rgba(255,253,248,.94);backdrop-filter:blur(10px);box-shadow:0 12px 30px -20px rgba(40,28,14,.6);
-    pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;
-  }
-  .probe-tip.on{opacity:1;transform:translateY(0)}
-  .probe-tip b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .probe-tip b span{font-family:var(--sans);font-size:8px;font-weight:400;color:var(--muted);margin-left:3px}
-  .probe-tip small{display:block;margin-top:2px;font-size:8.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-
-  /* ---------------------------------------------------------- panel */
-  .panel{
-    grid-column:2;grid-row:2;align-self:stretch;min-height:0;overflow:auto;
-    padding:18px 18px 15px;border:1px solid rgba(36,35,31,.14);border-radius:25px;
-    background:linear-gradient(168deg,rgba(255,253,248,.79),rgba(255,251,241,.56));
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 1px 0 rgba(255,255,255,.86) inset,0 32px 80px -58px rgba(56,40,22,.62);
-    scrollbar-width:none;
-  }
-  .panel::-webkit-scrollbar{display:none}
-  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
-  .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.23em;color:var(--red)}
-  .panel h2{font-family:var(--serif);font-size:23px;line-height:1.2;font-weight:700;margin:3px 0 0;letter-spacing:.03em}
-  .panel-note{font-size:8.5px;letter-spacing:.12em;color:var(--muted);padding-top:4px;white-space:nowrap}
-  .panel-note::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
-
-  .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border:1px solid rgba(36,35,31,.1);border-radius:10px;background:rgba(255,255,255,.16)}
-  .mode-tabs button{border:0;background:none;padding:7px 4px;border-radius:7px;font-size:9.5px;letter-spacing:.03em;color:var(--muted);line-height:1.2;transition:background .15s,color .15s}
-  .mode-tabs button:hover{color:var(--ink-soft)}
-  .mode-tabs button.on{background:rgba(47,117,128,.12);color:var(--teal-deep);font-weight:600}
-
-  .control{display:block;margin:9px 0 0}
-  .control[hidden]{display:none}
-  .control-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:1px}
-  .control-head .name{font-size:11px;color:var(--ink-soft);letter-spacing:.02em}
-  .control-head em{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink);margin-left:3px}
-  .control-head .value{font-family:var(--mono);font-size:10.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .control-head .value b{font-weight:600}
-  .control-head .value small{font-family:var(--sans);font-size:8.5px;color:var(--muted);margin-left:2px}
-
-  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:19px;margin:1px 0 0;background:transparent;outline:none;--fill:50%}
-  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(36,35,31,.14) var(--fill) 100%)}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:var(--paper-hi);border:2px solid var(--red);box-shadow:0 2px 5px rgba(60,40,25,.2);transition:transform .12s}
-  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
-  input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:rgba(36,35,31,.14)}
-  input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:var(--red)}
-  input[type=range]::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
-
-  .sign-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
-  .sign-row[hidden]{display:none}
-  .sign-row>span{font-size:10.5px;color:var(--ink-soft)}
-  .seg{display:flex;gap:2px;padding:2px;border:1px solid rgba(36,35,31,.1);border-radius:8px;background:rgba(255,255,255,.16)}
-  .seg button{border:0;background:none;padding:3px 9px;border-radius:6px;font-size:9.5px;color:var(--muted);font-family:var(--serif)}
-  .seg button:hover{color:var(--ink-soft)}
-  .seg button.on{background:rgba(201,68,47,.1);color:var(--red);font-weight:600}
-  .seg button[data-sign="-1"].on{background:rgba(47,117,128,.12);color:var(--teal-deep)}
-
-  .probe-card{margin-top:11px;padding:9px 10px 8px;border:1px solid rgba(47,117,128,.18);border-radius:11px;background:rgba(47,117,128,.045)}
-  .probe-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:8px;font-weight:700;letter-spacing:.12em;color:var(--teal-deep);margin-bottom:3px}
-  .probe-head span:last-child{font-family:var(--mono);font-size:7.5px;font-weight:400;letter-spacing:0;color:var(--muted);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .probe-e{display:flex;align-items:baseline;gap:4px}
-  .probe-e b{font-family:var(--serif);font-size:24px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .probe-e small{font-size:8.5px;color:var(--muted)}
-  .probe-v{margin-top:2px;font-size:9px;color:var(--muted)}
-  .probe-v b{font-family:var(--mono);font-size:9.5px;font-weight:500;color:var(--ink-soft)}
-
-  .force-card{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:7px 9px;border:1px solid rgba(183,131,16,.2);border-radius:10px;background:rgba(183,131,16,.045)}
-  .force-card span{font-size:9px;color:var(--ink-soft)}
-  .force-card .fv{display:flex;align-items:baseline;gap:2px}
-  .force-card b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink)}
-  .force-card small{font-size:8px;color:var(--muted)}
-
-  .reset-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:34px;margin-top:10px;border:1px solid rgba(36,35,31,.15);border-radius:9px;background:rgba(255,255,255,.25);font-size:10px;color:var(--ink-soft);transition:background .15s}
-  .reset-btn:hover{background:rgba(255,255,255,.55)}
-  .reset-btn svg{width:12px;height:12px}
-  .panel-foot{margin-top:9px;padding-top:8px;border-top:1px solid var(--line-soft);font-size:8px;line-height:1.6;color:var(--muted)}
-
-  /* ---------------------------------------------------------- derivation */
-  .derivation{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:1fr 1.1fr .9fr;gap:14px;min-height:0}
-  .derivation-card{min-width:0;min-height:0;overflow:hidden;padding:10px 11px 8px;border:1px solid rgba(36,35,31,.1);border-radius:13px;background:rgba(255,255,255,.2)}
-  .card-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-  .card-head .num{font-family:var(--mono);font-size:8px;color:var(--red);letter-spacing:.06em}
-  .card-head h3{margin:0;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.02em;line-height:1.2}
-  .formula{font-family:var(--serif);font-size:11.2px;line-height:2;color:var(--ink-soft)}
-  .formula b{font-weight:500;color:var(--ink);font-style:italic}
-  .compare{margin-top:5px;padding-top:5px;border-top:1px solid var(--line-soft);font-size:8.7px;line-height:1.7;color:var(--ink-soft)}
-  .compare b{font-family:var(--serif);font-weight:600;color:var(--red-deep);font-style:italic}
-  .frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;line-height:1.02;margin:0 .16em;transform:translateY(-.04em)}
-  .frac .num{display:block;padding:0 .2em .06em;border-bottom:1px solid currentColor;white-space:nowrap}
-  .frac .den{display:block;padding:.06em .2em 0;white-space:nowrap}
-
-  /* ---------------------------------------------------------- responsive */
-  @media (max-height:860px){
-    #app{grid-template-rows:auto minmax(0,1fr) 174px;gap:12px 18px;padding:18px 24px 18px 30px}
-    .panel{padding:14px 15px 12px}
-    .panel-head{margin-bottom:8px}
-    .panel h2{font-size:21px}
-    .control{margin-top:7px}
-    .probe-card{margin-top:8px;padding:7px 9px}
-    .probe-e b{font-size:21px}
-    .derivation-card{padding:8px 9px 6px}
-    .formula{font-size:10px;line-height:1.85}
-  }
-  @media (max-height:860px) and (min-width:901px){
-    body{overflow:auto}
-    #app{height:auto;min-height:100dvh;grid-template-rows:auto 540px 174px}
-    .panel{height:540px}
-  }
-  @media (max-width:1100px){
-    #app{grid-template-columns:minmax(0,1fr) 352px;padding:18px 20px 18px 24px;gap:12px 16px}
-    .formula-stamp{display:none}
-    h1{font-size:46px}
-  }
-  @media (max-width:900px){
-    body{overflow:auto}
-    #app{display:flex;flex-direction:column;height:auto;min-height:100dvh;padding:16px;gap:12px}
-    header{order:0}
-    .stage{order:1;width:100%;height:58vh;min-height:400px;flex:none}
-    .panel{order:2;width:100%;max-height:none;overflow:visible}
-    .derivation{order:3;width:100%;grid-template-columns:1fr;gap:10px;min-height:0}
-    .derivation-card{overflow:visible}
-  }
-  @media (max-width:560px){
-    #app{padding:12px;gap:10px}
-    header p{font-size:11px}
-    h1{font-size:34px}
-    .title-line .en{display:none}
-    .stage{height:54vh;min-height:360px;border-radius:20px}
-    .stage-top{left:13px;right:13px;top:11px}
-    .stage-bottom{left:13px;right:13px;bottom:11px}
-    .legend{font-size:8px;gap:8px}
-    .hint{font-size:8.5px}
-    .panel{padding:16px 14px 14px;border-radius:20px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .status i{animation:none}
-  }
-  .kicker{flex-wrap:wrap;row-gap:6px}
-  .kicker .category-return{
-    display:inline-flex;align-items:center;justify-content:center;min-height:28px;
-    padding:0 11px;border:1px solid rgba(201,68,47,.28);border-radius:999px;
-    background:rgba(201,68,47,.065);color:var(--red-deep);
-    font-size:10px;font-weight:700;line-height:1;letter-spacing:.02em;
-    text-transform:none;white-space:nowrap;
-  }
-  .kicker .category-return:hover{
-    border-color:rgba(201,68,47,.45);background:rgba(201,68,47,.12);color:var(--red-deep);
-  }
-  @media(max-width:600px){
-    .kicker .category-return{min-height:26px;padding:0 9px;font-size:9px}
-  }
+*{box-sizing:border-box}
+:root{--paper:#f4efe5;--card:#fffcf6;--ink:#262822;--sub:#696456;--hair:#dfd8c9;--red:#bc3925;--jade:#096e70;--gold:#976008;--serif:Georgia,"Songti SC","SimSun",serif;--gap:16px;--pad:clamp(16px,1.55vw,26px);--row:clamp(10px,1.6vh,17px)}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top left,#fffdf8,transparent 70%),var(--paper);font:14px/1.45 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,a,input{font:inherit;touch-action:manipulation;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button,.back{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--card);border:1px solid var(--hair);padding:0 12px;border-radius:9px;height:37px;white-space:nowrap}
+button:hover,.back:hover{border-color:#978f7b;background:#fffefa}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+[hidden]{display:none!important}
+[data-icon]{display:inline-flex}
+svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:600}
+h1{font-size:28px;letter-spacing:.07em;line-height:1.2;padding-left:21px;border-left:1px solid #d8cebc}
+h2{font-size:21px;letter-spacing:.04em}
+h3{font-size:17px;letter-spacing:.02em}
+.brand{font-size:21px;font-weight:bold;color:var(--red)}
+.brand i{font-size:23px}
+#app{max-width:1680px;margin:auto;padding:0 clamp(16px,3.4vw,64px) var(--gap)}
+header,.viewbar,.legend,.head,.row,.readings{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{height:clamp(64px,9vh,88px);gap:20px}
+.back{margin-left:auto;background:transparent;border:0}
+#screenToggle{font-size:13px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(314px,26vw,389px);gap:var(--gap)}
+.stage,.panel,.notes article{background:var(--card);border:1px solid var(--hair);border-radius:18px;box-shadow:0 12px 32px -28px #4c3a2277}
+.stage{display:flex;flex-direction:column;overflow:hidden;min-width:0;min-height:clamp(475px,calc(91dvh - 212px),845px);background:#fcf9f1}
+.viewbar{padding:14px 18px 10px var(--pad);z-index:1}
+.viewbar h2{display:flex;align-items:baseline;gap:10px}
+h2 i,h3 i{font:italic bold 17px Georgia,serif;color:var(--red);letter-spacing:0}
+.seg{display:flex;align-items:center;border-radius:9px;background:#eeeae0;padding:3px;gap:2px}
+.seg button{font-size:13px;height:29px;border:0;padding:0 12px;color:#706755;background:transparent;border-radius:7px}
+.seg button:hover{color:var(--ink);background:#ffffff70}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px #40372023;color:var(--ink);font-weight:600}
+#camera button{height:32px}
+#camera .on{background:#283431;color:#fff}
+#viewport{position:relative;flex:1;isolation:isolate;background-image:radial-gradient(#8f765926 .8px,transparent .95px),radial-gradient(ellipse at center,#fffdf8,#fcf9f1 75%);background-size:21px 21px,100% 100%}
+#canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#probeTip{pointer-events:none;position:absolute;padding:8px 12px;border-radius:9px;box-shadow:0 5px 14px #513b191a;background:#fffdf7f5;border:1px solid #d4cbb8;color:var(--jade);font-size:13px;font-variant-numeric:tabular-nums}
+#probeTip span{display:block;white-space:pre;font-size:12px;color:var(--sub)}
+#zoom{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:#fffdf8d9}
+#zoom button{width:34px;height:35px;border:none;border-radius:0;background:transparent;padding:0}
+#zoom button+button{border-top:1px solid var(--hair)}
+#zoom button:hover{background:#f2eee4}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:5px;pointer-events:none;font-size:12px;letter-spacing:.025em;color:var(--sub);background:#fcf9f1de;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.legend{border-top:1px solid #e5dccd99;justify-content:flex-start;padding:11px var(--pad);background:var(--card);font-size:13px;gap:22px;color:#514e43}
+.legend>span{display:flex;align-items:center;gap:7px}
+.legend i{position:relative}
+.field{width:20px;height:2px;background:var(--red)}
+.field:after{content:"";position:absolute;right:-1px;top:-3px;border-left:7px solid var(--red);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.equi{width:18px;border-top:2px dashed var(--jade)}
+.test{width:12px;height:12px;background:radial-gradient(circle at 30% 30%,#fff4a1,#f6ad24 35%,#945800 90%);border:1px solid #955609;border-radius:50%}
+#play{margin-left:auto;font-size:13px;border-color:#bbd4cb;color:#0b6867;height:34px;background:#eff5ef}
+#play[aria-pressed=true]{background:var(--jade);color:white}
+#play svg{width:14px}
+.panel{display:flex;flex-direction:column;padding:var(--pad);min-width:0}
+#resetAll{border:none;background:none;color:var(--sub);font-size:13px;padding:0 2px;height:28px}
+#resetAll:hover{color:var(--red)}
+#modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+#modeTabs button{font-size:14px;height:clamp(38px,5vh,49px);border-radius:9px;padding:0 6px}
+#modeTabs .on{border-color:#528e86;background:#e6f1ea;color:#0c625f;font-weight:600;box-shadow:0 0 0 .35px #528e86}
+#modeTabs i{display:flex;justify-content:center;align-items:center;gap:2px;width:32px}
+#modeTabs b{width:15px;height:15px;line-height:15px;display:block;text-align:center;color:white;background:radial-gradient(circle at 35% 25%,#ed8b65,#bf3823 62%,#782411);border-radius:50%;font:600 13px/15px Arial}
+#modeTabs [data-mode=dipole] b+b,#modeTabs .negative b{background:radial-gradient(circle at 35% 25%,#63b5bd,#1a7177 62%,#063a41)}
+#modeTabs .plate{flex-direction:column;gap:5px}
+.plate:before,.plate:after{content:"";width:24px;height:5px;background:#c74528;border-radius:1px;transform:skewX(-30deg);box-shadow:0 1px 0 #802713}
+.plate:after{background:#277e82;box-shadow:0 1px 0 #125660}
+.row{margin-top:var(--row);gap:5px}
+.signs button{font:600 18px/1 Arial;width:42px}
+.signs .on[data-sign="1"]{color:var(--red)}
+.signs .on[data-sign="-1"]{color:var(--jade)}
+strong,var,#testVal{font-family:var(--serif);font-size:16px;font-variant-numeric:lining-nums tabular-nums}
+strong{font-weight:500}
+var{font-style:italic;margin-left:.1em}
+#testVal{font-size:14px;font-weight:500;color:var(--gold);margin-left:5px}
+label{display:block}
+label .row{margin-top:calc(var(--row) - 2px)}
+label strong{color:var(--red)}
+input[type=range]{appearance:none;width:100%;display:block;height:21px;margin:1px 0 0;--pct:50%;background:linear-gradient(to right,#be452e 0 var(--pct),#e4decf var(--pct) 100%) no-repeat center/100% 4px}
+input::-webkit-slider-thumb{appearance:none;background:var(--card);border:2px solid var(--red);width:16px;height:16px;border-radius:50%;box-shadow:0 1px 4px #58381029}
+input::-moz-range-thumb{background:var(--card);border:2px solid var(--red);width:14px;height:14px;border-radius:50%}
+#probe{margin-top:var(--row);padding:11px 14px;border:1px solid #cee0d7;background:#f0f5ef;border-radius:12px;color:#175d59}
+#probe .row{margin-top:0;font-size:13px}
+#probePos{font:12px/1.5 var(--serif);white-space:nowrap;color:#526960}
+.readings{margin-top:8px;font-size:12px;align-items:stretch}
+.readings>div{flex:1;min-width:0}
+.readings>div+div{border-left:1px solid #cdded3;padding-left:13px}
+.readings var{font-size:14px}
+.readings strong{font-size:clamp(18px,1.5vw,24px);font-weight:600;line-height:1.35;color:#173f3b}
+.force{color:#805113;margin:9px 0 var(--row);padding:8px 13px;border:1px solid #ead9b5;background:#faf4e7;border-radius:10px}
+.force b{font-size:18px}
+#resetBtn{margin-top:auto;font-size:13px;color:#47463f}
+.notes{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--gap);margin-top:var(--gap)}
+.notes article{padding:16px var(--pad);border-radius:14px;background:#fffbf3aa}
+.notes i{margin-right:9px;font-size:15px}
+.notes p{color:#5c584f;line-height:1.7;font-size:13px}
+.math{display:flex;align-items:center;flex-wrap:wrap;min-height:50px;gap:7px;padding:6px 0;color:var(--jade);font-size:14px}
+.math var{font-size:18px;margin-left:0;white-space:nowrap}
+.sep{height:16px;border-left:1px solid #d4cabc;margin:0 7px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:stretch;text-align:center;line-height:1.1;font-size:.88em;margin:0 2px}
+.frac span:first-child{border-bottom:1px solid;padding:0 3px 2px}
+sub{font-size:.72em}
+#app.expanded{position:fixed;inset:0;z-index:10;max-width:none;overflow:auto;background:var(--paper);padding:0 16px 12px}
+#app.expanded .notes{display:none}
+#app.expanded header{height:58px}
+#app.expanded .stage{min-height:calc(100dvh - 70px)}
+#app.expanded .panel{max-height:calc(100dvh - 70px);overflow:auto;display:block}
+#app.expanded #resetBtn{width:100%}
+@media(min-width:921px) and (max-height:850px){
+ :root{--row:9px;--gap:12px;--pad:15px}
+ .notes article{padding:12px 17px}.math{min-height:43px}
+ .viewbar{padding-top:11px;padding-bottom:4px}.legend{padding-block:9px}
+ #probe{padding:8px 12px}.readings{margin-top:5px}
+}
+@media(max-width:1120px){
+ :root{--pad:15px;--gap:12px}
+ #app{padding-inline:16px}#modeTabs button{gap:3px;font-size:13px}
+ .legend{gap:14px}.seg button{padding-inline:10px}
+ .math{gap:5px}.math var{font-size:16px}.notes p{font-size:12px}
+}
+@media(max-width:920px){
+ :root{--row:11px}
+ .lab{grid-template-columns:1fr}
+ header{height:65px}
+ .stage{min-height:0;height:clamp(410px,69vw,620px)}
+ #modeTabs{grid-template-columns:repeat(4,1fr)}
+ .notes{grid-template-columns:1fr}
+ .panel{display:block}#resetBtn{width:100%}
+ #app.expanded .panel{max-height:none}
+ #app.expanded .stage{min-height:0;height:calc(100dvh - 70px)}
+}
+@media(max-width:600px){
+ :root{--gap:10px;--pad:13px}
+ #app,#app.expanded{padding-inline:9px}
+ .brand,.brand i{font-size:15px}h1{font-size:21px;padding-left:10px}
+ header{gap:9px;height:56px}.back,#screenToggle{font-size:12px;padding:0 8px;gap:4px;height:32px}
+ .back{padding:0}.back svg{width:14px}#screenToggle svg{width:15px}
+ h2{font-size:17px}h2 i{font-size:14px}
+ .viewbar{padding:10px 10px 6px 13px;gap:4px}.viewbar h2{gap:6px;font-size:16px}
+ #camera button{height:29px;font-size:12px;padding:0 8px;gap:4px}#camera svg{width:15px}
+ #zoom{right:9px;top:auto;bottom:4px;flex-direction:row;transform:none}
+ #zoom button{height:29px;width:30px}#zoom button+button{border-top:0;border-left:1px solid var(--hair)}
+ #hint{left:7px;transform:none;font-size:11px;padding-left:2px;bottom:8px;letter-spacing:0}
+ .stage{height:clamp(367px,108vw,495px)}
+ .legend{font-size:11px;padding:10px;gap:13px}.legend>span{gap:4px}
+ .field,.equi{width:13px}#play{font-size:12px;gap:4px;padding:0 8px;height:31px}
+ #modeTabs{grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+ #modeTabs button{gap:7px;font-size:14px}
+ .seg button{height:31px}.panel,.stage{border-radius:15px}
+ .notes p{font-size:13px}.math{min-height:44px}.math var{font-size:17px}
+}
+@media(max-width:365px){
+ #screenToggle span,.viewbar i[data-icon],h2 i{display:none}
+ #hint,.legend{font-size:10px}.legend{gap:8px;padding:8px}
+ .seg button{padding-inline:8px}.math var{font-size:16px}.sep{margin:0 2px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .lab{grid-template-columns:minmax(0,1fr) 273px;gap:8px}
+ #app.expanded header,header{height:45px}
+ .brand,.brand i,h1{font-size:19px}
+ #app.expanded .stage,.stage,#app.expanded .panel,.panel{height:calc(100dvh - 52px);max-height:none;min-height:0}
+ .panel{display:block;overflow:auto;padding:10px;font-size:13px}
+ #modeTabs{grid-template-columns:1fr 1fr}.viewbar,.legend{padding:5px 9px}
+ .viewbar h2{font-size:15px}.viewbar i[data-icon],h2 i{display:none}
+ .legend,.seg button,#hint{font-size:11px}.seg button{padding-inline:8px}
+ .legend{gap:10px}#play{height:29px;font-size:11px}
+ #camera button{height:25px}#zoom{right:5px}
+}
+@media(max-height:540px) and (max-width:710px) and (orientation:landscape){
+ .lab{grid-template-columns:1fr}.panel,#app.expanded .panel{height:auto}
+}
 </style>
 </head>
 <body>
-<div id="app">
+<main id="app">
   <header>
-    <div>
-      <div class="kicker"><a class="category-return" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块模型">← 返回电磁学板块</a><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span>ELECTROMAGNETISM · 静电场</div>
-      <div class="title-line"><h1>静电场</h1><span class="en">ELECTRIC FIELD &amp; POTENTIAL</span></div>
-      <p>点电荷、等量异种、等量同种与电极板：观察电场线、等势线，移动鼠标测量场强，拖动试探电荷看库仑力。</p>
-    </div>
-    <div class="formula-stamp"><span>FIELD → FORCE</span><b>E = kQ/r²</b></div>
+    <a class="brand" href="../index.html"><i>summer</i>·物理</a>
+    <h1>静电场</h1>
+    <a class="back" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块"><i data-icon="back"></i>电磁学</a>
+    <button id="screenToggle" aria-pressed="false"><i data-icon="expand"></i><span>全屏</span></button>
   </header>
-
-  <section class="stage" id="stage">
-    <canvas id="canvas"></canvas>
-    <div class="stage-top">
-      <div class="stage-tag"><span>04</span>静电场 / 场与势</div>
-      <div class="status" id="status"><i></i><b>移动鼠标探测</b></div>
-    </div>
-    <div class="probe-tip" id="probeTip"><b id="tipE">—</b><small id="tipV">—</small></div>
-    <div class="stage-bottom">
+  <div class="lab">
+    <section class="stage" id="stage" aria-label="静电场实验">
+      <div class="viewbar">
+        <h2><i id="order">02</i><span id="name">等量异种电荷</span></h2>
+        <div class="seg" id="camera" role="group" aria-label="观察视角">
+          <button data-camera="3d" class="on"><i data-icon="cube"></i>三维</button>
+          <button data-camera="front"><i data-icon="front"></i>正视图</button>
+        </div>
+      </div>
+      <div id="viewport">
+        <canvas id="canvas" tabindex="0" aria-label="拖动空白处旋转三维视角，移动指针在中心截面测量，拖动金球或用方向键移动试探电荷。"></canvas>
+        <div id="probeTip" hidden><b id="tipE"></b><span id="tipV"></span></div>
+        <div id="zoom">
+          <button id="zoomIn" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+          <button id="zoomOut" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
+          <button id="home" aria-label="复位视角" title="复位视角"><i data-icon="home"></i></button>
+        </div>
+        <span id="hint">拖动空白处旋转 · 拖动金球观察受力</span>
+      </div>
       <div class="legend">
-        <span><i class="field"></i>电场线</span>
-        <span><i class="equi"></i>等势线</span>
+        <span id="fieldKey"><i class="field"></i>电场线</span>
+        <span id="equiKey"><i class="equi"></i><span class="levelName">等势面</span></span>
         <span><i class="test"></i>试探电荷</span>
+        <button id="play" aria-pressed="false" title="沿电场线演示场强方向，光点不表示电荷运动"><i data-icon="play"></i><span>方向演示</span></button>
       </div>
-      <div class="hint">拖动 q₀ · 移动鼠标测 E</div>
-    </div>
-  </section>
-
-  <aside class="panel">
-    <div class="panel-head">
-      <div><div class="eyebrow">FIELD CONTROL</div><h2>场源设置</h2></div>
-      <span class="panel-note">实时计算</span>
-    </div>
-
-    <div class="mode-tabs" id="modeTabs">
-      <button type="button" data-mode="point" class="on">点电荷</button>
-      <button type="button" data-mode="dipole">等量异种</button>
-      <button type="button" data-mode="same">等量同种</button>
-      <button type="button" data-mode="plates">电极板</button>
-    </div>
-
-    <div class="sign-row">
-      <span>显示内容</span>
-      <div class="seg" id="viewSeg">
-        <button type="button" data-view="both" class="on">全部</button>
-        <button type="button" data-view="field">电场线</button>
-        <button type="button" data-view="equi">等势线</button>
+    </section>
+    <aside class="panel" id="panel">
+      <div class="head">
+        <h2>场源设置</h2>
+        <button id="resetAll" title="恢复当前场景的初始参数"><i data-icon="reset"></i>重置</button>
       </div>
-    </div>
-
-    <div class="sign-row" data-show="point same">
-      <span>场源电荷符号</span>
-      <div class="seg" id="sourceSignSeg">
-        <button type="button" data-sign="1" class="on">＋</button>
-        <button type="button" data-sign="-1">－</button>
+      <div id="modeTabs" role="group" aria-label="场源类型">
+        <button data-mode="point"><i><b>+</b></i>点电荷</button>
+        <button data-mode="dipole" class="on"><i><b>+</b><b>−</b></i>等量异种</button>
+        <button data-mode="same"><i><b>+</b><b>+</b></i>等量同种</button>
+        <button data-mode="plates"><i class="plate"></i>电极板</button>
       </div>
-    </div>
-
-    <label class="control" data-show="point dipole same">
-      <span class="control-head"><span class="name">电荷量 <em>Q</em></span><span class="value"><b id="qVal">5.0</b><small>nC</small></span></span>
-      <input id="qRange" type="range" min="1" max="10" step="0.5" value="5" aria-label="电荷量">
-    </label>
-    <label class="control" data-show="dipole same plates">
-      <span class="control-head"><span class="name">间距 <em>d</em></span><span class="value"><b id="dVal">1.60</b><small>m</small></span></span>
-      <input id="dRange" type="range" min="0.8" max="2.4" step="0.05" value="1.6" aria-label="间距">
-    </label>
-    <label class="control" data-show="plates">
-      <span class="control-head"><span class="name">板间电压 <em>U</em></span><span class="value"><b id="uVal">400</b><small>V</small></span></span>
-      <input id="uRange" type="range" min="100" max="600" step="10" value="400" aria-label="板间电压">
-    </label>
-
-    <div class="probe-card">
-      <div class="probe-head"><span>场强探针</span><span id="probePos">移动鼠标到场上</span></div>
-      <div class="probe-e"><b id="probeE">—</b><small>N/C</small></div>
-      <div class="probe-v">电势 V = <b id="probeV">—</b> V</div>
-    </div>
-
-    <div class="sign-row">
-      <span>试探电荷符号</span>
-      <div class="seg" id="testSignSeg">
-        <button type="button" data-sign="1" class="on">＋</button>
-        <button type="button" data-sign="-1">－</button>
+      <div class="row">
+        <span>显示内容</span>
+        <div class="seg" id="viewSeg" role="group" aria-label="显示内容">
+          <button data-view="both" class="on">全部</button>
+          <button data-view="field">电场线</button>
+          <button data-view="equi" class="levelName">等势面</button>
+        </div>
       </div>
-    </div>
-
-    <div class="force-card">
-      <span>库仑力 F = q₀E</span>
-      <span class="fv"><b id="forceVal">—</b><small>nN</small></span>
-    </div>
-
-    <button class="reset-btn" id="resetBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg>
-      重置试探电荷
-    </button>
-
-    <div class="panel-foot">
-      场源电荷单位 nC；场强单位 N/C；试探电荷 q₀ = 1 nC。电场线从正电荷出发、指向负电荷；等势线用青色虚线表示。电极板按有限长极板处理，边缘会显示外部电场。
-    </div>
-  </aside>
-
-  <section class="derivation">
-    <article class="derivation-card">
-      <div class="card-head"><span class="num">01</span><h3>点电荷的场</h3></div>
-      <div class="formula">
-        点电荷之间的作用力：库仑力<br>
-        F = k <span class="frac"><span class="num">Qq</span><span class="den">r²</span></span><br>
-        点电荷场强：E = k <span class="frac"><span class="num">Q</span><span class="den">r²</span></span><br>
-        点电荷电势：φ = k <span class="frac"><span class="num">Q</span><span class="den">r</span></span>
+      <div class="row" data-show="point same" hidden>
+        <span>场源符号</span>
+        <div class="seg signs" id="sourceSignSeg" role="group" aria-label="场源符号">
+          <button data-sign="1" class="on" aria-label="正场源">＋</button>
+          <button data-sign="-1" aria-label="负场源">−</button>
+        </div>
       </div>
-      <div class="compare">
-        Q 为场源电荷，q 为试探电荷；正电荷场强背离电荷，负电荷场强指向电荷。
+      <label data-show="point dipole same">
+        <span class="row"><span>电荷量大小 <var>Q</var></span><strong><b id="qVal">5.0</b> nC</strong></span>
+        <input id="qRange" type="range" min="1" max="10" step="0.5" value="5" aria-label="电荷量大小，纳库">
+      </label>
+      <label data-show="plates" hidden>
+        <span class="row"><span>板间电压 <var>U</var></span><strong><b id="uVal">400</b> V</strong></span>
+        <input id="uRange" type="range" min="100" max="600" step="10" value="400" aria-label="板间电压，伏">
+      </label>
+      <label data-show="dipole same plates">
+        <span class="row"><span>间距 <var>d</var></span><strong><b id="dVal">1.60</b> m</strong></span>
+        <input id="dRange" type="range" min="0.8" max="2.4" step="0.05" value="1.6" aria-label="间距，米">
+      </label>
+      <div id="probe">
+        <div class="row"><b id="probeTitle">金球所在处</b><span id="probePos"></span></div>
+        <div class="readings">
+          <div>场强大小 <var>E</var><div><strong id="probeE"></strong> N/C</div></div>
+          <div>电势 <var>φ</var><div><strong id="probeV"></strong> V</div></div>
+        </div>
       </div>
+      <div class="row">
+        <span>试探电荷 <var>q₀</var> <b id="testVal">+1 nC</b></span>
+        <div class="seg signs" id="testSignSeg" role="group" aria-label="试探电荷符号">
+          <button data-sign="1" class="on" aria-label="正试探电荷">＋</button>
+          <button data-sign="-1" aria-label="负试探电荷">−</button>
+        </div>
+      </div>
+      <div class="force row"><span>受力大小 <var>F</var></span><strong><b id="forceVal"></b> nN</strong></div>
+      <button id="resetBtn"><i data-icon="target"></i>复位试探电荷</button>
+    </aside>
+  </div>
+  <section class="notes" aria-label="模型原理">
+    <article>
+      <h3><i>01</i><span id="principle"></span></h3>
+      <div class="math" id="equation"></div><p id="note"></p>
     </article>
-
-    <article class="derivation-card">
-      <div class="card-head"><span class="num">02</span><h3>电场线与等势线</h3></div>
-      <div class="formula">
-        电场线：<br>
-        ① 由正电荷出发，指向负电荷；<br>
-        ② 指向电势降低的方向。<br>
-        等势线：与电场线垂直。
-      </div>
+    <article>
+      <h3><i>02</i>电场线与<span class="levelName">等势面</span></h3>
+      <div class="math">𝐄 ⊥ <span class="levelName">等势面</span><span class="sep"></span><var>E<sub>s</sub> = −<span class="frac"><span>dφ</span><span>ds</span></span></var></div>
+      <p id="geometry"></p>
     </article>
-
-    <article class="derivation-card">
-      <div class="card-head"><span class="num">03</span><h3>匀强电场</h3></div>
-      <div class="formula">
-        匀强电场方向：由正极板指向负极板<br>
-        宏观表达式：E = <span class="frac"><span class="num">U</span><span class="den">d</span></span><br>
-        微观表达式：E = −<span class="frac"><span class="num">dφ</span><span class="den">dx</span></span>
-      </div>
-      <div class="compare">
-        多个点电荷的电场按矢量叠加：<b>E = ΣE<sub>i</sub></b>。
-      </div>
+    <article>
+      <h3><i>03</i>试探电荷受力</h3>
+      <div class="math"><var id="forceFormula">F = |q₀|E</var><span class="sep"></span><span id="direction"></span></div>
+      <p id="forceNote"></p>
     </article>
   </section>
-</div>
-
+</main>
 <script>
+'use strict';
 (() => {
-  "use strict";
-  const $ = (s) => document.querySelector(s);
-  const TAU = Math.PI * 2;
-  const K = 8.9875517923e9;
-  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-  const DOMAIN = { x0: -3.2, x1: 3.2, y0: -2.0, y1: 2.0 };
-  const PLATE_HALF_W = 1.16;
-  let plateCacheKey = "";
-  let plateCache = null;
+const $ = s => document.querySelector(s);
+const {abs,max,min,sqrt,hypot,sin,cos,PI,atan2} = Math;
+const TAU = 2*PI, K = 8.9875517923e9, R = 1.5;
+const clamp = (v,a,b) => max(a,min(v,b));
+const modes = {
+  point:  ['点电荷', 1.07, .63],
+  dipole: ['等量异种电荷', .18, .93],
+  same:   ['等量同种电荷', 0, .96],
+  plates: ['平行电极板', .36, 0],
+};
+const initial = {pointSign:1, sameSign:1, q:5e-9, d:1.6, voltage:400, testSign:1, view:'both'};
+const state = {...initial, mode:'dipole', camera:'3d', test:{}, dragging:false, probe:null, playing:false};
+const canvas = $('#canvas'), ctx = canvas.getContext('2d');
+let sources = [], disks = [], diskGap = 0;
+const isPlate = () => state.mode === 'plates';
+const front = () => state.camera === 'front';
+const half = () => state.d/2;
 
-  const stage = $("#stage");
-  const canvas = $("#canvas");
-  const ctx = canvas.getContext("2d");
-
-  const state = {
-    mode: "point",
-    pointSign: 1,
-    sameSign: 1,
-    q: 5e-9,
-    d: 1.6,
-    voltage: 400,
-    test: { x: 0.9, y: 0.65 },
-    testSign: 1,
-    dragging: false,
-    probe: null,
-    view: "both",
-  };
-
-  const geom = { w: 0, h: 0, dpr: 1, cx: 0, cy: 0, scale: 100 };
-  let bgCanvas = null;
-  let fieldCache = { lines: [], segments: [] };
-  let drawQueued = false;
-
-  const px = (x) => geom.cx + x * geom.scale;
-  const py = (y) => geom.cy - y * geom.scale;
-  const inDomain = (x, y) => x > DOMAIN.x0 && x < DOMAIN.x1 && y > DOMAIN.y0 && y < DOMAIN.y1;
-
-  function charges() {
-    if (state.mode === "point") return [{ x: 0, y: 0, q: state.pointSign * state.q }];
-    if (state.mode === "dipole") return [
-      { x: -state.d / 2, y: 0, q: state.q },
-      { x: state.d / 2, y: 0, q: -state.q },
-    ];
-    if (state.mode === "same") return [
-      { x: -state.d / 2, y: 0, q: state.sameSign * state.q },
-      { x: state.d / 2, y: 0, q: state.sameSign * state.q },
-    ];
-    return [];
+// A finite, thin circular plate held at unit potential has kernel
+// 2/π asin(2a/(r+ + r−)), r± = hypot(ρ ± a, y).
+// Fit nested disks on the two faces by collocation with opposite image signs.
+// We solve only when d changes. Multiplying by U scales both potential and field.
+function disk(a,r,y) {
+  return 2/PI*Math.asin(min(1,2*a/(hypot(r+a,y)+hypot(r-a,y))));
+}
+function plateBasis() {
+  if (diskGap === state.d) return;
+  const n=24, radii=Array.from({length:n},(_,i)=>R*(i+1)/n);
+  const matrix=radii.map(a=>{
+    const r=a-R/(2*n);
+    return [...radii.map(b=>disk(b,r,0)-disk(b,r,state.d)),.5];
+  });
+  for(let j=0;j<n;j++){
+    let pivot=j;
+    for(let i=j+1;i<n;i++) if(abs(matrix[i][j])>abs(matrix[pivot][j]))pivot=i;
+    [matrix[j],matrix[pivot]]=[matrix[pivot],matrix[j]];
+    const v=matrix[j][j];
+    for(let k=j;k<=n;k++)matrix[j][k]/=v;
+    for(let i=0;i<n;i++)if(i!==j){
+      const f=matrix[i][j];
+      for(let k=j;k<=n;k++)matrix[i][k]-=f*matrix[j][k];
+    }
   }
-
-  // 有限长极板用均匀带电线段近似，能自然产生边缘电场。
-  function plateRawField(x, y, lambda) {
-    const yTop = state.d / 2, yBot = -state.d / 2;
-    const L = PLATE_HALF_W * 2, n = 24, dx = L / n;
-    let ex = 0, ey = 0;
-    for (const [yp, sign] of [[yTop, 1], [yBot, -1]]) {
-      for (let i = 0; i < n; i++) {
-        const xp = -PLATE_HALF_W + (i + 0.5) * dx;
-        const ddx = x - xp, ddy = y - yp;
-        const r2 = Math.max(ddx * ddx + ddy * ddy, 0.0009);
-        const inv = K * lambda * sign / (r2 * Math.sqrt(r2));
-        ex += inv * ddx;
-        ey += inv * ddy;
+  disks=radii.map((a,i)=>({a,w:matrix[i][n]*2/PI}));
+  diskGap=state.d;
+}
+function configure() {
+  const {mode,q,pointSign,sameSign}=state;
+  if(isPlate()){sources=[];plateBasis();return}
+  if(mode==='point'){sources=[{x:0,q:q*pointSign}];return}
+  const sign=mode==='same'?sameSign:1;
+  sources=[{x:-half(),q:q*sign},{x:half(),q:mode==='same'?q*sign:-q}];
+}
+function plateField(x,y,z) {
+  const r=sqrt(x*x+z*z);
+  let er=0,ey=0,v=0;
+  for(let sign=-1;sign<=1;sign+=2){
+    const h=y-sign*half();
+    for(const {a,w} of disks){
+      const p=sqrt((r+a)**2+h*h),m=sqrt((r-a)**2+h*h),u=(p+m)/2;
+      const c=sign*w*state.voltage;
+      v+=c*Math.asin(min(1,a/u));
+      if(!h&&r<=a)continue;
+      const k=c*a/(2*u*sqrt(max(1e-16,(u-a)*(u+a))));
+      er+=k*((r+a)/p+(r-a)/m);
+      ey+=k*h*(1/p+1/m);
+    }
+  }
+  const surface=abs(abs(y)-half())<1e-7&&r<=R;
+  return {x:r?er*x/r:0,y:ey,z:r?er*z/r:0,mag:surface?NaN:hypot(er,ey),V:surface?Math.sign(y)*state.voltage/2:v};
+}
+function sample(x,y,z=0) {
+  if(isPlate())return plateField(x,y,z);
+  let ex=0,ey=0,ez=0,V=0;
+  for(const c of sources){
+    const dx=x-c.x,r2=dx*dx+y*y+z*z;
+    if(r2<1e-14)return {x:NaN,y:NaN,z:NaN,mag:NaN,V:NaN};
+    const v=K*c.q/sqrt(r2),k=v/r2;
+    ex+=k*dx;ey+=k*y;ez+=k*z;V+=v;
+  }
+  return {x:ex,y:ey,z:ez,mag:hypot(ex,ey,ez),V};
+}
+function outside(x,y) {
+  return abs(x)>3.35 || abs(y)>2.55;
+}
+// Meridian curves are integrated in a symmetry plane, then swept about the
+// charge axis (or plate normal). Segments always follow the physical E.
+function step(x,y,ds,contour=false) {
+  const a=sample(x,y);
+  if(!Number.isFinite(a.mag)||a.mag<1e-9)return null;
+  const s=ds/(2*a.mag);
+  const b=sample(x+s*(contour?-a.y:a.x),y+s*(contour?a.x:a.y));
+  if(!Number.isFinite(b.mag)||b.mag<1e-9)return null;
+  const t=ds/b.mag;
+  return [x+t*(contour?-b.y:b.x),y+t*(contour?b.x:b.y)];
+}
+function meridians() {
+  const lines=[], d=half(), dip=state.mode==='dipole';
+  if(isPlate()){
+    // Trace upwards from the midplane, including fringe lines, and mirror.
+    for(const start of [0,.25,.5,.75,1,1.25,1.5,1.78,2.18]){
+      let x=start,y=0;
+      const curve=[[x,y]];
+      for(let i=0;i<260;i++){
+        const dist=hypot(max(0,x-R),y-d);
+        if(dist<.016||outside(x,y))break;
+        const pt=step(x,y,-min(.035,dist*.55));
+        if(!pt||pt[0]<-.001)break;
+        [x,y]=pt;curve.push(pt);
       }
-    }
-    return { x: ex, y: ey, mag: Math.hypot(ex, ey) };
-  }
-
-  function plateRawPotential(x, y, lambda) {
-    const yTop = state.d / 2, yBot = -state.d / 2;
-    const L = PLATE_HALF_W * 2, n = 24, dx = L / n;
-    let v = 0;
-    for (const [yp, sign] of [[yTop, 1], [yBot, -1]]) {
-      for (let i = 0; i < n; i++) {
-        const xp = -PLATE_HALF_W + (i + 0.5) * dx;
-        const r = Math.max(Math.hypot(x - xp, y - yp), 0.045);
-        v += K * lambda * sign / r * dx;
-      }
-    }
-    return v;
-  }
-
-  function plateInfo() {
-    const key = `${state.d}|${state.voltage}`;
-    if (key === plateCacheKey && plateCache) return plateCache;
-    const raw = plateRawField(0, 0, 1);
-    const E0 = state.voltage / state.d;
-    const lambda = raw.mag > 1e-9 ? E0 / raw.mag : 1;
-    plateCache = {
-      yTop: state.d / 2,
-      yBot: -state.d / 2,
-      L: PLATE_HALF_W * 2,
-      E: E0,
-      lambda,
-    };
-    plateCacheKey = key;
-    return plateCache;
-  }
-
-  function fieldAt(x, y) {
-    if (state.mode === "plates") {
-      return plateRawField(x, y, plateInfo().lambda);
-    }
-    let ex = 0, ey = 0;
-    for (const c of charges()) {
-      const dx = x - c.x, dy = y - c.y;
-      const r2 = dx * dx + dy * dy;
-      const r2s = Math.max(r2, 0.0009);
-      const inv = K * c.q / (r2s * Math.sqrt(r2s));
-      ex += inv * dx;
-      ey += inv * dy;
-    }
-    return { x: ex, y: ey, mag: Math.hypot(ex, ey) };
-  }
-
-  function potentialAt(x, y) {
-    if (state.mode === "plates") {
-      return plateRawPotential(x, y, plateInfo().lambda);
-    }
-    let v = 0;
-    for (const c of charges()) {
-      const r = Math.max(Math.hypot(x - c.x, y - c.y), 0.045);
-      v += K * c.q / r;
-    }
-    return v;
-  }
-
-  function fmtE(v) {
-    if (!Number.isFinite(v)) return "—";
-    if (v >= 10000) return (v / 1000).toFixed(1) + "k";
-    if (v >= 100) return v.toFixed(0);
-    if (v >= 10) return v.toFixed(1);
-    return v.toFixed(2);
-  }
-  function fmtV(v) {
-    if (!Number.isFinite(v)) return "—";
-    if (Math.abs(v) >= 1000) return (v / 1000).toFixed(2) + "k";
-    if (Math.abs(v) >= 10) return v.toFixed(1);
-    return v.toFixed(2);
-  }
-
-  // ------------------------------------------------------------- field cache
-  function traceLine(sx0, sy0, dir) {
-    const pts = [];
-    let x = sx0, y = sy0;
-    const step = 0.028;
-    for (let i = 0; i < 1400; i++) {
-      if (!inDomain(x, y)) break;
-      if (state.mode === "same" && Math.hypot(x, y) < 0.115) break;
-      const f = fieldAt(x, y);
-      if (!Number.isFinite(f.mag) || f.mag < 0.05) break;
-      pts.push([x, y]);
-      const ux = dir * f.x / f.mag, uy = dir * f.y / f.mag;
-      x += ux * step;
-      y += uy * step;
-      if (pts.length > 3) {
-        let hit = false;
-        for (const c of charges()) if (Math.hypot(x - c.x, y - c.y) < 0.055) { hit = true; break; }
-        if (state.mode === "plates") {
-          const p = plateInfo();
-          if (Math.abs(x) <= p.L / 2 &&
-              (Math.abs(y - p.yTop) < 0.035 || Math.abs(y - p.yBot) < 0.035)) hit = true;
-        }
-        if (hit) { pts.push([x, y]); break; }
-      }
-    }
-    return pts;
-  }
-
-  function buildLines() {
-    const lines = [];
-    if (state.mode === "plates") {
-      const p = plateInfo(), n = 14, L = p.L;
-      for (let i = 0; i < n; i++) {
-        const x = -L / 2 + (i + 0.5) * L / n;
-        // 上极板上方与内部、下极板下方：覆盖极板外部边缘场。
-        lines.push({ pts: traceLine(x, p.yTop + 0.035, 1), dir: 1 });
-        lines.push({ pts: traceLine(x, p.yTop - 0.035, 1), dir: 1 });
-        lines.push({ pts: traceLine(x, p.yBot - 0.035, -1), dir: -1 });
-      }
-      return lines.filter((l) => l.pts.length > 6);
-    }
-    const cs = charges();
-
-    if (state.mode === "point") {
-      const c = cs[0], dir = c.q > 0 ? 1 : -1;
-      const count = 40;
-      for (let i = 0; i < count; i++) {
-        const a = TAU * i / count;
-        const dx = Math.cos(a), dy = Math.sin(a);
-        const ts = [];
-        if (dx > 1e-6) ts.push((DOMAIN.x1 - c.x) / dx);
-        if (dx < -1e-6) ts.push((DOMAIN.x0 - c.x) / dx);
-        if (dy > 1e-6) ts.push((DOMAIN.y1 - c.y) / dy);
-        if (dy < -1e-6) ts.push((DOMAIN.y0 - c.y) / dy);
-        const t = Math.min(...ts.filter((v) => v > 0)) - 0.03;
-        if (t > 0.1) {
-          const x0 = c.x + dx * 0.06, y0 = c.y + dy * 0.06;
-          const x1 = c.x + dx * t, y1 = c.y + dy * t;
-          lines.push({ pts: [[x0, y0], [x1, y1]], dir });
-        }
-      }
-      return lines;
-    }
-
-    // 等量异种：正、负电荷都布种，正电荷外侧与负电荷外侧都不会缺线。
-    const count = state.mode === "dipole" ? 20 : 28;
-    for (const c of cs) {
-      const dir = c.q > 0 ? 1 : -1;
-      for (let i = 0; i < count; i++) {
-        const a = TAU * i / count;
-        const pts = traceLine(c.x + Math.cos(a) * 0.06, c.y + Math.sin(a) * 0.06, dir);
-        if (pts.length <= 6) continue;
-        // 等量同种电荷：中轴附近笔直的场线不画，保留中性点空区。
-        if (state.mode === "same") {
-          const maxAbsY = Math.max(...pts.map((p) => Math.abs(p[1])));
-          if (maxAbsY < 0.045) continue;
-        }
-        lines.push({ pts, dir });
-      }
+      lines.push([...curve.slice(1).reverse(),...curve.map(([x,y])=>[x,-y])]);
     }
     return lines;
   }
-
-  function contourSegments(level) {
-    const nx = 132, ny = 86;
-    const dx = (DOMAIN.x1 - DOMAIN.x0) / nx;
-    const dy = (DOMAIN.y1 - DOMAIN.y0) / ny;
-    const vals = new Float64Array((nx + 1) * (ny + 1));
-    for (let j = 0; j <= ny; j++) {
-      const y = DOMAIN.y0 + j * dy;
-      for (let i = 0; i <= nx; i++) vals[j * (nx + 1) + i] = potentialAt(DOMAIN.x0 + i * dx, y);
-    }
-    const segs = [];
-    const edge = (x1, y1, v1, x2, y2, v2, out) => {
-      const a = v1 - level, b = v2 - level;
-      if (a === 0 || b === 0 || a * b > 0) return;
-      const t = (level - v1) / (v2 - v1);
-      out.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]);
-    };
-    for (let j = 0; j < ny; j++) {
-      const y0 = DOMAIN.y0 + j * dy, y1 = y0 + dy;
-      for (let i = 0; i < nx; i++) {
-        const x0 = DOMAIN.x0 + i * dx, x1 = x0 + dx;
-        const v00 = vals[j * (nx + 1) + i], v10 = vals[j * (nx + 1) + i + 1];
-        const v11 = vals[(j + 1) * (nx + 1) + i + 1], v01 = vals[(j + 1) * (nx + 1) + i];
-        const pts = [];
-        edge(x0, y0, v00, x1, y0, v10, pts);
-        edge(x1, y0, v10, x1, y1, v11, pts);
-        edge(x1, y1, v11, x0, y1, v01, pts);
-        edge(x0, y1, v01, x0, y0, v00, pts);
-        if (pts.length === 2) segs.push([pts[0], pts[1]]);
-        else if (pts.length === 4) { segs.push([pts[0], pts[1]]); segs.push([pts[2], pts[3]]); }
+  if(dip)lines.push([[-d,0],[d,0]]);
+  else lines.push([[-d,0],[-.05,0]],[[d,0],[.05,0]]);
+  const angles=dip?[28,51,71,89,106,123,143,162,180]:[24,45,65,84,103,122,141,161,180];
+  for(const deg of angles){
+    const a=deg*PI/180;
+    let x=-d+.055*cos(a),y=.055*sin(a);
+    const curve=[[-d,0],[x,y]];
+    let joined=false;
+    for(let i=0;i<260&& !outside(x,y);i++){
+      const pt=step(x,y,.033*(dip?1:state.sameSign));
+      if(!pt)break;
+      if(dip&&pt[0]>=0){
+        curve.push([0,y-x*(pt[1]-y)/(pt[0]-x)]);joined=true;break;
       }
+      [x,y]=pt;curve.push(pt);
     }
-    return segs;
-  }
-
-  function buildContours() {
-    const v0 = K * state.q / 0.9;
-    let levels;
-    if (state.mode === "plates") {
-      const p = plateInfo();
-      const vref = Math.abs(potentialAt(0, p.yTop - 0.08)) || state.voltage / 2;
-      levels = [0];
-      for (const m of [0.2, 0.4, 0.6, 0.8]) levels.push(m * vref, -m * vref);
-    } else if (state.mode === "point") {
-      levels = [0.45, 0.65, 0.9, 1.3, 2, 2.8, 4.5].map((m) => state.pointSign * m * v0);
-    } else if (state.mode === "dipole") {
-      levels = [-2.8, -1.3, -0.65, -0.45, 0.45, 0.65, 1.3, 2.8].map((m) => m * v0).concat(0);
-    } else {
-      levels = [0.3, 0.45, 0.65, 0.9, 1.3, 2, 2.8].map((m) => state.sameSign * m * v0);
+    const other=curve.map(([x,y])=>[-x,y]);
+    if(joined)lines.push([...curve,...other.reverse().slice(1)]);
+    else {
+      // Both curves start at their respective charge.
+      lines.push(curve,dip?other.reverse():other);
     }
-    const segs = [];
-    for (const l of levels) {
-      if (!Number.isFinite(l)) continue;
-      for (const s of contourSegments(l)) segs.push(s);
-    }
-    return segs;
   }
-
-  function rebuildField() {
-    fieldCache.lines = buildLines();
-    fieldCache.segments = buildContours();
-    requestDraw();
+  if(!dip&&state.sameSign<0)for(const line of lines)line.reverse();
+  return lines;
+}
+function root(lo,hi,fn){
+  const sign=fn(lo)>0;
+  for(let i=0;i<34;i++){
+    const m=(lo+hi)/2;
+    if((fn(m)>0)===sign)lo=m;else hi=m;
   }
-
-  // ------------------------------------------------------------- geometry
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(1, rect.width), h = Math.max(1, rect.height);
-    geom.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    geom.w = w; geom.h = h;
-    canvas.width = Math.round(w * geom.dpr);
-    canvas.height = Math.round(h * geom.dpr);
-    ctx.setTransform(geom.dpr, 0, 0, geom.dpr, 0, 0);
-    geom.cx = w * 0.5;
-    geom.cy = h * 0.52;
-    geom.scale = Math.min((w - 86) / 6.4, (h - 74) / 4.0);
-    buildBackground();
-    requestDraw();
-  }
-
-  function buildBackground() {
-    const w = geom.w, h = geom.h, dpr = geom.dpr;
-    const bg = document.createElement("canvas");
-    bg.width = Math.round(w * dpr); bg.height = Math.round(h * dpr);
-    const b = bg.getContext("2d");
-    b.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const grad = b.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, "#fcf9f2"); grad.addColorStop(0.58, "#faf6ed"); grad.addColorStop(1, "#f4eee2");
-    b.fillStyle = grad; b.fillRect(0, 0, w, h);
-    const glow = b.createRadialGradient(geom.cx, geom.cy, 8, geom.cx, geom.cy, Math.max(w, h) * 0.7);
-    glow.addColorStop(0, "rgba(47,117,128,.035)"); glow.addColorStop(1, "rgba(47,117,128,0)");
-    b.fillStyle = glow; b.fillRect(0, 0, w, h);
-    const step = w < 620 ? 23 : 29;
-    b.fillStyle = "rgba(53,43,29,.10)";
-    for (let y = step * 0.7; y < h; y += step) for (let x = step * 0.6; x < w; x += step) {
-      b.beginPath(); b.arc(x, y, 0.85, 0, TAU); b.fill();
-    }
-    bgCanvas = bg;
-  }
-
-  function requestDraw() {
-    if (drawQueued) return;
-    drawQueued = true;
-    requestAnimationFrame(() => { drawQueued = false; draw(); });
-  }
-
-  // ------------------------------------------------------------- drawing
-  function arrowHead(x, y, angle, color, size = 5.5) {
-    ctx.save(); ctx.fillStyle = color;
-    ctx.beginPath(); ctx.moveTo(x, y);
-    ctx.lineTo(x - Math.cos(angle - 0.42) * size, y - Math.sin(angle - 0.42) * size);
-    ctx.lineTo(x - Math.cos(angle + 0.42) * size, y - Math.sin(angle + 0.42) * size);
-    ctx.closePath(); ctx.fill(); ctx.restore();
-  }
-
-  function haloText(text, x, y, color, font, align = "center", baseline = "middle") {
-    ctx.save(); ctx.font = font; ctx.textAlign = align; ctx.textBaseline = baseline;
-    ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(250,247,239,.95)"; ctx.lineWidth = 5;
-    ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y); ctx.restore();
-  }
-
-  function drawFieldLines() {
-    ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.strokeStyle = "rgba(201,68,47,.43)"; ctx.lineWidth = 1.05;
-    for (const line of fieldCache.lines) {
-      const pts = line.pts;
-      if (pts.length < 2) continue;
-      ctx.beginPath(); ctx.moveTo(px(pts[0][0]), py(pts[0][1]));
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(px(pts[i][0]), py(pts[i][1]));
-      ctx.stroke();
-      if (pts.length < 3) {
-        const x1 = px(pts[0][0]), y1 = py(pts[0][1]);
-        const x2 = px(pts[1][0]), y2 = py(pts[1][1]);
-        let ang = Math.atan2(y2 - y1, x2 - x1);
-        if (line.dir < 0) ang += Math.PI;
-        for (const t of [0.35, 0.72]) {
-          arrowHead(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, ang, "rgba(201,68,47,.7)", 4.6);
-        }
-        continue;
+  return (lo+hi)/2;
+}
+// Surfaces of revolution. A profile is [axial coordinate, distance to axis].
+function contours(){
+  const profiles=[],d=half();
+  if(isPlate()){
+    for(const t of [.12,.23,.33,.42]){
+      const y0=root(0,d-.0001,y=>sample(0,y).V-t*state.voltage);
+      let x=0,y=y0;
+      const curve=[[y,x]];
+      for(let j=0;j<300;j++){
+        const next=step(x,y,.026,true);
+        if(!next||next[0]<0||outside(...next))break;
+        [x,y]=next;curve.push([y,x]);
       }
-      const marks = [0.28, 0.55, 0.82];
-      for (const f of marks) {
-        const idx = clamp(Math.floor(f * (pts.length - 1)), 1, pts.length - 2);
-        const x1 = px(pts[idx - 1][0]), y1 = py(pts[idx - 1][1]);
-        const x2 = px(pts[idx + 1][0]), y2 = py(pts[idx + 1][1]);
-        let ang = Math.atan2(y2 - y1, x2 - x1);
-        if (line.dir < 0) ang += Math.PI;
-        arrowHead(px(pts[idx][0]), py(pts[idx][1]), ang, "rgba(201,68,47,.7)", 4.6);
-      }
+      profiles.push(curve,curve.map(([y,r])=>[-y,r]));
     }
-    ctx.restore();
+    return profiles;
   }
-
-  function drawEquipotentials() {
-    ctx.save(); ctx.setLineDash([4, 5]);
-    ctx.strokeStyle = "rgba(47,117,128,.68)"; ctx.lineWidth = 1.05;
-    ctx.beginPath();
-    for (const seg of fieldCache.segments) {
-      ctx.moveTo(px(seg[0][0]), py(seg[0][1]));
-      ctx.lineTo(px(seg[1][0]), py(seg[1][1]));
+  if(state.mode==='point'){
+    for(const r of [.48,.75,1.1,1.52,1.97]){
+      profiles.push(Array.from({length:81},(_,i)=>[-r*cos(i*PI/80),r*sin(i*PI/80)]));
     }
-    ctx.stroke();
-    if (state.mode === "dipole") {
-      // 等量异种电荷的零等势线：两电荷连线的中垂线。
-      ctx.beginPath();
-      ctx.moveTo(px(0), py(-1.85));
-      ctx.lineTo(px(0), py(1.85));
-      ctx.stroke();
+    return profiles;
+  }
+  const dip=state.mode==='dipole';
+  const V=(x,r)=>1/hypot(x+d,r)+(dip?-1:1)/hypot(x-d,r);
+  // Inner like-charge shells lie above the saddle potential; the outer shell
+  // encloses both sources. Opposite charges also have a zero-potential plane.
+  const levels=dip?[.35,.56,.88,1.38].map(r=>V(-d-r,0)):
+    [.33,.53,.72].map(k=>V(-d+k*d,0)).concat([1.78/d,1.47/d]);
+  for(const level of levels){
+    const f=x=>V(x,0)-level;
+    const left=root(-8,-d,f);
+    const joined=!dip&&level<2/d;
+    const right=joined?-left:root(-d,0,f);
+    const p=[];
+    for(let i=0;i<=84;i++){
+      const x=left+(right-left)*(.5-.5*cos(PI*i/84));
+      p.push([x,i===0||i===84?0:root(0,6,r=>V(x,r)-level)]);
     }
-    ctx.restore();
+    profiles.push(p);
+    if(!joined)profiles.push(p.map(([x,r])=>[-x,r]).reverse());
   }
+  return profiles;
+}
+let lines=[], profiles=[], shapeKey='';
+function rebuildField(){
+  configure();
+  const key=state.mode+'|'+state.d+'|'+state.sameSign;
+  if(key===shapeKey)return;
+  shapeKey=key;
+  lines=state.mode==='point'?[]:meridians();
+  profiles=contours();
+}
 
-  function drawNeutralPoint() {
-    if (state.mode !== "same") return;
-    const x = px(0), y = py(0);
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, 4.2, 0, TAU);
-    ctx.fillStyle = "#fbf8f1";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(36,35,31,.45)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.restore();
-    haloText("E = 0", x, y - 13, "rgba(89,85,75,.65)",
-      '500 8px "Noto Sans SC","Microsoft YaHei",sans-serif');
-  }
-
-  function drawCharges() {
-    if (state.mode === "plates") {
-      const p = plateInfo();
-      const x1 = px(-p.L / 2), x2 = px(p.L / 2);
-      const yTop = py(p.yTop), yBot = py(p.yBot);
-      ctx.save(); ctx.lineCap = "round"; ctx.lineWidth = 6;
-      ctx.strokeStyle = "rgba(201,68,47,.85)";
-      ctx.beginPath(); ctx.moveTo(x1, yTop); ctx.lineTo(x2, yTop); ctx.stroke();
-      ctx.strokeStyle = "rgba(47,117,128,.85)";
-      ctx.beginPath(); ctx.moveTo(x1, yBot); ctx.lineTo(x2, yBot); ctx.stroke();
-      ctx.restore();
-      ctx.save(); ctx.font = '600 15px "Noto Serif SC",serif';
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillStyle = "#a72f1e"; ctx.fillText("＋", x1 + 10, yTop - 14);
-      ctx.fillStyle = "#1f5f68"; ctx.fillText("－", x1 + 10, yBot + 14);
-      ctx.restore();
-      return;
-    }
-    for (const c of charges()) {
-      const x = px(c.x), y = py(c.y), r = clamp(0.16 * geom.scale, 12, 22);
-      const color = c.q >= 0 ? "#c9442f" : "#2f7580", deep = c.q >= 0 ? "#7e1d10" : "#123f47";
-      ctx.save();
-      const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-      g.addColorStop(0, c.q >= 0 ? "#e2684f" : "#5a9aa1"); g.addColorStop(1, color);
-      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = g; ctx.fill();
-      ctx.lineWidth = 1.4; ctx.strokeStyle = deep; ctx.stroke();
-      ctx.fillStyle = "#fbf8f1"; ctx.font = `600 ${Math.round(r * 1.15)}px "Noto Serif SC",serif`;
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(c.q >= 0 ? "＋" : "－", x, y + 0.5);
-      ctx.restore();
-    }
-  }
-
-  function drawTestCharge() {
-    const x = px(state.test.x), y = py(state.test.y);
-    const f = fieldAt(state.test.x, state.test.y);
-    const sign = state.testSign, fx = sign * f.x, fy = sign * f.y, fmag = Math.hypot(fx, fy);
-    if (fmag > 0.001) {
-      const len = clamp(fmag * 0.16, 14, 92), ux = fx / fmag, uy = fy / fmag;
-      const x1 = x + ux * 10, y1 = y - uy * 10, x2 = x + ux * (10 + len), y2 = y - uy * (10 + len);
-      ctx.save(); ctx.strokeStyle = "#b78310"; ctx.fillStyle = "#b78310"; ctx.lineWidth = 2; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * 5, y2 + uy * 5); ctx.stroke();
-      arrowHead(x2, y2, Math.atan2(-uy, ux), "#b78310", 8);
-      ctx.restore();
-      haloText("F", x2 + ux * 12, y2 + uy * 12, "#93670a", 'italic 600 12px "Cambria Math","Noto Serif SC",Georgia,serif');
-    }
-    ctx.save();
-    ctx.beginPath(); ctx.arc(x, y, 10, 0, TAU); ctx.fillStyle = "rgba(183,131,16,.1)"; ctx.fill();
-    ctx.beginPath(); ctx.arc(x, y, 5.2, 0, TAU); ctx.fillStyle = "#fbf8f1"; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = "#b78310"; ctx.stroke();
-    ctx.fillStyle = "#93670a"; ctx.font = '600 10px "Noto Serif SC",serif';
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(state.testSign > 0 ? "＋" : "－", x, y + 0.5);
-    ctx.restore();
-  }
-
-  function drawProbe() {
-    const p = state.probe;
-    if (!p) return;
-    const x = px(p.x), y = py(p.y);
-    ctx.save(); ctx.strokeStyle = "rgba(36,35,31,.5)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(x, y, 6, 0, TAU); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y); ctx.moveTo(x, y - 10); ctx.lineTo(x, y + 10); ctx.stroke();
-    if (p.E.mag > 0.001) {
-      const len = 22, ux = p.E.x / p.E.mag, uy = p.E.y / p.E.mag;
-      ctx.strokeStyle = "#2f7580"; ctx.fillStyle = "#2f7580"; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + ux * len, y - uy * len); ctx.stroke();
-      arrowHead(x + ux * len, y - uy * len, Math.atan2(-uy, ux), "#2f7580", 6);
-    }
-    ctx.restore();
-  }
-
-  function draw() {
-    if (!bgCanvas) return;
-    ctx.clearRect(0, 0, geom.w, geom.h);
-    ctx.drawImage(bgCanvas, 0, 0, geom.w, geom.h);
-    if (state.view !== "equi") drawFieldLines();
-    if (state.view !== "field") drawEquipotentials();
-    drawNeutralPoint();
-    drawCharges(); drawTestCharge(); drawProbe();
-  }
-
-  // ------------------------------------------------------------- HUD
-  function updateProbeUI() {
-    const p = state.probe;
-    if (!p) {
-      $("#probeE").textContent = "—"; $("#probeV").textContent = "—";
-      $("#probePos").textContent = "移动鼠标到场上";
-      $("#tipE").innerHTML = "—"; $("#tipV").textContent = "—";
-      return;
-    }
-    $("#probeE").textContent = fmtE(p.E.mag);
-    $("#probeV").textContent = fmtV(p.V);
-    $("#probePos").textContent = `x ${p.x.toFixed(2)} m · y ${p.y.toFixed(2)} m`;
-    $("#tipE").innerHTML = `${fmtE(p.E.mag)}<span>N/C</span>`;
-    $("#tipV").textContent = `V = ${fmtV(p.V)} V　θ = ${(Math.atan2(p.E.y, p.E.x) * 180 / Math.PI).toFixed(0)}°`;
-  }
-
-  function updateForceUI() {
-    const f = fieldAt(state.test.x, state.test.y);
-    $("#forceVal").textContent = fmtE(f.mag);
-  }
-
-  function showTip(clientX, clientY) {
-    const tip = $("#probeTip"), srect = stage.getBoundingClientRect();
-    tip.classList.add("on");
-    const tw = tip.offsetWidth || 130, th = tip.offsetHeight || 50;
-    let left = clientX - srect.left + 14, top = clientY - srect.top - th - 10;
-    if (left + tw > srect.width - 12) left = clientX - srect.left - tw - 14;
-    if (top < 12) top = clientY - srect.top + 14;
-    tip.style.left = `${clamp(left, 10, srect.width - tw - 10)}px`;
-    tip.style.top = `${clamp(top, 10, srect.height - th - 10)}px`;
-  }
-
-  function hideTip() { $("#probeTip").classList.remove("on"); }
-
-  function physicalPoint(e) {
-    const rect = canvas.getBoundingClientRect();
-    return {
-      x: (e.clientX - rect.left - geom.cx) / geom.scale,
-      y: (geom.cy - (e.clientY - rect.top)) / geom.scale,
-    };
-  }
-
-  function nearTest(e) {
-    const rect = canvas.getBoundingClientRect();
-    const dx = e.clientX - rect.left - px(state.test.x);
-    const dy = e.clientY - rect.top - py(state.test.y);
-    return Math.hypot(dx, dy) <= 20;
-  }
-
-  function syncSourceSign() {
-    const sign = state.mode === "point" ? state.pointSign : state.sameSign;
-    for (const b of $("#sourceSignSeg").querySelectorAll("button")) {
-      b.classList.toggle("on", Number(b.dataset.sign) === sign);
-    }
-  }
-
-  function refreshProbe() {
-    if (!state.probe) return;
-    const f = fieldAt(state.probe.x, state.probe.y);
-    state.probe.E = f;
-    state.probe.V = potentialAt(state.probe.x, state.probe.y);
-    updateProbeUI();
-  }
-
-  function setMode(mode) {
-    state.mode = mode;
-    state.probe = null;
-    const defaults = { point: { x: 0.9, y: 0.65 }, dipole: { x: 0.8, y: 0.75 }, same: { x: 0.0, y: 0.9 }, plates: { x: 0.0, y: 0.25 } };
-    state.test = { ...defaults[mode] };
-    for (const b of $("#modeTabs").querySelectorAll("button")) b.classList.toggle("on", b.dataset.mode === mode);
-    for (const el of document.querySelectorAll("[data-show]")) el.hidden = !el.dataset.show.split(" ").includes(mode);
-    syncSourceSign();
-    hideTip();
-    updateProbeUI(); updateForceUI(); rebuildField(); draw();
-  }
-
-  function setSourceSign(sign) {
-    if (state.mode === "point") state.pointSign = sign;
-    else state.sameSign = sign;
-    syncSourceSign();
-    rebuildField(); refreshProbe(); updateForceUI(); draw();
-  }
-
-  function setView(view) {
-    state.view = view;
-    for (const b of $("#viewSeg").querySelectorAll("button")) {
-      b.classList.toggle("on", b.dataset.view === view);
-    }
-    requestDraw();
-  }
-
-  // ------------------------------------------------------------- interactions
-  $("#modeTabs").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-mode]");
-    if (b) setMode(b.dataset.mode);
-  });
-
-  $("#sourceSignSeg").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-sign]");
-    if (b) setSourceSign(Number(b.dataset.sign));
-  });
-
-  $("#viewSeg").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-view]");
-    if (b) setView(b.dataset.view);
-  });
-
-  $("#testSignSeg").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-sign]");
-    if (!b) return;
-    state.testSign = Number(b.dataset.sign);
-    for (const x of $("#testSignSeg").querySelectorAll("button")) x.classList.toggle("on", x === b);
-    updateForceUI(); draw();
-  });
-
-  $("#qRange").addEventListener("input", (e) => {
-    state.q = Number(e.target.value) * 1e-9;
-    $("#qVal").textContent = Number(e.target.value).toFixed(1);
-    rebuildField(); refreshProbe(); updateForceUI(); draw();
-  });
-  $("#dRange").addEventListener("input", (e) => {
-    state.d = Number(e.target.value); $("#dVal").textContent = state.d.toFixed(2);
-    state.probe = null; updateProbeUI(); rebuildField(); updateForceUI(); draw();
-  });
-  $("#uRange").addEventListener("input", (e) => {
-    state.voltage = Number(e.target.value); $("#uVal").textContent = state.voltage.toFixed(0);
-    rebuildField(); refreshProbe(); updateForceUI(); draw();
-  });
-
-  canvas.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (!nearTest(e)) return;
-    e.preventDefault();
-    state.dragging = true; state.probe = null; hideTip(); updateProbeUI();
-    canvas.setPointerCapture?.(e.pointerId); canvas.style.cursor = "grabbing"; draw();
-  });
-
-  canvas.addEventListener("pointermove", (e) => {
-    if (state.dragging) {
-      e.preventDefault();
-      const p = physicalPoint(e);
-      state.test.x = clamp(p.x, DOMAIN.x0 + 0.12, DOMAIN.x1 - 0.12);
-      state.test.y = clamp(p.y, DOMAIN.y0 + 0.12, DOMAIN.y1 - 0.12);
-      updateForceUI(); draw(); return;
-    }
-    canvas.style.cursor = nearTest(e) ? "grab" : "crosshair";
-    const p = physicalPoint(e);
-    if (!inDomain(p.x, p.y)) {
-      state.probe = null; hideTip(); updateProbeUI(); draw(); return;
-    }
-    const f = fieldAt(p.x, p.y);
-    state.probe = { x: p.x, y: p.y, E: f, V: potentialAt(p.x, p.y) };
-    updateProbeUI(); showTip(e.clientX, e.clientY); draw();
-  });
-
-  function endDrag(e) {
-    if (!state.dragging) return;
-    state.dragging = false;
-    if (canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
-    canvas.style.cursor = nearTest(e) ? "grab" : "crosshair"; draw();
-  }
-  canvas.addEventListener("pointerup", endDrag);
-  canvas.addEventListener("pointercancel", endDrag);
-  canvas.addEventListener("pointerleave", () => {
-    if (state.dragging) return;
-    state.probe = null; hideTip(); updateProbeUI(); draw();
-  });
-
-  $("#resetBtn").addEventListener("click", () => setMode(state.mode));
-
-  window.__field = {
-    get state() { return { ...state, test: { ...state.test }, probe: state.probe }; },
-    setMode,
-    setView,
-    setTest(x, y) {
-      state.test.x = clamp(x, DOMAIN.x0 + 0.1, DOMAIN.x1 - 0.1);
-      state.test.y = clamp(y, DOMAIN.y0 + 0.1, DOMAIN.y1 - 0.1);
-      updateForceUI(); draw();
-    },
-    setProbe(x, y) {
-      const f = fieldAt(x, y);
-      state.probe = { x, y, E: f, V: potentialAt(x, y) };
-      updateProbeUI(); draw();
-      return { E: f.mag, V: state.probe.V };
-    },
-    testPoint() { return { x: px(state.test.x), y: py(state.test.y) }; },
-    screenPoint(x, y) {
-      const r = canvas.getBoundingClientRect();
-      return { x: r.left + px(x), y: r.top + py(y) };
-    },
-    fieldAt, potentialAt,
+// The camera uses an orthonormal basis, with +z pointing out of the
+// textbook view. The orange test charge always moves on the xOy section.
+const defaults={yaw:-.50,pitch:.42,zoom:1};
+const cam={...defaults};
+const g={w:0,h:0,dpr:1,scale:100,cx:0,cy:0};
+let ca,sa,cb,sb;
+const at=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
+function updateCamera(){
+  const plateTilt=isPlate()?min(.23,state.d*.14)-defaults.pitch:0;
+  const a=front()?0:cam.yaw,b=front()?0:clamp(cam.pitch+plateTilt,-1.28,1.28);
+  ca=cos(a);sa=sin(a);cb=cos(b);sb=sin(b);
+  const small=g.w<530;
+  g.cx=g.w*.5; g.cy=g.h*.5-(small?9:5);
+  const dims={point:[4.72,4.72],dipole:[5.88,4.35],same:[6.16,4.55],plates:[5.27,3.60+state.d*.18]}[state.mode];
+  const width=dims[0]+(sources.length===2?(state.d-1.6)*.9:0);
+  g.scale=cam.zoom*min((g.w-(small?14:55))/width,(g.h-(small?25:24))/dims[1]);
+}
+function P(x,y,z=0){
+  const w=x*sa+z*ca;
+  return [g.cx+g.scale*(x*ca-z*sa),g.cy+g.scale*(w*sb-y*cb),w*cb+y*sb];
+}
+function unproject(x,y){
+  if(abs(ca)<.075)return null;
+  const u=(x-g.cx)/g.scale/ca;
+  return {x:u,y:((g.cy-y)/g.scale+u*sa*sb)/cb};
+}
+function resize(){
+  const r=canvas.getBoundingClientRect();
+  g.w=max(1,r.width);g.h=max(1,r.height);g.dpr=clamp(window.devicePixelRatio||1,1.25,2.5);
+  canvas.width=Math.round(g.w*g.dpr);canvas.height=Math.round(g.h*g.dpr);
+  ctx.setTransform(g.dpr,0,0,g.dpr,0,0);
+  refresh();
+}
+function stroke(pts,c,width=1,dash=[],close=false,fill=null){
+  if(!pts.length)return;
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let j=1;j<pts.length;j++)ctx.lineTo(pts[j][0],pts[j][1]);
+  if(close)ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(c&&width){ctx.strokeStyle=c;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+}
+function ellipse(p,rx,ry,fill,c,w=1,dash=[]){
+  ctx.beginPath();ctx.ellipse(p[0],p[1],rx,ry,0,0,TAU);
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+}
+function dot(p,r,fill,c,w,dash){ellipse(p,r,r,fill,c,w,dash)}
+function grad(gradient,...stops){
+  for(const [p,color] of stops)gradient.addColorStop(p,color);
+  return gradient;
+}
+function label(s,x,y,c='#3a3932',font='italic bold 15px Georgia',align='center'){
+  ctx.font=font;ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round';
+  ctx.lineWidth=3.4;ctx.strokeStyle='#fffcf3ef';ctx.strokeText(s,x,y);
+  ctx.fillStyle=c;ctx.fillText(s,x,y);
+}
+function head(p,dx,dy,size,c){
+  const k=size/(hypot(dx,dy)||1);
+  dx*=k;dy*=k;
+  const [x,y]=p;
+  stroke([[x,y],[x-dx-dy*.4,y-dy+dx*.4],[x-.78*dx,y-.78*dy],[x-dx+dy*.4,y-dy-dx*.4]],null,0,[],true,c);
+}
+function arrow(a,b,c,w=2){
+  const dx=b[0]-a[0],dy=b[1]-a[1],L=hypot(dx,dy);
+  if(L<1)return;
+  const h=min(L*.6,w*4.5);
+  stroke([a,at(a,b,1-.7*h/L)],c,w);head(b,dx,dy,h,c);
+}
+function bead(p,r,type,sign){
+  const [x,y]=p;
+  const [shine,light,mid,dark,rim]={
+    plus:['#ffd6ad','#fa8963','#d94025','#842317','#5d180e'],
+    minus:['#c5fffb','#60c1bf','#107579','#0c444e','#07303d'],
+    test:['#fffbd4','#ffd562','#eea117','#a04c04','#6e3604']
+  }[type];
+  ctx.save();
+  ctx.shadowColor='#4f321b4a';ctx.shadowBlur=r*.65*g.dpr;ctx.shadowOffsetY=r*.24*g.dpr;
+  const color=grad(ctx.createRadialGradient(x-r*.37,y-r*.41,r*.03,x,y,r),
+    [0,shine],[.23,light],[.55,mid],[.87,dark],[.96,mid],[1,rim]);
+  dot(p,r,color,rim,1.15);ctx.restore();
+  dot(p,r*.85,null,'#ffffff3a',1);
+  ellipse([x-.38*r,y-.45*r],r*.24,r*.18,'#fff9dd88');
+  const n=r*.4,sw=max(1.65,r*.117);
+  const crossMark=(col,w)=>{
+    stroke([[x-n,y],[x+n,y]],col,w);
+    if(sign>0)stroke([[x,y-n],[x,y+n]],col,w);
   };
+  crossMark(rim+'75',sw+1.6);crossMark('#fffdf4',sw);
+}
+function reference(){
+  // The measurement grid in front view has a 1 m pitch. The 3D floor gives depth cues.
+  if(front()){
+    const n=Math.ceil(g.w/g.scale/2),m=Math.ceil(g.h/g.scale/2);
+    for(let i=-n;i<=n;i++)stroke([P(i,-m),P(i,m)],i?'#89785d18':'#7c72554a',1,i?[]:[5,5]);
+    for(let i=-m;i<=m;i++)stroke([P(-n,i),P(n,i)],i?'#89785d18':'#7c72554a',1,i?[]:[5,5]);
+    return;
+  }
+  const y=isPlate()?-half()-.85:-1.76;
+  const polygon=[P(-3,y,-2),P(3,y,-2),P(3,y,2),P(-3,y,2)];
+  ctx.save();
+  ctx.globalAlpha=clamp((sb+.14)*1.65,0,.96);
+  stroke(polygon,'#67552f25',.9,[],true,'#c8bc9921');
+  for(let i=-5;i<6;i++)stroke([P(i*.5,y,-2),P(i*.5,y,2)],'#80694427',.8);
+  for(let i=-3;i<4;i++)stroke([P(-3,y,i*.5),P(3,y,i*.5)],'#80694427',.8);
+  for(const s of sources){
+    const f=P(s.x,y);
+    stroke([f,P(s.x,0)],'#65492050',1,[3,5]);
+    dot(f,3,'#6f624c66');
+    const shadow=grad(ctx.createRadialGradient(0,0,0,0,0,.56*g.scale),[0,'#87552430'],[1,'#87552400']);
+    ctx.save();ctx.translate(f[0],f[1]);ctx.scale(1,max(.1,sb));dot([0,0],.56*g.scale,shadow);ctx.restore();
+  }
+  ctx.restore();
+}
+function compass(){
+  const small=g.w<520,r=small?23:30,c=[r+22,r+20],p=P(0,0);
+  const axes=front()?[X,Y]:[X,Y,Z];
+  axes.forEach((u,i)=>{
+    const q=P(...u),v=[(q[0]-p[0])/g.scale,(q[1]-p[1])/g.scale],l=hypot(...v);
+    if(l<.17)return;
+    const color=['#ac4633','#266a5f','#526785'][i];
+    arrow(c,[c[0]+r*v[0],c[1]+r*v[1]],color,1.55);
+    label('xyz'[i],c[0]+(r+9/l)*v[0],c[1]+(r+9/l)*v[1],color,'italic bold 13px Georgia');
+  });
+  dot(c,2.4,'#4f4a3c');
+  if(g.w>550&&g.h>270){
+    const x=23,y=g.h-19,unit=g.scale>160?.5:1,n=g.scale*unit;
+    stroke([[x,y-5],[x,y],[x+n,y],[x+n,y-5]],'#75674e',1.3);
+    stroke([[x+n/2,y-3],[x+n/2,y]],'#75674e',1);
+    label(unit+' m',x+n/2,y-12,'#6e634e','12px Georgia');
+  }
+}
 
-  const ro = new ResizeObserver(() => { resize(); draw(); });
-  ro.observe(stage);
-  setMode("point");
-  resize();
-  updateForceUI(); updateProbeUI(); draw();
+const green='#127878';
+function section(profile,sgn=1){
+  return profile.map(([x,r])=>isPlate()?P(sgn*r,x):P(x,sgn*r));
+}
+function sectionLine(p){
+  stroke([...section(p),...section(p,-1).reverse()],green+'bf',1.4,[5,4]);
+}
+function zeroLevel(){
+  const plate=isPlate();
+  if(state.mode!=='dipole'&&!plate)return;
+  const a=plate?[2.65,0]:[0,2.1];
+  if(!front()){
+    const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([k,t])=>P(k*a[0],k*a[1],t*1.2));
+    stroke(corners,green+(state.view==='equi'?'77':'49'),1,[6,5],true,state.view==='equi'?'#16a5a411':'#16a5a40c');
+  }
+  stroke([P(...a),P(-a[0],-a[1])],green+'b5',1.35,[6,4]);
+  const t=P(...a);
+  if(state.view==='equi'||front()){
+    label('φ = 0',clamp(t[0]+(plate?-6:26),25,g.w-26),clamp(t[1]-11,18,g.h-38),'#11686b','italic bold 14px Georgia');
+  }
+}
+// In coordinates aligned with the projected symmetry axis, every circular
+// slice projects to an ellipse. Its envelope gives a smooth silhouette even
+// through the neck of the common equipotential of two like charges.
+function shell(profile){
+  const axis=isPlate()?Y:X, d=P(...axis);
+  const theta=atan2(d[1]-g.cy,d[0]-g.cx);
+  const c=d[2],s=sqrt(max(0,1-c*c));
+  const p=profile.map(([x,r])=>[x*s,r]);
+  let lo=Infinity,hi=-Infinity;
+  for(const [x,r] of p){lo=min(lo,x-abs(c)*r);hi=max(hi,x+abs(c)*r)}
+  const edge=[];
+  if(abs(c)<.1)edge.push(...p);
+  else{
+    const n=144;
+    for(let j=0;j<=n;j++){
+      const x=lo+j*(hi-lo)/n;
+      let rr=0;
+      for(let i=0;i<p.length;i++){
+        const dr=(x-p[i][0])/c;
+        rr=max(rr,p[i][1]*p[i][1]-dr*dr);
+      }
+      edge.push([x,sqrt(rr)]);
+    }
+  }
+  const k=g.scale;
+  const xy=([x,y])=>[x*k,y*k];
+  const outline=[...edge.map(xy),...edge.map(([x,y])=>[k*x,-k*y]).reverse()];
+  const r=max(...edge.map(p=>p[1]))*k,center=(lo+hi)*k/2;
+  ctx.save();ctx.translate(g.cx,g.cy);ctx.rotate(theta);
+  const glass=grad(ctx.createLinearGradient(center-r*.4,-r,center+r*.4,r),
+     [0,'#00878532'],[.18,'#59ccc22e'],[.32,'#e0fff820'],[.6,'#4cb6a410'],[.88,'#06918e25'],[1,'#0065753f']);
+  stroke(outline,'#14878098',1.15,[],true,glass);
+  ctx.save();ctx.clip();
+  const rim=grad(ctx.createRadialGradient(center,0,0,center,0,max(2,r)),
+    [0,'#c5f2ef00'],[.76,'#d2f3ef04'],[.97,'#399f9826'],[1,'#2f969619']);
+  ctx.fillStyle=rim;ctx.fillRect(k*lo,-r,k*(hi-lo),2*r);
+  ctx.restore();
+  // Parallel and meridian curves. Cull the rear segments of the graticule.
+  const project=([x,r],t)=>[k*(s*x-c*r*cos(t)),k*r*sin(t)];
+  function visible(i,t){
+    const prev=profile[max(i-1,0)],next=profile[min(i+1,profile.length-1)];
+    return s*cos(t)*(next[0]-prev[0])>c*(next[1]-prev[1]);
+  }
+  function wire(n,get,vis){
+    let path=[];
+    for(let j=0;j<=n;j++){
+      if(vis(j))path.push(get(j));
+      else if(path.length){stroke(path,'#107b783f',.86);path=[]}
+    }
+    stroke(path,'#107b783f',.86);
+  }
+  for(let t=.13;t<TAU;t+=TAU/10)wire(profile.length-1,i=>project(profile[i],t),i=>visible(i,t));
+  for(const u of [.23,.38,.5,.62,.77]){
+    const i=Math.round((profile.length-1)*u);
+    wire(72,j=>project(profile[i],TAU*j/72),j=>visible(i,TAU*j/72));
+  }
+  ctx.restore();
+  stroke([...section(profile),...section(profile,-1).reverse()],green+'af',1.12,[4,4]);
+}
+function plateSlice(p){
+  // Show only the facing portion of each level surface between the disks.
+  const cut=p.findIndex(([y,r])=>r>R-.03||abs(y)>half());
+  const section=cut===-1?p:p.slice(0,cut);
+  const edge=section.at(-1);
+  if(!edge)return;
+  const circle=Array.from({length:81},(_,i)=>P(edge[1]*cos(i*TAU/80),edge[0],edge[1]*sin(i*TAU/80)));
+  stroke(circle,green+'88',1,[5,3],true,'#0b998c18');
+  for(let t=0;t<TAU;t+=TAU/10)stroke(section.map(([y,r])=>P(r*cos(t),y,r*sin(t))),green+'30',.9);
+  for(const sign of [1,-1])stroke(section.map(([y,r])=>P(sign*r,y)),green+'a9',1.25,[4,3]);
+}
+function drawSurfaces(){
+  if(state.view==='field')return;
+  zeroLevel();
+  if(front()){
+    for(const p of profiles)sectionLine(p);
+    return;
+  }
+  const only=state.view==='equi';
+  const selection={
+    point: only?[0,2,3,4]:[1,3],dipole:only?[0,1,4,5,6,7]:[4,5],
+    same:only?[2,3,6,7]:[2,3,6],plates:only?[0,1,2,3,4,5,6,7]:[2,3]
+  }[state.mode];
+  for(const i of selection)isPlate()?plateSlice(profiles[i]):shell(profiles[i]);
+}
+
+let flow=[];
+function fieldPaths(){
+  const out=[];
+  const addPath=(p,core)=>{
+    let len=0,depth=0;
+    for(let i=1;i<p.length;i++){
+      len+=hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);depth+=p[i][2];
+    }
+    if(len>4)out.push({p,core,depth:depth/(p.length-1),len});
+  };
+  if(state.mode==='point'){
+    const layers=front()?[[0,28,0]]:[[0,16,0],[.53,11,.24],[-.53,11,-.24],[.86,6,0],[-.86,6,0]];
+    for(const [z,n,offset] of layers)for(let i=0;i<n;i++){
+      const t=i*TAU/n+offset,r=sqrt(1-z*z),end=front()?3.9:2.38;
+      const ray=[P(0,0),P(end*r*cos(t),end*r*sin(t),end*z)];
+      addPath(state.pointSign>0?ray:ray.reverse(),!z);
+    }
+  }else{
+    for(const [index,curve] of lines.entries()){
+      const axis=curve.every(([x,y])=>abs(isPlate()?x:y)<1e-5);
+      const turns=axis?[0]:[0,PI];
+      if(!axis&&!front()){
+        if(isPlate()){
+          const radius=abs(curve[Math.floor(curve.length/2)][0]);
+          if(radius>=.49&&radius<1.85&&abs(radius*2-Math.round(radius*2))<.05)turns.push(PI/4,3*PI/4,5*PI/4,7*PI/4);
+        }else{
+          const extent=max(...curve.map(p=>p[1]));
+          if(extent>.44){
+            // Stagger the sample azimuths, leaving the central meridian clear.
+            const group=state.mode==='same'?Math.floor(index/2):index;
+            const arc=PI*(group%2?.70:.24);
+            turns.push(arc,PI+arc);
+          }
+        }
+      }
+      for(const t of turns){
+        const c=cos(t),s=sin(t);
+        const path=curve.map(([x,y])=>isPlate()?P(x*c,y,x*s):P(x,y*c,y*s));
+        addPath(path,abs(s)<.001);
+      }
+    }
+  }
+  return out.sort((a,b)=>a.depth-b.depth);
+}
+function pointOnPath(p,t){
+  const u=clamp(t,0,.999999)*(p.length-1),i=Math.floor(u);
+  return at(p[i],p[i+1],u-i);
+}
+function drawLine({p,len,depth,core}){
+  const mobile=g.w<550;
+  const strength=isPlate()?state.voltage/600:state.q*1e8;
+  const a=front()?1:clamp(.78+depth*.19,.48,1);
+  ctx.globalAlpha=(core?.88:.54)*(.64+.36*strength)*a;
+  const width=(core?1.55:1.14)*(mobile?.85:1)*(.88+strength*.23);
+  const color=core?'#c03922':'#c35434';
+  // Taper unbounded lines to avoid suggesting a free-space endpoint.
+  const edge=q=>Math.hypot(q[0]-g.cx,q[1]-g.cy, q[2]*g.scale)>2.32*g.scale;
+  if(!isPlate()&&(edge(p[0])||edge(p.at(-1)))){
+    const fade=ctx.createLinearGradient(p[0][0],p[0][1],p.at(-1)[0],p.at(-1)[1]);
+    fade.addColorStop(0,edge(p[0])?color+'00':color);
+    fade.addColorStop(.25,color);fade.addColorStop(.75,color);
+    fade.addColorStop(1,edge(p.at(-1))?color+'00':color);
+    stroke(p,fade,width);
+  }else stroke(p,color,width);
+  const point=state.mode==='point';
+  const steps=point&&front()?[.2,.43,.68]:len>g.scale*3.8?[.21,.5,.79]:len>g.scale*2.5?[.32,.68]:
+    [point?(state.pointSign>0?.74:.26):.5];
+  ctx.globalAlpha=min(1,ctx.globalAlpha*(core?1.45:1.25));
+  for(const t of steps){
+    const e=pointOnPath(p,t),l=pointOnPath(p,t-.012),r=pointOnPath(p,t+.012);
+    if(hypot(e[0]-g.cx,e[1]-g.cy)<20&&point)continue;
+    head(e,r[0]-l[0],r[1]-l[1],(mobile?.8:1)*(core?9:7.4),color);
+  }
+  ctx.globalAlpha=1;
+}
+function plate(y,positive){
+  const h=.041,t=P(0,y+h),b=P(0,y-h);
+  const rx=g.scale*R,ry=rx*abs(sb);
+  const pal=positive?['#75271e','#ea7053','#bb3927','#ffb390']:['#124044','#4ea3a6','#116870','#9dd4ca'];
+  const bar=grad(ctx.createLinearGradient(t[0]-rx,0,t[0]+rx,0),[0,pal[0]],[.06,pal[2]],[.24,pal[3]],[.42,pal[1]],[.7,pal[2]],[1,pal[0]]);
+  const rim=[];
+  for(let i=0;i<=90;i++)rim.push([t[0]+rx*cos(i*PI/90),t[1]-ry*sin(i*PI/90)]);
+  for(let i=90;i>=0;i--)rim.push([b[0]+rx*cos(i*PI/90),b[1]+ry*sin(i*PI/90)]);
+  ctx.save();ctx.globalAlpha=front()?1:clamp(1.23-abs(sb)*1.45,.52,.96);
+  stroke(rim,pal[0],1,[],true,bar);
+  if(ry>.01){
+    const u=sb>0?t:b;
+    const sheen=grad(ctx.createLinearGradient(u[0]-rx,u[1]-ry,u[0]+rx*.8,u[1]+ry),
+      [0,pal[1]],[.34,pal[3]],[.45,pal[3]],[1,pal[2]]);
+    ellipse(u,rx,ry,sheen,pal[0],.95);
+    ellipse(u,rx*.97,ry*.97,null,'#fffaf477',1);
+  }
+  ctx.restore();
+  for(let i=-3;i<=3;i++){
+    const x=i*rx*.27, yy=ry*sqrt(1-(x/rx)**2);
+    if(front())label(positive?'+':'−',t[0]+x,(positive?t[1]-12:b[1]+12),pal[2],'bold 16px Arial');
+    else{
+      const pt=[t[0]+x,(t[1]+b[1])/2+yy*.62];
+      const size=clamp(.033*g.scale,2.6,5);
+      stroke([[pt[0]-size,pt[1]],[pt[0]+size,pt[1]]],'#fffcf1',1.85);
+      if(positive)stroke([[pt[0],pt[1]-size],[pt[0],pt[1]+size]],'#fffcf1',1.85);
+    }
+  }
+}
+function drawCharges(){
+  if(isPlate()){
+    if(sb>=0)plate(half(),true);else plate(-half(),false);
+    return;
+  }
+  const radius=clamp(g.scale*(.197+.047*state.q*1e8),g.w<500?12:15,36);
+  const positions=sources.map(s=>({p:P(s.x,0),q:s.q})).sort((a,b)=>a.p[2]-b.p[2]);
+  for(const {p,q} of positions){
+    const r=radius*(1+.055*p[2]);
+    const halo=grad(ctx.createRadialGradient(p[0],p[1],r,p[0],p[1],r*1.8),[0,q>0?'#f56a313b':'#058a8c33'],[1,'#fff6ec00']);
+    dot(p,r*1.8,halo);
+    bead(p,r,q>0?'plus':'minus',q);
+  }
+  if(state.mode==='same'&&abs(ca)*half()*g.scale>radius+9){
+    dot([g.cx,g.cy],4,'#fffdf5','#605445',1.3);
+    label('E = 0',g.cx,g.cy+19,'#423d33','italic 15px Georgia');
+  }
+}
+function drawTest(){
+  const {x,y}=state.test,p=P(x,y);
+  const r=clamp(g.scale*.115,9.5,15);
+  const f=sample(x,y);
+  const sign=state.testSign;
+  if(f.mag>1e-7){
+    const end=P(x+sign*f.x/f.mag,y+sign*f.y/f.mag);
+    const dx=(end[0]-p[0])/g.scale,dy=(end[1]-p[1])/g.scale;
+    const v=hypot(dx,dy);
+    let L=min(106,g.w*.135,18+17*Math.log1p(f.mag/9),isPlate()?max(10,g.scale*state.d*.185):Infinity)*v;
+    if(v>.025){
+      // Leave space for the source sphere when the force points towards it.
+      for(const c of sources){
+        const [u,w]=P(c.x,0),along=((u-p[0])*dx+(w-p[1])*dy)/v;
+        const off=abs((u-p[0])*dy-(w-p[1])*dx)/v;
+        const radius=clamp(g.scale*.245,13,36);
+        if(along>0&&off<radius)L=min(L,max(13,along-sqrt(radius*radius-off*off)-r-4));
+      }
+      const dir=l=>[p[0]+dx*l/v,p[1]+dy*l/v],q=dir(r+L);
+      const a=dir(r*.72);
+      stroke([a,q],'#fff7e4',5);arrow(a,q,'#a46000',3.15);
+      label('F',q[0]+(dx>=0?12:-12),q[1]+(dy>0?2:-2),'#905607','italic bold 18px Georgia');
+    }
+  }
+  dot(p,r+7,'#ffcd421f','#b9790abe',1.25,[3,4]);
+  bead(p,r,'test',sign);
+  label('q₀',p[0]+17,p[1]+(f.y*sign>=0?19:-19),'#865107','italic bold 15px Georgia');
+}
+function drawProbe(){
+  if(!state.probe||state.dragging)return;
+  const {x,y}=state.probe,p=P(x,y),e=sample(x,y);
+  if(e.mag>1e-6){
+    const v=P(x+e.x/e.mag,y+e.y/e.mag);
+    const pt=at(p,v,35/g.scale);
+    arrow(p,pt,'#fffdf4',4.6);arrow(p,pt,'#222d29',2.35);
+    label('E',pt[0]+8,pt[1]-9,'#25332b','italic bold 14px Georgia');
+  }
+  dot(p,4,'white','#28312b',1.7);
+}
+function drawFlow(time){
+  for(const line of flow){
+    const {p,len,core}=line;
+    if(!core||len<46)continue;
+    const n=max(1,Math.round(len/145));
+    for(let j=0;j<n;j++){
+      const q=pointOnPath(p,((time*.00042)%1+j)/n);
+      dot(q,3.1,'#d1442a','#fff4d8',1.2);
+    }
+  }
+}
+// Redraw the expensive geometry only on changes to the camera or source.
+const layer=document.createElement('canvas');
+function rebuildPicture(){
+  ctx.clearRect(0,0,g.w,g.h);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  reference();
+  if(isPlate())sb>=0?plate(-half(),false):plate(half(),true);
+  flow=state.view==='equi'?[]:fieldPaths();
+  for(const a of flow)if(a.depth<0&&!a.core)drawLine(a);
+  drawSurfaces();
+  for(const a of flow)if(a.depth>=0||a.core)drawLine(a);
+  if(layer.width!==canvas.width||layer.height!==canvas.height){
+    layer.width=canvas.width;layer.height=canvas.height;
+  }
+  const b=layer.getContext('2d');b.clearRect(0,0,layer.width,layer.height);b.drawImage(canvas,0,0);
+}
+let queued=false,dirty=true;
+function refresh(geometry=true){
+  dirty=dirty||geometry;
+  if(queued)return;
+  queued=true;
+  requestAnimationFrame(draw);
+}
+function draw(time){
+  queued=false;
+  if(dirty){updateCamera();rebuildPicture();dirty=false}
+  ctx.clearRect(0,0,g.w,g.h);ctx.drawImage(layer,0,0,g.w,g.h);
+  if(state.playing)drawFlow(time);
+  drawCharges();drawTest();compass();drawProbe();
+  if(state.playing)refresh(false);
+}
+
+const icons={
+  back:'M19 12H5m7-7-7 7 7 7', expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+  exit:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+  cube:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10',
+  front:'M4 4h16v16H4zM8 12h8m-4-4v8',plus:'M4 12h16M12 4v16',minus:'M4 12h16',
+  home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',reset:'M3 5v6h6M3.6 10a8.7 8.7 0 1 1 2.1 8',
+  play:'M6 3l14 9-14 9z',pause:'M8 5v14m8-14v14',
+  target:'M2 12h4m12 0h4M12 2v4m0 12v4M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0m6 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0'
+};
+function icon(el,key){
+  el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(el=>icon(el,el.dataset.icon));
+function fmt(n){
+  if(!Number.isFinite(n))return '未定义';
+  if(abs(n)<.0001)return '0';
+  if(abs(n)>9999||abs(n)<.01)return n.toExponential(1);
+  return Number(n.toFixed(abs(n)<1?3:abs(n)<100?2:1)).toString().replace('-','−');
+}
+function readouts(){
+  const point=state.probe||state.test;
+  const {x,y}=point,e=sample(x,y),f=sample(state.test.x,state.test.y);
+  $('#probeTitle').textContent=state.probe?'场强探针':'金球所在处';
+  $('#probePos').textContent='('+x.toFixed(2)+', '+y.toFixed(2)+') m';
+  $('#probeE').textContent=fmt(e.mag);$('#probeV').textContent=fmt(e.V);
+  $('#forceVal').textContent=fmt(f.mag);
+  $('#tipE').textContent=Number.isFinite(e.mag)?'E = '+fmt(e.mag)+' N/C':isPlate()?'极板表面':'场源位置';
+  const angle=e.mag>1e-7?'   θ = '+Math.round(atan2(e.y,e.x)*180/PI)+'°':'';
+  $('#tipV').textContent=Number.isFinite(e.V)?'φ = '+fmt(e.V)+' V'+angle:'场强和电势未定义';
+  $('#direction').textContent=f.mag<1e-8?'合力为零':state.testSign>0?'与场强同向':'与场强反向';
+}
+function setHint(){
+  $('#hint').textContent=abs(ca)<.075&&!front()?'侧视时请先旋转，再测量中心截面':
+    front()?'移动探针测场强 · 拖动金球观察受力':g.w<500?'滑动旋转 · 拖动金球 · 轻触测量':'拖动空白处旋转 · 拖动金球观察受力';
+}
+const frac=(n,d)=>'<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>';
+function lesson(){
+  const field='<var>E = k '+frac('|Q|','r²')+'</var>';
+  const [name,equation,note]={
+    point:['点电荷的场',field+'<span class="sep"></span><var>φ = k '+frac('Q','r')+'</var>',
+      '取无穷远处电势为零。到场源的距离增大一倍，场强降至原来的四分之一，电势变为原来的一半。'],
+    dipole:['等量异种电荷','<var>𝐄 = 𝐄₁ + 𝐄₂</var><span class="sep"></span><var>φ = φ₁ + φ₂</var>',
+      '连线中点的电势为零，两个场强却同向叠加。此时中点场强为 '+fmt(sample(0,0).mag)+' N/C，指向负电荷。'],
+    same:['等量同种电荷','<var>𝐄 = 𝐄₁ + 𝐄₂</var><span class="sep"></span><var>φ = φ₁ + φ₂</var>',
+      '连线中点的两个场强等大反向，合场强为零。此时中点电势为 '+fmt(sample(0,0).V)+' V，并不为零。'],
+    plates:['有限圆形极板','<var>E ≈ '+frac('U','d')+'</var><span class="sep"></span>中点场强 '+fmt(sample(0,0).mag)+' N/C',
+      '圆板半径为 1.5 m，两板电势分别为 ±U/2。间距远小于板半径时，中央电场近似均匀，边缘场线向外弯曲。']
+  }[state.mode];
+  $('#forceFormula').innerHTML='F = |q₀|E'+(state.mode==='point'?' = k '+frac('|Qq₀|','r²'):'');
+  $('#principle').textContent=name;$('#equation').innerHTML=equation;$('#note').textContent=note;
+  $('#geometry').textContent=front()?'正视图只画 xOy 中心截面。电场线与等势线垂直，箭头指向电势降低的方向。':
+   '电场线垂直于等势面，箭头指向电势降低的方向。空间曲线投影可能交叉，可切到正视图对照。';
+  $('#forceNote').textContent='金球和探针在 xOy 截面上，金色箭头示意受力方向。'+(state.testSign>0?'切换为负电荷，受力反向。':'改变符号不改变受力大小。');
+}
+function syncGroup(id,key,value){
+  for(const b of $(id).querySelectorAll('button')){
+    const on=b.dataset[key]===String(value);
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  }
+}
+function sync(){
+  const mode=state.mode;
+  $('#name').textContent=modes[mode][0];
+  $('#order').textContent='0'+(1+Object.keys(modes).indexOf(mode));
+  syncGroup('#modeTabs','mode',mode);syncGroup('#viewSeg','view',state.view);
+  syncGroup('#camera','camera',state.camera);
+  syncGroup('#sourceSignSeg','sign',mode==='point'?state.pointSign:state.sameSign);
+  syncGroup('#testSignSeg','sign',state.testSign);
+  for(const [m,sign] of [['point',state.pointSign],['same',state.sameSign]]){
+    const btn=$('[data-mode='+m+']');
+    btn.classList.toggle('negative',sign<0);
+    btn.querySelectorAll('b').forEach(b=>b.textContent=sign>0?'+':'−');
+  }
+  for(const el of document.querySelectorAll('[data-show]'))el.hidden=!el.dataset.show.split(' ').includes(mode);
+  document.querySelectorAll('.levelName').forEach(el=>el.textContent=front()?'等势线':'等势面');
+  $('#fieldKey').hidden=state.view==='equi';$('#equiKey').hidden=state.view==='field';
+  $('#testVal').textContent=(state.testSign>0?'+':'−')+'1 nC';
+  $('#play').disabled=state.view==='equi';
+  $('#play').setAttribute('aria-pressed',state.playing);
+  icon($('#play i'),state.playing?'pause':'play');
+  $('#play span').textContent=state.playing?'暂停演示':'方向演示';
+  canvas.style.cursor=front()?'crosshair':'grab';
+  for(const [id,v,places] of [['q',state.q*1e9,1],['d',state.d,2],['u',state.voltage,0]]){
+    const input=$('#'+id+'Range');
+    input.value=v;input.style.setProperty('--pct',100*(v-input.min)/(input.max-input.min)+'%');
+    $('#'+id+'Val').textContent=v.toFixed(places);
+  }
+  rebuildField();updateCamera();readouts();lesson();setHint();refresh();
+}
+function clearProbe(){
+  state.probe=null;$('#probeTip').hidden=true;
+}
+function resetTest(){
+  const [,x,y]=modes[state.mode];
+  state.test={x,y};clearProbe();
+}
+function setMode(m){
+  if(!Object.hasOwn(modes,m))return;
+  state.mode=m;resetTest();sync();
+}
+function setView(v){
+  state.view=v;
+  if(v==='equi')state.playing=false;
+  clearProbe();
+  sync();
+}
+function setCamera(v){
+  state.camera=v;clearProbe();sync();
+}
+function home(){
+  Object.assign(cam,defaults);setZoom(1);setHint();
+}
+function setZoom(z){
+  cam.zoom=clamp(z,.62,2.35);
+  $('#zoomIn').disabled=cam.zoom>=2.35;$('#zoomOut').disabled=cam.zoom<=.62;
+  clearProbe();updateCamera();readouts();refresh();
+}
+function setTest(x,y){
+  x=clamp(x,-3.1,3.1);y=clamp(y,-2.4,2.4);
+  for(const c of sources){
+    const l=hypot(x-c.x,y);
+    if(l<.235){
+      const t=l>1e-6?atan2(y,x-c.x):PI/2;
+      x=c.x+.235*cos(t);y=.235*sin(t);
+    }
+  }
+  if(isPlate()&&abs(x)<R+.04&&abs(abs(y)-half())<.1){
+    y=Math.sign(y)*(half()+(abs(y)>half()?.1:-.1));
+  }
+  state.test={x,y};clearProbe();readouts();refresh(false);
+}
+function setProbe(x,y){
+  const e=sample(x,y);
+  state.probe={x,y,E:e,V:e.V};readouts();refresh(false);
+  return {E:e.mag,V:e.V};
+}
+function screenPoint(x,y,z=0){
+  const rect=canvas.getBoundingClientRect(),pt=P(x,y,z);
+  return {x:rect.left+pt[0],y:rect.top+pt[1]};
+}
+function testPoint(){
+  const [x,y]=P(state.test.x,state.test.y);
+  return {x,y};
+}
+function group(id,key,fn){
+  $(id).onclick=e=>{
+    const b=e.target.closest('button');if(b)fn(b.dataset[key]);
+  };
+}
+group('#modeTabs','mode',setMode);group('#viewSeg','view',setView);
+group('#camera','camera',setCamera);
+group('#testSignSeg','sign',v=>{state.testSign=Number(v);sync()});
+group('#sourceSignSeg','sign',v=>{state[state.mode==='point'?'pointSign':'sameSign']=Number(v);sync()});
+for(const [id,key,unit] of [['q','q',1e-9],['d','d',1],['u','voltage',1]]){
+  $('#'+id+'Range').oninput=e=>{
+    state[key]=Number(e.target.value)*unit;
+    if(key==='d'){rebuildField();setTest(state.test.x,state.test.y)}
+    sync();
+  };
+}
+$('#zoomIn').onclick=()=>setZoom(cam.zoom*1.18);
+$('#zoomOut').onclick=()=>setZoom(cam.zoom/1.18);
+$('#home').onclick=home;
+$('#play').onclick=()=>{state.playing=!state.playing;sync()};
+$('#resetBtn').onclick=()=>{resetTest();readouts();refresh(false)};
+$('#resetAll').onclick=()=>{
+  Object.assign(state,initial,{playing:false});resetTest();home();sync();
+};
+
+function local(e){
+  const r=canvas.getBoundingClientRect();
+  return [e.clientX-r.left,e.clientY-r.top];
+}
+function near([x,y]){
+  const p=testPoint();return hypot(p.x-x,p.y-y)<22;
+}
+const pointers=new Map();
+let gesture;
+function probeAt([x,y]){
+  const pt=unproject(x,y);
+  if(!pt||abs(pt.x)>3.35||abs(pt.y)>2.55||near([x,y])){
+    clearProbe();readouts();refresh(false);return;
+  }
+  setProbe(pt.x,pt.y);
+  const tip=$('#probeTip');
+  tip.hidden=false;
+  tip.style.left=clamp(x+tip.offsetWidth+22>g.w?x-tip.offsetWidth-16:x+17,4,g.w-tip.offsetWidth-4)+'px';
+  tip.style.top=clamp(y-tip.offsetHeight-16<5?y+18:y-tip.offsetHeight-16,4,g.h-tip.offsetHeight-4)+'px';
+}
+function pinchDistance(){
+  const [p,q]=pointers.values();
+  return max(1,hypot(p[0]-q[0],p[1]-q[1]));
+}
+canvas.onpointerdown=e=>{
+  if(e.button!==0||pointers.size>=2)return;
+  const p=local(e);
+  pointers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);
+  clearProbe();readouts();refresh(false);
+  if(pointers.size===2){
+    gesture={kind:'pinch',span:pinchDistance(),zoom:cam.zoom};state.dragging=false;return;
+  }
+  const hit=near(p),pt=testPoint();
+  gesture={kind:hit?'test':front()?'measure':'orbit',p,dx:pt.x-p[0],dy:pt.y-p[1],...cam,moved:false};
+  state.dragging=hit;canvas.style.cursor=gesture.kind==='measure'?'crosshair':'grabbing';
+};
+canvas.onpointermove=e=>{
+  const p=local(e);
+  if(!pointers.has(e.pointerId)){
+    if(!pointers.size&&e.pointerType==='mouse'){
+      canvas.style.cursor=near(p)?'grab':front()?'crosshair':'grab';
+      probeAt(p);
+    }
+    return;
+  }
+  pointers.set(e.pointerId,p);
+  if(gesture.kind==='pinch'){
+    if(pointers.size===2)setZoom(gesture.zoom*pinchDistance()/gesture.span);
+    return;
+  }
+  const dx=p[0]-gesture.p[0],dy=p[1]-gesture.p[1];
+  if(hypot(dx,dy)>3)gesture.moved=true;
+  if(gesture.kind==='test'){
+    const pt=unproject(clamp(p[0]+gesture.dx,17,g.w-17),clamp(p[1]+gesture.dy,17,g.h-41));
+    if(pt)setTest(pt.x,pt.y);
+  }else if(gesture.kind==='orbit'&&gesture.moved){
+    cam.yaw=gesture.yaw-dx*.009;
+    cam.pitch=clamp(gesture.pitch+dy*.008,-1.28,1.28);
+    updateCamera();setHint();refresh();
+  }else if(gesture.kind==='measure')probeAt(p);
+};
+function end(e){
+  if(!pointers.delete(e.pointerId))return;
+  if(pointers.size)return;
+  const tap=e.type==='pointerup'&&gesture.kind!=='pinch'&&gesture.kind!=='test'&&!gesture.moved;
+  gesture=null;state.dragging=false;
+  canvas.style.cursor=front()?'crosshair':'grab';
+  if(tap)probeAt(local(e));
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=end;
+canvas.onpointerleave=e=>{
+  if(e.pointerType==='mouse'&&!pointers.size){clearProbe();readouts();refresh(false)}
+};
+canvas.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)return;
+  e.preventDefault();setZoom(cam.zoom*Math.exp(-clamp(e.deltaY,-120,120)*.0015));
+},{passive:false});
+canvas.ondblclick=home;
+canvas.onkeydown=e=>{
+  const move={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+  if(!move)return;
+  e.preventDefault();
+  if(e.shiftKey&&!front()){
+    cam.yaw-=move[0]*.12;cam.pitch=clamp(cam.pitch-move[1]*.1,-1.28,1.28);
+    updateCamera();setHint();refresh();
+  }else setTest(state.test.x+move[0]*.05,state.test.y+move[1]*.05);
+};
+const app=$('#app');
+function full(on){
+  app.classList.toggle('expanded',on);
+  $('#screenToggle').setAttribute('aria-pressed',on);
+  $('#screenToggle span').textContent=on?'退出全屏':'全屏';
+  $('#screenToggle').setAttribute('aria-label',on?'退出全屏':'全屏');
+  icon($('#screenToggle i'),on?'exit':'expand');
+  if(on)app.scrollTop=0;
+  clearProbe();readouts();
+}
+$('#screenToggle').onclick=async()=>{
+  if(document.fullscreenElement){await document.exitFullscreen();return}
+  if(app.classList.contains('expanded')){full(false);return}
+  try{await app.requestFullscreen()}catch{full(true)}
+};
+document.addEventListener('fullscreenchange',()=>full(!!document.fullscreenElement));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)full(false)});
+window.__field={
+  get state(){return {...state,test:{...state.test},cameraPose:{...cam}}},
+  setMode,setView,setCamera,setTest,setProbe,testPoint,screenPoint,fieldAt:sample,
+  potentialAt:(x,y,z=0)=>sample(x,y,z).V
+};
+new ResizeObserver(()=>{clearProbe();resize();setHint();readouts()}).observe(canvas);
+resize();setMode('dipole');full(false);
 })();
 </script>
 </body>
