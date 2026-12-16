@@ -153,6 +153,125 @@
   @media(max-width:600px){
     .kicker .category-return{min-height:26px;padding:0 9px;font-size:9px}
   }
+[hidden]{display:none!important}
+.shell{padding-top:18px;padding-bottom:0}
+header{gap:14px;padding-bottom:13px;min-height:0}
+h1{font-size:clamp(32px,3.4vw,52px)}
+header p{font-size:13px;line-height:1.55}
+.lab{gap:16px}
+.stage,.panel{border-radius:20px;padding:17px 20px;max-height:none;height:auto;min-width:0}
+.stage::after{display:none}
+.stage .stage-top{position:static;gap:5px}
+.stage-tag,.status{font-size:12px;letter-spacing:0}
+.stage nav{position:static;transform:none;width:100%;max-width:none;margin:0 auto 12px;padding:4px;display:grid;grid-template-columns:repeat(4,1fr);background:#f0ece2}
+.stage nav.series-dock{grid-template-columns:1fr 1fr 1.55fr 1fr 1.5fr}
+.stage nav>*:nth-child(n){width:auto;min-width:0;min-height:32px;font-size:12px;color:#625b50;letter-spacing:0;padding:0 2px}
+.stage nav button.active{color:white}
+.stage #stageSvg{display:block;width:100%;height:auto;max-height:335px;user-select:none;touch-action:pan-y}
+.stage #stageSvg [data-rod]:hover rect:first-child{stroke:#cb4a28;stroke-width:3}
+.options,.metric,.summary,.playback,.options label{display:flex;align-items:center;gap:10px}
+.options{justify-content:center;gap:18px;color:#585449;font-size:12px;flex-wrap:wrap;padding-bottom:11px}
+.options label{gap:5px;cursor:pointer}
+.options small{color:#746d61;font-size:11px}
+.options input{margin:0;accent-color:var(--blue);width:14px;height:14px}
+.options #showI{accent-color:var(--ochre)}
+.options #showF{accent-color:#7752a4}
+.field{color:var(--blue);font-weight:600}
+.playback{border-block:1px solid var(--line);padding:11px 0;flex-wrap:wrap}
+.playback .btn,.playback select,.summary button,.panel-note{background:#fffaf1;border:1px solid var(--line);border-radius:8px;padding:0 11px;min-height:34px;white-space:nowrap;font:600 12px var(--sans);color:var(--ink-soft);cursor:pointer}
+.playback .primary{width:80px;background:var(--ink);color:white;flex:none}
+.playback .btn.primary{min-height:34px;font-size:12px}
+.playback select{padding:0 4px}
+.playback #scrub{flex:1;min-width:50px}
+.playback output,.metric output{font:600 13px var(--mono);white-space:nowrap;color:var(--ink)}
+.playback output{min-width:8ch;text-align:right}
+button:disabled,.playback input:disabled{opacity:.55;cursor:default}
+.summary{font-size:12px;color:var(--ink-soft);gap:8px;margin:12px 0}
+.summary #insight{flex:1}
+.summary button,.panel-note{min-height:29px;font-size:11px;color:var(--blue);padding:0 8px}
+.summary button:hover,.panel-note:hover{background:#e5ede7}
+#refNote{font-size:11px;white-space:nowrap}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.charts>div{border:1px solid var(--line);border-radius:12px;background:#fffdf766;padding:10px 10px 8px;text-align:center;color:#655e54;font:11px var(--mono)}
+.charts .metric{font:12px var(--sans);color:var(--blue);gap:4px;flex-wrap:wrap}
+.charts .trace{max-height:164px}
+.metric b{margin-right:auto;font-size:14px}
+.metric output{color:inherit}
+.charts>div+div .metric{color:#965209}
+.trace,.chart-wrap svg.trace{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y;user-select:none}
+.panel{overflow:visible}
+.panel-head{margin-bottom:10px}
+.panel-note::before{display:none}
+.panel .control{margin-bottom:6px}
+.control-head .name,.control-head .value{font-size:13px}
+.control-head .value small,.stat .v small,.result-grid small{font-size:10px;color:var(--ink-soft)}
+.stat .k,.result-grid span{color:#6d6559;font-size:11px}
+.stat .v b,.result-grid b{font:600 clamp(12px,1.15vw,15px) var(--mono)}
+.stat .v{flex-wrap:wrap}
+.stat{padding:7px 10px}
+.panel .rule{margin:10px 0}
+.panel .presets{grid-template-columns:repeat(3,1fr)}
+.panel .presets button{min-height:32px;font-size:11px}
+.panel .presets button[aria-pressed=true]{background:#dceae4;color:#155f5c;border-color:#96bdb1}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lab-note{margin:10px 0 0;color:#756d62;font-size:11px;line-height:1.65}
+.derivation-card{min-width:0}
+@media(min-width:821px) and (max-width:1150px){
+ .lab{grid-template-columns:minmax(0,1fr) 310px}
+ .stage,.panel{padding:13px}
+ .options{gap:10px}
+ .playback{gap:6px;flex-wrap:wrap}
+ .playback #scrub{order:6;flex-basis:100%}
+ #keyTime{margin-left:auto}
+ .stage nav>*:nth-child(n){font-size:10px;white-space:normal;text-align:center}
+ .charts{gap:6px}
+ .charts>div{padding:7px 4px}
+ .stage{position:sticky;top:5px}
+}
+@media(max-width:820px){
+ .shell{padding-top:12px}
+ .lab{gap:12px}
+ .panel{padding:16px}
+ .stage{padding:12px}
+ .stage nav>*:nth-child(n){white-space:normal;font-size:11px;line-height:1.3;text-align:center}
+ .stage nav{gap:2px;margin-bottom:9px;border-radius:16px}
+ .playback{flex-wrap:wrap;gap:7px}
+ .playback #scrub{flex-basis:100%;order:6}
+ .playback #keyTime{margin-left:auto}
+ .options{gap:10px;font-size:11px}
+ .options small{display:none}
+ .stage-tag,.status{font-size:10px}
+ .stage-tag span:first-child{display:none}
+ .stage-tag b{font-weight:500}
+ .summary{font-size:11px;flex-wrap:wrap}
+ .summary #insight{min-width:55%}
+ .charts{gap:7px}
+ .kicker{letter-spacing:.04em;flex-wrap:wrap}
+ #kickerText,.kicker-slash,.title-line .en{display:none}
+}
+@media(max-width:620px){
+ .stage{padding:10px}
+ .playback .btn,.playback select{font-size:11px;padding:0 6px}
+ .playback .primary{width:56px}
+ .playback output{font-size:11px;margin-left:auto}
+ .options{padding:4px 0 8px}
+ .charts{grid-template-columns:minmax(0,1fr)}
+ .charts>div{padding:6px}
+ .charts .trace{max-height:130px}
+ .stage nav>*:nth-child(n){font-size:10px;min-height:36px;padding:1px}
+ .stage-tag{gap:1px}
+ .status{padding:4px}
+ .summary #insight{min-width:48%;flex:1}
+ .summary{margin:7px 0;justify-content:space-between}
+ .summary button{margin-left:auto}
+ .panel .control{margin-bottom:9px}
+ .panel .control input{height:24px}
+ .control-head .value,.control-head .name{font-size:12px}
+ .chart-note{flex-wrap:wrap}
+ .derivation-card .equation{overflow-x:auto;max-width:100%}
+}
+@media(max-width:365px){.stage nav.series-dock{grid-template-columns:repeat(2,1fr)}.stage nav.series-dock>:last-child{grid-column:1/-1}.playback #keyTime{margin:0}}
+
 </style>
 </head>
 <body>
@@ -167,46 +286,68 @@
   </header>
 
   <main class="lab">
-    <section class="stage" aria-label="电源驱动单杆实验台">
-      <svg id="stageSvg" viewBox="0 0 980 640" role="img" aria-labelledby="svgTitle svgDesc">
-        <title id="svgTitle">电源驱动的平行导轨单杆模型</title>
-        <desc id="svgDesc">电源在垂直纸面向里的匀强磁场中驱动导体杆向右加速，动生电动势与电源电动势相互抵消。</desc>
-        <defs>
-          <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".85" fill="rgba(36,35,31,.10)"/></pattern>
-          <linearGradient id="rodMetal" x1="0" y1="0" x2="1"><stop offset="0" stop-color="#9a5c23"/><stop offset=".5" stop-color="#d3a45d"/><stop offset="1" stop-color="#9a5c23"/></linearGradient>
-          <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#5b3e29" flood-opacity=".14"/></filter>
-          <marker id="arrowRed" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#c9442f"/></marker>
-          <marker id="arrowBlue" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#2d6f78"/></marker>
-          <marker id="arrowOchre" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#a6621d"/></marker>
-          <marker id="arrowFriction" markerWidth="16" markerHeight="16" refX="12.8" refY="5.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L14 5.6L0 11.2Z" fill="#6f695d"/></marker>
-        </defs>
-        <rect width="980" height="640" fill="#fbf8f1"/><rect width="980" height="640" fill="url(#dotGrid)"/>
-        <ellipse cx="510" cy="320" rx="365" ry="240" fill="rgba(166,98,29,.025)"/>
-        <g id="apparatus"></g>
-        <g id="forceLayer"></g>
-      </svg>
-      <nav class="series-dock" role="group" aria-label="单杆运动系列">
+    <section class="stage" aria-label="导轨运动演示">
+  <nav class="series-dock" role="group" aria-label="单杆运动系列">
         <button id="modeDamping" type="button" data-model="damping">无电源阻尼</button>
         <button id="modePowered" class="active" type="button" data-model="powered">电源驱动</button>
         <a href="capacitor-rod-initial-velocity.html">初速度金属杆电容充电</a>
         <a href="charged-capacitor-rod.html">电容放电</a>
         <a href="constant-force-capacitor-rod.html">恒力牵引电容充电</a>
       </nav>
-      <div class="stage-top"><div class="stage-tag" id="stageTag"><span>10</span>电源驱动 · 匀强磁场</div><div class="status"><i></i><b id="statusText">待接通</b></div></div>
-      <div class="stage-bottom"><div class="legend"><span><i class="current"></i><b id="currentLegend">电源电流 I</b></span><span><i class="velocity"></i>速度 v</span><span><i class="force"></i>安培力 F<sub>安</sub></span><span><i class="friction"></i>摩擦力 f</span></div></div>
-    </section>
+  <div class="stage-top"><div class="stage-tag" id="stageTag"><span>10</span>电源驱动 · 匀强磁场</div><div class="status"><i></i><b id="statusText">待接通</b></div></div>
+  <svg id="stageSvg" viewBox="0 0 840 302" role="img" aria-labelledby="svgTitle svgDesc">
+    <title id="svgTitle">导轨上的导体杆</title>
+    <desc id="svgDesc">磁场垂直纸面向里，拖动运动的导体杆可定位时刻。</desc>
+    <defs>
+      <pattern id="crosses" width="53" height="41" x="5" y="8" patternUnits="userSpaceOnUse">
+        <path d="M21 15l10 10m0-10L21 25" stroke="#407e7666" stroke-width="1.8" stroke-linecap="round"/>
+      </pattern>
+      <linearGradient id="copper">
+        <stop stop-color="#883e1d"/><stop offset=".28" stop-color="#e8a360"/><stop offset=".42" stop-color="#ffdda4"/><stop offset=".7" stop-color="#c57639"/><stop offset="1" stop-color="#833610"/>
+      </linearGradient>
+      <filter id="shadow" x="-60%" y="-20%" width="240%" height="150%"><feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#54391d" flood-opacity=".22"/></filter>
+    </defs>
+    <g id="apparatus"></g>
+    <g id="forceLayer" pointer-events="none"></g>
+  </svg>
+  <div class="options">
+    <span class="field">⊗ B 向里</span>
+    <label><input type="checkbox" id="showV" checked>速度</label>
+    <label><input type="checkbox" id="showI" checked><span id="currentLegend">感应电流</span></label>
+    <label><input type="checkbox" id="showF" checked>受力</label>
+    <small>可拖动导体杆或曲线</small>
+  </div>
+  <div class="playback">
+    <button class="btn primary" type="button" id="runBtn">▶ 播放</button>
+    <button class="btn" type="button" id="resetBtn">复位</button>
+    <select id="rate" aria-label="演示倍速" title="演示倍速，1× 时用 6 秒播放完整过程">
+      <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+    <input type="range" id="scrub" aria-label="运动时刻" min="0" max="10000" value="0">
+    <output id="clock"></output>
+    <button class="btn" id="keyTime" type="button">定位到 τ</button>
+  </div>
+  <div class="summary"><span id="insight"></span><span id="refNote" hidden>虚线为对照</span><button type="button" id="reference">设为对照</button></div>
+  <div class="charts">
+    <div><div class="metric"><b>速度 v</b><output id="vRead"></output> m/s</div>
+      <svg id="liveVelocity" role="img"></svg><div id="lengthRead"></div></div>
+    <div><div class="metric"><b>电流 I</b><output id="iRead"></output></div>
+      <svg id="liveCurrent" role="img"></svg><div id="qRead"></div></div>
+  </div>
+</section>
+
 
     <aside class="panel" aria-label="实验参数">
-      <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>实验参数</h2></div><span class="panel-note">实时计算</span></div>
+      <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>实验参数</h2></div><button class="panel-note" id="defaults" type="button">恢复默认参数</button></div>
       <label class="control"><span class="control-head"><span class="name" id="primaryName">电源电动势 <em>E</em></span><span class="value"><b id="primaryOut">1.00</b><small id="primaryUnit">V</small></span></span><input id="primaryRange" type="range" min=".2" max="5" step=".1" value="1" aria-label="电源电动势"></label>
       <label class="control"><span class="control-head"><span class="name">杆的质量 <em>m</em></span><span class="value"><b id="massOut">0.25</b><small>kg</small></span></span><input id="massRange" type="range" min=".1" max="1.5" step=".01" value=".25" aria-label="杆的质量"></label>
       <label class="control"><span class="control-head"><span class="name">磁感应强度 <em>B</em></span><span class="value"><b id="bOut">1.0</b><small>T</small></span></span><input id="bRange" type="range" min=".2" max="2" step=".1" value="1" aria-label="磁感应强度"></label>
       <label class="control"><span class="control-head"><span class="name">导轨间距 <em>L</em></span><span class="value"><b id="lengthOut">0.50</b><small>m</small></span></span><input id="lengthRange" type="range" min=".2" max="1.2" step=".05" value=".5" aria-label="导轨间距"></label>
       <label class="control"><span class="control-head"><span class="name">回路总电阻 <em>R<sub>0</sub></em></span><span class="value"><b id="resistanceOut">1.0</b><small>Ω</small></span></span><input id="resistanceRange" type="range" min=".5" max="5" step=".1" value="1" aria-label="回路总电阻"></label>
       <label class="control"><span class="control-head"><span class="name">轨道摩擦因数 <em>μ</em></span><span class="value"><b id="muOut">0.10</b></span></span><input id="muRange" type="range" min="0" max=".6" step=".02" value=".1" aria-label="轨道摩擦因数"></label>
-      <div class="transport"><button class="btn primary" id="runBtn" type="button">开始运动</button><button class="btn" id="resetBtn" type="button">复位</button></div>
+      
       <div class="rule"></div>
-      <div class="stats" aria-live="polite">
+      <div class="stats" aria-label="实时数据">
         <div class="stat"><span class="k">速度 v</span><span class="v"><b id="speedOut">0.00</b><small>m/s</small></span></div>
         <div class="stat"><span class="k" id="positionLabel">位移 x</span><span class="v"><b id="positionOut">0.00</b><small>m</small></span></div>
         <div class="stat"><span class="k" id="currentLabel">电源电流 I</span><span class="v"><b id="currentOut">1.00</b><small>A</small></span></div>
@@ -214,19 +355,19 @@
         <div class="stat"><span class="k" id="auxiliaryLabel">动生电动势 BLv</span><span class="v"><b id="auxiliaryOut">0.00</b><small id="auxiliaryUnit">V</small></span></div>
         <div class="stat"><span class="k">加速度 a</span><span class="v"><b id="accelerationOut">1.02</b><small>m/s²</small></span></div>
       </div>
-    </aside>
+    <p class="lab-note">向右为正，磁场垂直纸面向里。箭头表示方向，轨道按位移范围缩放，1× 用 6 秒播放全程。取 g = 9.8 m/s²，最大静摩擦力等于滑动摩擦力。</p></aside>
   </main>
 </div>
 
 <section class="derivation model-derivation" id="dampingDerivation" aria-labelledby="dampingDerivationTitle" hidden>
-  <div class="derivation-head"><div><div class="eyebrow">YOUR DERIVATION · 推导整理</div><h2 id="dampingDerivationTitle">无电源单杆的推导</h2></div><p>导体杆受水平方向的安培力和滑动摩擦力共同阻碍。取杆向右运动的方向为正方向；前两张卡给出 μ = 0 时的动量定理微元法。</p></div>
+  <div class="derivation-head"><div><div class="eyebrow">推导整理</div><h2 id="dampingDerivationTitle">无电源单杆的推导</h2></div><p>导体杆受水平方向的安培力和滑动摩擦力共同阻碍。取杆向右运动的方向为正方向；前两张卡给出 μ = 0 时的动量定理微元法。</p></div>
   <div class="derivation-grid">
     <article class="derivation-card">
       <span class="step">01 / 动量定理微元法</span>
       <h3>应用一：光滑极限下的电荷</h3>
       <div class="level-label">高中阶段 · 动量定理微元法</div>
       <div class="equation">Δp = 0 − mv<sub>0</sub> = −mv<sub>0</sub></div>
-      <div class="equation">I = Σ −F<sub>安</sub>Δt，　F<sub>安</sub> = BIL</div>
+      <div class="equation">Δp = Σ −F<sub>安</sub>Δt，　F<sub>安</sub> = BIL</div>
       <div class="equation">mv<sub>0</sub> = BLΣIΔt = BLq</div>
       <div class="equation emphasis">q = <span class="frac"><span>mv<sub>0</sub></span><span>BL</span></span></div>
       <p>把全过程分成很多小段，在每一小段内用 F<sub>安</sub>Δt 表示安培力的冲量，再把各小段相加。存在摩擦时还要计入摩擦冲量 fΔt。</p>
@@ -264,47 +405,29 @@
       <div class="level-label">高中阶段 · 定性推导</div>
       <div class="chain-box">
         <div class="chain-formulas"><span>E = BLv</span><span>I = E / R<sub>0</sub></span><span>F<sub>安</sub> = BIL</span></div>
-        <div class="chain-flow"><b>v↓</b><i>→</i><b>E↓</b><i>→</i><b>I↓</b><i>→</i><b>F<sub>安</sub>↓</b><i>，同时</i><b>f 恒定</b><i>→</i><b>a↓</b></div>
+        <div class="chain-flow"><b>v↓</b><i>→</i><b>E↓</b><i>→</i><b>I↓</b><i>→</i><b>F<sub>安</sub>↓</b><i>，同时</i><b>f 恒定</b><i>→</i><b>|a|↓</b></div>
       </div>
-      <p>摩擦因数越大，恒定的滑动摩擦力越大，速度衰减越快，杆也更早停止；v-t 曲线在停止时刻直接落到速度零。</p>
+      <p>摩擦因数越大，恒定的滑动摩擦力越大，速度衰减越快，杆也更早停止；有摩擦时，速度在有限时间内连续减至零。无摩擦时，速度逐渐趋于零。</p>
       <div class="chart-wrap">
-        <svg id="dampingVelocityChart" viewBox="0 0 400 190" role="img" aria-label="无电源模型中速度随时间递减的图像">
-          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
-          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
-          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
-          <path id="dampingChartCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
-          <circle id="dampingChartPoint" r="3.5" fill="#c9442f"/>
-          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
-          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
-          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">v</text>
-        </svg>
-        <div class="chart-note"><span>速度随时间递减</span><span><span class="frac"><span>t</span><span>τ</span></span></span></div>
+        <svg id="dampingVelocityChart" viewBox="0 0 400 190" role="img" aria-label="无电源模型中速度随时间递减的图像"></svg>
+        <div class="chart-note"><span>速度随时间递减</span><span>t / s</span></div>
       </div>
       <div class="chart-wrap">
-        <svg id="dampingForceTimeChart" viewBox="0 0 400 190" role="img" aria-label="无电源模型中安培力随时间递减的图像">
-          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
-          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
-          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
-          <path id="dampingForceTimeCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
-          <circle id="dampingForceTimePoint" r="3.5" fill="#c9442f"/>
-          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
-          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
-          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">F<tspan dy="3" font-size="7">安</tspan></text>
-        </svg>
-        <div class="chart-note"><span>安培力随时间递减</span><span><span class="frac"><span>t</span><span>τ</span></span></span></div>
+        <svg id="dampingForceTimeChart" viewBox="0 0 400 190" role="img" aria-label="无电源模型中安培力随时间递减的图像"></svg>
+        <div class="chart-note"><span>安培力随时间递减</span><span>t / s</span></div>
       </div>
       <div class="university-extension">
         <div class="level-label">大学拓展 · 微分方程推导</div>
         <div class="equation">m<span class="frac"><span>dv</span><span>dt</span></span> = −<span class="frac"><span>B²L²v</span><span>R<sub>0</sub></span></span> − μmg</div>
         <div class="equation">v(t) = (v<sub>0</sub> + μgτ)e<sup>−t/τ</sup> − μgτ</div>
-        <div class="equation">τ = <span class="frac"><span>mR<sub>0</sub></span><span>B²L²</span></span>，　t = τ ln(1 + <span class="frac"><span>v<sub>0</sub></span><span>μgτ</span></span>)</div>
+        <div class="equation">τ = <span class="frac"><span>mR<sub>0</sub></span><span>B²L²</span></span></div><div class="equation">μ &gt; 0 时，t<sub>停</sub> = τ ln(1 + <span class="frac"><span>v<sub>0</sub></span><span>μgτ</span></span>)</div>
       </div>
     </article>
   </div>
 </section>
 
 <section class="derivation model-derivation" id="poweredDerivation" aria-labelledby="poweredDerivationTitle">
-  <div class="derivation-head"><div><div class="eyebrow">YOUR DERIVATION · 推导整理</div><h2 id="poweredDerivationTitle">电源驱动单杆的推导</h2></div><p>取杆向右运动的方向为正方向。电源电动势 E 驱动电流，杆运动后产生与电源电动势方向相反的动生电动势 BLv。</p></div>
+  <div class="derivation-head"><div><div class="eyebrow">推导整理</div><h2 id="poweredDerivationTitle">电源驱动单杆的推导</h2></div><p>取杆向右运动的方向为正方向。电源电动势 E 驱动电流，杆运动后产生与电源电动势方向相反的动生电动势 BLv。</p></div>
   <div class="derivation-grid">
     <article class="derivation-card">
       <span class="step">01 / 闭合电路与安培力</span>
@@ -340,34 +463,16 @@
       <div class="level-label">高中阶段 · 定性推导</div>
       <div class="chain-box">
         <div class="chain-formulas"><span>I = (E − BLv) / R<sub>0</sub></span><span>F<sub>安</sub> = BIL</span><span>f = μmg</span></div>
-        <div class="chain-flow"><b>v↑</b><i>→</i><b>BLv↑</b><i>→</i><b>I↓</b><i>→</i><b>F<sub>安</sub>↓</b><i>→</i><b>a↓</b></div>
+        <div class="chain-flow"><b>v↑</b><i>→</i><b>BLv↑</b><i>→</i><b>I↓</b><i>→</i><b>F<sub>安</sub>↓</b><i>→</i><b>|a|↓</b></div>
       </div>
-      <p>速度先快速增加，随后增长越来越慢；安培力从启动时的较大值逐渐下降，最终与滑动摩擦力平衡。达到稳定速度后，导体杆继续匀速前进一段距离。</p>
+      <p>速度先快速增加，随后增长越来越慢；安培力从启动时的较大值逐渐下降，最终与滑动摩擦力平衡。杆速逐渐接近稳定速度，导体杆继续向右运动。</p>
       <div class="chart-wrap">
-        <svg id="velocityChart" viewBox="0 0 400 190" role="img" aria-label="速度随时间增加并趋于稳定，时间轴向右延伸，速度轴向上延伸">
-          <path id="chartAxes" d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
-          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
-          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
-          <path id="chartCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
-          <circle id="chartPoint" r="3.5" fill="#c9442f"/>
-          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
-          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
-          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">v</text>
-        </svg>
-        <div class="chart-note"><span id="chartCaption">速度随时间趋于稳定</span><span><span class="frac"><span>t</span><span>τ</span></span></span></div>
+        <svg id="velocityChart" viewBox="0 0 400 190" role="img" aria-label="速度随时间增加并趋于稳定，时间轴向右延伸，速度轴向上延伸"></svg>
+        <div class="chart-note"><span id="chartCaption">速度随时间趋于稳定</span><span>t / s</span></div>
       </div>
       <div class="chart-wrap">
-        <svg id="forceTimeChart" viewBox="0 0 400 190" role="img" aria-label="安培力随时间减小并趋于摩擦力，时间轴向右延伸，安培力轴向上延伸">
-          <path d="M48 172H385M48 172V10" fill="none" stroke="rgba(36,35,31,.34)" stroke-width="1.2"/>
-          <path d="M385 167L394 172L385 177Z" fill="rgba(36,35,31,.55)"/>
-          <path d="M43 10L48 2L53 10Z" fill="rgba(36,35,31,.55)"/>
-          <path id="forceTimeCurve" fill="none" stroke="#c9442f" stroke-width="2.2"/>
-          <circle id="forceTimePoint" r="3.5" fill="#c9442f"/>
-          <text x="44" y="184" fill="#8b8375" font-size="9" font-family="Cascadia Mono,monospace">0</text>
-          <text x="376" y="164" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace" text-anchor="end">t</text>
-          <text x="12" y="20" fill="#59554b" font-size="10" font-family="Cascadia Mono,monospace">F<tspan dy="3" font-size="7">安</tspan></text>
-        </svg>
-        <div class="chart-note"><span>安培力趋于摩擦力</span><span><span class="frac"><span>t</span><span>τ</span></span></span></div>
+        <svg id="forceTimeChart" viewBox="0 0 400 190" role="img" aria-label="安培力随时间减小并趋于摩擦力，时间轴向右延伸，安培力轴向上延伸"></svg>
+        <div class="chart-note"><span id="forceCaption">安培力趋于摩擦力</span><span>t / s</span></div>
       </div>
       <div class="university-extension">
         <div class="level-label">大学拓展 · 微分方程推导</div>
@@ -387,10 +492,6 @@
   const primaryOut=$("primaryOut"),massOut=$("massOut"),bOut=$("bOut"),lengthOut=$("lengthOut"),resistanceOut=$("resistanceOut"),muOut=$("muOut");
   const speedOut=$("speedOut"),positionOut=$("positionOut"),currentOut=$("currentOut"),forceOut=$("forceOut"),auxiliaryOut=$("auxiliaryOut"),accelerationOut=$("accelerationOut");
   const statusText=$("statusText"),runBtn=$("runBtn"),resetBtn=$("resetBtn");
-  const chartCurve=$("chartCurve"),chartPoint=$("chartPoint"),chartCaption=$("chartCaption");
-  const forceTimeCurve=$("forceTimeCurve"),forceTimePoint=$("forceTimePoint");
-  const dampingChartCurve=$("dampingChartCurve"),dampingChartPoint=$("dampingChartPoint");
-  const dampingForceTimeCurve=$("dampingForceTimeCurve"),dampingForceTimePoint=$("dampingForceTimePoint");
   const dampingDerivation=$("dampingDerivation"),poweredDerivation=$("poweredDerivation");
   const modeDamping=$("modeDamping"),modePowered=$("modePowered");
   const kickerText=$("kickerText"),modelTitle=$("modelTitle"),modelEnglish=$("modelEnglish"),introText=$("introText"),formulaStamp=$("formulaStamp");
@@ -400,226 +501,287 @@
   let raf=0,last=0;
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   const fmt=(v,d=2)=>v.toFixed(d);
-  const LINE={x0:185,x1:845,start:300,end:760};
-  const G=9.8,SIM_SECONDS=3.4;
-
-  function deriveDamping(){
-    const k=state.B**2*state.L**2/(state.m*state.R);
-    const tau=1/k;
-    const b=state.mu*G;
-    const tStop=b>0?tau*Math.log(1+state.v0/(b*tau)):Infinity;
-    const tEnd=b>0?tStop:5*tau;
-    const t=Math.min(state.time,tEnd);
-    const v=Math.max(0,(state.v0+b*tau)*Math.exp(-t/tau)-b*tau);
-    const x=b>0?(state.v0+b*tau)*tau*(1-Math.exp(-t/tau))-b*tau*t:state.v0*tau*(1-Math.exp(-t/tau));
-    const xMax=b>0?(state.v0+b*tau)*tau*(1-Math.exp(-tStop/tau))-b*tau*tStop:state.v0*tau;
-    const friction=v>.001?state.mu*state.m*G:0;
-    const emf=state.B*state.L*v;
-    const current=emf/state.R;
-    const force=state.B*current*state.L;
-    const acceleration=-(force+friction)/state.m;
-    const charge=state.B*state.L*x/state.R;
-    const range=2.5;
-    return{mode:"damping",k,tau,b,tStop,tEnd,t,v,x,xMax,range,progress:clamp(x/range,0,1),emf,current,force,friction,acceleration,charge};
-  }
-  function derivePowered(){
-    const k=state.B**2*state.L**2/(state.m*state.R);
-    const tau=1/k;
-    const friction=state.mu*state.m*G;
-    const drive0=state.B*state.L*state.emf/state.R;
-    const starts=drive0>friction+1e-9;
-    const vStable=starts?Math.max(0,state.emf/(state.B*state.L)-friction*state.R/(state.B**2*state.L**2)):0;
-    const approachTime=6*tau;
-    const extraTime=2*tau;
-    const tEnd=approachTime+extraTime;
-    const t=Math.min(state.time,tEnd);
-    const approachT=Math.min(t,approachTime);
-    const decay=1-Math.exp(-approachT/tau);
-    const cruiseStartX=vStable*(approachTime-tau*(1-Math.exp(-6)));
-    const cruiseDistance=vStable*extraTime;
-    const v=starts?vStable*(t>approachTime?1:decay):0;
-    const x=starts?(t<=approachTime?vStable*(t-tau*(1-Math.exp(-t/tau))):cruiseStartX+vStable*(t-approachTime)):0;
-    const xEnd=cruiseStartX+cruiseDistance;
-    const inCruise=starts&&t>approachTime+1e-8;
-    const range=8;
-    const progress=clamp(x/range,0,1);
-    const motional=state.B*state.L*v;
-    const current=(state.emf-motional)/state.R;
-    const force=state.B*current*state.L;
-    const frictionNow=starts?friction:Math.min(friction,drive0);
-    const acceleration=starts?(force-friction)/state.m:0;
-    return{mode:"powered",k,tau,friction,drive0,starts,vStable,approachTime,extraTime,tEnd,t,v,x,range,cruiseStartX,cruiseDistance,xEnd,progress,inCruise,motional,current,force,friction:frictionNow,acceleration};
-  }
-  function derive(){return state.mode==="damping"?deriveDamping():derivePowered();}
   function setFill(input){const min=+input.min,max=+input.max;input.style.setProperty("--fill",`${(+input.value-min)/(max-min)*100}%`);}
-  function render(){
-    const P=derive();
-    const isPowered=state.mode==="powered";
-    const cy=305,gap=90+state.L*80,top=cy-gap/2,bottom=cy+gap/2;
-    const range=P.range;
-    const positionRatio=clamp(P.x/range,0,1);
-    const rodX=LINE.start+positionRatio*(LINE.end-LINE.start);
-    let markerMarkup="";
-    if(isPowered){
-      const cruiseRatio=clamp(P.cruiseStartX/range,0,1);
-      const stableRatio=clamp(P.xEnd/range,0,1);
-      const cruiseX=LINE.start+cruiseRatio*(LINE.end-LINE.start);
-      const stableX=LINE.start+stableRatio*(LINE.end-LINE.start);
-      const cruiseLabelX=cruiseRatio>.82?cruiseX-8:cruiseRatio<.18?cruiseX+8:cruiseX;
-      const cruiseLabelAnchor=cruiseRatio>.82?"end":cruiseRatio<.18?"start":"middle";
-      const stableLabelX=stableRatio>.82?stableX-8:stableRatio<.18?stableX+8:stableX;
-      const stableLabelAnchor=stableRatio>.82?"end":stableRatio<.18?"start":"middle";
-      markerMarkup=`${P.starts?`<line x1="${cruiseX}" y1="${top}" x2="${cruiseX}" y2="${bottom}" stroke="rgba(166,98,29,.34)" stroke-width="1.4" stroke-dasharray="3 6"/>
-      <path d="M${cruiseX-4} ${top-7}L${cruiseX+4} ${top-7}L${cruiseX} ${top-13}Z" fill="rgba(166,98,29,.58)"/>
-      <text x="${cruiseLabelX}" y="${top-58}" fill="#a6621d" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="${cruiseLabelAnchor}">开始匀速</text>`:""}
-      <line x1="${stableX}" y1="${top}" x2="${stableX}" y2="${bottom}" stroke="rgba(89,85,75,.45)" stroke-width="1.6" stroke-dasharray="4 6"/>
-      <path d="M${stableX-5} ${top-8}L${stableX+5} ${top-8}L${stableX} ${top-15}Z" fill="rgba(89,85,75,.58)"/>
-      <text x="${stableLabelX}" y="${top-24}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="${stableLabelAnchor}">${P.starts?"匀速段终点":"无法启动"}</text>`;
-    }else{
-      const stopRatio=clamp(P.xMax/range,0,1);
-      const stopX=LINE.start+stopRatio*(LINE.end-LINE.start);
-      const stopLabelX=stopRatio>.82?stopX-8:stopRatio<.18?stopX+8:stopX;
-      const stopLabelAnchor=stopRatio>.82?"end":stopRatio<.18?"start":"middle";
-      markerMarkup=`<line x1="${stopX}" y1="${top}" x2="${stopX}" y2="${bottom}" stroke="rgba(89,85,75,.45)" stroke-width="1.6" stroke-dasharray="4 6"/>
-      <path d="M${stopX-5} ${top-8}L${stopX+5} ${top-8}L${stopX} ${top-15}Z" fill="rgba(89,85,75,.58)"/>
-      <text x="${stopLabelX}" y="${top-24}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="9" text-anchor="${stopLabelAnchor}">预计停止</text>`;
-    }
-    const sourceMarkup=isPowered?`
-      <line x1="${LINE.x0}" y1="${top}" x2="${LINE.x0}" y2="${cy-9}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
-      <line x1="${LINE.x0}" y1="${cy+1}" x2="${LINE.x0}" y2="${bottom}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
-      <line x1="${LINE.x0-12}" y1="${cy-9}" x2="${LINE.x0+12}" y2="${cy-9}" stroke="#a6621d" stroke-width="4"/>
-      <line x1="${LINE.x0-7}" y1="${cy+1}" x2="${LINE.x0+7}" y2="${cy+1}" stroke="#a6621d" stroke-width="2"/>
-      <text x="${LINE.x0+22}" y="${cy-2}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="13">E</text>`:`
-      <line x1="${LINE.x0}" y1="${top}" x2="${LINE.x0}" y2="${cy-35}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
-      <line x1="${LINE.x0}" y1="${cy+35}" x2="${LINE.x0}" y2="${bottom}" stroke="#59554b" stroke-width="3" stroke-linecap="round"/>
-      <rect x="${LINE.x0-15}" y="${cy-35}" width="30" height="70" rx="4" fill="#eee3d2" stroke="#59554b" stroke-width="1.7"/>
-      <text x="${LINE.x0-20}" y="${cy+4}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="13" text-anchor="end">R<tspan dy="4" font-size="9">0</tspan></text>`;
-    const field=[];
-    for(let row=0;row<2;row++){
-      const y=top+gap*(row===0?.32:.68);
-      for(let x=230;x<=800;x+=76) field.push(`<text x="${x}" y="${y+5}" fill="rgba(36,35,31,.58)" font-family="Georgia,serif" font-size="20" text-anchor="middle">×</text>`);
-    }
-    apparatus.innerHTML=`
-      <line x1="${LINE.x0}" y1="${top}" x2="${LINE.x1}" y2="${top}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
-      <line x1="${LINE.x0}" y1="${bottom}" x2="${LINE.x1}" y2="${bottom}" stroke="#24231f" stroke-width="5" stroke-linecap="round"/>
-      ${sourceMarkup}
-      ${field.join("")}
-      <line x1="${LINE.end}" y1="${top}" x2="${LINE.end}" y2="${bottom}" stroke="rgba(89,85,75,.22)" stroke-width="5" stroke-dasharray="5 7"/>
-      ${markerMarkup}
-      <line x1="${rodX}" y1="${top}" x2="${rodX}" y2="${bottom}" stroke="rgba(36,35,31,.17)" stroke-width="16" stroke-linecap="round" transform="translate(4 6)"/>
-      <line x1="${rodX}" y1="${top}" x2="${rodX}" y2="${bottom}" stroke="#151412" stroke-width="12" stroke-linecap="round"/>
-      <circle cx="${rodX}" cy="${top}" r="5.5" fill="#fbf8f1" stroke="#151412" stroke-width="2"/>
-      <circle cx="${rodX}" cy="${bottom}" r="5.5" fill="#fbf8f1" stroke="#151412" stroke-width="2"/>
-      <text x="${rodX+13}" y="${bottom+18}" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="11">导体杆</text>
-      <text x="820" y="92" fill="#59554b" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="end">B 入纸面 · ${isPowered?"电源驱动":"平行导轨"}</text>
-      ${P.progress>.01?`<line x1="${LINE.start}" y1="${bottom+42}" x2="${rodX}" y2="${bottom+42}" stroke="rgba(89,85,75,.42)" stroke-width="1.3" stroke-dasharray="4 5"/>`:""}
-      ${P.progress>.01?`<text x="${(LINE.start+rodX)/2}" y="${bottom+58}" fill="#8b8375" font-family="Cascadia Mono,monospace" font-size="10" text-anchor="middle">当前 x = ${fmt(P.x,2)} m</text>`:""}
-    `;
-    const vScale=clamp(P.v*60,0,150);
-    const forceScale=clamp(P.force*100,0,180);
-    const frictionScale=clamp(P.friction*100,0,180);
-    const currentScale=clamp(P.current*55,0,Math.max(20,gap-70));
-    forceLayer.innerHTML=isPowered?`
-      ${P.v>.001?`<line x1="${rodX}" y1="${cy}" x2="${rodX+vScale}" y2="${cy}" stroke="#2d6f78" stroke-width="3" marker-end="url(#arrowBlue)" stroke-linecap="round"/>
-      <text x="${rodX+vScale+8}" y="${cy-8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="13">v ${fmt(P.v)}</text>`:""}
-      ${P.force>.001?`<line x1="${rodX}" y1="${cy+28}" x2="${rodX+forceScale}" y2="${cy+28}" stroke="#c9442f" stroke-width="3" marker-end="url(#arrowRed)" stroke-linecap="round"/>
-      <text x="${rodX+forceScale+8}" y="${cy+46}" fill="#a72f1e" font-family="Cascadia Mono,monospace" font-size="12">F<tspan dy="4" font-size="9">安</tspan> ${fmt(P.force)} N</text>`:""}
-      ${P.friction>.001?`<line x1="${rodX}" y1="${top+18}" x2="${rodX-frictionScale}" y2="${top+18}" stroke="#6f695d" stroke-width="3" marker-end="url(#arrowFriction)" stroke-linecap="round"/>
-      <text x="${rodX-frictionScale-8}" y="${top+36}" fill="#6f695d" font-family="Cascadia Mono,monospace" font-size="12" text-anchor="end">f ${fmt(P.friction)} N</text>`:""}
-      ${P.current>.001?`<line x1="${rodX+18}" y1="${top+32}" x2="${rodX+18}" y2="${top+32+currentScale}" stroke="#a6621d" stroke-width="2" marker-end="url(#arrowOchre)" stroke-linecap="round"/>
-      <text x="${rodX+25}" y="${top+50}" fill="#8f521b" font-family="Cascadia Mono,monospace" font-size="11">I</text>`:""}`:`
-      ${P.v>.001?`<line x1="${rodX}" y1="${cy}" x2="${rodX+vScale}" y2="${cy}" stroke="#2d6f78" stroke-width="3" marker-end="url(#arrowBlue)" stroke-linecap="round"/>
-      <text x="${rodX+vScale+8}" y="${cy-8}" fill="#2d6f78" font-family="Cascadia Mono,monospace" font-size="13">v ${fmt(P.v)}</text>`:""}
-      ${P.force>.001?`<line x1="${rodX}" y1="${cy+28}" x2="${rodX-forceScale}" y2="${cy+28}" stroke="#c9442f" stroke-width="3" marker-end="url(#arrowRed)" stroke-linecap="round"/>
-      <text x="${rodX-forceScale-8}" y="${cy+46}" fill="#a72f1e" font-family="Cascadia Mono,monospace" font-size="12" text-anchor="end">F<tspan dy="4" font-size="9">安</tspan> ${fmt(P.force)} N</text>`:""}
-      ${P.friction>.001?`<line x1="${rodX}" y1="${top+18}" x2="${rodX-frictionScale}" y2="${top+18}" stroke="#6f695d" stroke-width="3" marker-end="url(#arrowFriction)" stroke-linecap="round"/>
-      <text x="${rodX-frictionScale-8}" y="${top+36}" fill="#6f695d" font-family="Cascadia Mono,monospace" font-size="12" text-anchor="end">f ${fmt(P.friction)} N</text>`:""}
-      ${P.current>.001?`<line x1="${rodX+18}" y1="${cy+18}" x2="${rodX+18}" y2="${cy+18-currentScale}" stroke="#a6621d" stroke-width="2" marker-end="url(#arrowOchre)" stroke-linecap="round"/>
-      <text x="${rodX+25}" y="${top+50}" fill="#8f521b" font-family="Cascadia Mono,monospace" font-size="11">I</text>`:""}`;
-    const CHART={x0:48,x1:350,yTop:52,yBottom:172};
-    const chartProgress=clamp(P.t/P.tEnd,0,1);
-    const pointX=CHART.x0+(CHART.x1-CHART.x0)*chartProgress;
-    if(isPowered){
-      const velocityCurve=[],forceCurve=[];
-      for(let i=0;i<=80;i++){
-        const progress=i/80,x=CHART.x0+(CHART.x1-CHART.x0)*progress;
-        const sampleT=P.tEnd*progress;
-        const riseT=Math.min(sampleT,P.approachTime);
-        const vRatio=P.starts?1-Math.exp(-riseT/P.tau):0;
-        const velocityY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*vRatio;
-        velocityCurve.push(`${i===0?"M":"L"}${x.toFixed(1)} ${velocityY.toFixed(1)}`);
-        const forceValue=P.friction+(P.drive0-P.friction)*Math.exp(-riseT/P.tau);
-        const forceRatio=Math.max(0,forceValue/Math.max(P.drive0,.0001));
-        const forceY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*forceRatio;
-        forceCurve.push(`${i===0?"M":"L"}${x.toFixed(1)} ${forceY.toFixed(1)}`);
-      }
-      chartCurve.setAttribute("d",velocityCurve.join(" "));
-      forceTimeCurve.setAttribute("d",forceCurve.join(" "));
-      const pointRiseT=Math.min(P.t,P.approachTime);
-      const vPointRatio=P.starts?1-Math.exp(-pointRiseT/P.tau):0;
-      const vPointY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*vPointRatio;
-      const forcePointValue=P.friction+(P.drive0-P.friction)*Math.exp(-pointRiseT/P.tau);
-      const forcePointY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*Math.max(0,forcePointValue/Math.max(P.drive0,.0001));
-      chartPoint.setAttribute("cx",pointX.toFixed(1));chartPoint.setAttribute("cy",vPointY.toFixed(1));
-      forceTimePoint.setAttribute("cx",pointX.toFixed(1));forceTimePoint.setAttribute("cy",forcePointY.toFixed(1));
-      chartCaption.textContent=P.starts?"速度趋稳后保持匀速":"启动电流不足以克服摩擦";
-    }else{
-      const dampingCurve=[];
-      for(let i=0;i<=80;i++){
-        const progress=i/80,x=CHART.x0+(CHART.x1-CHART.x0)*progress;
-        const y=CHART.yBottom-(CHART.yBottom-CHART.yTop)*Math.exp(-5*progress);
-        dampingCurve.push(`${i===0?"M":"L"}${x.toFixed(1)} ${y.toFixed(1)}`);
-      }
-      dampingChartCurve.setAttribute("d",dampingCurve.join(" "));
-      dampingForceTimeCurve.setAttribute("d",dampingCurve.join(" "));
-      const pointY=CHART.yBottom-(CHART.yBottom-CHART.yTop)*Math.exp(-5*chartProgress);
-      dampingChartPoint.setAttribute("cx",pointX.toFixed(1));dampingChartPoint.setAttribute("cy",pointY.toFixed(1));
-      dampingForceTimePoint.setAttribute("cx",pointX.toFixed(1));dampingForceTimePoint.setAttribute("cy",pointY.toFixed(1));
-    }
-    primaryOut.textContent=fmt(isPowered?state.emf:state.v0);
-    massOut.textContent=fmt(state.m);bOut.textContent=fmt(state.B,1);lengthOut.textContent=fmt(state.L);resistanceOut.textContent=fmt(state.R,1);muOut.textContent=fmt(state.mu);
-    speedOut.textContent=fmt(P.v);positionOut.textContent=fmt(P.x);currentOut.textContent=fmt(P.current);forceOut.textContent=fmt(P.force);
-    auxiliaryOut.textContent=fmt(isPowered?P.motional:P.charge);accelerationOut.textContent=fmt(P.acceleration);
-    if(isPowered){
-      if(!P.starts)statusText.textContent="无法启动";
-      else if(state.phase==="finished")statusText.textContent="演示结束";
-      else if(state.running&&P.inCruise)statusText.textContent="匀速前进";
-      else if(state.running)statusText.textContent="电源驱动中";
-      else if(state.phase==="paused")statusText.textContent="已暂停";
-      else statusText.textContent="待接通";
-      runBtn.textContent=state.running?"暂停":state.phase==="paused"?"继续运动":state.phase==="finished"?"重新演示":"接通电源";
-    }else{
-      if(state.phase==="stopped")statusText.textContent=state.mu>0?"已停止":"基本停止";
-      else if(state.running)statusText.textContent=state.mu>0?"阻力减速中":"电磁阻尼中";
-      else if(state.phase==="paused")statusText.textContent="已暂停";
-      else statusText.textContent="待释放";
-      runBtn.textContent=state.running?"暂停":state.phase==="paused"?"继续运动":state.phase==="stopped"?"重新开始":"开始运动";
-    }
-    [primaryRange,massRange,bRange,lengthRange,resistanceRange,muRange].forEach(setFill);
+function model({mode, B, L, m, R, mu, emf, v0}) {
+  const drive = mode === "powered", A = B*L, tau = m*R/(A*A);
+  const f = mu*m*9.8, initial = A*emf/R;
+  const locked = drive && initial <= f+1e-12;
+  const terminal = drive && !locked ? (initial-f)*tau/m : 0;
+  const stop = !drive && f ? tau*Math.log1p(v0*m/(f*tau)) : Infinity;
+  const end = Number.isFinite(stop) ? stop : 7*tau;
+  function at(time) {
+    const t = Math.min(time,stop), k = -Math.expm1(-t/tau);
+    const v = drive ? terminal*k : time>=stop ? 0 : Math.max(0,v0-(v0+f*tau/m)*k);
+    // Evaluate the integral of 1-exp(-t/tau) without cancellation near t=0.
+    const z=t/tau;
+    const integral=z<.01 ? t*z*(.5-z*(1/6-z*(1/24-z*(1/120-z/720)))) : t-tau*k;
+    const x = drive ? terminal*integral : v0*tau*k-f*tau/m*integral;
+    const current = (drive ? emf-A*v : A*v)/R;
+    const force = A*current;
+    const friction = locked ? initial : time>=stop ? 0 : f;
+    const acceleration = locked ? 0 : ((drive?force:-force)-friction)/m;
+    const charge = (drive ? emf*t-A*x : A*x)/R;
+    return {t,v,x,current,force,friction,acceleration,charge,motional:A*v};
   }
-  function reset(){cancelAnimationFrame(raf);state.time=0;state.running=false;state.phase="ready";render();}
-  function tick(now){
-    if(!state.running)return;
-    if(!last){last=now;raf=requestAnimationFrame(tick);return;}
-    const dt=Math.min(.05,(now-last)/1000);last=now;
-    const P=derive();
-    state.time=Math.min(P.tEnd,state.time+dt*P.tEnd/SIM_SECONDS);
-    if(state.time>=P.tEnd-.0001){state.time=P.tEnd;state.running=false;state.phase=state.mode==="powered"?"finished":"stopped";render();return;}
-    render();raf=requestAnimationFrame(tick);
-  }
-  runBtn.addEventListener("click",()=>{
-    const P=derive();
-    if(state.mode==="powered"&&!P.starts){render();return;}
-    if(state.running){state.running=false;state.phase="paused";cancelAnimationFrame(raf);render();return;}
-    if(state.phase==="finished"||state.phase==="stopped")state.time=0;
-    state.running=true;state.phase="running";last=0;raf=requestAnimationFrame(tick);render();
+  const range = drive ? at(end).x : Number.isFinite(stop) ? at(stop).x : v0*tau;
+  const info = locked ? '启动安培力 '+num(initial)+' N ≤ 最大静摩擦力 '+num(f)+' N，导体杆静止。'
+    : drive ? '速度趋近 '+num(terminal)+' m/s，安培力趋近 '+num(f)+' N。'
+    : f ? '经过 '+num(stop)+' s 停止，总位移为 '+num(range)+' m。'
+    : '速度逐渐趋于零，位移趋近 '+num(range)+' m。';
+  return {at,end,tau,locked,range,info,event:Math.min(tau,end),eventName:end<=tau?'停止时刻':'定位到 τ'};
+}
+const duo=false;
+const knobs={primary:primaryRange,m:massRange,B:bRange,L:lengthRange,R:resistanceRange,mu:muRange};
+function readings(P) {
+  const powered=state.mode==="powered";
+  [primaryOut,massOut,bOut,lengthOut,resistanceOut,muOut].forEach((el,i)=>{
+    el.textContent=fmt([powered?state.emf:state.v0,state.m,state.B,state.L,state.R,state.mu][i],i===2||i===4?1:2);
   });
-  resetBtn.addEventListener("click",reset);
-  const changed=()=>{
-    if(state.mode==="powered")state.emf=+primaryRange.value;else state.v0=+primaryRange.value;
-    state.m=+massRange.value;state.B=+bRange.value;state.L=+lengthRange.value;state.R=+resistanceRange.value;state.mu=+muRange.value;reset();
-  };
-  [primaryRange,massRange,bRange,lengthRange,resistanceRange,muRange].forEach(input=>input.addEventListener("input",changed));
+  [speedOut,positionOut,currentOut,forceOut,auxiliaryOut,accelerationOut].forEach((el,i)=>{
+    el.textContent=num([P.v,P.x,P.current,P.force,powered?P.motional:P.charge,P.acceleration][i]);
+  });
+  $("currentLegend").textContent=powered?"电源电流":"感应电流";
+  $("forceCaption").textContent=sim.locked?"静摩擦力与安培力平衡":powered?"安培力趋于摩擦力":"安培力随速度减小";
+  if(powered) $("chartCaption").textContent=sim.locked?"导体杆保持静止":"速度逐渐趋于稳定";
+  return sim.locked?"无法启动":state.running?(powered?"加速趋稳":"减速中"):state.time>=sim.end?
+    (!powered&&state.mu?"已停止":"演示结束"):state.time?"已暂停":"初始时刻";
+}
+
+const teal='#146e76',red='#c34028',gold='#ad6109',gray='#605c54',purple='#7752a4';
+const num=(v,d=2)=>Math.abs(v)<1e-10?'0.00':Math.abs(v)<.01||Math.abs(v)>=1000?Number(v.toPrecision(3)).toString():v.toFixed(d);
+const label=(x,y,t,c=gray,size=17,anchor='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${anchor}" style="font:600 ${size}px Georgia,'Microsoft YaHei',sans-serif;paint-order:stroke;stroke:#fbf8f1;stroke-width:4px;stroke-linejoin:round">${t}</text>`;
+const line=(x,y,x2,y2,c,w,extra='')=>`<line x1="${x}" x2="${x2}" y1="${y}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+function arrow(x,y,dx,dy,color){
+ const len=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI,h=Math.min(12,len*.6);
+ return `<g transform="translate(${x} ${y}) rotate(${a})">${line(0,0,len-h*.8,0,color,3.6)}<path fill="${color}" d="M${len} 0l-${h} -5.8v11.6Z"/></g>`;
+}
+function layout(){
+ const u=sim.unequal, base=duo?(u?[110,430]:[110,287]):[205];
+ const scale=(730-base.at(-1))/(sim.range||1);
+ return {base,scale,split:u?base[0]+scale*sim.at(sim.end).x1+32:0};
+}
+function scene(P) {
+ const {base,scale,split}=layout(),u=sim.unequal,cy=151;
+ const half=u?94:62+state.L*20, small=u?half/2:half;
+ const x=duo?[base[0]+scale*P.x1,base[1]+scale*P.x2]:[base[0]+scale*P.x];
+ const left=duo?42:75,right=804,drive=state.mode==='powered',start=duo?x[0]:left;
+ const mini=svg.clientWidth<560;
+ const route=(side,from,to)=>u?`M${from} ${cy+side*half}H${split}L${split+42} ${cy+side*small}H${to}`:`M${from} ${cy+side*half}H${to}`;
+ const boundary=`M${left} ${cy-half}${u?'H'+split+'L'+(split+42)+' '+(cy-small):''}H${right}V${cy+small}${u?'H'+(split+42)+'L'+split+' '+(cy+half):''}H${left}Z`;
+ let s=`<path d="${boundary}" fill="#e1eee7" fill-opacity="${.33+.22*state.B}"/><path d="${boundary}" fill="url(#crosses)"/>`;
+ for(const sign of [-1,1]){
+   const d=route(sign,left,right);
+   s+=`<path d="${d}" fill="none" stroke="#393c36" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#959589" stroke-width="2" transform="translate(0 -1)"/>`;
+   if(P.current>1e-9 && $('showI').checked){
+     const end=x.at(-1),dir=sign*(drive?-1:1);
+     const mid=u?(split+42+end)/2:(start+end)/2;
+     s+=`<path d="${route(sign,start,end)}" fill="none" stroke="#ffc874" stroke-width="3" stroke-dasharray="7 13" stroke-dashoffset="${-dir*(P.charge*65%20)}"/>`;
+     s+=arrow(mid-dir*16,cy+sign*small,dir*32,0,gold);
+   }
+ }
+ if(!duo){
+   const c='#514f46',a=drive?12:34;
+   s+=line(left,cy-half,left,cy-a,c,4)+line(left,cy+a,left,cy+half,c,4);
+   s+=drive?line(left-22,cy-a,left+22,cy-a,gold,6)+line(left-10,cy+a,left+10,cy+a,gold,4)+label(43,cy-8,'+',gold,21)+label(43,cy+15,'−',gold,21)+label(109,cy+6,'E',gold,20)
+     :`<rect x="61" y="${cy-34}" width="28" height="68" rx="4" fill="#f6e8d2" stroke="${c}" stroke-width="3"/>`+label(37,cy+6,'R₀',c,20);
+ }
+ const final=sim.at(sim.end),first=sim.at(0);
+ const vmax=duo?Math.max(first.v2,final.v2):Math.max(first.v,final.v);
+ const fmax=duo?(sim.initial?first.mag1:state.F):first.force;
+ let vectors='';
+ function vec(i,dy,value,max,name,color,show,above=false){
+   if(!show||Math.abs(value)<1e-9||!max)return;
+   const dir=Math.sign(value),length=Math.max(12,Math.abs(value/max)*(duo?66:84)),y=cy+dy;
+   vectors+=arrow(x[i]+dir*10,y,dir*length,0,color)+label(x[i]+dir*Math.max(42,length*.67),y+(above?-9:23),name,color,mini?22:18);
+ }
+ const forces=$('showF').checked,speed=$('showV').checked;
+ x.forEach((xx,i)=>{
+   const h=i?small:half,top=cy-h,bot=cy+h,movable=duo?(i?final.x2:final.x1):final.x;
+   const vel=duo?(i?P.v2:P.v1):P.v;
+   const title=duo?(i?'PQ':'MN'):'导体杆',col=i?red:teal;
+   s+=line(base[i],top-8,base[i],bot+8,'#82786866',2,'stroke-dasharray="4 6"');
+   s+=`<g ${movable>0?'data-rod="'+i+'" style="cursor:ew-resize"':''}><rect x="${xx-10}" y="${top-10}" width="20" height="${h*2+20}" rx="8" fill="url(#copper)" stroke="#80431a" stroke-width="1.5" filter="url(#shadow)"/>`;
+   for(const y of [top,bot])s+=`<circle cx="${xx}" cy="${y}" r="6" stroke="#713d15" stroke-width="2" fill="#fff2cd"/>`;
+   if(P.current>1e-9 && $('showI').checked){
+    const dir=(duo?!i:drive)?1:-1;
+    s+=arrow(xx,cy-dir*23,0,dir*46,'#fff9d8')+label(xx-19,cy+6,'I',gold,18);
+   }
+   s+=label(xx,top-22,duo?(i?'PQ · 杆 2':'MN · 杆 1'):title,col,mini?24:18);
+   s+=label(xx,bot+33,(duo?(i?'v₂':'v₁'):'v')+' = '+num(vel)+(mini?'':' m/s'),col,mini?23:17);
+   s+=`<rect x="${xx-21}" y="${top-12}" width="42" height="${h*2+24}" fill="transparent"/></g>`;
+   vec(i,-18,vel,vmax,duo?(i?'v₂':'v₁'):'v',col,speed,true);
+   if(duo){
+     vec(i,12,i?-P.mag2:P.mag1,fmax,i?'F安₂':'F安₁',purple,forces);
+     vec(i,-19,-(i?P.f2:P.f1),fmax,'f',gray,forces,true);
+     if(i&&!sim.initial)vec(i,14,state.F,fmax,'F',red,forces);
+   }else{
+     vec(i,16,(drive?1:-1)*P.force,fmax,'F安',purple,forces);
+     vec(i,-19,-P.friction,fmax,'f',gray,forces,true);
+   }
+ });
+ apparatus.innerHTML=s;forceLayer.innerHTML=vectors;
+}
+let dragging=null;
+function pointerX(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x}
+svg.onpointerdown=e=>{
+ const rod=e.target.closest('[data-rod]');
+ if(!rod||e.button!==0)return;
+ const i=+rod.dataset.rod,key=duo?(i?'x2':'x1'):'x';
+ pause();svg.setPointerCapture(e.pointerId);
+ dragging={i,key,offset:pointerX(e)-layout().scale*sim.at(state.time)[key]};
+ render();
+};
+svg.onpointermove=e=>{
+ if(!dragging||!svg.hasPointerCapture(e.pointerId))return;
+ const goal=(pointerX(e)-dragging.offset)/layout().scale;
+ let a=0,b=sim.end;
+ for(let n=0;n<36;n++){
+   const mid=(a+b)/2;
+   if(sim.at(mid)[dragging.key]<goal)a=mid;else b=mid;
+ }
+ seek(goal<=0?0:b);
+};
+svg.onlostpointercapture=()=>dragging=null;
+
+let plots=[],ref=null,sim;
+function plot(el,keys,colors,title,unit,compare=false){
+ const W=400,H=146,L=59,R=379,T=16,D=119;
+ el.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ el.setAttribute('aria-label',title+'随时间变化，拖动定位时刻');
+ el.classList.add('trace');
+ const duration=compare&&ref?Math.max(sim.end,ref.end):sim.end;
+ const x=t=>L+(R-L)*t/duration;
+ const sample=m=>{
+   const times=Array.from({length:161},(_,i)=>m.end*i/160);
+   if(m.start)times.push(m.start);
+   return times.sort((a,b)=>a-b).map(t=>m.at(t));
+ };
+ const data=sample(sim),other=compare&&ref?sample(ref):[];
+ const peak=Math.max(...data.concat(other).flatMap(p=>keys.map(k=>p[k])))||1;
+ const y=v=>D-(D-T)*v/peak;
+ const tick=v=>Number(v.toPrecision(3)).toString();
+ let markup='';
+ for(const part of [0,.5,1]){
+   const yy=y(part*peak),xx=x(part*duration);
+   markup+=line(L,yy,R,yy,part?'#ddd6c9':'#a39a8b',1)+line(xx,T,xx,D,part?'#ddd6c9':'#a39a8b',1);
+   markup+=label(L-8,yy+4,tick(peak*part),gray,13,'end')+label(xx,D+19,part===1?tick(duration)+' s':tick(duration*part),gray,13,part===1?'end':'middle');
+ }
+ if(sim.start)markup+=line(x(sim.start),T,x(sim.start),D,'#8b7856',1.5,'stroke-dasharray="4 4"')+label(x(sim.start),12,'MN 启动','#816844',12,'middle');
+ if(!compare)markup+=label(8,69,unit,gray,12,'start');
+ const path=(series,k)=>series.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(3)+' '+y(p[k]).toFixed(3)).join('');
+ keys.forEach((k,i)=>{
+   const c=colors[i],d=path(data,k);
+   if(other.length)markup+=`<path stroke="${c}" opacity=".5" stroke-width="2" stroke-dasharray="5 5" fill="none" d="${path(other,k)}"/>`;
+   if(k!=='force')markup+=`<svg class="area" width="0" height="${H}" overflow="hidden"><path d="${d}V${D}H${L}Z" fill="${c}" fill-opacity=".1"/></svg>`;
+   markup+=`<path stroke="${c}" stroke-width="2.7" stroke-linejoin="round" fill="none" d="${d}"/>`;
+ });
+ el.innerHTML=markup+`<g class="cursor"><path stroke="#484740" stroke-width="1.1" stroke-dasharray="3 3" d="M0 ${T-5}V${D+2}"/>${colors.map(c=>`<circle r="5" fill="${c}" stroke="#fff" stroke-width="1.6"/>`).join('')}</g>`;
+ const cursor=el.querySelector('.cursor'),dots=[...cursor.children].slice(1),fills=el.querySelectorAll('.area');
+ plots.push(p=>{
+   cursor.setAttribute('transform',`translate(${x(p.t)} 0)`);
+   dots.forEach((dot,i)=>dot.setAttribute('cy',y(p[keys[i]])));
+   fills.forEach(area=>area.setAttribute('width',x(p.t)));
+ });
+ function move(e){
+   const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(el.getScreenCTM().inverse());
+   seek((pos.x-L)/(R-L)*duration);
+ }
+ el.onpointerdown=e=>{if(!sim.locked&&e.button===0){el.setPointerCapture(e.pointerId);move(e)}};
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))move(e)};
+}
+function rebuild(){
+ sim=model({...state});plots=[];
+ const vel=duo?['v1','v2']:['v'],colors=duo?[teal,red]:[teal];
+ plot($('liveVelocity'),vel,colors,'速度','m/s',true);
+ plot($('liveCurrent'),['current'],[gold],'电流','A',true);
+ if(duo){
+  $('roughReferenceFigure').hidden=state.mode!=='rough-force';
+  $('velocityComparisonWrap').hidden=true;
+  plot($('velocityChart'),vel,colors,'速度','m/s');
+  plot($('currentChart'),['current'],[gold],'回路电流','A');
+  $('velocityCaption').textContent='MN 速度 v₁（青）与 PQ 速度 v₂（红）';
+  $('currentCaption').textContent='阴影面积等于累计电荷量 q';
+  document.querySelectorAll('[data-preset]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.preset===(sim.locked?'still':sim.solo?'weak':'strong')));
+ }else{
+  const d=state.mode==='damping';
+  plot($(d?'dampingVelocityChart':'velocityChart'),vel,colors,'速度','m/s');
+  plot($(d?'dampingForceTimeChart':'forceTimeChart'),['force'],[purple],'安培力','N');
+ }
+ $('insight').textContent=sim.info;
+ $('keyTime').textContent=sim.eventName;
+ $('keyTime').setAttribute('aria-label',sim.eventName+' '+num(sim.event)+' 秒');
+ $('keyTime').title='t = '+num(sim.event)+' s';
+ $('keyTime').disabled=$('scrub').disabled=runBtn.disabled=sim.locked;
+ $('reference').textContent=ref?'清除对照':'设为对照';
+ $('refNote').hidden=!ref;
+ $('showF').closest('label').title='安培力、摩擦力及外力';
+ for(const knob of Object.values(knobs))setFill(knob);
+}
+function render(){
+ const p=sim.at(state.time);
+ scene(p);plots.forEach(update=>update(p));
+ statusText.textContent=readings(p);
+ $('scrub').value=Math.round(state.time/sim.end*10000);
+ $('scrub').setAttribute('aria-valuetext',num(state.time,3)+' 秒');
+ setFill($('scrub'));
+ $('clock').textContent=(state.time===0?'0.000':num(state.time,3))+' s';
+ $('vRead').textContent=duo?num(p.v1)+' / '+num(p.v2):num(p.v);
+ $('iRead').textContent=num(p.current)+' A';
+ $('qRead').textContent='q = '+num(p.charge)+' C';
+ $('lengthRead').textContent=duo?'x₁ = '+num(p.x1)+' m　 x₂ = '+num(p.x2)+' m':'x = '+num(p.x)+' m';
+ runBtn.textContent=sim.locked?'未启动':state.running?'暂停':state.time>=sim.end?'重播':state.time?'继续':'▶ 播放';
+}
+function pause(){cancelAnimationFrame(raf);state.running=false;last=0}
+function seek(t){pause();state.time=sim.locked?0:clamp(t,0,sim.end);render()}
+function reset(){pause();state.time=0;render()}
+function tick(now){
+ if(!state.running)return;
+ const dt=last?Math.min((now-last)/1000,.1):0;last=now;
+ state.time=Math.min(sim.end,state.time+dt*sim.end*(+$('rate').value)/6);
+ if(state.time>=sim.end)pause();
+ render();
+ if(state.running)raf=requestAnimationFrame(tick);
+}
+function toggle(){
+ if(sim.locked)return;
+ if(state.running)pause();
+ else{
+   if(state.time>=sim.end)state.time=0;
+   state.running=true;last=0;raf=requestAnimationFrame(tick);
+ }
+ render();
+}
+function change(key,value){
+ if(!ref)ref=sim;
+ state[key]=value;
+ rebuild();
+ if(sim.locked||state.time>=sim.end)seek(state.time);else render();
+}
+Object.entries(knobs).forEach(([key,el])=>el.oninput=()=>change(key==='primary'?(state.mode==='powered'?'emf':'v0'):key,+el.value));
+runBtn.onclick=toggle;resetBtn.onclick=reset;
+$('scrub').oninput=e=>seek(sim.end*e.target.value/10000);
+$('keyTime').onclick=()=>seek(sim.event);
+$('reference').onclick=()=>{ref=ref?null:sim;rebuild();render()};
+for(const id of ['showI','showV','showF'])$(id).onchange=render;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.running){pause();render()}});
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'&&!e.repeat&&e.target===document.body){e.preventDefault();toggle()}
+});
+function initMode(){
+ pause();ref=null;state.time=0;
+ rebuild();render();
+}
+
+
+const defaults={...state};
+window.addEventListener('resize',()=>scene(sim.at(state.time)));
+$('defaults').onclick=()=>{
+ const mode=state.mode;
+ Object.assign(state,defaults);
+ Object.entries(knobs).forEach(([k,el])=>{if(k!=='primary')el.value=state[k]});
+ setMode(mode);
+};
+
   function setMode(mode){
     state.mode=mode;state.time=0;state.running=false;state.phase="ready";
     const powered=mode==="powered";
@@ -628,9 +790,9 @@
     dampingDerivation.hidden=powered;poweredDerivation.hidden=!powered;
     if(powered){
       document.title="电源驱动单杆 · 平行导轨";
-      kickerText.textContent="NEW MODEL · 10 / ELECTROMAGNETISM · 电源驱动";
+      kickerText.textContent="电磁学 · 电源驱动";
       modelTitle.textContent="电源驱动单杆";modelEnglish.textContent="BATTERY-DRIVEN RAIL";
-      introText.textContent="电源电动势 E 在闭合回路中驱动电流，导体杆受安培力向右加速。杆速增大后，动生电动势 BLv 逐渐抵消电源电动势，使电流与安培力减小，运动最终趋于稳定速度。";
+      introText.textContent="接通电源后，若安培力超过最大静摩擦力，导体杆就向右加速。杆速越大，反向的动生电动势 BLv 越大，电流越小。";
       formulaStamp.innerHTML='<span>CIRCUIT CURRENT</span><b>I = <span class="frac"><span>E − BLv</span><span>R<sub>0</sub></span></span></b>';
       stageTag.innerHTML="<span>10</span>电源驱动 · 匀强磁场";
       currentLegend.textContent="电源电流 I";
@@ -641,7 +803,7 @@
       $("svgDesc").textContent="电源在垂直纸面向里的匀强磁场中驱动导体杆向右加速，动生电动势与电源电动势相互抵消。";
     }else{
       document.title="单杆运动 · 平行导轨电磁阻尼";
-      kickerText.textContent="MODEL · 09 / ELECTROMAGNETISM · 电磁感应";
+      kickerText.textContent="电磁学 · 电磁感应";
       modelTitle.textContent="单杆运动";modelEnglish.textContent="DAMPED SINGLE ROD";
       introText.textContent="平行导轨处于匀强磁场中，初始速度为 v0 的导体杆在安培力和轨道摩擦力共同阻碍下减速。调节磁场、杆长、质量、电阻、摩擦因数与初速度，观察阻力如何改变运动。";
       formulaStamp.innerHTML='<span>MOTIONAL EMF</span><b>E = BLv　I = <span class="frac"><span>BLv</span><span>R<sub>0</sub></span></span></b>';
@@ -657,12 +819,10 @@
       const nextUrl=`${location.pathname}?mode=${mode}${location.hash}`;
       history.replaceState(null,"",nextUrl);
     } catch {}
-    reset();
+ initMode();
   }
   modeDamping.addEventListener("click",()=>setMode("damping"));
   modePowered.addEventListener("click",()=>setMode("powered"));
-  function updateViewBox(){svg.setAttribute("viewBox",window.matchMedia("(max-width:820px)").matches?"20 30 850 560":"0 0 980 640");}
-  window.addEventListener("resize",updateViewBox);updateViewBox();
   setMode(new URLSearchParams(location.search).get("mode")==="damping"?"damping":"powered");
 })();
 </script>
