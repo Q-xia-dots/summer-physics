@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f1e8">
-<meta name="description" content="旋转观察点电荷、等量异种电荷、等量同种电荷和电极板的三维电场，切换正视图观察等势线，拖动试探电荷测量场强、电势和库仑力。">
+<meta name="description" content="旋转观察点电荷、异种电荷、同种电荷和电极板的三维电场，分别调节 Q₁、Q₂，切换正视图观察等势面，拖动试探电荷测量场强、电势和库仑力。">
 <title>静电场 · summer物理</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -222,8 +222,8 @@ sub{font-size:.72em}
       </div>
       <div id="modeTabs" role="group" aria-label="场源类型">
         <button data-mode="point"><i><b>+</b></i>点电荷</button>
-        <button data-mode="dipole" class="on"><i><b>+</b><b>−</b></i>等量异种</button>
-        <button data-mode="same"><i><b>+</b><b>+</b></i>等量同种</button>
+        <button data-mode="dipole" class="on"><i><b>+</b><b>−</b></i>异种电荷</button>
+        <button data-mode="same"><i><b>+</b><b>+</b></i>同种电荷</button>
         <button data-mode="plates"><i class="plate"></i>电极板</button>
       </div>
       <div class="row">
@@ -241,9 +241,17 @@ sub{font-size:.72em}
           <button data-sign="-1" aria-label="负场源">−</button>
         </div>
       </div>
-      <label data-show="point dipole same">
+      <label data-show="point" hidden>
         <span class="row"><span>电荷量大小 <var>Q</var></span><strong><b id="qVal">5.0</b> nC</strong></span>
         <input id="qRange" type="range" min="1" max="10" step="0.5" value="5" aria-label="电荷量大小，纳库">
+      </label>
+      <label data-show="dipole same" hidden>
+        <span class="row"><span>左电荷量 <var>Q₁</var></span><strong><b id="q1Val">5.0</b> nC</strong></span>
+        <input id="q1Range" type="range" min="1" max="10" step="0.5" value="5" aria-label="左电荷量大小，纳库">
+      </label>
+      <label data-show="dipole same" hidden>
+        <span class="row"><span>右电荷量 <var>Q₂</var></span><strong><b id="q2Val">5.0</b> nC</strong></span>
+        <input id="q2Range" type="range" min="1" max="10" step="0.5" value="5" aria-label="右电荷量大小，纳库">
       </label>
       <label data-show="plates" hidden>
         <span class="row"><span>板间电压 <var>U</var></span><strong><b id="uVal">400</b> V</strong></span>
@@ -297,11 +305,11 @@ const TAU = 2*PI, K = 8.9875517923e9, R = 1.5;
 const clamp = (v,a,b) => max(a,min(v,b));
 const modes = {
   point:  ['点电荷', 1.07, .63],
-  dipole: ['等量异种电荷', .18, .93],
-  same:   ['等量同种电荷', 0, .96],
+  dipole: ['异种电荷', .18, .93],
+  same:   ['同种电荷', 0, .96],
   plates: ['平行电极板', .36, 0],
 };
-const initial = {pointSign:1, sameSign:1, q:5e-9, d:1.6, voltage:400, testSign:1, view:'both'};
+const initial = {pointSign:1, sameSign:1, q:5e-9, q1:5e-9, q2:5e-9, d:1.6, voltage:400, testSign:1, view:'both'};
 const state = {...initial, mode:'dipole', camera:'3d', test:{}, dragging:false, probe:null, playing:false};
 const canvas = $('#canvas'), ctx = canvas.getContext('2d');
 let sources = [], disks = [], diskGap = 0;
@@ -338,11 +346,11 @@ function plateBasis() {
   diskGap=state.d;
 }
 function configure() {
-  const {mode,q,pointSign,sameSign}=state;
+  const {mode,q,q1,q2,pointSign,sameSign}=state;
   if(isPlate()){sources=[];plateBasis();return}
   if(mode==='point'){sources=[{x:0,q:q*pointSign}];return}
   const sign=mode==='same'?sameSign:1;
-  sources=[{x:-half(),q:q*sign},{x:half(),q:mode==='same'?q*sign:-q}];
+  sources=[{x:-half(),q:q1*sign},{x:half(),q:mode==='same'?q2*sign:-q2}];
 }
 function plateField(x,y,z) {
   const r=sqrt(x*x+z*z);
@@ -405,30 +413,24 @@ function meridians() {
     }
     return lines;
   }
-  if(dip)lines.push([[-d,0],[d,0]]);
-  else lines.push([[-d,0],[-.05,0]],[[d,0],[.05,0]]);
-  const angles=dip?[28,51,71,89,106,123,143,162,180]:[24,45,65,84,103,122,141,161,180];
-  for(const deg of angles){
-    const a=deg*PI/180;
-    let x=-d+.055*cos(a),y=.055*sin(a);
-    const curve=[[-d,0],[x,y]];
-    let joined=false;
-    for(let i=0;i<260&& !outside(x,y);i++){
-      const pt=step(x,y,.033*(dip?1:state.sameSign));
+  const trace=(source,angle,direction)=>{
+    let x=source.x+.055*cos(angle),y=.055*sin(angle);
+    const curve=[[source.x,0],[x,y]];
+    for(let i=0;i<320&&!outside(x,y);i++){
+      const near=sources.some(other=>other!==source&&hypot(x-other.x,y)<.07);
+      if(near)break;
+      const pt=step(x,y,.032*direction);
       if(!pt)break;
-      if(dip&&pt[0]>=0){
-        curve.push([0,y-x*(pt[1]-y)/(pt[0]-x)]);joined=true;break;
-      }
       [x,y]=pt;curve.push(pt);
     }
-    const other=curve.map(([x,y])=>[-x,y]);
-    if(joined)lines.push([...curve,...other.reverse().slice(1)]);
-    else {
-      // Both curves start at their respective charge.
-      lines.push(curve,dip?other.reverse():other);
-    }
+    return curve;
+  };
+  const angles=Array.from({length:18},(_,i)=>TAU*i/18);
+  const emit=sources.filter(source=>dip?source.q>0:true);
+  for(const source of emit){
+    const direction=dip||state.sameSign>0?1:-1;
+    for(const angle of angles)lines.push(trace(source,angle,direction));
   }
-  if(!dip&&state.sameSign<0)for(const line of lines)line.reverse();
   return lines;
 }
 function root(lo,hi,fn){
@@ -463,30 +465,47 @@ function contours(){
     return profiles;
   }
   const dip=state.mode==='dipole';
-  const V=(x,r)=>1/hypot(x+d,r)+(dip?-1:1)/hypot(x-d,r);
-  // Inner like-charge shells lie above the saddle potential; the outer shell
-  // encloses both sources. Opposite charges also have a zero-potential plane.
-  const levels=dip?[.35,.56,.88,1.38].map(r=>V(-d-r,0)):
-    [.33,.53,.72].map(k=>V(-d+k*d,0)).concat([1.78/d,1.47/d]);
-  for(const level of levels){
-    const f=x=>V(x,0)-level;
-    const left=root(-8,-d,f);
-    const joined=!dip&&level<2/d;
-    const right=joined?-left:root(-d,0,f);
-    const p=[];
-    for(let i=0;i<=84;i++){
-      const x=left+(right-left)*(.5-.5*cos(PI*i/84));
-      p.push([x,i===0||i===84?0:root(0,6,r=>V(x,r)-level)]);
+  const q1=state.q1/5e-9,q2=state.q2/5e-9;
+  const V=(x,r)=>q1/hypot(x+d,r)+(dip?-q2:q2)/hypot(x-d,r)*(dip?1:state.sameSign);
+  // Build closed equipotential shells around each source. The radial solve
+  // keeps the surfaces stable when Q₁ and Q₂ are no longer equal.
+  const targets=[.16,.25,.34,.44,.56,.69,.82,.96];
+  for(const source of [{x:-d,q:q1},{x:d,q:dip?-q2:q2*state.sameSign}]){
+    const sign=source.q<0?-1:1;
+    for(const radius of targets.map(t=>.07*d+.11*d*t)){
+      const level=sign*abs(source.q)/max(radius,.08);
+      const profile=[];
+      for(let i=0;i<=84;i++){
+        const angle=PI*i/84,fn=r=>V(source.x+r*cos(angle),r*sin(angle))-level;
+        let lo=.018, flo=fn(lo),hi=lo, fhi=flo, found=false;
+        for(let j=1;j<=180;j++){
+          hi=.018+j*.028;fhi=fn(hi);
+          if(flo*fhi<=0){found=true;break}
+          lo=hi;flo=fhi;
+        }
+        if(!found){
+          profile.push([source.x+radius*cos(angle),radius*sin(angle)]);
+          continue;
+        }
+        for(let j=0;j<30;j++){
+          const mid=(lo+hi)/2,fm=fn(mid);
+          if(flo*fm<=0){hi=mid;fhi=fm}else{lo=mid;flo=fm}
+        }
+        // Outer levels can merge into a common equipotential and fail to
+        // close around one source. Keep a stable local section in that
+        // direction so the teaching view still shows a dense family.
+        const rr=found?(lo+hi)/2:radius;
+        profile.push([source.x+rr*cos(angle),rr*sin(angle)]);
+      }
+      if(profile.length===85)profiles.push(profile);
     }
-    profiles.push(p);
-    if(!joined)profiles.push(p.map(([x,r])=>[-x,r]).reverse());
   }
   return profiles;
 }
 let lines=[], profiles=[], shapeKey='';
 function rebuildField(){
   configure();
-  const key=state.mode+'|'+state.d+'|'+state.sameSign;
+  const key=state.mode+'|'+state.d+'|'+state.sameSign+'|'+state.pointSign+'|'+state.q+'|'+state.q1+'|'+state.q2;
   if(key===shapeKey)return;
   shapeKey=key;
   lines=state.mode==='point'?[]:meridians();
@@ -636,7 +655,10 @@ function sectionLine(p){
 function zeroLevel(){
   const plate=isPlate();
   if(state.mode!=='dipole'&&!plate)return;
-  const a=plate?[2.65,0]:[0,2.1];
+  const zeroX=state.mode==='dipole'
+    ? half()*(state.q1-state.q2)/(state.q1+state.q2)
+    : 0;
+  const a=plate?[2.65,0]:[zeroX,2.1];
   if(!front()){
     const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([k,t])=>P(k*a[0],k*a[1],t*1.2));
     stroke(corners,green+(state.view==='equi'?'77':'49'),1,[6,5],true,state.view==='equi'?'#16a5a411':'#16a5a40c');
@@ -706,6 +728,25 @@ function shell(profile){
   ctx.restore();
   stroke([...section(profile),...section(profile,-1).reverse()],green+'af',1.12,[4,4]);
 }
+// For two point sources the exact equipotential is not a sphere centred on
+// the origin. Draw nested section rings around each charge so the 3-D view
+// remains legible while the front view shows the corresponding equipotential
+// lines directly. The radii are only a visual sampling of the level family.
+function chargeRings(){
+  const maxQ=max(state.q1,state.q2)/5e-9;
+  for(const source of sources){
+    const q=abs(source.q)/5e-9,scale=.78+.22*sqrt(q/maxQ);
+    for(const base of [.11,.16,.22,.29,.37,.46]){
+      const r=base*scale;
+      const xy=Array.from({length:97},(_,i)=>{const a=TAU*i/96;return P(source.x+r*cos(a),r*sin(a),0)});
+      stroke(xy,green+'af',1.05,[4,4]);
+      if(!front()){
+        const xz=Array.from({length:97},(_,i)=>{const a=TAU*i/96;return P(source.x+r*cos(a),0,r*sin(a))});
+        stroke(xz,green+'42',.82,[4,4]);
+      }
+    }
+  }
+}
 function plateSlice(p){
   // Show only the facing portion of each level surface between the disks.
   const cut=p.findIndex(([y,r])=>r>R-.03||abs(y)>half());
@@ -720,15 +761,16 @@ function plateSlice(p){
 function drawSurfaces(){
   if(state.view==='field')return;
   zeroLevel();
+  if(!isPlate()&&state.mode!=='point'){
+    chargeRings();
+    return;
+  }
   if(front()){
     for(const p of profiles)sectionLine(p);
     return;
   }
   const only=state.view==='equi';
-  const selection={
-    point: only?[0,2,3,4]:[1,3],dipole:only?[0,1,4,5,6,7]:[4,5],
-    same:only?[2,3,6,7]:[2,3,6],plates:only?[0,1,2,3,4,5,6,7]:[2,3]
-  }[state.mode];
+  const selection=profiles.map((_,i)=>i);
   for(const i of selection)isPlate()?plateSlice(profiles[i]):shell(profiles[i]);
 }
 
@@ -743,7 +785,7 @@ function fieldPaths(){
     if(len>4)out.push({p,core,depth:depth/(p.length-1),len});
   };
   if(state.mode==='point'){
-    const layers=front()?[[0,28,0]]:[[0,16,0],[.53,11,.24],[-.53,11,-.24],[.86,6,0],[-.86,6,0]];
+    const layers=front()?[[0,40,0]]:[[0,24,0],[.53,16,.24],[-.53,16,-.24],[.86,10,0],[-.86,10,0]];
     for(const [z,n,offset] of layers)for(let i=0;i<n;i++){
       const t=i*TAU/n+offset,r=sqrt(1-z*z),end=front()?3.9:2.38;
       const ray=[P(0,0),P(end*r*cos(t),end*r*sin(t),end*z)];
@@ -782,7 +824,7 @@ function pointOnPath(p,t){
 }
 function drawLine({p,len,depth,core}){
   const mobile=g.w<550;
-  const strength=isPlate()?state.voltage/600:state.q*1e8;
+  const strength=isPlate()?state.voltage/600:max(state.q,state.q1,state.q2)*1e8;
   const a=front()?1:clamp(.78+depth*.19,.48,1);
   ctx.globalAlpha=(core?.88:.54)*(.64+.36*strength)*a;
   const width=(core?1.55:1.14)*(mobile?.85:1)*(.88+strength*.23);
@@ -841,7 +883,8 @@ function drawCharges(){
     if(sb>=0)plate(half(),true);else plate(-half(),false);
     return;
   }
-  const radius=clamp(g.scale*(.197+.047*state.q*1e8),g.w<500?12:15,36);
+  const largest=max(state.q,state.q1,state.q2)*1e8;
+  const radius=clamp(g.scale*(.13+.024*largest),g.w<500?9:11,25);
   const positions=sources.map(s=>({p:P(s.x,0),q:s.q})).sort((a,b)=>a.p[2]-b.p[2]);
   for(const {p,q} of positions){
     const r=radius*(1+.055*p[2]);
@@ -849,7 +892,7 @@ function drawCharges(){
     dot(p,r*1.8,halo);
     bead(p,r,q>0?'plus':'minus',q);
   }
-  if(state.mode==='same'&&abs(ca)*half()*g.scale>radius+9){
+  if(state.mode==='same'&&abs(state.q1-state.q2)<1e-14&&abs(ca)*half()*g.scale>radius+9){
     dot([g.cx,g.cy],4,'#fffdf5','#605445',1.3);
     label('E = 0',g.cx,g.cy+19,'#423d33','italic 15px Georgia');
   }
@@ -977,10 +1020,10 @@ function lesson(){
   const [name,equation,note]={
     point:['点电荷的场',field+'<span class="sep"></span><var>φ = k '+frac('Q','r')+'</var>',
       '取无穷远处电势为零。到场源的距离增大一倍，场强降至原来的四分之一，电势变为原来的一半。'],
-    dipole:['等量异种电荷','<var>𝐄 = 𝐄₁ + 𝐄₂</var><span class="sep"></span><var>φ = φ₁ + φ₂</var>',
-      '连线中点的电势为零，两个场强却同向叠加。此时中点场强为 '+fmt(sample(0,0).mag)+' N/C，指向负电荷。'],
-    same:['等量同种电荷','<var>𝐄 = 𝐄₁ + 𝐄₂</var><span class="sep"></span><var>φ = φ₁ + φ₂</var>',
-      '连线中点的两个场强等大反向，合场强为零。此时中点电势为 '+fmt(sample(0,0).V)+' V，并不为零。'],
+    dipole:['异种电荷','<var>𝐄 = 𝐄₁ + 𝐄₂</var><span class="sep"></span><var>φ = φ₁ + φ₂</var>',
+      '左、右电荷量可以分别调节。两电荷量相等时，连线中点电势为零；调节 Q₁、Q₂ 后，零电势面会向电量较小的一侧移动。'],
+    same:['同种电荷','<var>𝐄 = 𝐄₁ + 𝐄₂</var><span class="sep"></span><var>φ = φ₁ + φ₂</var>',
+      '左、右电荷量可以分别调节。两电荷量相等时，中点合场强为零；调节 Q₁、Q₂ 后，零场强点会向电量较小的一侧移动。'],
     plates:['有限圆形极板','<var>E ≈ '+frac('U','d')+'</var><span class="sep"></span>中点场强 '+fmt(sample(0,0).mag)+' N/C',
       '圆板半径为 1.5 m，两板电势分别为 ±U/2。间距远小于板半径时，中央电场近似均匀，边缘场线向外弯曲。']
   }[state.mode];
@@ -1018,7 +1061,7 @@ function sync(){
   icon($('#play i'),state.playing?'pause':'play');
   $('#play span').textContent=state.playing?'暂停演示':'方向演示';
   canvas.style.cursor=front()?'crosshair':'grab';
-  for(const [id,v,places] of [['q',state.q*1e9,1],['d',state.d,2],['u',state.voltage,0]]){
+  for(const [id,v,places] of [['q',state.q*1e9,1],['q1',state.q1*1e9,1],['q2',state.q2*1e9,1],['d',state.d,2],['u',state.voltage,0]]){
     const input=$('#'+id+'Range');
     input.value=v;input.style.setProperty('--pct',100*(v-input.min)/(input.max-input.min)+'%');
     $('#'+id+'Val').textContent=v.toFixed(places);
@@ -1089,7 +1132,7 @@ group('#modeTabs','mode',setMode);group('#viewSeg','view',setView);
 group('#camera','camera',setCamera);
 group('#testSignSeg','sign',v=>{state.testSign=Number(v);sync()});
 group('#sourceSignSeg','sign',v=>{state[state.mode==='point'?'pointSign':'sameSign']=Number(v);sync()});
-for(const [id,key,unit] of [['q','q',1e-9],['d','d',1],['u','voltage',1]]){
+  for(const [id,key,unit] of [['q','q',1e-9],['q1','q1',1e-9],['q2','q2',1e-9],['d','d',1],['u','voltage',1]]){
   $('#'+id+'Range').oninput=e=>{
     state[key]=Number(e.target.value)*unit;
     if(key==='d'){rebuildField();setTest(state.test.x,state.test.y)}
