@@ -237,7 +237,7 @@ sub{font-size:.72em}
         <span id="fieldKey"><i class="field"></i>电场线</span>
         <span id="equiKey"><i class="equi"></i><span class="levelName">等势面</span></span>
         <span><i class="test"></i>试探电荷</span>
-        <button id="play" aria-pressed="false" title="沿电场线演示场强方向，光点不表示电荷运动"><i data-icon="play"></i><span>方向演示</span></button>
+        <button id="play" aria-pressed="false" title="播放或暂停沿电场线移动的方向箭头"><i data-icon="play"></i><span>方向演示</span></button>
       </div>
     </section>
     <aside class="panel" id="panel">
@@ -879,14 +879,17 @@ function drawSurfaces(){
 }
 
 let flow=[];
+let flowStarted=false, flowDistance=0, lastFlowFrame=null;
 function fieldPaths(){
   const out=[];
   const addPath=(p,core)=>{
     let len=0,depth=0;
+    const distances=[0];
     for(let i=1;i<p.length;i++){
       len+=hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);depth+=p[i][2];
+      distances.push(len);
     }
-    if(len>4)out.push({p,core,depth:depth/(p.length-1),len});
+    if(len>4)out.push({p,core,depth:depth/(p.length-1),len,distances});
   };
   if(state.mode==='point'){
     const layers=front()?[[0,40,0]]:[[0,24,0],[.53,16,.24],[-.53,16,-.24],[.86,10,0],[-.86,10,0]];
@@ -946,6 +949,7 @@ function drawLine({p,len,depth,core}){
     fade.addColorStop(1,edge(p.at(-1))?color+'00':color);
     stroke(p,fade,width);
   }else stroke(p,color,width);
+  if(flowStarted){ctx.globalAlpha=1;return}
   const point=state.mode==='point';
   const steps=point&&front()?[.2,.43,.68]:len>g.scale*3.8?[.21,.5,.79]:len>g.scale*2.5?[.32,.68]:
     [point?(state.pointSign>0?.74:.26):.5];
@@ -1069,15 +1073,31 @@ function drawProbe(){
   dot(P(x,y),4,'white','#28312b',1.7);
 }
 function drawFlow(time){
-  for(const line of flow){
-    const {p,len,core}=line;
-    if(!core||len<46)continue;
-    const n=max(1,Math.round(len/145));
-    for(let j=0;j<n;j++){
-      const q=pointOnPath(p,((time*.00042)%1+j)/n);
-      dot(q,3.1,'#d1442a','#fff4d8',1.2);
+  if(state.playing){
+    if(lastFlowFrame!==null)flowDistance+=min(100,time-lastFlowFrame)*.052;
+    lastFlowFrame=time;
+  }
+  for(const {p,len,core,distances} of flow){
+    if(len<8)continue;
+    const count=max(1,Math.round(len/(core?150:220)));
+    const spacing=len/count;
+    ctx.globalAlpha=core?.96:.56;
+    for(let j=0;j<count;j++){
+      const distance=(flowDistance+spacing*.5)%spacing+j*spacing;
+      // Locate the tip by distance along the projected curve. Its tangent
+      // points from the previous vertex to the next in electric-field order.
+      let lo=0,hi=p.length-1;
+      while(hi-lo>1){
+        const mid=Math.floor((hi+lo)/2);
+        if(distances[mid]<=distance)lo=mid;else hi=mid;
+      }
+      const segment=distances[hi]-distances[lo];
+      if(segment<=0)continue;
+      const tip=at(p[lo],p[hi],(distance-distances[lo])/segment);
+      head(tip,p[hi][0]-p[lo][0],p[hi][1]-p[lo][1],core?(g.w<550?9:11):7,'#b8351e');
     }
   }
+  ctx.globalAlpha=1;
 }
 // Redraw the expensive geometry only on changes to the camera or source.
 const layer=document.createElement('canvas');
@@ -1106,7 +1126,7 @@ function draw(time){
   queued=false;
   if(dirty){updateCamera();rebuildPicture();dirty=false}
   ctx.clearRect(0,0,g.w,g.h);ctx.drawImage(layer,0,0,g.w,g.h);
-  if(state.playing)drawFlow(time);
+  if(flowStarted)drawFlow(time);
   drawCharges();drawTest();compass();drawProbe();
   if(state.playing)refresh(false);
 }
@@ -1219,7 +1239,7 @@ function setMode(m){
 }
 function setView(v){
   state.view=v;
-  if(v==='equi')state.playing=false;
+  if(v==='equi'){state.playing=false;lastFlowFrame=null}
   clearProbe();
   sync();
 }
@@ -1283,9 +1303,15 @@ for(const [id,key,unit] of [['q','q',1e-9],['q1','q1',1e-9],['q2','q2',1e-9],['d
 $('#zoomIn').onclick=()=>setZoom(cam.zoom*1.18);
 $('#zoomOut').onclick=()=>setZoom(cam.zoom/1.18);
 $('#home').onclick=home;
-$('#play').onclick=()=>{state.playing=!state.playing;sync()};
+$('#play').onclick=()=>{
+  flowStarted=true;
+  lastFlowFrame=null;
+  state.playing=!state.playing;
+  sync();
+};
 $('#resetBtn').onclick=()=>{resetTest();readouts();refresh(false)};
 $('#resetAll').onclick=()=>{
+  flowStarted=false;flowDistance=0;lastFlowFrame=null;
   Object.assign(state,initial,{playing:false});resetTest();home();sync();
 };
 
