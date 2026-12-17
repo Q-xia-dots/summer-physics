@@ -48,6 +48,14 @@ h2 i,h3 i{font:italic bold 17px Georgia,serif;color:var(--red);letter-spacing:0}
 #canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
 #probeTip{pointer-events:none;position:absolute;padding:8px 12px;border-radius:9px;box-shadow:0 5px 14px #513b191a;background:#fffdf7f5;border:1px solid #d4cbb8;color:var(--jade);font-size:13px;font-variant-numeric:tabular-nums}
 #probeTip span{display:block;white-space:pre;font-size:12px;color:var(--sub)}
+#probeTip{z-index:2;width:max-content;max-width:98%;line-height:1.6}
+#probeTip #tipF{color:#895107;font-weight:600}
+#testMeter{position:absolute;pointer-events:none;top:10px;right:16px;display:flex;align-items:center;gap:11px;padding:5px 10px 6px;color:var(--sub);background:#fffdf6ee;border:1px solid #e7dfcf;border-radius:10px;font-size:12px;font-variant-numeric:tabular-nums}
+#testMeter .meterE,#testMeter .meterF{position:relative;min-width:90px;padding-bottom:4px;white-space:nowrap}
+#testMeter b{font-size:14px;font-weight:600}
+.meterE{color:#0b6765;--fill:var(--E)}
+.meterF{color:#955507;--fill:var(--F)}
+.meterE:after,.meterF:after{content:'';position:absolute;inset:auto 0 0;height:3px;border-radius:3px;background:linear-gradient(to right,currentColor var(--fill),#e7e1d6 var(--fill))}
 #zoom{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:#fffdf8d9}
 #zoom button{width:34px;height:35px;border:none;border-radius:0;background:transparent;padding:0}
 #zoom button+button{border-top:1px solid var(--hair)}
@@ -99,6 +107,11 @@ input::-moz-range-thumb{background:var(--card);border:2px solid var(--red);width
 .readings strong{font-size:clamp(18px,1.5vw,24px);font-weight:600;line-height:1.35;color:#173f3b}
 .force{color:#805113;margin:9px 0 var(--row);padding:8px 13px;border:1px solid #ead9b5;background:#faf4e7;border-radius:10px}
 .force b{font-size:18px}
+#forceCalc{display:block;font:13px/1.4 Georgia,serif;white-space:nowrap}
+.force strong{white-space:nowrap}
+#testRange{background:linear-gradient(to right,#b67b1b 0 var(--pct),#e4decf var(--pct) 100%) no-repeat center/100% 4px}
+#testRange::-webkit-slider-thumb{border-color:#a76608}
+#testRange::-moz-range-thumb{border-color:#a76608}
 #resetBtn{margin-top:auto;font-size:13px;color:#47463f}
 .notes{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--gap);margin-top:var(--gap)}
 .notes article{padding:16px var(--pad);border-radius:14px;background:#fffbf3aa}
@@ -151,6 +164,10 @@ sub{font-size:.72em}
  #zoom{right:9px;top:auto;bottom:4px;flex-direction:row;transform:none}
  #zoom button{height:29px;width:30px}#zoom button+button{border-top:0;border-left:1px solid var(--hair)}
  #hint{left:7px;transform:none;font-size:11px;padding-left:2px;bottom:8px;letter-spacing:0}
+ #testMeter{top:4px;right:7px;gap:7px;padding:3px 7px 5px;font-size:11px}
+ #testMeter .meterE,#testMeter .meterF{min-width:72px}
+ #testMeter b{font-size:12px}
+ #testMeter span:first-child{display:none}
  .stage{height:clamp(367px,108vw,495px)}
  .legend{font-size:11px;padding:10px;gap:13px}.legend>span{gap:4px}
  .field,.equi{width:13px}#play{font-size:12px;gap:4px;padding:0 8px;height:31px}
@@ -165,6 +182,9 @@ sub{font-size:.72em}
  .seg button{padding-inline:8px}.math var{font-size:16px}.sep{margin:0 2px}
 }
 @media(max-height:540px) and (orientation:landscape){
+ #testMeter{top:3px;right:5px;font-size:11px;padding:3px 6px;gap:6px}
+ #testMeter span:first-child{display:none}
+ #forceCalc{display:none}
  .lab{grid-template-columns:minmax(0,1fr) 273px;gap:8px}
  #app.expanded header,header{height:45px}
  .brand,.brand i,h1{font-size:19px}
@@ -192,7 +212,7 @@ sub{font-size:.72em}
   <div class="lab">
     <section class="stage" id="stage" aria-label="静电场实验">
       <div class="viewbar">
-        <h2><i id="order">02</i><span id="name">等量异种电荷</span></h2>
+        <h2><i id="order">02</i><span id="name">异种电荷</span></h2>
         <div class="seg" id="camera" role="group" aria-label="观察视角">
           <button data-camera="3d" class="on"><i data-icon="cube"></i>三维</button>
           <button data-camera="front"><i data-icon="front"></i>正视图</button>
@@ -200,7 +220,12 @@ sub{font-size:.72em}
       </div>
       <div id="viewport">
         <canvas id="canvas" tabindex="0" aria-label="拖动空白处旋转三维视角，移动指针在中心截面测量，拖动金球或用方向键移动试探电荷。"></canvas>
-        <div id="probeTip" hidden><b id="tipE"></b><span id="tipV"></span></div>
+        <div id="testMeter">
+          <span>金球处</span>
+          <span class="meterE">E <b id="goldE"></b> N/C</span>
+          <span class="meterF">F <b id="goldF"></b> nN</span>
+        </div>
+        <div id="probeTip" hidden><b id="tipE"></b><span id="tipV"></span><span id="tipF"></span></div>
         <div id="zoom">
           <button id="zoomIn" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
           <button id="zoomOut" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
@@ -275,7 +300,8 @@ sub{font-size:.72em}
           <button data-sign="-1" aria-label="负试探电荷">−</button>
         </div>
       </div>
-      <div class="force row"><span>受力大小 <var>F</var></span><strong><b id="forceVal"></b> nN</strong></div>
+      <input id="testRange" type="range" min="0.5" max="5" step="0.5" value="1" aria-label="试探电荷量大小，纳库">
+      <div class="force row"><span>金球受力 <var>F</var> <span id="forceCalc"></span></span><strong><b id="forceVal"></b> nN</strong></div>
       <button id="resetBtn"><i data-icon="target"></i>复位试探电荷</button>
     </aside>
   </div>
@@ -286,7 +312,7 @@ sub{font-size:.72em}
     </article>
     <article>
       <h3><i>02</i>电场线与<span class="levelName">等势面</span></h3>
-      <div class="math">𝐄 ⊥ <span class="levelName">等势面</span><span class="sep"></span><var>E<sub>s</sub> = −<span class="frac"><span>dφ</span><span>ds</span></span></var></div>
+      <div class="math">𝐄 ⊥ <span class="levelName">等势面</span><span class="sep"></span><var>E ≈ <span class="frac"><span>|Δφ|</span><span>Δs</span></span></var></div>
       <p id="geometry"></p>
     </article>
     <article>
@@ -309,13 +335,15 @@ const modes = {
   same:   ['同种电荷', 0, .96],
   plates: ['平行电极板', .36, 0],
 };
-const initial = {pointSign:1, sameSign:1, q:5e-9, q1:5e-9, q2:5e-9, d:1.6, voltage:400, testSign:1, view:'both'};
+const initial = {pointSign:1, sameSign:1, q:5e-9, q1:5e-9, q2:5e-9, d:1.6, voltage:400, testSign:1, testNC:1, view:'both'};
 const state = {...initial, mode:'dipole', camera:'3d', test:{}, dragging:false, probe:null, playing:false};
 const canvas = $('#canvas'), ctx = canvas.getContext('2d');
 let sources = [], disks = [], diskGap = 0;
 const isPlate = () => state.mode === 'plates';
 const front = () => state.camera === 'front';
 const half = () => state.d/2;
+// 1 nC × 1 N/C = 1 nN. The test charge does not contribute to the field.
+const forceNN = E => state.testNC*E;
 
 // A finite, thin circular plate held at unit potential has kernel
 // 2/π asin(2a/(r+ + r−)), r± = hypot(ρ ± a, y).
@@ -395,6 +423,12 @@ function step(x,y,ds,contour=false) {
   const t=ds/b.mag;
   return [x+t*(contour?-b.y:b.x),y+t*(contour?b.x:b.y)];
 }
+function fieldZeroX(){
+  if(state.mode==='same')return balanceX();
+  if(state.mode!=='dipole'||state.q1===state.q2)return Infinity;
+  const a=sqrt(state.q1),b=sqrt(state.q2);
+  return half()*(a+b)/(a-b);
+}
 function meridians() {
   const lines=[], d=half(), dip=state.mode==='dipole';
   if(isPlate()){
@@ -413,24 +447,54 @@ function meridians() {
     }
     return lines;
   }
-  const trace=(source,angle,direction)=>{
-    let x=source.x+.055*cos(angle),y=.055*sin(angle);
+  const [weak,strong]=state.q1<=state.q2?sources:[sources[1],sources[0]];
+  const ratio=sqrt(abs(weak.q/strong.q));
+  // On the axis the field can vanish between like charges or beyond the
+  // smaller unlike charge. Never integrate across this stationary point.
+  const zero=fieldZeroX();
+  const cuts=[-3.35,-d,d,3.35];
+  if(abs(zero)<3.35)cuts.push(zero);
+  cuts.sort((x,y)=>x-y);
+  for(let i=1;i<cuts.length;i++){
+    const a=cuts[i-1],b=cuts[i],segment=[[a,0],[b,0]];
+    lines.push(sample((a+b)/2,0).x>0?segment:segment.reverse());
+  }
+  // Only trace the upper meridian. fieldPaths reflects it into the lower
+  // half. Negative charges are traced backwards and stored in E order.
+  const trace=(source,angle)=>{
+    const dir=Math.sign(source.q),r=.009*state.d;
+    let x=source.x-Math.sign(source.x)*r*cos(angle),y=r*sin(angle);
     const curve=[[source.x,0],[x,y]];
-    for(let i=0;i<320&&!outside(x,y);i++){
-      const near=sources.some(other=>other!==source&&hypot(x-other.x,y)<.07);
-      if(near)break;
-      const pt=step(x,y,.032*direction);
-      if(!pt)break;
+    for(let i=0;i<600&&!outside(x,y);i++){
+      const near=hypot(x+source.x,y);
+      if(dip&&near<.015){curve.push([-source.x,0]);break}
+      const ds=min(.032,.35*near,.3*hypot(x-zero,y));
+      const pt=step(x,y,dir*ds);
+      if(!pt||pt[1]<=0)break;
       [x,y]=pt;curve.push(pt);
     }
-    return curve;
+    lines.push(dir>0?curve:curve.reverse());
+    return outside(x,y);
   };
-  const angles=Array.from({length:18},(_,i)=>TAU*i/18);
-  const emit=sources.filter(source=>dip?source.q>0:true);
-  for(const source of emit){
-    const direction=dip||state.sameSign>0?1:-1;
-    for(const angle of angles)lines.push(trace(source,angle,direction));
+  const intervals=12, count=max(5,Math.round(intervals*ratio));
+  if(!dip){
+    for(const source of sources){
+      const n=source===strong?intervals:count;
+      for(let i=1;i<n;i++)trace(source,i*PI/n);
+    }
+    return lines;
   }
+  // A field line that leaves the window may return to the other charge
+  // outside the crop. Match its two ends by |Q| (1 − cos θ), the relative
+  // flux in the cone measured from the inward axis at each charge.
+  const paired=angle=>2*Math.asin(ratio*sin(angle/2));
+  for(let i=1;i<count;i++){
+    const angle=PI*i/count;
+    if(trace(weak,angle))trace(strong,paired(angle));
+  }
+  // Extra field lines at the stronger charge extend to infinity.
+  const limit=paired(PI),extra=Math.round(intervals*(1-limit/PI));
+  for(let i=0;i<extra;i++)trace(strong,limit+(i+.5)*(PI-limit)/extra);
   return lines;
 }
 function root(lo,hi,fn){
@@ -464,43 +528,80 @@ function contours(){
     }
     return profiles;
   }
-  const dip=state.mode==='dipole';
-  const q1=state.q1/5e-9,q2=state.q2/5e-9;
-  const V=(x,r)=>q1/hypot(x+d,r)+(dip?-q2:q2)/hypot(x-d,r)*(dip?1:state.sameSign);
-  // Build closed equipotential shells around each source. The radial solve
-  // keeps the surfaces stable when Q₁ and Q₂ are no longer equal.
-  const targets=[.16,.25,.34,.44,.56,.69,.82,.96];
-  for(const source of [{x:-d,q:q1},{x:d,q:dip?-q2:q2*state.sameSign}]){
-    const sign=source.q<0?-1:1;
-    for(const radius of targets.map(t=>.07*d+.11*d*t)){
-      const level=sign*abs(source.q)/max(radius,.08);
-      const profile=[];
-      for(let i=0;i<=84;i++){
-        const angle=PI*i/84,fn=r=>V(source.x+r*cos(angle),r*sin(angle))-level;
-        let lo=.018, flo=fn(lo),hi=lo, fhi=flo, found=false;
-        for(let j=1;j<=180;j++){
-          hi=.018+j*.028;fhi=fn(hi);
-          if(flo*fhi<=0){found=true;break}
-          lo=hi;flo=fhi;
-        }
-        if(!found){
-          profile.push([source.x+radius*cos(angle),radius*sin(angle)]);
-          continue;
-        }
-        for(let j=0;j<30;j++){
-          const mid=(lo+hi)/2,fm=fn(mid);
-          if(flo*fm<=0){hi=mid;fhi=fm}else{lo=mid;flo=fm}
-        }
-        // Outer levels can merge into a common equipotential and fail to
-        // close around one source. Keep a stable local section in that
-        // direction so the teaching view still shows a dense family.
-        const rr=found?(lo+hi)/2:radius;
-        profile.push([source.x+rr*cos(angle),rr*sin(angle)]);
-      }
-      if(profile.length===85)profiles.push(profile);
+  return state.mode==='same'?likeSurfaces():oppositeSurfaces();
+}
+function balanceX(){
+  const a=sqrt(state.q1),b=sqrt(state.q2);
+  return half()*(a-b)/(a+b);
+}
+// For like charges |φ| decreases away from the axis at fixed x. The
+// axial minimum between the sources separates individual and shared shells.
+function likeSurfaces(){
+  const d=half(),mid=balanceX(),result=[];
+  const V=(x,r)=>state.q1/hypot(x+d,r)+state.q2/hypot(x-d,r);
+  const left=level=>root(-d-8,-d,x=>V(x,0)-level);
+  const right=level=>root(d,d+8,x=>V(x,0)-level);
+  function make(level,lo,hi){
+    const n=120,curve=[],upper=(state.q1+state.q2)/level;
+    for(let i=0;i<=n;i++){
+      const x=lo+(hi-lo)*(.5-.5*cos(PI*i/n));
+      const r=i===0||i===n?0:root(0,upper,r=>V(x,r)-level);
+      curve.push([x,r]);
     }
+    result.push(curve);
   }
-  return profiles;
+  for(const t of [.32,.51,.70,.88]){
+    const a=-d+(mid+d)*t,b=d-(d-mid)*t;
+    const l=V(a,0),r=V(b,0);
+    make(l,left(l),a);
+    make(r,b,right(r));
+  }
+  for(const neck of [.31,.67,1.1,1.62,2.12]){
+    const level=V(mid,neck);
+    make(level,left(level),right(level));
+  }
+  return result;
+}
+// At fixed u=(r₁+r₂)/D, the scaled potential decreases with v=(r₁−r₂)/D.
+// This solves the two-distance equation even when a surface folds over x.
+// Work from the stronger charge and reflect if that charge is on the right.
+function oppositeSurfaces(){
+  const d=half(),flip=state.q1<state.q2?-1:1;
+  const ratio=min(state.q1,state.q2)/max(state.q1,state.q2);
+  const V=(u,v)=>1/(u+v)-ratio/(u-v);
+  const strong=u=>V(u,-1),weak=u=>V(u,1);
+  const peak=(1+sqrt(ratio))/(1-sqrt(ratio));
+  const zero=(1+ratio)/(1-ratio);
+  const result=[];
+  function make(level,start,end,side){
+    if(end-start<1e-6)return;
+    const n=120,curve=[];
+    for(let i=0;i<=n;i++){
+      const u=start+(end-start)*(.5-.5*cos(PI*i/n));
+      const v=i===n?side:i===0&&start>1?1:root(-1,1,v=>V(u,v)-level);
+      curve.push([flip*d*u*v,d*sqrt(max(0,(u*u-1)*(1-v*v)))]);
+    }
+    if(curve[0][0]>curve[n][0])curve.reverse();
+    result.push(curve);
+  }
+  // Beyond the weaker charge a level may have two disjoint components.
+  const radii=[.29,.49,.76,1.13,1.62,2.25];
+  for(const radius of radii){
+    const end=1+radius/d,level=strong(end);
+    if(end>peak&&weak(peak)>level){
+      const a=root(1,peak,u=>weak(u)-level);
+      const b=root(peak,end,u=>weak(u)-level);
+      make(level,1,a,1);
+      make(level,b,end,-1);
+    }else make(level,1,end,-1);
+  }
+  for(const radius of radii){
+    const end=1+radius/d;
+    if(end>=peak||abs(end-zero)*d<.12)continue;
+    if(result.some(p=>abs(max(p[0][0]*flip,p.at(-1)[0]*flip)-d-radius)<.11))continue;
+    make(weak(end),1,end,1);
+  }
+  return result;
 }
 let lines=[], profiles=[], shapeKey='';
 function rebuildField(){
@@ -655,24 +756,49 @@ function sectionLine(p){
 function zeroLevel(){
   const plate=isPlate();
   if(state.mode!=='dipole'&&!plate)return;
-  const zeroX=state.mode==='dipole'
-    ? half()*(state.q1-state.q2)/(state.q1+state.q2)
-    : 0;
-  const a=plate?[2.65,0]:[zeroX,2.1];
-  if(!front()){
-    const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([k,t])=>P(k*a[0],k*a[1],t*1.2));
-    stroke(corners,green+(state.view==='equi'?'77':'49'),1,[6,5],true,state.view==='equi'?'#16a5a411':'#16a5a40c');
+  // For φ=0 the two distances satisfy r₁/r₂=|Q₁/Q₂|. Only equal
+  // magnitudes give a plane. Otherwise the locus is a sphere.
+  const a=state.q1,b=state.q2,sign=Math.sign(a-b);
+  let tip;
+  if(!plate&&sign){
+    const radius=state.d*a*b/abs(a*a-b*b),x0=half()*(a-b)/(a+b);
+    if(radius<=2.5){
+      const center=x0+sign*radius;
+      const curve=Array.from({length:121},(_,j)=>[center-radius*cos(PI*j/120),radius*sin(PI*j/120)]);
+      if(!front())shell(curve,true);
+      stroke([...section(curve),...section(curve,-1).reverse()],green,1.8,[6,4]);
+      tip=P(center,radius);
+    }else{
+      // Show the near cap of a large sphere, avoiding cancellation as a→b.
+      const cap=(r,t)=>P(x0+sign*r*r/(radius+sqrt(radius*radius-r*r)),r*cos(t),r*sin(t));
+      const ring=r=>Array.from({length:97},(_,j)=>cap(r,TAU*j/96));
+      const arc=t=>Array.from({length:101},(_,j)=>cap(2.35*(j/50-1),t));
+      if(!front()){
+        stroke(ring(2.35),green+'84',1,[5,4],true,'#109d9017');
+        for(let j=1;j<6;j++)stroke(arc(j*PI/6),green+'50',.85);
+        for(const r of [.8,1.6])stroke(ring(r),green+'50',.85);
+      }
+      stroke(arc(0),green,1.6,[6,4]);
+      tip=cap(1.9,0);
+    }
+  }else{
+    const a=plate?[2.65,0]:[0,2.1];
+    if(!front()){
+      const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([k,t])=>P(k*a[0],k*a[1],t*1.2));
+      stroke(corners,green+'88',1,[6,5],true,'#16a5a418');
+    }
+    stroke([P(...a),P(-a[0],-a[1])],green+'dd',1.5,[6,4]);
+    tip=P(...a);
   }
-  stroke([P(...a),P(-a[0],-a[1])],green+'b5',1.35,[6,4]);
-  const t=P(...a);
-  if(state.view==='equi'||front()){
-    label('φ = 0',clamp(t[0]+(plate?-6:26),25,g.w-26),clamp(t[1]-11,18,g.h-38),'#11686b','italic bold 14px Georgia');
+  if(tip[0]>0&&tip[0]<g.w&&tip[1]>-12&&tip[1]<g.h){
+    const low=g.w<650&&tip[1]<65;
+    label('φ = 0',clamp(tip[0]+(plate?-6:low?-26:25),25,g.w-26),clamp(tip[1]-10,low?54:16,g.h-38),'#096266','italic bold 14px Georgia');
   }
 }
 // In coordinates aligned with the projected symmetry axis, every circular
 // slice projects to an ellipse. Its envelope gives a smooth silhouette even
 // through the neck of the common equipotential of two like charges.
-function shell(profile){
+function shell(profile,zero=false){
   const axis=isPlate()?Y:X, d=P(...axis);
   const theta=atan2(d[1]-g.cy,d[0]-g.cx);
   const c=d[2],s=sqrt(max(0,1-c*c));
@@ -697,7 +823,9 @@ function shell(profile){
   const xy=([x,y])=>[x*k,y*k];
   const outline=[...edge.map(xy),...edge.map(([x,y])=>[k*x,-k*y]).reverse()];
   const r=max(...edge.map(p=>p[1]))*k,center=(lo+hi)*k/2;
+  const only=state.view==='equi',small=g.w<540;
   ctx.save();ctx.translate(g.cx,g.cy);ctx.rotate(theta);
+  ctx.globalAlpha=zero?.95:only?.78:.48;
   const glass=grad(ctx.createLinearGradient(center-r*.4,-r,center+r*.4,r),
      [0,'#00878532'],[.18,'#59ccc22e'],[.32,'#e0fff820'],[.6,'#4cb6a410'],[.88,'#06918e25'],[1,'#0065753f']);
   stroke(outline,'#14878098',1.15,[],true,glass);
@@ -720,32 +848,14 @@ function shell(profile){
     }
     stroke(path,'#107b783f',.86);
   }
-  for(let t=.13;t<TAU;t+=TAU/10)wire(profile.length-1,i=>project(profile[i],t),i=>visible(i,t));
-  for(const u of [.23,.38,.5,.62,.77]){
+  const density=only&&!small?8:5;
+  for(let t=.13;t<TAU;t+=TAU/density)wire(profile.length-1,i=>project(profile[i],t),i=>visible(i,t));
+  for(const u of only?[.23,.38,.5,.62,.77]:[.32,.5,.68]){
     const i=Math.round((profile.length-1)*u);
     wire(72,j=>project(profile[i],TAU*j/72),j=>visible(i,TAU*j/72));
   }
   ctx.restore();
-  stroke([...section(profile),...section(profile,-1).reverse()],green+'af',1.12,[4,4]);
-}
-// For two point sources the exact equipotential is not a sphere centred on
-// the origin. Draw nested section rings around each charge so the 3-D view
-// remains legible while the front view shows the corresponding equipotential
-// lines directly. The radii are only a visual sampling of the level family.
-function chargeRings(){
-  const maxQ=max(state.q1,state.q2)/5e-9;
-  for(const source of sources){
-    const q=abs(source.q)/5e-9,scale=.78+.22*sqrt(q/maxQ);
-    for(const base of [.11,.16,.22,.29,.37,.46]){
-      const r=base*scale;
-      const xy=Array.from({length:97},(_,i)=>{const a=TAU*i/96;return P(source.x+r*cos(a),r*sin(a),0)});
-      stroke(xy,green+'af',1.05,[4,4]);
-      if(!front()){
-        const xz=Array.from({length:97},(_,i)=>{const a=TAU*i/96;return P(source.x+r*cos(a),0,r*sin(a))});
-        stroke(xz,green+'42',.82,[4,4]);
-      }
-    }
-  }
+  if(!zero)stroke([...section(profile),...section(profile,-1).reverse()],green+(only?'aa':'91'),small?1:1.15,[4,4]);
 }
 function plateSlice(p){
   // Show only the facing portion of each level surface between the disks.
@@ -760,18 +870,12 @@ function plateSlice(p){
 }
 function drawSurfaces(){
   if(state.view==='field')return;
+  for(const p of profiles){
+    if(front())sectionLine(p);
+    else if(isPlate())plateSlice(p);
+    else shell(p);
+  }
   zeroLevel();
-  if(!isPlate()&&state.mode!=='point'){
-    chargeRings();
-    return;
-  }
-  if(front()){
-    for(const p of profiles)sectionLine(p);
-    return;
-  }
-  const only=state.view==='equi';
-  const selection=profiles.map((_,i)=>i);
-  for(const i of selection)isPlate()?plateSlice(profiles[i]):shell(profiles[i]);
 }
 
 let flow=[];
@@ -792,7 +896,7 @@ function fieldPaths(){
       addPath(state.pointSign>0?ray:ray.reverse(),!z);
     }
   }else{
-    for(const [index,curve] of lines.entries()){
+    for(const curve of lines){
       const axis=curve.every(([x,y])=>abs(isPlate()?x:y)<1e-5);
       const turns=axis?[0]:[0,PI];
       if(!axis&&!front()){
@@ -802,10 +906,14 @@ function fieldPaths(){
         }else{
           const extent=max(...curve.map(p=>p[1]));
           if(extent>.44){
-            // Stagger the sample azimuths, leaving the central meridian clear.
-            const group=state.mode==='same'?Math.floor(index/2):index;
-            const arc=PI*(group%2?.70:.24);
-            turns.push(arc,PI+arc);
+            // Choose matching azimuths at both poles from the launch angle,
+            // keeping every line on the central section legible.
+            const [x,y]=curve[0][1]===0?curve[1]:curve.at(-2);
+            const band=Math.round(12*atan2(y,half()-abs(x))/PI);
+            if(band%2){
+              const arc=PI*(band%4===1?.70:.24);
+              turns.push(arc,PI+arc);
+            }
           }
         }
       }
@@ -824,8 +932,8 @@ function pointOnPath(p,t){
 }
 function drawLine({p,len,depth,core}){
   const mobile=g.w<550;
-  const strength=isPlate()?state.voltage/600:max(state.q,state.q1,state.q2)*1e8;
-  const a=front()?1:clamp(.78+depth*.19,.48,1);
+  const strength=isPlate()?state.voltage/600:(state.mode==='point'?state.q:max(state.q1,state.q2))*1e8;
+  const a=core?1:clamp(.78+depth*.19,.48,1);
   ctx.globalAlpha=(core?.88:.54)*(.64+.36*strength)*a;
   const width=(core?1.55:1.14)*(mobile?.85:1)*(.88+strength*.23);
   const color=core?'#c03922':'#c35434';
@@ -878,13 +986,16 @@ function plate(y,positive){
     }
   }
 }
+function sourceRadius(){
+  const largest=max(...sources.map(s=>abs(s.q)))*1e8;
+  return clamp(g.scale*(.13+.024*largest),g.w<500?9:11,25);
+}
 function drawCharges(){
   if(isPlate()){
     if(sb>=0)plate(half(),true);else plate(-half(),false);
     return;
   }
-  const largest=max(state.q,state.q1,state.q2)*1e8;
-  const radius=clamp(g.scale*(.13+.024*largest),g.w<500?9:11,25);
+  const radius=sourceRadius();
   const positions=sources.map(s=>({p:P(s.x,0),q:s.q})).sort((a,b)=>a.p[2]-b.p[2]);
   for(const {p,q} of positions){
     const r=radius*(1+.055*p[2]);
@@ -892,49 +1003,70 @@ function drawCharges(){
     dot(p,r*1.8,halo);
     bead(p,r,q>0?'plus':'minus',q);
   }
-  if(state.mode==='same'&&abs(state.q1-state.q2)<1e-14&&abs(ca)*half()*g.scale>radius+9){
-    dot([g.cx,g.cy],4,'#fffdf5','#605445',1.3);
-    label('E = 0',g.cx,g.cy+19,'#423d33','italic 15px Georgia');
-  }
-}
-function drawTest(){
-  const {x,y}=state.test,p=P(x,y);
-  const r=clamp(g.scale*.115,9.5,15);
-  const f=sample(x,y);
-  const sign=state.testSign;
-  if(f.mag>1e-7){
-    const end=P(x+sign*f.x/f.mag,y+sign*f.y/f.mag);
-    const dx=(end[0]-p[0])/g.scale,dy=(end[1]-p[1])/g.scale;
-    const v=hypot(dx,dy);
-    let L=min(106,g.w*.135,18+17*Math.log1p(f.mag/9),isPlate()?max(10,g.scale*state.d*.185):Infinity)*v;
-    if(v>.025){
-      // Leave space for the source sphere when the force points towards it.
-      for(const c of sources){
-        const [u,w]=P(c.x,0),along=((u-p[0])*dx+(w-p[1])*dy)/v;
-        const off=abs((u-p[0])*dy-(w-p[1])*dx)/v;
-        const radius=clamp(g.scale*.245,13,36);
-        if(along>0&&off<radius)L=min(L,max(13,along-sqrt(radius*radius-off*off)-r-4));
-      }
-      const dir=l=>[p[0]+dx*l/v,p[1]+dy*l/v],q=dir(r+L);
-      const a=dir(r*.72);
-      stroke([a,q],'#fff7e4',5);arrow(a,q,'#a46000',3.15);
-      label('F',q[0]+(dx>=0?12:-12),q[1]+(dy>0?2:-2),'#905607','italic bold 18px Georgia');
+  if(sources.length===2){
+    const x=fieldZeroX();
+    if(!Number.isFinite(x)||abs(x)>3.35)return;
+    const p=P(x,0);
+    if(positions.every(({p:q})=>hypot(q[0]-p[0],q[1]-p[1])>radius+6)){
+      dot(p,4,'#fffdf5','#605445',1.3);
+      const ball=P(state.test.x,state.test.y);
+      const nearby=hypot(ball[0]-p[0],ball[1]-p[1])<42;
+      label('E = 0',p[0],p[1]+(nearby?(ball[1]<p[1]?36:-36):19),'#423d33','italic 15px Georgia');
     }
   }
+}
+// The same monotone scale drives both meters and vectors. Compress the
+// large range near point sources, preserving zero and the exact readouts.
+function strengthScale(value){
+  return Number.isFinite(value)&&value>1e-7?2/PI*Math.atan((value/110)**.72):0;
+}
+function vectorAt(point,e,force=false){
+  const {x,y}=point,p=P(x,y);
+  const fraction=strengthScale(force?forceNN(e.mag):e.mag);
+  if(!fraction)return null;
+  const k=(force?state.testSign:1)/e.mag;
+  const v=P(x+k*e.x,y+k*e.y),dx=v[0]-p[0],dy=v[1]-p[1];
+  const length=hypot(dx,dy);
+  if(length<g.scale*.025)return null;
+  const ux=dx/length,uy=dy/length;
+  const offset=force?clamp(g.scale*.115,9.5,15):4;
+  const size=8+min(g.w*.24,g.h*.35,155)*fraction;
+  const along=l=>[p[0]+l*ux,p[1]+l*uy];
+  return {start:along(offset),tip:along(offset+size),ux,uy,width:(force?2.6:2)+fraction*1.5};
+}
+function drawVector(point,e,force){
+  const v=vectorAt(point,e,force);
+  if(!v)return;
+  const {start,tip,ux,uy,width}=v;
+  const ink=force?'#a46000':'#123c39';
+  arrow(start,tip,'#fffcf3',width+2.4);
+  arrow(start,tip,ink,width);
+  // Keep the source sign visible where a long vector passes behind it.
+  for(const source of sources){
+    const p=P(source.x,0),r=sourceRadius()*(1+.055*p[2]);
+    const dx=tip[0]-p[0],dy=tip[1]-p[1];
+    if(abs(dx*uy-dy*ux)<r&&dx*ux+dy*uy>r+6&&
+        (p[0]-start[0])*ux+(p[1]-start[1])*uy>0){
+      bead(p,r,source.q>0?'plus':'minus',source.q);
+    }
+  }
+  const x=tip[0]+ux*11-uy*7,y=tip[1]+uy*11+ux*7;
+  label(force?'F':'E',clamp(x,10,g.w-10),clamp(y,12,g.h-12),ink,'italic bold 17px Georgia');
+}
+function drawTest(){
+  const {x,y}=state.test,p=P(x,y),e=sample(x,y);
+  const r=clamp(g.scale*.115,9.5,15);
+  const sign=state.testSign;
   dot(p,r+7,'#ffcd421f','#b9790abe',1.25,[3,4]);
+  drawVector(state.test,e,true);
   bead(p,r,'test',sign);
-  label('q₀',p[0]+17,p[1]+(f.y*sign>=0?19:-19),'#865107','italic bold 15px Georgia');
+  label('q₀',p[0]+17,p[1]+(e.y*sign>=0?19:-19),'#865107','italic bold 15px Georgia');
 }
 function drawProbe(){
   if(!state.probe||state.dragging)return;
-  const {x,y}=state.probe,p=P(x,y),e=sample(x,y);
-  if(e.mag>1e-6){
-    const v=P(x+e.x/e.mag,y+e.y/e.mag);
-    const pt=at(p,v,35/g.scale);
-    arrow(p,pt,'#fffdf4',4.6);arrow(p,pt,'#222d29',2.35);
-    label('E',pt[0]+8,pt[1]-9,'#25332b','italic bold 14px Georgia');
-  }
-  dot(p,4,'white','#28312b',1.7);
+  const {x,y}=state.probe;
+  drawVector(state.probe,sample(x,y),false);
+  dot(P(x,y),4,'white','#28312b',1.7);
 }
 function drawFlow(time){
   for(const line of flow){
@@ -995,7 +1127,7 @@ document.querySelectorAll('[data-icon]').forEach(el=>icon(el,el.dataset.icon));
 function fmt(n){
   if(!Number.isFinite(n))return '未定义';
   if(abs(n)<.0001)return '0';
-  if(abs(n)>9999||abs(n)<.01)return n.toExponential(1);
+  if(abs(n)>9999||abs(n)<.01)return n.toExponential(2);
   return Number(n.toFixed(abs(n)<1?3:abs(n)<100?2:1)).toString().replace('-','−');
 }
 function readouts(){
@@ -1004,11 +1136,18 @@ function readouts(){
   $('#probeTitle').textContent=state.probe?'场强探针':'金球所在处';
   $('#probePos').textContent='('+x.toFixed(2)+', '+y.toFixed(2)+') m';
   $('#probeE').textContent=fmt(e.mag);$('#probeV').textContent=fmt(e.V);
-  $('#forceVal').textContent=fmt(f.mag);
+  const F=forceNN(f.mag);
+  $('#forceVal').textContent=fmt(F);
+  $('#forceCalc').textContent=state.testNC+' nC × '+fmt(f.mag)+' N/C';
+  $('#goldE').textContent=fmt(f.mag);
+  $('#goldF').textContent=fmt(F);
+  $('#testMeter').style.setProperty('--E',100*strengthScale(f.mag)+'%');
+  $('#testMeter').style.setProperty('--F',100*strengthScale(F)+'%');
   $('#tipE').textContent=Number.isFinite(e.mag)?'E = '+fmt(e.mag)+' N/C':isPlate()?'极板表面':'场源位置';
   const angle=e.mag>1e-7?'   θ = '+Math.round(atan2(e.y,e.x)*180/PI)+'°':'';
   $('#tipV').textContent=Number.isFinite(e.V)?'φ = '+fmt(e.V)+' V'+angle:'场强和电势未定义';
-  $('#direction').textContent=f.mag<1e-8?'合力为零':state.testSign>0?'与场强同向':'与场强反向';
+  $('#tipF').textContent=Number.isFinite(e.mag)?'金球移到此处  F = '+fmt(forceNN(e.mag))+' nN':'';
+  $('#direction').textContent=f.mag<1e-7?'电场力为零':state.testSign>0?'与场强同向':'与场强反向';
 }
 function setHint(){
   $('#hint').textContent=abs(ca)<.075&&!front()?'侧视时请先旋转，再测量中心截面':
@@ -1021,17 +1160,16 @@ function lesson(){
     point:['点电荷的场',field+'<span class="sep"></span><var>φ = k '+frac('Q','r')+'</var>',
       '取无穷远处电势为零。到场源的距离增大一倍，场强降至原来的四分之一，电势变为原来的一半。'],
     dipole:['异种电荷','<var>𝐄 = 𝐄₁ + 𝐄₂</var><span class="sep"></span><var>φ = φ₁ + φ₂</var>',
-      '左、右电荷量可以分别调节。两电荷量相等时，连线中点电势为零；调节 Q₁、Q₂ 后，零电势面会向电量较小的一侧移动。'],
+      '各点电荷的场强大小为 k|Q|/r²，方向按正负判断，再作矢量合成。等量时零电势面是中垂面，不等量时是包围较小电荷的球面。'],
     same:['同种电荷','<var>𝐄 = 𝐄₁ + 𝐄₂</var><span class="sep"></span><var>φ = φ₁ + φ₂</var>',
-      '左、右电荷量可以分别调节。两电荷量相等时，中点合场强为零；调节 Q₁、Q₂ 后，零场强点会向电量较小的一侧移动。'],
+      '两电荷之间，沿连线的两个分场强方向相反。当 k|Q₁|/r₁² = k|Q₂|/r₂² 时，合场强为零。零场强点靠近电荷量较小的一侧。'],
     plates:['有限圆形极板','<var>E ≈ '+frac('U','d')+'</var><span class="sep"></span>中点场强 '+fmt(sample(0,0).mag)+' N/C',
       '圆板半径为 1.5 m，两板电势分别为 ±U/2。间距远小于板半径时，中央电场近似均匀，边缘场线向外弯曲。']
   }[state.mode];
   $('#forceFormula').innerHTML='F = |q₀|E'+(state.mode==='point'?' = k '+frac('|Qq₀|','r²'):'');
   $('#principle').textContent=name;$('#equation').innerHTML=equation;$('#note').textContent=note;
-  $('#geometry').textContent=front()?'正视图只画 xOy 中心截面。电场线与等势线垂直，箭头指向电势降低的方向。':
-   '电场线垂直于等势面，箭头指向电势降低的方向。空间曲线投影可能交叉，可切到正视图对照。';
-  $('#forceNote').textContent='金球和探针在 xOy 截面上，金色箭头示意受力方向。'+(state.testSign>0?'切换为负电荷，受力反向。':'改变符号不改变受力大小。');
+  $('#geometry').textContent='沿电场线取很短一段 Δs，用两端的电势差大小除以 Δs 估算场强。'+(front()?'正视图显示 xOy 截面，箭头指向电势降低的方向。':'三维投影可能交叉，切到正视图可看清垂直关系。');
+  $('#forceNote').textContent='电荷量用 nC，场强用 N/C，两者相乘得到力的大小（nN）。改变电荷正负只改变受力方向。箭头和色条按非线性比例缩放，以数值为准。';
 }
 function syncGroup(id,key,value){
   for(const b of $(id).querySelectorAll('button')){
@@ -1055,16 +1193,16 @@ function sync(){
   for(const el of document.querySelectorAll('[data-show]'))el.hidden=!el.dataset.show.split(' ').includes(mode);
   document.querySelectorAll('.levelName').forEach(el=>el.textContent=front()?'等势线':'等势面');
   $('#fieldKey').hidden=state.view==='equi';$('#equiKey').hidden=state.view==='field';
-  $('#testVal').textContent=(state.testSign>0?'+':'−')+'1 nC';
+  $('#testVal').textContent=(state.testSign>0?'+':'−')+state.testNC+' nC';
   $('#play').disabled=state.view==='equi';
   $('#play').setAttribute('aria-pressed',state.playing);
   icon($('#play i'),state.playing?'pause':'play');
   $('#play span').textContent=state.playing?'暂停演示':'方向演示';
   canvas.style.cursor=front()?'crosshair':'grab';
-  for(const [id,v,places] of [['q',state.q*1e9,1],['q1',state.q1*1e9,1],['q2',state.q2*1e9,1],['d',state.d,2],['u',state.voltage,0]]){
+  for(const [id,v,places] of [['test',state.testNC,1],['q',state.q*1e9,1],['q1',state.q1*1e9,1],['q2',state.q2*1e9,1],['d',state.d,2],['u',state.voltage,0]]){
     const input=$('#'+id+'Range');
     input.value=v;input.style.setProperty('--pct',100*(v-input.min)/(input.max-input.min)+'%');
-    $('#'+id+'Val').textContent=v.toFixed(places);
+    if(id!=='test')$('#'+id+'Val').textContent=v.toFixed(places);
   }
   rebuildField();updateCamera();readouts();lesson();setHint();refresh();
 }
@@ -1098,11 +1236,13 @@ function setZoom(z){
 }
 function setTest(x,y){
   x=clamp(x,-3.1,3.1);y=clamp(y,-2.4,2.4);
+  const zero=fieldZeroX();
   for(const c of sources){
     const l=hypot(x-c.x,y);
-    if(l<.235){
+    const minGap=min(.235,abs(zero-c.x));
+    if(l<minGap){
       const t=l>1e-6?atan2(y,x-c.x):PI/2;
-      x=c.x+.235*cos(t);y=.235*sin(t);
+      x=c.x+minGap*cos(t);y=minGap*sin(t);
     }
   }
   if(isPlate()&&abs(x)<R+.04&&abs(abs(y)-half())<.1){
@@ -1132,9 +1272,10 @@ group('#modeTabs','mode',setMode);group('#viewSeg','view',setView);
 group('#camera','camera',setCamera);
 group('#testSignSeg','sign',v=>{state.testSign=Number(v);sync()});
 group('#sourceSignSeg','sign',v=>{state[state.mode==='point'?'pointSign':'sameSign']=Number(v);sync()});
-  for(const [id,key,unit] of [['q','q',1e-9],['q1','q1',1e-9],['q2','q2',1e-9],['d','d',1],['u','voltage',1]]){
+for(const [id,key,unit] of [['q','q',1e-9],['q1','q1',1e-9],['q2','q2',1e-9],['d','d',1],['u','voltage',1],['test','testNC',1]]){
   $('#'+id+'Range').oninput=e=>{
     state[key]=Number(e.target.value)*unit;
+    clearProbe();
     if(key==='d'){rebuildField();setTest(state.test.x,state.test.y)}
     sync();
   };
@@ -1155,6 +1296,10 @@ function local(e){
 function near([x,y]){
   const p=testPoint();return hypot(p.x-x,p.y-y)<22;
 }
+function snapBalance(pt){
+  const x=fieldZeroX();
+  return abs(x)<=3.1&&hypot(pt.x-x,pt.y)<min(.045,4/g.scale)?{x,y:0}:pt;
+}
 const pointers=new Map();
 let gesture;
 function probeAt([x,y]){
@@ -1162,11 +1307,26 @@ function probeAt([x,y]){
   if(!pt||abs(pt.x)>3.35||abs(pt.y)>2.55||near([x,y])){
     clearProbe();readouts();refresh(false);return;
   }
-  setProbe(pt.x,pt.y);
+  const point=snapBalance(pt);
+  setProbe(point.x,point.y);
   const tip=$('#probeTip');
   tip.hidden=false;
-  tip.style.left=clamp(x+tip.offsetWidth+22>g.w?x-tip.offsetWidth-16:x+17,4,g.w-tip.offsetWidth-4)+'px';
-  tip.style.top=clamp(y-tip.offsetHeight-16<5?y+18:y-tip.offsetHeight-16,4,g.h-tip.offsetHeight-4)+'px';
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  const points=[P(state.test.x,state.test.y),...sources.map(c=>P(c.x,0))];
+  const vectors=[vectorAt(point,state.probe.E),vectorAt(state.test,sample(state.test.x,state.test.y),true)];
+  for(const vector of vectors){
+    if(vector)for(const t of [.2,.5,.8,1])points.push(at(vector.start,vector.tip,t));
+  }
+  // Prefer a quadrant that doesn't cover the measured vector or either sphere.
+  let best=Infinity;
+  for(const [sx,sy] of [[1,-1],[-1,-1],[1,1],[-1,1]]){
+    const u=sx>0?x+18:x-18-w,v=sy>0?y+18:y-18-h;
+    const l=clamp(u,4,g.w-w-4),t=clamp(v,4,g.h-h-4);
+    const hits=points.filter(([a,b])=>a>l-14&&a<l+w+14&&b>t-14&&b<t+h+14).length;
+    const cost=hits*200+abs(l-u)+abs(t-v)+(t<50?40:0);
+    if(cost>=best)continue;
+    best=cost;tip.style.left=l+'px';tip.style.top=t+'px';
+  }
 }
 function pinchDistance(){
   const [p,q]=pointers.values();
@@ -1202,7 +1362,10 @@ canvas.onpointermove=e=>{
   if(hypot(dx,dy)>3)gesture.moved=true;
   if(gesture.kind==='test'){
     const pt=unproject(clamp(p[0]+gesture.dx,17,g.w-17),clamp(p[1]+gesture.dy,17,g.h-41));
-    if(pt)setTest(pt.x,pt.y);
+    if(pt){
+      const target=snapBalance(pt);
+      setTest(target.x,target.y);
+    }
   }else if(gesture.kind==='orbit'&&gesture.moved){
     cam.yaw=gesture.yaw-dx*.009;
     cam.pitch=clamp(gesture.pitch+dy*.008,-1.28,1.28);
