@@ -379,6 +379,8 @@
     "particle-devices.html",
     "cycloid.html",
     "generator.html",
+    "current-magnetic-field.html",
+    "left-right-hand-rules.html",
   ];
   const opticsRoutes = ["optics.html"];
 

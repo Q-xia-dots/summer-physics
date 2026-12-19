@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>左手定则与右手定则 · summer物理</title>
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#f3eee4;
+    --paper-hi:#f4faf6;
+    --ink:#173b3d;
+    --ink-soft:#3d5c5d;
+    --muted:#7d9896;
+    --red:#146e76;
+    --red-deep:#0f5b62;
+    --gold:#ad6109;
+    --gold-deep:#8a4d07;
+    --teal:#146e76;
+    --teal-deep:#0f5b62;
+    --purple:#6f4aa5;
+  --force:#c0392b;
+    --copper:#b96a2e;
+    --copper-deep:#6d3a16;
+    --copper-hi:#ffd9a1;
+    --line:rgba(23,59,61,.13);
+    --line-soft:rgba(23,59,61,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;overflow:hidden;color:var(--ink);font-family:var(--sans);
+    background:
+      radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),
+      radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.18),transparent 62%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);
+    background-size:3px 3px;opacity:.22;mix-blend-mode:multiply;
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  #app{
+    position:relative;z-index:1;height:100dvh;max-width:1780px;margin:0 auto;
+    display:grid;grid-template-columns:minmax(0,1fr) 386px;
+    grid-template-rows:auto minmax(0,1fr);
+    gap:14px 22px;padding:22px 30px 22px 38px;
+  }
+
+  /* ---------------------------------------------------------- header */
+  header{grid-column:1/-1;grid-row:1;display:flex;align-items:flex-end;justify-content:space-between;gap:26px;min-width:0;padding:1px 2px 0}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
+  .title-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:5px 0 3px}
+  h1{margin:0;font-family:var(--serif);font-size:clamp(28px,2.9vw,42px);line-height:1.1;font-weight:700;letter-spacing:.04em}
+  .title-line .en{font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:600;white-space:nowrap}
+  header p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-soft);letter-spacing:.012em}
+  .formula-stamp{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:22px;border-left:1px solid var(--line);white-space:nowrap;margin-bottom:3px}
+  .formula-stamp span{font-size:8.5px;letter-spacing:.17em;color:var(--muted);font-weight:600}
+  .formula-stamp b{font-family:var(--serif);font-style:italic;font-size:18px;font-weight:500;letter-spacing:.01em}
+
+  /* ---------------------------------------------------------- stage */
+  .stage{
+    grid-column:1;grid-row:2;position:relative;min-width:0;min-height:0;overflow:hidden;
+    border:2.5px solid #1e4145;border-radius:22px;
+    background:
+      radial-gradient(900px 480px at 50% -12%,#ffffff,transparent 70%),
+      radial-gradient(rgba(20,110,118,.07) .6px,transparent .7px) 0 0/7px 7px,
+      linear-gradient(178deg,#f3faf6 0%,#edf4ee 55%,#e8f1ea 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 26px 60px -46px rgba(18,56,52,.6);
+    display:flex;flex-direction:column;
+  }
+  .stage::after{content:"";position:absolute;inset:9px;border-radius:14px;border:1px solid rgba(23,59,61,.055);pointer-events:none;z-index:3}
+  .main-wrap{position:relative;flex:1 1 auto;min-height:0;margin:0;}
+  #mainCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  #mainCanvas.grabbing{cursor:grabbing}
+  .stage-top{position:absolute;left:19px;right:19px;top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;z-index:4}
+  .stage-tag{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600;pointer-events:auto}
+  .stage-tag .no{display:inline-grid;place-items:center;width:21px;height:21px;border:1px solid var(--line);border-radius:50%;font-family:var(--mono);font-size:8.5px;letter-spacing:0;color:var(--ink-soft)}
+  .stage-tag b{font-weight:600;color:var(--ink-soft);letter-spacing:.08em;font-size:10px}
+  .cam-pills{display:flex;gap:2px;padding:3px;border:1px solid rgba(23,59,61,.16);border-radius:10px;background:rgba(247,252,249,.86);backdrop-filter:blur(8px);pointer-events:auto}
+  .cam-pills button{border:0;background:none;padding:4px 10px;border-radius:7px;font-size:9.5px;color:var(--muted);letter-spacing:.04em;font-family:var(--sans)}
+  .cam-pills button:hover{color:var(--ink-soft)}
+  .cam-pills button.on{background:rgba(20,110,118,.11);color:var(--red-deep);font-weight:600}
+  .stage-bottom{position:absolute;left:19px;right:19px;bottom:13px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none;z-index:4}
+  .legend{display:flex;align-items:center;gap:13px;padding:5px 10px;border:1px solid rgba(23,59,61,.12);border-radius:9px;background:rgba(247,252,249,.86);backdrop-filter:blur(6px);font-size:9px;color:var(--ink-soft)}
+  .legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .legend i{display:block;width:14px;height:2px;border-radius:2px}
+  .legend .lw{background:linear-gradient(90deg,var(--copper-deep),var(--copper) 45%,var(--copper-hi) 55%,var(--copper))}
+  .legend .lf{background:var(--red)}
+  .legend .li{background:var(--gold)}
+  .hint{display:flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid rgba(23,59,61,.12);border-radius:999px;background:rgba(247,252,249,.86);backdrop-filter:blur(6px);font-size:9.5px;color:var(--ink-soft);letter-spacing:.03em}
+  .hint::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--red);box-shadow:inset 0 0 0 1.5px rgba(20,110,118,.25)}
+
+  /* ---------------------------------------------------------- small views */
+  .views{flex:none;display:grid;grid-template-columns:1.12fr .84fr 1.12fr;gap:10px;padding:8px 14px 14px;}
+  .view-card{position:relative;height:196px;border:1.5px solid rgba(23,59,61,.34);border-radius:14px;background:#f5faf7;overflow:hidden}
+  .view-card canvas{display:block;width:100%;height:100%}
+  .vc-head{position:absolute;left:11px;top:8px;display:flex;align-items:baseline;gap:6px;pointer-events:none}
+  .vc-head b{font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.05em}
+  .vc-head small{font-size:8px;color:var(--muted);letter-spacing:.05em}
+  .view-card::after{content:"";position:absolute;inset:5px;border-radius:10px;border:1px solid rgba(23,59,61,.05);pointer-events:none}
+
+  /* ---------------------------------------------------------- panel */
+  .panel{
+    grid-column:2;grid-row:2;align-self:stretch;min-height:0;overflow:auto;
+    padding:16px 17px 13px;border:1px solid rgba(23,59,61,.18);border-radius:22px;
+    background:linear-gradient(168deg,rgba(255,255,255,.86),rgba(243,250,246,.68));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(255,255,255,.86) inset,0 32px 80px -58px rgba(56,40,22,.62);
+    scrollbar-width:thin;scrollbar-color:rgba(23,59,61,.2) transparent;
+  }
+  .panel::-webkit-scrollbar{width:4px}
+  .panel::-webkit-scrollbar-thumb{background:rgba(23,59,61,.18);border-radius:3px}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px}
+  .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.23em;color:var(--red)}
+  .panel h2{font-family:var(--serif);font-size:16px;line-height:1.25;font-weight:700;margin:3px 0 0;letter-spacing:.02em;white-space:nowrap}
+  .panel-note{font-size:8.5px;letter-spacing:.12em;color:var(--muted);padding-top:4px;white-space:nowrap}
+  .panel-note::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+
+  .fig-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .fig-tabs button{border:1px solid rgba(23,59,61,.1);background:rgba(255,255,255,.22);border-radius:10px;padding:7px 3px 6px;text-align:center;font-size:9px;line-height:1.25;color:var(--muted);letter-spacing:.02em;transition:all .15s}
+  .fig-tabs button span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.04em;margin-bottom:2px;color:var(--muted)}
+  .fig-tabs button:hover{border-color:rgba(23,59,61,.22);color:var(--ink-soft)}
+  .fig-tabs button.on{border-color:rgba(20,110,118,.35);background:rgba(20,110,118,.085);color:var(--red-deep);font-weight:600}
+  .fig-tabs button.on span{color:var(--red)}
+
+  .rule-card{margin-top:10px;padding:9px 11px 8px;border:1px solid rgba(23,59,61,.1);border-radius:12px;background:rgba(255,255,255,.28)}
+  .rule-head{display:flex;align-items:baseline;gap:7px;margin-bottom:3px}
+  .rule-head .badge{font-size:8px;letter-spacing:.1em;color:var(--purple);border:1px solid rgba(111,74,165,.34);border-radius:5px;padding:1.5px 5px;white-space:nowrap}
+  .rule-head b{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.03em}
+  .rule-card p{margin:0;font-size:10.5px;line-height:1.7;color:var(--ink-soft)}
+
+  .section-label{display:flex;align-items:center;gap:8px;margin:11px 0 5px;font-size:8.5px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+  .section-label::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+
+  .switches{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .switch{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 2px;border:1px solid rgba(23,59,61,.11);border-radius:8px;background:rgba(255,255,255,.16);font-size:9.5px;color:var(--muted);transition:all .15s}
+  .switch i{width:7px;height:7px;border-radius:50%;background:rgba(23,59,61,.18);transition:background .15s}
+  .switch:hover{color:var(--ink-soft)}
+  .switch.on{border-color:rgba(20,110,118,.32);background:rgba(20,110,118,.085);color:var(--red-deep);font-weight:600}
+  .switch.on i{background:var(--red)}
+
+  .control{display:block;margin:7px 0 0}
+  .control-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:1px}
+  .control-head .name{font-size:10.5px;color:var(--ink-soft);letter-spacing:.02em}
+  .control-head .value{font-family:var(--mono);font-size:10.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .control-head .value b{font-weight:600}
+  .control-head .value small{font-family:var(--sans);font-size:8.5px;color:var(--muted);margin-left:2px}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:17px;margin:0;background:transparent;outline:none;--fill:50%}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(23,59,61,.14) var(--fill) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;margin-top:-5.5px;border-radius:50%;background:var(--paper-hi);border:2px solid var(--red);box-shadow:0 2px 5px rgba(60,40,25,.2)}
+  input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:rgba(23,59,61,.14)}
+  input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
+
+  .actions{display:flex;gap:6px;margin-top:6px}
+  .btn-main{flex:1.15;height:33px;border:0;border-radius:9px;background:var(--ink);color:var(--paper-hi);font-size:10.5px;letter-spacing:.06em;transition:background .15s}
+  .btn-main:hover{background:#1c4a4d}
+  .btn-ghost{flex:1;height:33px;border:1px solid rgba(23,59,61,.15);border-radius:9px;background:rgba(255,255,255,.25);font-size:10px;color:var(--ink-soft);transition:background .15s}
+  .btn-ghost:hover{background:rgba(255,255,255,.55)}
+
+  .formula-card{margin-top:9px;padding:8px 11px;border:1px solid rgba(173,97,9,.22);border-radius:11px;background:rgba(173,97,9,.05)}
+  .fc-label{font-size:8px;letter-spacing:.16em;color:var(--gold-deep);font-weight:700}
+  .fc-formula{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--ink);margin:2px 0 1px;line-height:1.4}
+  .fc-formula sub{font-size:.62em}
+  .fc-sub{font-size:8.5px;color:var(--muted);line-height:1.55}
+
+  ul.points{margin:0;padding:0;list-style:none}
+  ul.points li{position:relative;padding-left:11px;font-size:9.8px;line-height:1.62;color:var(--ink-soft);margin-bottom:2px}
+  ul.points li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--red);opacity:.75}
+
+  .view-notes{display:grid;gap:3px}
+  .view-note{display:flex;gap:7px;font-size:9.8px;line-height:1.6;color:var(--ink-soft)}
+  .view-note b{flex:none;font-weight:600;color:var(--ink);font-family:var(--serif);font-size:10.5px}
+
+  .panel-foot{margin-top:9px;padding-top:7px;border-top:1px solid var(--line-soft);font-size:8px;line-height:1.6;color:var(--muted)}
+
+  @media (max-height:880px){
+    #app{padding:16px 26px 16px 32px;gap:11px 18px}
+    h1{font-size:36px}
+    header p{font-size:11.5px}
+    .view-card{height:164px}
+    .panel{padding:13px 14px 11px}
+    .rule-card{margin-top:8px}
+    .section-label{margin:8px 0 4px}
+  }
+  @media (max-width:1100px){
+    #app{grid-template-columns:minmax(0,1fr) 348px;padding:16px 18px 16px 22px;gap:11px 14px}
+    .formula-stamp{display:none}
+    h1{font-size:30px}
+    .panel h2{font-size:14px}
+  }
+  @media (max-width:900px){
+    body{overflow:auto}
+    #app{display:flex;flex-direction:column;height:auto;min-height:100dvh;padding:15px;gap:11px}
+    .stage{order:1;width:100%;height:70vh;min-height:460px;flex:none}
+    .panel{order:2;width:100%;max-height:none;overflow:visible}
+    .panel h2{font-size:16px}
+    .views{grid-template-columns:1fr 1fr 1fr}
+    .view-card{height:118px}
+  }
+  @media (max-width:620px){
+    .views{grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px 8px 9px}
+    .view-card{height:96px;border-radius:10px}
+    .vc-head{left:7px;top:5px}
+    .vc-head b{font-size:10px}
+    .vc-head small{display:none}
+    .stage{min-height:400px;height:62vh}
+    h1{font-size:26px}
+    .title-line .en{display:none}
+    .stage-bottom{left:12px;right:12px;bottom:9px}
+    .legend{font-size:8px;gap:8px;padding:4px 7px}
+    .hint{display:none}
+    .cam-pills button{padding:4px 7px;font-size:8.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---------- 定则四模型：模式切换 & 图例色 ---------- */
+  .mode-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+  .mode-row[hidden]{display:none}
+  .mode-label{font-size:10px;color:var(--ink-soft);white-space:nowrap}
+  .seg{display:flex;gap:2px;padding:2px;border:1px solid rgba(23,59,61,.12);border-radius:8px}
+  .seg button{border:0;background:none;padding:4px 9px;border-radius:6px;font-size:9.5px;color:var(--muted);font-family:var(--sans)}
+  .seg button:hover{color:var(--ink-soft)}
+  .seg button.on{background:rgba(20,110,118,.12);color:var(--red-deep);font-weight:600}
+  .legend .lp{background:var(--purple)}
+  .legend .lforce{background:var(--force)}
+  .legend .lt{background:none;border-top:1.5px dashed var(--red);height:0}
+  .legend .lc{background:#fff1c8;border:1px solid rgba(173,97,9,.45)}
+
+  /* ---------- 站内导航：返回电磁学板块 / 首页 ---------- */
+  .site-back-row{display:flex;align-items:center;gap:14px;margin:0 0 4px}
+  .site-back{font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--red-deep);text-decoration:none;width:fit-content;border-bottom:1px dotted rgba(20,110,118,.36);padding-bottom:1px;line-height:1.4}
+  .site-back:hover{color:var(--red)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="site-back-row"><a class="site-back" href="../index.html#category-electromagnetism">← 返回电磁学板块</a><a class="site-back" href="../index.html" title="返回 summer物理首页">summer物理 首页</a></div>
+      <div class="kicker">ELECTROMAGNETISM · 安培力 · 洛伦兹力 · 动生电动势 · 感生电动势</div>
+      <div class="title-line"><h1>左手定则与右手定则</h1><span class="en">THREE-VIEW 3D MODELS</span></div>
+      <p>四个立体动态模型：左手定则判断安培力、洛伦兹力；右手定则判断动生电动势；楞次定律 + 右手螺旋定则判断感生电动势。</p>
+    </div>
+    <div class="formula-stamp"><span>LEFT / RIGHT-HAND RULES</span><b>F · B · v · I</b></div>
+  </header>
+
+  <section class="stage" id="stage">
+    <div class="main-wrap" id="mainWrap">
+      <canvas id="mainCanvas"></canvas>
+      <div class="stage-top">
+        <div class="stage-tag"><span class="no" id="tagNo">01</span><b id="tagName">通电直导线</b></div>
+        <div class="cam-pills" id="camPills">
+          <button type="button" data-cam="iso" class="on">斜视</button>
+          <button type="button" data-cam="front">正视图</button>
+          <button type="button" data-cam="top">俯视图</button>
+          <button type="button" data-cam="side">侧视图</button>
+        </div>
+      </div>
+      <div class="stage-bottom">
+        <div class="legend" id="legend"></div>
+        <div class="hint">拖动旋转 · 滚轮缩放 · 双击复位</div>
+      </div>
+    </div>
+    <div class="views">
+      <div class="view-card">
+        <canvas id="cvFront"></canvas>
+        <div class="vc-head"><b>正视图</b><small>从前方看 · 沿 −z</small></div>
+      </div>
+      <div class="view-card">
+        <canvas id="cvTop"></canvas>
+        <div class="vc-head"><b>俯视图</b><small>从上方看 · 沿 −y</small></div>
+      </div>
+      <div class="view-card">
+        <canvas id="cvSide"></canvas>
+        <div class="vc-head"><b>侧视图</b><small>从右侧看 · 沿 −x</small></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <div><div class="eyebrow">THREE-VIEW LAB</div><h2>左手定则与右手定则</h2></div>
+      <span class="panel-note">实时三维</span>
+    </div>
+
+    <div class="fig-tabs" id="figTabs">
+      <button type="button" data-fig="0" class="on"><span>图一</span>安培力</button>
+      <button type="button" data-fig="1"><span>图二</span>洛伦兹力</button>
+      <button type="button" data-fig="2"><span>图三</span>动生电动势</button>
+      <button type="button" data-fig="3"><span>图四</span>感生电动势</button>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-head"><span class="badge" id="ruleBadge">左手定则</span><b id="ruleTitle">安培力 · 左手定则</b></div>
+      <p id="ruleText"></p>
+    </div>
+
+    <div class="mode-row" id="modeRow" hidden>
+      <span class="mode-label" id="modeLabel"></span>
+      <div class="seg" id="modeSeg"></div>
+    </div>
+
+    <div class="section-label">CONTROL · 控制</div>
+    <div class="switches">
+      <button type="button" class="switch on" id="swField" aria-pressed="true"><i></i>磁场</button>
+      <button type="button" class="switch on" id="swCurrent" aria-pressed="true"><i></i><span id="swCurrentLabel">电流流动</span></button>
+      <button type="button" class="switch" id="swRotate" aria-pressed="false"><i></i>自动旋转</button>
+    </div>
+    <label class="control">
+      <span class="control-head"><span class="name">演示速度</span><span class="value"><b id="speedVal">1.0</b><small>×</small></span></span>
+      <input id="speedRange" type="range" min="0.2" max="2.2" step="0.1" value="1" aria-label="演示速度">
+    </label>
+    <div class="actions">
+      <button type="button" class="btn-main" id="playBtn">暂停</button>
+      <button type="button" class="btn-ghost" id="resetBtn">复位视角</button>
+    </div>
+
+    <div class="formula-card">
+      <div class="fc-label" id="fcLabel">公式</div>
+      <div class="fc-formula" id="formula"></div>
+      <div class="fc-sub" id="formulaNote"></div>
+    </div>
+
+    <div class="section-label">NOTES · 要点</div>
+    <ul class="points" id="points"></ul>
+
+    <div class="section-label">VIEWS · 三视图说明</div>
+    <div class="view-notes" id="viewNotes"></div>
+
+    <div class="panel-foot">下方三幅小图为严格正交投影（正投影），与上方立体图共用同一时刻的动画状态；立体图可用鼠标 / 触屏旋转、滚轮缩放。</div>
+  </aside>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================================================================
+   0. 基础常量与小工具
+   ================================================================ */
+const TAU = Math.PI * 2;
+const DEG = Math.PI / 180;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+const INK = '#173b3d';
+const INK_SOFT = '#3d5c5d';
+const MUTED = '#7d9896';
+const RED = '#146e76';
+const RED_DEEP = '#0f5b62';
+const GOLD = '#ad6109';
+const GOLD_DEEP = '#8a4d07';
+const TEAL = '#146e76';
+const PAPER_HI = '#f4faf6';
+/* —— 参考「电源驱动单杆」的材质与标注色 —— */
+const CREAM = '#fff3cf';
+const PURPLE = '#6f4aa5';
+const FORCE = '#c0392b';
+const COPPER = '#b96a2e';
+const COPPER_DEEP = '#6d3a16';
+const COPPER_HI = '#ffd9a1';
+const SERIF = '"Noto Serif SC","Songti SC","STSong",Georgia,serif';
+const SANS = '"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif';
+const MONO = '"Cascadia Mono","SFMono-Regular",Consolas,monospace';
+
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const nrm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+/* ---------- 路径（按弧长取点） ---------- */
+function prepPath(o) {
+  if (o._cum) return o;
+  const pts = o.pts, n = pts.length, cum = new Float64Array(n);
+  for (let i = 1; i < n; i++) cum[i] = cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+  o._cum = cum; o._len = cum[n - 1] || 1;
+  return o;
+}
+function pathAt(o, t) {
+  const pts = o.pts, cum = o._cum || prepPath(o)._cum, n = pts.length, len = o._len;
+  let s = (((t % 1) + 1) % 1) * len;
+  let lo = 0, hi = n - 1;
+  while (lo < hi - 1) { const mid = (lo + hi) >> 1; if (cum[mid] <= s) lo = mid; else hi = mid; }
+  const seg = (cum[hi] - cum[lo]) || 1, f = (s - cum[lo]) / seg;
+  const a = pts[lo], b = pts[hi];
+  return {
+    p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f],
+    d: nrm3([b[0] - a[0], b[1] - a[1], b[2] - a[2]])
+  };
+}
+function fracOfIndex(pts, idx) {
+  let total = 0, s = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+    total += d; if (i <= idx) s += d;
+  }
+  return total ? s / total : 0;
+}
+
+/* ================================================================
+   1. 四个场景的几何构造
+      （共用坐标：x 向右、y 向上、z 指向观察者；B 向里 = −z，B 向上 = +y）
+   ================================================================ */
+
+/* 匀强磁场：垂直纸面向里（−z）。立体图用箭头，正视图用 × 标记。 */
+function addUniformFieldZ(objs, flows, marks, xs, ys) {
+  for (const x of xs) {
+    for (const y of ys) {
+      objs.push({
+        pts: [[x, y, 1.15], [x, y, -1.15]], width: 1.6, color: RED, alpha: 0.62,
+        group: 'field', fade: true, arrows: [{ t: 0.985, size: 8 }]
+      });
+      flows.push({
+        pts: [[x, y, 1.15], [x, y, -1.15]], count: 1, speed: 0.22, size: 6.4,
+        color: RED, kind: 'chev', group: 'field', offset: ((x * 0.37 + y * 0.61) % 1 + 1) % 1
+      });
+      marks.push({ p: [x, y, 0], kind: 'cross', size: 5.0, color: RED, views: ['front'], group: 'field', alpha: 0.72 });
+    }
+  }
+}
+
+
+/* 匀强磁场区域：虚线长方体框 + 顶部“匀强磁场”标注（框内 B 大小、方向处处相同） */
+function addFieldBox(objs, labels, X, Y, Z, mainY) {
+  const rectF = [[-X, -Y, Z], [X, -Y, Z], [X, Y, Z], [-X, Y, Z], [-X, -Y, Z]];
+  const rectB = [[-X, -Y, -Z], [X, -Y, -Z], [X, Y, -Z], [-X, Y, -Z], [-X, -Y, -Z]];
+  objs.push({ pts: rectF, width: 1.15, color: RED, alpha: 0.34, dash: [5, 5], group: 'field' });
+  objs.push({ pts: rectB, width: 1.15, color: RED, alpha: 0.22, dash: [5, 5], group: 'field' });
+  for (const [x, y] of [[-X, -Y], [X, -Y], [X, Y], [-X, Y]]) {
+    objs.push({ pts: [[x, y, -Z], [x, y, Z]], width: 1.0, color: RED, alpha: 0.24, dash: [5, 5], group: 'field' });
+  }
+  if (mainY !== undefined) {
+    labels.push({ p: [0, mainY, 0], text: '匀强磁场', size: 15, color: RED, serif: true, weight: 600, views: ['main'] });
+    labels.push({ p: [0, Y + 0.3, 0], text: '匀强磁场', size: 15, color: RED, serif: true, weight: 600, views: ['front', 'side'] });
+  } else {
+    labels.push({ p: [0, Y + 0.3, 0], text: '匀强磁场', size: 15, color: RED, serif: true, weight: 600, views: ['main', 'front', 'side'] });
+  }
+  labels.push({ p: [0, 0, -Math.max(Y, Z)], text: '匀强磁场', size: 14, color: RED, serif: true, weight: 600, views: ['top'], dy: -12 });
+}
+
+/* ---------- 图一：安培力（左手定则） ---------- */
+function buildAmpere(mode) {
+  const objs = [], flows = [], marks = [], labels = [];
+  const dir = mode === 0 ? 1 : -1;    // 电流方向：+x / −x
+  const Lx = 1.55;
+  const wpts = dir > 0 ? [[-Lx, 0, 0], [Lx, 0, 0]] : [[Lx, 0, 0], [-Lx, 0, 0]];
+  objs.push({
+    pts: wpts, width: 5.4, color: INK, cap: 'round', group: 'wire',
+    arrows: [0.12, 0.30, 0.50, 0.70, 0.88].map(t => ({ t, size: 10.5, color: CREAM }))
+  });
+  flows.push({ pts: wpts, count: 10, speed: 0.27, size: 3.2, color: CREAM, kind: 'dot', group: 'current' });
+
+  addUniformFieldZ(objs, flows, marks, [-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8], [-1.2, -0.6, 0, 0.6, 1.2]);
+  addFieldBox(objs, labels, 1.95, 1.42, 1.2);
+
+  /* 安培力 F：向上（mode0）或向下（mode1） */
+  const fy = dir;
+  objs.push({
+    pts: [[0, 0.06 * fy, 0], [0, 1.28 * fy, 0]], width: 3.6, color: FORCE, group: 'force',
+    arrows: [{ t: 0.985, size: 14, color: FORCE }]
+  });
+
+  labels.push({ p: [0.30 * dir, 0.58 * fy, 0], text: 'F安', size: 20, color: FORCE, serif: true, weight: 700, dx: 14, dy: 0, views: ['main'] });
+  labels.push({ p: [0.26 * dir, 0.30 * fy, 0], text: 'F安', size: 15, color: FORCE, serif: true, weight: 700, dx: 4, dy: 0, views: ['front', 'side'] });
+  labels.push({ p: [1.72 * dir, 0.30, 0], text: 'I', size: 24, color: GOLD, italic: true, serif: true, weight: 600, views: ['main', 'front'] });
+  labels.push({ p: [-2.28, 1.45, 0.55], text: 'B', size: 19, color: RED, italic: true, serif: true, weight: 600, views: ['main', 'front'] });
+
+  return { objects: objs, flows, marks, labels, defYaw: 26 * DEG, defPitch: 17 * DEG };
+}
+
+/* ---------- 图二：洛伦兹力（左手定则） ---------- */
+function buildLorentz(mode) {
+  const objs = [], flows = [], marks = [], labels = [];
+  const sign = mode === 0 ? 1 : -1;   // +1 正电荷（逆时针）；−1 负电荷（顺时针）
+  const R0 = 0.9, th0 = -Math.PI / 2, wAng = 0.9;
+
+  /* 圆形轨迹 */
+  const orbit = [];
+  for (let i = 0; i <= 72; i++) { const th = th0 + TAU * i / 72; orbit.push([R0 * Math.cos(th), R0 * Math.sin(th), 0]); }
+  objs.push({ pts: orbit, width: 1.35, color: RED, alpha: 0.6, dash: [6, 6], group: 'trail' });
+  flows.push({
+    pts: sign > 0 ? orbit : orbit.slice().reverse(), count: 5, speed: wAng / TAU,
+    size: 6.6, color: RED, kind: 'chev', group: 'current', offset: 0.08
+  });
+
+  addUniformFieldZ(objs, flows, marks, [-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8], [-1.2, -0.6, 0, 0.6, 1.2]);
+  addFieldBox(objs, labels, 1.95, 1.42, 1.2);
+
+  marks.push({ p: [0, 0, 0], kind: 'dot', size: 3.0, color: MUTED, views: ['main', 'front'] });
+  labels.push({ p: [0, 0, 0], text: 'O', size: 15, color: MUTED, italic: true, serif: true, weight: 500, dx: -15, dy: 13, views: ['main', 'front'] });
+  labels.push({ p: [-2.28, 1.34, 0.55], text: 'B', size: 19, color: RED, italic: true, serif: true, weight: 600, views: ['main', 'front'] });
+
+  return {
+    objects: objs, flows, marks, labels, defYaw: 24 * DEG, defPitch: 16 * DEG,
+    dyn: (t) => {
+      const th = th0 + sign * wAng * t;
+      const px = R0 * Math.cos(th), py = R0 * Math.sin(th);
+      const vx = -Math.sin(th) * sign, vy = Math.cos(th) * sign;
+      const fx = -Math.cos(th) * sign, fy = -Math.sin(th) * sign;
+      return [
+        { t: 'ball', p: [px, py, 0], r: 12, glyph: sign > 0 ? '+' : '−' },
+        { t: 'arrow', a: [px, py, 0], b: [px + vx * 0.55, py + vy * 0.55, 0], color: GOLD, width: 2.6, head: 12 },
+        { t: 'label', p: [px + vx * 0.62, py + vy * 0.62, 0], text: 'v', size: 17, color: GOLD, italic: true, serif: true, weight: 700, dx: 0, dy: -8, views: ['main', 'front'] },
+        { t: 'arrow', a: [px, py, 0], b: [px + fx * 0.55, py + fy * 0.55, 0], color: FORCE, width: 2.6, head: 12 },
+        { t: 'label', p: [px + fx * 0.64, py + fy * 0.64, 0], text: 'F洛', size: 14, color: FORCE, serif: true, weight: 700, dx: 12, dy: 10, views: ['main', 'front'] }
+      ];
+    }
+  };
+}
+
+/* ---------- 图三：动生电动势（右手定则） ---------- */
+function buildMotional(mode) {
+  const objs = [], flows = [], marks = [], labels = [];
+  const H = 0.82, xL = -1.78, xR = 1.42;
+
+  /* 导轨 + 左端导线 + 电阻 R */
+  objs.push({ pts: [[xL, H, 0], [xR, H, 0]], width: 2.4, color: INK, group: 'wire' });
+  objs.push({ pts: [[xL, -H, 0], [xR, -H, 0]], width: 2.4, color: INK, group: 'wire' });
+  objs.push({ pts: [[xL, H, 0], [xL, 0.34, 0]], width: 2.4, color: INK, group: 'wire' });
+  objs.push({ pts: [[xL, -0.34, 0], [xL, -H, 0]], width: 2.4, color: INK, group: 'wire' });
+  objs.push({
+    pts: [[xL - 0.17, -0.34, 0], [xL + 0.17, -0.34, 0], [xL + 0.17, 0.34, 0], [xL - 0.17, 0.34, 0], [xL - 0.17, -0.34, 0]],
+    width: 1.7, color: INK, group: 'wire', fill: '#e0a35d'
+  });
+  labels.push({ p: [xL, 0.0, 0], text: 'R', size: 16, color: '#3a1e0c', italic: true, serif: true, weight: 700 });
+
+  addUniformFieldZ(objs, flows, marks, [-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8], [-1.2, -0.6, 0, 0.6, 1.2]);
+  addFieldBox(objs, labels, 1.95, 1.42, 1.2);
+  labels.push({ p: [-2.28, 1.34, 0.55], text: 'B', size: 19, color: RED, italic: true, serif: true, weight: 600, views: ['main', 'front'] });
+
+  return {
+    objects: objs, flows, marks, labels, defYaw: 24 * DEG, defPitch: 16 * DEG,
+    dyn: (t) => {
+      const xmin = -1.05, xmax = 0.90, T0 = 0.17;
+      const phase = ((t * T0) % 1 + 1) % 1;
+      const xr = mode === 0 ? xmin + (xmax - xmin) * phase : xmax - (xmax - xmin) * phase;
+      const dirSign = mode === 0 ? 1 : -1;
+      const A = [xr, -H], B = [xr, H], C = [xL, H], D = [xL, -H];
+      const pts = [];
+      const addEdge = (a, b, n) => { for (let i = 0; i < n; i++) { const f = i / n; pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 0]); } };
+      if (dirSign > 0) { addEdge(A, B, 10); addEdge(B, C, 26); addEdge(C, D, 10); addEdge(D, A, 26); }
+      else { addEdge(B, A, 10); addEdge(A, D, 26); addEdge(D, C, 10); addEdge(C, B, 26); }
+      const op = { pts }; prepPath(op);
+      const out = [];
+      const ph = ((t * 0.24) % 1 + 1) % 1;
+      for (let i = 0; i < 14; i++) { const s = pathAt(op, (ph + i / 14) % 1); out.push({ t: 'dot', p: s.p, size: 3.0, color: CREAM }); }
+      for (let i = 0; i < 6; i++) { const s = pathAt(op, (ph + 0.02 + i / 6) % 1); out.push({ t: 'chev', p: s.p, d: s.d, size: 7.2, color: CREAM }); }
+      out.push({ t: 'wire', pts: [[xr, -H, 0], [xr, H, 0]], width: 4.4 });
+      out.push({ t: 'arrow', a: [xr, 0.4, 0], b: [xr + dirSign * 0.7, 0.4, 0], color: GOLD, width: 2.8, head: 12 });
+      out.push({ t: 'label', p: [xr + dirSign * 0.82, 0.4, 0], text: 'v', size: 18, color: GOLD, italic: true, serif: true, weight: 700, dy: -8, views: ['main', 'front'] });
+      out.push({ t: 'arrow', a: [xr, -0.4, 0], b: [xr - dirSign * 0.7, -0.4, 0], color: FORCE, width: 2.8, head: 12 });
+      out.push({ t: 'label', p: [xr - dirSign * 0.82, -0.4, 0], text: 'F安', size: 15, color: FORCE, serif: true, weight: 700, dy: 10, views: ['main', 'front'] });
+      out.push({ t: 'label', p: [xr, H + 0.16, 0], text: 'I', size: 18, color: GOLD, italic: true, serif: true, weight: 700, dy: -8, views: ['main', 'front'] });
+      return out;
+    }
+  };
+}
+
+/* ---------- 图四：感生电动势（楞次定律 + 右手螺旋定则） ---------- */
+function buildInduced(mode) {
+  const objs = [], flows = [], marks = [], labels = [];
+  const R1 = 1.15;
+
+  /* 铜环（水平放置） */
+  const ring = [];
+  for (let i = 0; i <= 76; i++) { const th = TAU * i / 76; ring.push([R1 * Math.cos(th), 0, -R1 * Math.sin(th)]); }
+  objs.push({ pts: ring, width: 4.2, color: INK, group: 'wire', cap: 'round' });
+
+  /* 原磁场：竖直向上（+y） */
+  const g = [-1.45, -0.725, 0, 0.725, 1.45];
+  addFieldBox(objs, labels, 1.65, 1.05, 1.65, 1.86);
+  for (const x of g) {
+    for (const z of g) {
+      const pts = [[x, -0.95, z], [x, 0.95, z]];
+      objs.push({ pts, width: 1.9, color: RED, alpha: 0.62, group: 'field', fade: true, arrows: [{ t: 0.985, size: 9 }] });
+      flows.push({ pts, count: 1, speed: 0.20, size: 6.8, color: RED, kind: 'chev', group: 'field', offset: ((x * 0.31 + z * 0.47) % 1 + 1) % 1 });
+      marks.push({ p: [x, 0, z], kind: 'odot', size: 4.6, color: RED, views: ['top'], group: 'field' });
+    }
+  }
+
+  /* 感应磁场 B感：增大→向下（−y）；减小→向上（+y） */
+  const sig = mode === 0 ? -1 : 1;
+  for (const [x, z] of [[0.52, 0.52], [-0.52, 0.52], [0.52, -0.52], [-0.52, -0.52]]) {
+    const a = [x, -0.55 * sig, z], b = [x, 0.55 * sig, z];
+    objs.push({ pts: [a, b], width: 2.2, color: PURPLE, alpha: 0.85, group: 'field', fade: true, arrows: [{ t: 0.985, size: 8 }] });
+    flows.push({ pts: [a, b], count: 1, speed: 0.3, size: 6.0, color: PURPLE, kind: 'chev', group: 'field', offset: ((x * 0.2 + z * 0.1) % 1 + 1) % 1 });
+    marks.push({ p: [x, 0, z], kind: sig < 0 ? 'cross' : 'odot', size: 5.0, color: PURPLE, views: ['top'], group: 'field' });
+  }
+
+  /* 感应电流：B 增大 → 俯视顺时针（θ 递减）；B 减小 → 逆时针 */
+  const curSign = mode === 0 ? -1 : 1;
+  const ringDir = [];
+  for (let i = 0; i <= 76; i++) { const th = curSign * TAU * i / 76; ringDir.push([R1 * Math.cos(th), 0, -R1 * Math.sin(th)]); }
+  flows.push({ pts: ringDir, count: 10, speed: 0.14, size: 3.2, color: CREAM, kind: 'dot', group: 'current' });
+  flows.push({ pts: ringDir, count: 8, speed: 0.14, size: 9.0, color: CREAM, kind: 'chev', group: 'current', offset: 0.03 });
+
+  labels.push({ p: [0.78, 0.06, -0.78], text: 'I感', size: 19, color: GOLD, serif: true, weight: 700, dx: 14, dy: -10 });
+  labels.push({ p: [-1.45, 1.12, -1.45], text: 'B原', size: 19, color: RED, serif: true, weight: 700, dx: -6, dy: -12, views: ['main', 'side'] });
+  labels.push({ p: [0.52, 0.72 * sig, 0.52], text: 'B感', size: 16, color: PURPLE, serif: true, weight: 700, dx: 20, dy: 0, views: ['main', 'front', 'side'] });
+
+  return { objects: objs, flows, marks, labels, defYaw: 26 * DEG, defPitch: 30 * DEG };
+}
+
+/* ================================================================
+   2. 场景元信息（面板文案）
+   ================================================================ */
+const META = [
+  {
+    no: '01', name: '安培力', badge: '左手定则', ruleTitle: '安培力 · 左手定则',
+    rule: '伸开左手，让磁感线穿入手心（B 向里 ⇒ 手心朝外），四指指向电流方向 I，拇指所指就是安培力 F 的方向。',
+    formula: 'F = BIL sinθ',
+    formulaNote: 'I ⊥ B 时 F = BIL；F 垂直于 I、B 所决定的平面。',
+    points: [
+      '虚线框内为匀强磁场：磁感线等间距、互相平行，B 大小方向处处相同。',
+      'B 向里 ⇒ 手心迎着磁感线；四指指向电流方向 I。',
+      'I 向右、B 向里 ⇒ 拇指指向 F 向上。',
+      '电流反向，安培力也反向（切换“电流方向”看看）。'
+    ],
+    views: [
+      ['正视图', '导体水平，电流向右；× 表示磁场向里；F 竖直向上。'],
+      ['俯视图', '磁场箭头沿 −z 投影成竖直箭头；导体缩成一条水平线。'],
+      ['侧视图', '从右端看：导体缩成一点，磁场水平向右，F 向上。']
+    ],
+    legend: [['lw', '载流导体'], ['li', '电流 I'], ['lf', '磁场 B（向里）'], ['lforce', '安培力 F']],
+    modes: { label: '电流方向', options: ['I 向右 →', 'I 向左 ←'] }
+  },
+  {
+    no: '02', name: '洛伦兹力', badge: '左手定则', ruleTitle: '洛伦兹力 · 左手定则',
+    rule: '伸开左手，让磁感线穿入手心（B 向里），四指指向正电荷的运动方向 v，拇指所指就是洛伦兹力 F 的方向；负电荷则四指指向 v 的反方向。',
+    formula: 'F = qvB sinθ',
+    formulaNote: 'v ⊥ B 时 F = qvB；F ⊥ v，只改变速度方向 ⇒ 匀速圆周运动，r = mv / (qB)。',
+    points: [
+      '虚线框内为匀强磁场：磁感线等间距、互相平行，B 大小方向处处相同。',
+      'B 向里、正电荷：左手四指沿 v，拇指指向圆心 ⇒ F 提供向心力。',
+      '正电荷逆时针转；负电荷受力反向，顺时针转（切换电荷正负）。',
+      '洛伦兹力始终垂直于速度，不做功，速率不变。'
+    ],
+    views: [
+      ['正视图', '轨迹圆在纸面内；× 表示磁场向里；F 指向圆心。'],
+      ['俯视图', '轨迹圆的投影退化为一条水平线段，磁场沿水平方向。'],
+      ['侧视图', '从右端看：轨迹退化成竖直线段，磁场水平向右。']
+    ],
+    legend: [['lt', '轨迹'], ['lf', '磁场 B'], ['li', '速度 v'], ['lforce', '洛伦兹力 F']],
+    modes: { label: '电荷正负', options: ['正电荷 +', '负电荷 −'] }
+  },
+  {
+    no: '03', name: '动生电动势', badge: '右手定则', ruleTitle: '动生电动势 · 右手定则',
+    rule: '伸开右手，让磁感线穿入手心（B 向里），拇指指向导体运动方向 v，四指所指就是感应电流的方向（即动生电动势的方向）。',
+    formula: 'E = BLv',
+    formulaNote: 'L 为两导轨间距；感应电流 I = BLv / R，安培力 F安 = B²L²v / R。',
+    points: [
+      '虚线框内为匀强磁场：磁感线等间距、互相平行，B 大小方向处处相同。',
+      '导体棒向右切割磁感线：B 向里 ⇒ 四指向上 ⇒ 棒中电流由下向上。',
+      '导体棒相当于电源（内部电流由负极到正极），外电路经 R 构成回路。',
+      '安培力 F安 向左，阻碍相对运动（楞次定律的体现）。'
+    ],
+    views: [
+      ['正视图', '回路在纸面内；导体棒竖直，向右运动；× 表示磁场向里。'],
+      ['俯视图', '整个回路退化为一条水平线；磁场箭头投影为竖直箭头。'],
+      ['侧视图', '从右端看：回路退化为竖直线段，磁场水平向右。']
+    ],
+    legend: [['lw', '导体棒'], ['li', '速度 v'], ['lf', '磁场 B'], ['lforce', '安培力 F'], ['lc', '电流 I']],
+    modes: { label: '运动方向', options: ['v 向右 →', 'v 向左 ←'] }
+  },
+  {
+    no: '04', name: '感生电动势', badge: '楞次定律', ruleTitle: '感生电动势 · 楞次定律',
+    rule: '磁通量增大时，感应电流的磁场与原磁场反向；减小时同向（增反减同）。再用右手螺旋定则：拇指指向感应磁场方向，四指弯曲方向就是感应电流方向。',
+    formula: 'E = n ΔΦ/Δt = nS ΔB/Δt',
+    formulaNote: 'Φ = BS；B 变化时线圈中产生感生电动势（不切割磁感线）。',
+    points: [
+      '虚线框内为匀强磁场：原磁场 B 等间距、互相平行，大小方向处处相同。',
+      '原磁场 B 向上；B 增大 ⇒ 感应磁场向下 ⇒ 俯视电流顺时针。',
+      'B 减小 ⇒ 感应磁场向上 ⇒ 俯视电流逆时针（切换 B 变化方向）。',
+      '感应磁场总是“阻碍”原磁通量的变化 —— 增反减同。'
+    ],
+    views: [
+      ['正视图', '圆环退化为一条水平线段；原磁场 B 与感应磁场 B感 都竖直，箭头显示方向。'],
+      ['俯视图', '圆环 + 原磁场 ⊙ + 感应磁场 ⊗（或 ⊙）+ 环上电流方向。'],
+      ['侧视图', '与正视图相同：圆环边看为线段，磁场竖直。']
+    ],
+    legend: [['lf', '原磁场 B'], ['lp', '感应磁场 B感'], ['li', '感应电流 I感']],
+    modes: { label: '原磁场变化', options: ['B 增大 ↑', 'B 减小 ↓'] }
+  }
+];
+
+const SCENE_BUILDERS = [buildAmpere, buildLorentz, buildMotional, buildInduced];
+
+function finalizeScene(sc, i) {
+  sc.objects.forEach(prepPath);
+  sc.flows.forEach(prepPath);
+  const all = [];
+  sc.objects.forEach(o => o.pts.forEach(p => all.push(p)));
+  sc.flows.forEach(f => f.pts.forEach(p => all.push(p)));
+  sc.marks.forEach(m => all.push(m.p));
+  sc.labels.forEach(l => all.push(l.p));
+  sc._pts = all;
+  /* 每个视图各自的取景范围：隐藏的场线/标记不参与该视图的缩放 */
+  sc._ptsByView = {};
+  for (const vn of ['main', 'front', 'top', 'side']) {
+    const vp = [];
+    sc.objects.forEach(o => { if (!(o.hide && o.hide.indexOf(vn) >= 0)) o.pts.forEach(p => vp.push(p)); });
+    sc.flows.forEach(f => { if (!(f.hide && f.hide.indexOf(vn) >= 0)) f.pts.forEach(p => vp.push(p)); });
+    sc.marks.forEach(m => { if (!(m.views && m.views.indexOf(vn) < 0)) vp.push(m.p); });
+    sc.labels.forEach(l => { if (!(l.views && l.views.indexOf(vn) < 0)) vp.push(l.p); });
+    sc._ptsByView[vn] = vp.length ? vp : all;
+  }
+  let rmax = 0;
+  for (const p of all) rmax = Math.max(rmax, Math.hypot(p[0], p[1], p[2]));
+  sc.rad = rmax;
+  sc.dist = rmax / Math.sin(18 * DEG) * 1.0;
+  sc.meta = META[i];
+  return sc;
+}
+
+const scenes = [];
+for (let i = 0; i < SCENE_BUILDERS.length; i++) scenes.push(finalizeScene(SCENE_BUILDERS[i](0), i));
+
+
+/* ================================================================
+   3. 相机与投影
+   ================================================================ */
+function camBasis(yaw, pitch, up) {
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const e = [cp * Math.sin(yaw), sp, cp * Math.cos(yaw)];   // 目标 → 眼睛 的方向
+  const f = [-e[0], -e[1], -e[2]];
+  let r = cross3(f, up);
+  if (Math.hypot(r[0], r[1], r[2]) < 1e-6) r = [1, 0, 0];
+  r = nrm3(r);
+  const u = cross3(r, f);
+  return { e, f, r, u };
+}
+
+const ORTHO_VIEW = {
+  front: { yaw: 0, pitch: 0, up: [0, 1, 0] },
+  top: { yaw: 0, pitch: Math.PI / 2, up: [0, 0, -1] },
+  side: { yaw: Math.PI / 2, pitch: 0, up: [0, 1, 0] }
+};
+
+function makeOrthoCam(sc, viewName, w, h) {
+  const v = ORTHO_VIEW[viewName];
+  const { r, u, f } = camBasis(v.yaw, v.pitch, v.up);
+  let xmin = 1e9, xmax = -1e9, ymin = 1e9, ymax = -1e9;
+  const fitPts = sc._ptsByView[viewName] || sc._pts;
+  for (const p of fitPts) {
+    const x = dot3(p, r), y = dot3(p, u);
+    if (x < xmin) xmin = x; if (x > xmax) xmax = x;
+    if (y < ymin) ymin = y; if (y > ymax) ymax = y;
+  }
+  const mx = 0.14, my = 0.14;
+  xmin -= mx; xmax += mx; ymin -= my; ymax += my;
+  const padX = 16, padTop = 32, padBot = 10;
+  const scale = Math.min((w - 2 * padX) / (xmax - xmin), (h - padTop - padBot) / (ymax - ymin));
+  const cx = w / 2 - scale * (xmin + xmax) / 2;
+  const cy = (padTop + (h - padBot)) / 2 + scale * (ymin + ymax) / 2;
+  return {
+    ortho: true, scale, cx, cy, r, u, f,
+    project(p) { const x = dot3(p, r), y = dot3(p, u); return [cx + x * scale, cy - y * scale, dot3(p, f)]; }
+  };
+}
+
+function makePerspCam(sc, w, h, cam) {
+  const { e, f, r, u } = camBasis(cam.yaw, cam.pitch, [0, 1, 0]);
+  const d = sc.dist * cam.zoom;
+  const eye = [e[0] * d, e[1] * d, e[2] * d];
+  const focal = (h / 2) / Math.tan(18 * DEG);
+  return {
+    ortho: false, focal, dist: d,
+    project(p) {
+      const dx = p[0] - eye[0], dy = p[1] - eye[1], dz = p[2] - eye[2];
+      const zc = dx * f[0] + dy * f[1] + dz * f[2];
+      if (zc < 0.12) return null;
+      return [w / 2 + (dx * r[0] + dy * r[1] + dz * r[2]) * focal / zc,
+              h / 2 - (dx * u[0] + dy * u[1] + dz * u[2]) * focal / zc, zc];
+    }
+  };
+}
+
+/* ================================================================
+   4. 渲染
+   ================================================================ */
+function tri(ctx, x, y, ang, size, color, alpha, edge) {
+  const c = Math.cos(ang), s = Math.sin(ang), w = size * 0.40;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x + c * size * 0.62, y + s * size * 0.62);
+  ctx.lineTo(x - c * size * 0.36 - s * w, y - s * size * 0.36 + c * w);
+  ctx.lineTo(x - c * size * 0.36 + s * w, y - s * size * 0.36 - c * w);
+  ctx.closePath();
+  ctx.fill();
+  if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1.1; ctx.lineJoin = 'round'; ctx.stroke(); }
+  ctx.globalAlpha = 1;
+}
+
+function drawAll(ctx, w, h, cam, sc, st, viewName, k) {
+  ctx.clearRect(0, 0, w, h);
+  const items = [];
+  const isMain = viewName === 'main';
+  /* 主视图切到某个正交方向时按该视图的可见性规则过滤（仍用透视投影） */
+  const effView = (viewName === 'main' && st.viewPreset && st.viewPreset !== 'iso') ? st.viewPreset : viewName;
+
+  /* ---- 线状对象 ---- */
+  for (const o of sc.objects) {
+    if (o.hide && o.hide.indexOf(effView) >= 0) continue;
+    if (o.group === 'field' && !st.showField) continue;
+    const pr = []; let dsum = 0, cnt = 0;
+    for (const p of o.pts) { const q = cam.project(p); if (q) { pr.push(q); dsum += q[2]; cnt++; } }
+    if (cnt < 2) continue;
+    items.push({
+      kind: 'poly', depth: dsum / cnt, pr, width: Math.max(0.8, o.width * k),
+      color: o.color, alpha: (o.alpha === undefined ? 1 : o.alpha), dash: o.dash, cap: o.cap || 'round',
+      fade: !!o.fade, group: o.group || '', fill: o.fill
+    });
+    if (o.arrows) {
+      for (const a of o.arrows) {
+        const s = pathAt(o, a.t);
+        const q1 = cam.project(s.p);
+        if (!q1) continue;
+        const q2 = cam.project(add(s.p, mul(s.d, 0.06)));
+        if (!q2) continue;
+        const dx = q2[0] - q1[0], dy = q2[1] - q1[1];
+        if (Math.abs(dx) + Math.abs(dy) < 0.4) continue;
+        items.push({
+          kind: 'tri', depth: q1[2] - (o.group === 'wire' ? 1e6 : 0), x: q1[0], y: q1[1], ang: Math.atan2(dy, dx),
+          size: (a.size || 7) * k * (a.k || 1), color: a.color || o.color, alpha: 1
+        });
+      }
+    }
+  }
+
+  /* ---- 标记：⊙ / 实心点 / × ---- */
+  for (const m of sc.marks) {
+    if (m.views && m.views.indexOf(effView) < 0) continue;
+    if (m.group === 'field' && !st.showField) continue;
+    const q = cam.project(m.p); if (!q) continue;
+    items.push({ kind: m.kind, depth: q[2] + (m.kind === 'cross' ? 500 : 0), x: q[0], y: q[1], size: (m.size || 5) * k, color: m.color || INK, alpha: (m.alpha === undefined ? 1 : m.alpha) });
+  }
+
+  /* ---- 动态流动标记 ---- */
+  for (const f of sc.flows) {
+    if (f.hide && f.hide.indexOf(effView) >= 0) continue;
+    if (f.group === 'field' && !st.showField) continue;
+    if (f.group === 'current' && !st.showCurrent) continue;
+    for (let i = 0; i < f.count; i++) {
+      const t = (st.t * f.speed + (f.offset || 0) + i / f.count) % 1;
+      const s = pathAt(f, ((t % 1) + 1) % 1);
+      const q1 = cam.project(s.p);
+      if (!q1) continue;
+      if (f.kind === 'dot') {
+        items.push({ kind: 'dot', depth: q1[2] - (f.group === 'current' ? 1e6 : 0), x: q1[0], y: q1[1], size: f.size * k, color: f.color, alpha: 1 });
+      } else {
+        const q2 = cam.project(add(s.p, mul(s.d, 0.06)));
+        if (!q2) continue;
+        const dx = q2[0] - q1[0], dy = q2[1] - q1[1];
+        if (Math.abs(dx) + Math.abs(dy) < 0.4) continue;
+        items.push({ kind: 'tri', depth: q1[2] - (f.group === 'current' ? 1e6 : 0), x: q1[0], y: q1[1], ang: Math.atan2(dy, dx), size: f.size * k, color: f.color, alpha: 0.95 });
+      }
+    }
+  }
+
+  /* ---- 场景自定义动态图元（电荷球、向量箭头、运动导体、流动电流等） ---- */
+  const dynLabels = [];
+  if (sc.dyn) {
+    const ds = sc.dyn(st.t, st, effView) || [];
+    for (const d of ds) {
+      if (d.group === 'field' && !st.showField) continue;
+      if (d.group === 'current' && !st.showCurrent) continue;
+      if (d.t === 'ball') {
+        const q = cam.project(d.p); if (!q) continue;
+        items.push({ kind: 'ball', depth: q[2] - 1e6, x: q[0], y: q[1], size: (d.r || 11) * k, color: d.color || GOLD, glyph: d.glyph || '' });
+      } else if (d.t === 'dot') {
+        const q = cam.project(d.p); if (!q) continue;
+        items.push({ kind: 'dot', depth: q[2] - 1e6, x: q[0], y: q[1], size: d.size * k, color: d.color, alpha: 1 });
+      } else if (d.t === 'chev') {
+        const q1 = cam.project(d.p); if (!q1) continue;
+        const q2 = cam.project(add(d.p, mul(d.d, 0.06))); if (!q2) continue;
+        const dx = q2[0] - q1[0], dy = q2[1] - q1[1];
+        if (Math.abs(dx) + Math.abs(dy) < 0.4) continue;
+        items.push({ kind: 'tri', depth: q1[2] - 1e6, x: q1[0], y: q1[1], ang: Math.atan2(dy, dx), size: d.size * k, color: d.color, alpha: 0.95 });
+      } else if (d.t === 'arrow') {
+        const qa = cam.project(d.a), qb = cam.project(d.b); if (!qa || !qb) continue;
+        const dep = (qa[2] + qb[2]) / 2;
+        items.push({ kind: 'poly', depth: dep, pr: [qa, qb], width: d.width * k, color: d.color, alpha: 1, cap: 'round', group: '' });
+        const dx = qb[0] - qa[0], dy = qb[1] - qa[1];
+        if (Math.abs(dx) + Math.abs(dy) > 0.5) {
+          items.push({ kind: 'tri', depth: dep, x: qb[0], y: qb[1], ang: Math.atan2(dy, dx), size: d.head * k, color: d.color, alpha: 1 });
+        }
+      } else if (d.t === 'wire') {
+        const pr = []; let ds2 = 0;
+        for (const p of d.pts) { const q = cam.project(p); if (q) { pr.push(q); ds2 += q[2]; } }
+        if (pr.length < 2) continue;
+        items.push({ kind: 'poly', depth: ds2 / pr.length, pr, width: (d.width || 4) * k, color: INK, alpha: 1, cap: 'round', group: 'wire' });
+      } else if (d.t === 'label') {
+        if (d.views && d.views.indexOf(effView) < 0) continue;
+        dynLabels.push(d);
+      }
+    }
+  }
+
+  items.sort((a, b) => b.depth - a.depth);
+
+  /* 深度范围（只用于淡出） */
+  let dmin = 1e9, dmax = -1e9;
+  for (const it of items) { if (it.fade) { if (it.depth < dmin) dmin = it.depth; if (it.depth > dmax) dmax = it.depth; } }
+  const range = (dmax - dmin) || 1;
+
+  for (const it of items) {
+    let alpha = it.alpha;
+    if (it.fade) alpha *= 0.55 + 0.45 * (1 - (it.depth - dmin) / range);
+    if (it.kind === 'poly') {
+      const trace = () => {
+        ctx.beginPath();
+        ctx.moveTo(it.pr[0][0], it.pr[0][1]);
+        for (let i = 1; i < it.pr.length; i++) ctx.lineTo(it.pr[i][0], it.pr[i][1]);
+      };
+      ctx.lineCap = it.cap;
+      ctx.lineJoin = 'round';
+      if (it.dash) ctx.setLineDash(it.dash.map(v => v * k));
+      if (it.fill) {
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = it.fill;
+        trace(); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      if (it.group === 'wire') {
+        /* 铜导体：深铜描边 → 主体 → 高光带 → 亮芯，分层描边做出参考图里的金属圆柱质感 */
+        ctx.globalAlpha = alpha;
+        ctx.save();
+        ctx.shadowColor = 'rgba(15,50,48,.30)'; ctx.shadowBlur = 4 + it.width * 0.9; ctx.shadowOffsetY = 2.4;
+        ctx.strokeStyle = COPPER_DEEP; ctx.lineWidth = it.width + 2.4; trace(); ctx.stroke();
+        ctx.restore();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = COPPER; ctx.lineWidth = it.width; trace(); ctx.stroke();
+        ctx.strokeStyle = '#d99a56'; ctx.lineWidth = it.width * 0.64; trace(); ctx.stroke();
+        ctx.strokeStyle = COPPER_HI; ctx.lineWidth = it.width * 0.30; trace(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,249,228,.92)'; ctx.lineWidth = Math.max(0.5, it.width * 0.10); trace(); ctx.stroke();
+      } else {
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = it.color;
+        ctx.lineWidth = it.width;
+        trace(); ctx.stroke();
+      }
+      if (it.dash) ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    } else if (it.kind === 'tri') {
+      tri(ctx, it.x, it.y, it.ang, it.size, it.color, alpha, it.color === CREAM ? 'rgba(104,55,18,.62)' : null);
+    } else if (it.kind === 'dot') {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = it.color;
+      ctx.beginPath(); ctx.arc(it.x, it.y, it.size, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 1;
+    } else if (it.kind === 'ball') {
+      const rr = it.size;
+      const bg = ctx.createRadialGradient(it.x - rr * 0.35, it.y - rr * 0.4, rr * 0.15, it.x, it.y, rr);
+      bg.addColorStop(0, '#fff6dd'); bg.addColorStop(0.45, '#ffc56b'); bg.addColorStop(1, '#cf7a1c');
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = bg;
+      ctx.beginPath(); ctx.arc(it.x, it.y, rr, 0, TAU); ctx.fill();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(109,58,22,.85)'; ctx.stroke();
+      if (it.glyph) {
+        ctx.fillStyle = '#5a2c0c';
+        ctx.font = '700 ' + (rr * 1.3) + 'px ' + SANS;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(it.glyph, it.x, it.y + rr * 0.03);
+      }
+      ctx.globalAlpha = 1;
+    } else if (it.kind === 'odot') {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = it.color; ctx.lineWidth = 1.3; ctx.fillStyle = it.color;
+      ctx.beginPath(); ctx.arc(it.x, it.y, it.size + 2.4, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(it.x, it.y, it.size * 0.62, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 1;
+    } else if (it.kind === 'cross') {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = it.color; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(it.x - it.size, it.y - it.size); ctx.lineTo(it.x + it.size, it.y + it.size);
+      ctx.moveTo(it.x + it.size, it.y - it.size); ctx.lineTo(it.x - it.size, it.y + it.size);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /* ---- 文字标注（最上层，带纸色描边） ---- */
+  for (const l of sc.labels) {
+    if (l.views && l.views.indexOf(effView) < 0) continue;
+    const q = cam.project(l.p); if (!q) continue;
+    const size = (l.size || 18) * k * (isMain ? 1 : 0.92);
+    ctx.font = (l.italic ? 'italic ' : '') + (l.weight || 600) + ' ' + size + 'px ' + (l.serif ? SERIF : SANS);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const x = q[0] + (l.dx || 0) * k, y = q[1] + (l.dy || 0) * k;
+    ctx.lineWidth = 3.6;
+    ctx.strokeStyle = 'rgba(244,250,246,.95)';
+    ctx.strokeText(l.text, x, y);
+    ctx.fillStyle = l.color || INK;
+    ctx.fillText(l.text, x, y);
+  }
+
+  for (const l of dynLabels) {
+    const q = cam.project(l.p); if (!q) continue;
+    const size = (l.size || 16) * k * (isMain ? 1 : 0.92);
+    ctx.font = (l.italic ? 'italic ' : '') + (l.weight || 600) + ' ' + size + 'px ' + (l.serif ? SERIF : SANS);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const x = q[0] + (l.dx || 0) * k, y = q[1] + (l.dy || 0) * k;
+    ctx.lineWidth = 4.2;
+    ctx.strokeStyle = 'rgba(244,250,246,.96)';
+    ctx.strokeText(l.text, x, y);
+    ctx.fillStyle = l.color || INK;
+    ctx.fillText(l.text, x, y);
+  }
+}
+
+/* ================================================================
+   5. 状态 / DOM / 渲染循环
+   ================================================================ */
+const cv = {
+  main: document.getElementById('mainCanvas'),
+  front: document.getElementById('cvFront'),
+  top: document.getElementById('cvTop'),
+  side: document.getElementById('cvSide')
+};
+const ctxs = { main: cv.main.getContext('2d'), front: cv.front.getContext('2d'), top: cv.top.getContext('2d'), side: cv.side.getContext('2d') };
+
+const st = {
+  fig: 0, playing: true, speed: 1, showField: true, showCurrent: true, autoRotate: false,
+  mode: [0, 0, 0, 0],
+  t: 1.6, cam: { yaw: scenes[0].defYaw, pitch: scenes[0].defPitch, zoom: 1 }, tween: null, drag: null, viewPreset: 'iso'
+};
+
+function fitCanvas(c) {
+  const r = c.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return false;
+  const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  c._w = r.width; c._h = r.height; c._dpr = dpr;
+  return true;
+}
+
+function renderAll() {
+  const sc = scenes[st.fig];
+
+  if (fitCanvas(cv.main) && cv.main._w > 2) {
+    const w = cv.main._w, h = cv.main._h;
+    ctxs.main.setTransform(cv.main._dpr, 0, 0, cv.main._dpr, 0, 0);
+    const cam = makePerspCam(sc, w, h, st.cam);
+    drawAll(ctxs.main, w, h, cam, sc, st, 'main', 1);
+  }
+
+  const smalls = ['front', 'top', 'side'];
+  for (const name of smalls) {
+    const c = cv[name];
+    if (!fitCanvas(c) || c._w < 2) continue;
+    const w = c._w, h = c._h;
+    ctxs[name].setTransform(c._dpr, 0, 0, c._dpr, 0, 0);
+    const cam = makeOrthoCam(sc, name, w, h);
+    drawAll(ctxs[name], w, h, cam, sc, st, name, 0.82);
+  }
+}
+
+/* ---------- 面板文案 ---------- */
+function paintPanel() {
+  const meta = scenes[st.fig].meta;
+  document.getElementById('tagNo').textContent = meta.no;
+  document.getElementById('tagName').textContent = meta.name;
+  document.getElementById('ruleBadge').textContent = meta.badge;
+  document.getElementById('ruleTitle').textContent = meta.ruleTitle;
+  document.getElementById('ruleText').textContent = meta.rule;
+  document.getElementById('formula').innerHTML = meta.formula;
+  document.getElementById('formulaNote').innerHTML = meta.formulaNote;
+  const ul = document.getElementById('points');
+  ul.innerHTML = '';
+  for (const p of meta.points) { const li = document.createElement('li'); li.textContent = p; ul.appendChild(li); }
+  const vn = document.getElementById('viewNotes');
+  vn.innerHTML = '';
+  for (const [k, v] of meta.views) {
+    const d = document.createElement('div'); d.className = 'view-note';
+    const b = document.createElement('b'); b.textContent = k;
+    const s2 = document.createElement('span'); s2.textContent = v;
+    d.appendChild(b); d.appendChild(s2); vn.appendChild(d);
+  }
+  document.querySelectorAll('#figTabs button').forEach(btn => btn.classList.toggle('on', +btn.dataset.fig === st.fig));
+  /* 图例 */
+  const lg = document.getElementById('legend');
+  lg.innerHTML = (meta.legend || []).map(([cls, txt]) => '<span><i class="' + cls + '"></i>' + txt + '</span>').join('');
+  /* 方向 / 情形切换 */
+  const modeRow = document.getElementById('modeRow');
+  const md = meta.modes;
+  if (md) {
+    modeRow.hidden = false;
+    document.getElementById('modeLabel').textContent = md.label;
+    const seg = document.getElementById('modeSeg');
+    seg.innerHTML = '';
+    md.options.forEach((txt, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = txt;
+      if (k === st.mode[st.fig]) b.classList.add('on');
+      b.addEventListener('click', () => setMode(k));
+      seg.appendChild(b);
+    });
+  } else {
+    modeRow.hidden = true;
+  }
+  const swc = document.getElementById('swCurrentLabel');
+  if (swc) swc.textContent = meta.currentToggle || '电流流动';
+  const fcl = document.getElementById('fcLabel');
+  if (fcl) fcl.textContent = meta.formulaLabel || '公式';
+}
+
+
+/* ---------- 交互 ---------- */
+function setCamPill(name) {
+  document.querySelectorAll('#camPills button').forEach(b => b.classList.toggle('on', b.dataset.cam === name));
+}
+function setView(name) {
+  const sc = scenes[st.fig];
+  const targets = {
+    iso: { yaw: sc.defYaw, pitch: sc.defPitch },
+    front: { yaw: 0, pitch: 0 },
+    top: { yaw: 0, pitch: 1.53 },
+    side: { yaw: Math.PI / 2, pitch: 0 }
+  }[name];
+  if (!targets) return;
+  st.tween = { yaw: targets.yaw, pitch: targets.pitch };
+  st.cam.zoom = 1;
+  st.viewPreset = name;
+  setCamPill(name);
+}
+function selectFig(i) {
+  if (i < 0 || i > 3) return;
+  st.fig = i;
+  st.cam.yaw = scenes[i].defYaw; st.cam.pitch = scenes[i].defPitch; st.cam.zoom = 1;
+  st.tween = null; st.drag = null; st.viewPreset = 'iso';
+  setCamPill('iso');
+  paintPanel();
+  dirty = true;
+}
+
+function setMode(k) {
+  if (st.mode[st.fig] === k) return;
+  st.mode[st.fig] = k;
+  scenes[st.fig] = finalizeScene(SCENE_BUILDERS[st.fig](k), st.fig);
+  st.cam.yaw = scenes[st.fig].defYaw; st.cam.pitch = scenes[st.fig].defPitch; st.cam.zoom = 1;
+  st.tween = null; st.viewPreset = 'iso'; setCamPill('iso');
+  dirty = true;
+  paintPanel();
+}
+
+document.querySelectorAll('#figTabs button').forEach(btn => {
+  btn.addEventListener('click', () => selectFig(+btn.dataset.fig));
+});
+document.querySelectorAll('#camPills button').forEach(btn => {
+  btn.addEventListener('click', () => setView(btn.dataset.cam));
+});
+
+/* 开关 */
+function bindSwitch(id, key) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', () => {
+    st[key] = !st[key];
+    el.classList.toggle('on', st[key]);
+    el.setAttribute('aria-pressed', st[key] ? 'true' : 'false');
+    if (key === 'autoRotate') { if (st[key]) { st.tween = null; st.viewPreset = null; setCamPill(null); } }
+    dirty = true;
+  });
+}
+bindSwitch('swField', 'showField');
+bindSwitch('swCurrent', 'showCurrent');
+bindSwitch('swRotate', 'autoRotate');
+
+/* 速度 */
+const speedRange = document.getElementById('speedRange');
+speedRange.addEventListener('input', () => {
+  st.speed = +speedRange.value;
+  document.getElementById('speedVal').textContent = st.speed.toFixed(1);
+  speedRange.style.setProperty('--fill', ((st.speed - 0.2) / 2.0 * 100).toFixed(1) + '%');
+});
+speedRange.style.setProperty('--fill', '40%');
+
+/* 播放 / 复位 */
+const playBtn = document.getElementById('playBtn');
+playBtn.addEventListener('click', () => {
+  st.playing = !st.playing;
+  playBtn.textContent = st.playing ? '暂停' : '播放';
+  dirty = true;
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  st.cam.yaw = scenes[st.fig].defYaw; st.cam.pitch = scenes[st.fig].defPitch; st.cam.zoom = 1;
+  st.tween = null; st.viewPreset = 'iso'; setCamPill('iso'); dirty = true;
+});
+
+/* 拖拽 / 缩放 */
+cv.main.addEventListener('pointerdown', (e) => {
+  st.drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  st.tween = null; st.viewPreset = null;
+  cv.main.classList.add('grabbing');
+  try { cv.main.setPointerCapture(e.pointerId); } catch (err) {}
+  setCamPill(null);
+});
+cv.main.addEventListener('pointermove', (e) => {
+  if (!st.drag) return;
+  const dx = e.clientX - st.drag.x, dy = e.clientY - st.drag.y;
+  st.drag.x = e.clientX; st.drag.y = e.clientY;
+  st.cam.yaw -= dx * 0.0075;
+  st.cam.pitch = clamp(st.cam.pitch - dy * 0.006, -1.15, 1.52);
+  dirty = true;
+});
+function endDrag(e) { if (st.drag) { st.drag = null; cv.main.classList.remove('grabbing'); } }
+cv.main.addEventListener('pointerup', endDrag);
+cv.main.addEventListener('pointercancel', endDrag);
+cv.main.addEventListener('lostpointercapture', endDrag);
+cv.main.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  st.cam.zoom = clamp(st.cam.zoom * (1 + e.deltaY * 0.0011), 0.55, 1.75);
+  dirty = true;
+}, { passive: false });
+cv.main.addEventListener('dblclick', () => {
+  st.cam.yaw = scenes[st.fig].defYaw; st.cam.pitch = scenes[st.fig].defPitch; st.cam.zoom = 1;
+  st.tween = null; st.viewPreset = 'iso'; setCamPill('iso'); dirty = true;
+});
+
+/* 键盘：空格播放/暂停，R 复位 */
+window.addEventListener('keydown', (e) => {
+  if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
+  else if (e.key === 'r' || e.key === 'R') { document.getElementById('resetBtn').click(); }
+});
+
+/* resize */
+window.addEventListener('resize', () => { dirty = true; });
+if (window.ResizeObserver) new ResizeObserver(() => { dirty = true; }).observe(document.getElementById('stage'));
+
+/* ---------- 主循环 ---------- */
+let dirty = true;
+let last = 0;
+function frame(now) {
+  if (!last) last = now;
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+
+  if (st.playing) { st.t += dt * st.speed; dirty = true; }
+
+  if (st.tween) {
+    const c = st.cam, tw = st.tween;
+    const dy = ((tw.yaw - c.yaw + Math.PI) % TAU + TAU) % TAU - Math.PI;
+    c.yaw += dy * Math.min(1, dt * 8.5);
+    c.pitch += (tw.pitch - c.pitch) * Math.min(1, dt * 8.5);
+    if (Math.abs(dy) < 0.002 && Math.abs(tw.pitch - c.pitch) < 0.002) { c.yaw = tw.yaw; c.pitch = tw.pitch; st.tween = null; }
+    dirty = true;
+  } else if (st.autoRotate && !st.drag) {
+    st.cam.yaw += dt * 0.32;
+    dirty = true;
+  }
+
+  if (dirty) { dirty = false; renderAll(); }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- 初始化（支持 #fig=2&still=1&cam=top 供截图） ---------- */
+(function boot() {
+  const raw = (location.hash || '').replace(/^#/, '') || (location.search || '').replace(/^\?/, '');
+  const q = new URLSearchParams(raw);
+  if (q.has('fig')) selectFig(clamp((+q.get('fig') || 1) - 1, 0, 3));
+  if (q.has('mode')) setMode(clamp((+q.get('mode') || 1) - 1, 0, 1));
+  if (q.has('cam')) setView(q.get('cam'));
+  if (q.get('still') === '1') { st.playing = false; playBtn.textContent = '播放'; st.t = 1.15; }
+  paintPanel();
+  requestAnimationFrame(frame);
+  /* 同页 hash 改变时也切换图 / 模式（首页的 #fig= 变体链接） */
+  window.addEventListener('hashchange', () => {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    const q2 = new URLSearchParams(h);
+    if (q2.has('fig')) selectFig(clamp((+q2.get('fig') || 1) - 1, 0, 3));
+    if (q2.has('mode')) setMode(clamp((+q2.get('mode') || 1) - 1, 0, 1));
+    if (q2.has('cam')) setView(q2.get('cam'));
+  });
+})();
+
+})();
+</script>
+</body>
+</html>

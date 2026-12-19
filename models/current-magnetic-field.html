@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>电流的磁场——右手螺旋定则的应用 · summer物理</title>
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#f3eee4;
+    --paper-hi:#f4faf6;
+    --ink:#173b3d;
+    --ink-soft:#3d5c5d;
+    --muted:#7d9896;
+    --red:#146e76;
+    --red-deep:#0f5b62;
+    --gold:#ad6109;
+    --gold-deep:#8a4d07;
+    --teal:#146e76;
+    --teal-deep:#0f5b62;
+    --purple:#6f4aa5;
+    --copper:#b96a2e;
+    --copper-deep:#6d3a16;
+    --copper-hi:#ffd9a1;
+    --line:rgba(23,59,61,.13);
+    --line-soft:rgba(23,59,61,.075);
+    --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;overflow:hidden;color:var(--ink);font-family:var(--sans);
+    background:
+      radial-gradient(1100px 680px at 8% -8%,rgba(255,255,255,.72),transparent 64%),
+      radial-gradient(1000px 760px at 98% 104%,rgba(188,158,108,.18),transparent 62%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(58,48,34,.13) .55px,transparent .7px);
+    background-size:3px 3px;opacity:.22;mix-blend-mode:multiply;
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  #app{
+    position:relative;z-index:1;height:100dvh;max-width:1780px;margin:0 auto;
+    display:grid;grid-template-columns:minmax(0,1fr) 386px;
+    grid-template-rows:auto minmax(0,1fr);
+    gap:14px 22px;padding:22px 30px 22px 38px;
+  }
+
+  /* ---------------------------------------------------------- header */
+  header{grid-column:1/-1;grid-row:1;display:flex;align-items:flex-end;justify-content:space-between;gap:26px;min-width:0;padding:1px 2px 0}
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--red);font-size:9.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--red)}
+  .title-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:5px 0 3px}
+  h1{margin:0;font-family:var(--serif);font-size:clamp(28px,2.9vw,42px);line-height:1.1;font-weight:700;letter-spacing:.04em}
+  .title-line .en{font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:600;white-space:nowrap}
+  header p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-soft);letter-spacing:.012em}
+  .formula-stamp{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:22px;border-left:1px solid var(--line);white-space:nowrap;margin-bottom:3px}
+  .formula-stamp span{font-size:8.5px;letter-spacing:.17em;color:var(--muted);font-weight:600}
+  .formula-stamp b{font-family:var(--serif);font-style:italic;font-size:18px;font-weight:500;letter-spacing:.01em}
+
+  /* ---------------------------------------------------------- stage */
+  .stage{
+    grid-column:1;grid-row:2;position:relative;min-width:0;min-height:0;overflow:hidden;
+    border:2.5px solid #1e4145;border-radius:22px;
+    background:
+      radial-gradient(900px 480px at 50% -12%,#ffffff,transparent 70%),
+      radial-gradient(rgba(20,110,118,.07) .6px,transparent .7px) 0 0/7px 7px,
+      linear-gradient(178deg,#f3faf6 0%,#edf4ee 55%,#e8f1ea 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 26px 60px -46px rgba(18,56,52,.6);
+    display:flex;flex-direction:column;
+  }
+  .stage::after{content:"";position:absolute;inset:9px;border-radius:14px;border:1px solid rgba(23,59,61,.055);pointer-events:none;z-index:3}
+  .main-wrap{position:relative;flex:1 1 auto;min-height:0;margin:0;}
+  #mainCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  #mainCanvas.grabbing{cursor:grabbing}
+  .stage-top{position:absolute;left:19px;right:19px;top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;z-index:4}
+  .stage-tag{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600;pointer-events:auto}
+  .stage-tag .no{display:inline-grid;place-items:center;width:21px;height:21px;border:1px solid var(--line);border-radius:50%;font-family:var(--mono);font-size:8.5px;letter-spacing:0;color:var(--ink-soft)}
+  .stage-tag b{font-weight:600;color:var(--ink-soft);letter-spacing:.08em;font-size:10px}
+  .cam-pills{display:flex;gap:2px;padding:3px;border:1px solid rgba(23,59,61,.16);border-radius:10px;background:rgba(247,252,249,.86);backdrop-filter:blur(8px);pointer-events:auto}
+  .cam-pills button{border:0;background:none;padding:4px 10px;border-radius:7px;font-size:9.5px;color:var(--muted);letter-spacing:.04em;font-family:var(--sans)}
+  .cam-pills button:hover{color:var(--ink-soft)}
+  .cam-pills button.on{background:rgba(20,110,118,.11);color:var(--red-deep);font-weight:600}
+  .stage-bottom{position:absolute;left:19px;right:19px;bottom:13px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none;z-index:4}
+  .legend{display:flex;align-items:center;gap:13px;padding:5px 10px;border:1px solid rgba(23,59,61,.12);border-radius:9px;background:rgba(247,252,249,.86);backdrop-filter:blur(6px);font-size:9px;color:var(--ink-soft)}
+  .legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .legend i{display:block;width:14px;height:2px;border-radius:2px}
+  .legend .lw{background:linear-gradient(90deg,var(--copper-deep),var(--copper) 45%,var(--copper-hi) 55%,var(--copper))}
+  .legend .lf{background:var(--red)}
+  .legend .li{background:var(--gold)}
+  .hint{display:flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid rgba(23,59,61,.12);border-radius:999px;background:rgba(247,252,249,.86);backdrop-filter:blur(6px);font-size:9.5px;color:var(--ink-soft);letter-spacing:.03em}
+  .hint::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--red);box-shadow:inset 0 0 0 1.5px rgba(20,110,118,.25)}
+
+  /* ---------------------------------------------------------- small views */
+  .views{flex:none;display:grid;grid-template-columns:1.12fr .84fr 1.12fr;gap:10px;padding:8px 14px 14px;}
+  .view-card{position:relative;height:196px;border:1.5px solid rgba(23,59,61,.34);border-radius:14px;background:#f5faf7;overflow:hidden}
+  .view-card canvas{display:block;width:100%;height:100%}
+  .vc-head{position:absolute;left:11px;top:8px;display:flex;align-items:baseline;gap:6px;pointer-events:none}
+  .vc-head b{font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.05em}
+  .vc-head small{font-size:8px;color:var(--muted);letter-spacing:.05em}
+  .view-card::after{content:"";position:absolute;inset:5px;border-radius:10px;border:1px solid rgba(23,59,61,.05);pointer-events:none}
+
+  /* ---------------------------------------------------------- panel */
+  .panel{
+    grid-column:2;grid-row:2;align-self:stretch;min-height:0;overflow:auto;
+    padding:16px 17px 13px;border:1px solid rgba(23,59,61,.18);border-radius:22px;
+    background:linear-gradient(168deg,rgba(255,255,255,.86),rgba(243,250,246,.68));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(255,255,255,.86) inset,0 32px 80px -58px rgba(56,40,22,.62);
+    scrollbar-width:thin;scrollbar-color:rgba(23,59,61,.2) transparent;
+  }
+  .panel::-webkit-scrollbar{width:4px}
+  .panel::-webkit-scrollbar-thumb{background:rgba(23,59,61,.18);border-radius:3px}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px}
+  .eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.23em;color:var(--red)}
+  .panel h2{font-family:var(--serif);font-size:16px;line-height:1.25;font-weight:700;margin:3px 0 0;letter-spacing:.02em;white-space:nowrap}
+  .panel-note{font-size:8.5px;letter-spacing:.12em;color:var(--muted);padding-top:4px;white-space:nowrap}
+  .panel-note::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+
+  .fig-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .fig-tabs button{border:1px solid rgba(23,59,61,.1);background:rgba(255,255,255,.22);border-radius:10px;padding:7px 3px 6px;text-align:center;font-size:9px;line-height:1.25;color:var(--muted);letter-spacing:.02em;transition:all .15s}
+  .fig-tabs button span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.04em;margin-bottom:2px;color:var(--muted)}
+  .fig-tabs button:hover{border-color:rgba(23,59,61,.22);color:var(--ink-soft)}
+  .fig-tabs button.on{border-color:rgba(20,110,118,.35);background:rgba(20,110,118,.085);color:var(--red-deep);font-weight:600}
+  .fig-tabs button.on span{color:var(--red)}
+
+  .rule-card{margin-top:10px;padding:9px 11px 8px;border:1px solid rgba(23,59,61,.1);border-radius:12px;background:rgba(255,255,255,.28)}
+  .rule-head{display:flex;align-items:baseline;gap:7px;margin-bottom:3px}
+  .rule-head .badge{font-size:8px;letter-spacing:.1em;color:var(--purple);border:1px solid rgba(111,74,165,.34);border-radius:5px;padding:1.5px 5px;white-space:nowrap}
+  .rule-head b{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.03em}
+  .rule-card p{margin:0;font-size:10.5px;line-height:1.7;color:var(--ink-soft)}
+
+  .section-label{display:flex;align-items:center;gap:8px;margin:11px 0 5px;font-size:8.5px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+  .section-label::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+
+  .switches{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .switch{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 2px;border:1px solid rgba(23,59,61,.11);border-radius:8px;background:rgba(255,255,255,.16);font-size:9.5px;color:var(--muted);transition:all .15s}
+  .switch i{width:7px;height:7px;border-radius:50%;background:rgba(23,59,61,.18);transition:background .15s}
+  .switch:hover{color:var(--ink-soft)}
+  .switch.on{border-color:rgba(20,110,118,.32);background:rgba(20,110,118,.085);color:var(--red-deep);font-weight:600}
+  .switch.on i{background:var(--red)}
+
+  .control{display:block;margin:7px 0 0}
+  .control-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:1px}
+  .control-head .name{font-size:10.5px;color:var(--ink-soft);letter-spacing:.02em}
+  .control-head .value{font-family:var(--mono);font-size:10.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .control-head .value b{font-weight:600}
+  .control-head .value small{font-family:var(--sans);font-size:8.5px;color:var(--muted);margin-left:2px}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:17px;margin:0;background:transparent;outline:none;--fill:50%}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--red) 0 var(--fill),rgba(23,59,61,.14) var(--fill) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;margin-top:-5.5px;border-radius:50%;background:var(--paper-hi);border:2px solid var(--red);box-shadow:0 2px 5px rgba(60,40,25,.2)}
+  input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:rgba(23,59,61,.14)}
+  input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid var(--red);border-radius:50%;background:var(--paper-hi)}
+
+  .actions{display:flex;gap:6px;margin-top:6px}
+  .btn-main{flex:1.15;height:33px;border:0;border-radius:9px;background:var(--ink);color:var(--paper-hi);font-size:10.5px;letter-spacing:.06em;transition:background .15s}
+  .btn-main:hover{background:#1c4a4d}
+  .btn-ghost{flex:1;height:33px;border:1px solid rgba(23,59,61,.15);border-radius:9px;background:rgba(255,255,255,.25);font-size:10px;color:var(--ink-soft);transition:background .15s}
+  .btn-ghost:hover{background:rgba(255,255,255,.55)}
+
+  .formula-card{margin-top:9px;padding:8px 11px;border:1px solid rgba(173,97,9,.22);border-radius:11px;background:rgba(173,97,9,.05)}
+  .fc-label{font-size:8px;letter-spacing:.16em;color:var(--gold-deep);font-weight:700}
+  .fc-formula{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--ink);margin:2px 0 1px;line-height:1.4}
+  .fc-formula sub{font-size:.62em}
+  .fc-sub{font-size:8.5px;color:var(--muted);line-height:1.55}
+
+  ul.points{margin:0;padding:0;list-style:none}
+  ul.points li{position:relative;padding-left:11px;font-size:9.8px;line-height:1.62;color:var(--ink-soft);margin-bottom:2px}
+  ul.points li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--red);opacity:.75}
+
+  .view-notes{display:grid;gap:3px}
+  .view-note{display:flex;gap:7px;font-size:9.8px;line-height:1.6;color:var(--ink-soft)}
+  .view-note b{flex:none;font-weight:600;color:var(--ink);font-family:var(--serif);font-size:10.5px}
+
+  .panel-foot{margin-top:9px;padding-top:7px;border-top:1px solid var(--line-soft);font-size:8px;line-height:1.6;color:var(--muted)}
+
+  @media (max-height:880px){
+    #app{padding:16px 26px 16px 32px;gap:11px 18px}
+    h1{font-size:36px}
+    header p{font-size:11.5px}
+    .view-card{height:164px}
+    .panel{padding:13px 14px 11px}
+    .rule-card{margin-top:8px}
+    .section-label{margin:8px 0 4px}
+  }
+  @media (max-width:1100px){
+    #app{grid-template-columns:minmax(0,1fr) 348px;padding:16px 18px 16px 22px;gap:11px 14px}
+    .formula-stamp{display:none}
+    h1{font-size:30px}
+    .panel h2{font-size:14px}
+  }
+  @media (max-width:900px){
+    body{overflow:auto}
+    #app{display:flex;flex-direction:column;height:auto;min-height:100dvh;padding:15px;gap:11px}
+    .stage{order:1;width:100%;height:70vh;min-height:460px;flex:none}
+    .panel{order:2;width:100%;max-height:none;overflow:visible}
+    .panel h2{font-size:16px}
+    .views{grid-template-columns:1fr 1fr 1fr}
+    .view-card{height:118px}
+  }
+  @media (max-width:620px){
+    .views{grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px 8px 9px}
+    .view-card{height:96px;border-radius:10px}
+    .vc-head{left:7px;top:5px}
+    .vc-head b{font-size:10px}
+    .vc-head small{display:none}
+    .stage{min-height:400px;height:62vh}
+    h1{font-size:26px}
+    .title-line .en{display:none}
+    .stage-bottom{left:12px;right:12px;bottom:9px}
+    .legend{font-size:8px;gap:8px;padding:4px 7px}
+    .hint{display:none}
+    .cam-pills button{padding:4px 7px;font-size:8.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---------- 站内导航：返回电磁学板块 / 首页 ---------- */
+  .site-back-row{display:flex;align-items:center;gap:14px;margin:0 0 4px}
+  .site-back{font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--red-deep);text-decoration:none;width:fit-content;border-bottom:1px dotted rgba(20,110,118,.36);padding-bottom:1px;line-height:1.4}
+  .site-back:hover{color:var(--red)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="site-back-row"><a class="site-back" href="../index.html#category-electromagnetism">← 返回电磁学板块</a><a class="site-back" href="../index.html" title="返回 summer物理首页">summer物理 首页</a></div>
+      <div class="kicker">ELECTROMAGNETISM · 右手螺旋定则的应用</div>
+      <div class="title-line"><h1>电流的磁场——右手螺旋定则的应用</h1><span class="en">THREE-VIEW 3D MODELS</span></div>
+      <p>直导线、螺线管、环形电流三幅图的动态三维模型：拖动旋转立体图，下方正视图、俯视图、侧视图同步联动。</p>
+    </div>
+    <div class="formula-stamp"><span>RIGHT-HAND RULE</span><b>I → B</b></div>
+  </header>
+
+  <section class="stage" id="stage">
+    <div class="main-wrap" id="mainWrap">
+      <canvas id="mainCanvas"></canvas>
+      <div class="stage-top">
+        <div class="stage-tag"><span class="no" id="tagNo">01</span><b id="tagName">通电直导线</b></div>
+        <div class="cam-pills" id="camPills">
+          <button type="button" data-cam="iso" class="on">斜视</button>
+          <button type="button" data-cam="front">正视图</button>
+          <button type="button" data-cam="top">俯视图</button>
+          <button type="button" data-cam="side">侧视图</button>
+        </div>
+      </div>
+      <div class="stage-bottom">
+        <div class="legend">
+          <span><i class="lw"></i>导线</span>
+          <span><i class="li"></i>电流 I</span>
+          <span><i class="lf"></i>磁感线 B</span>
+          <span id="legendSigns" style="display:none">俯视图：⊙ 出纸面 · ⊗ 入纸面</span>
+        </div>
+        <div class="hint">拖动旋转 · 滚轮缩放 · 双击复位</div>
+      </div>
+    </div>
+    <div class="views">
+      <div class="view-card">
+        <canvas id="cvFront"></canvas>
+        <div class="vc-head"><b>正视图</b><small>从前方看 · 沿 −z</small></div>
+      </div>
+      <div class="view-card">
+        <canvas id="cvTop"></canvas>
+        <div class="vc-head"><b>俯视图</b><small>从上方看 · 沿 −y</small></div>
+      </div>
+      <div class="view-card">
+        <canvas id="cvSide"></canvas>
+        <div class="vc-head"><b>侧视图</b><small>从右侧看 · 沿 −x</small></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <div><div class="eyebrow">THREE-VIEW LAB</div><h2>电流的磁场——右手螺旋定则的应用</h2></div>
+      <span class="panel-note">实时三维</span>
+    </div>
+
+    <div class="fig-tabs" id="figTabs">
+      <button type="button" data-fig="0" class="on"><span>图一</span>直导线</button>
+      <button type="button" data-fig="1"><span>图二</span>螺线管</button>
+      <button type="button" data-fig="2"><span>图三</span>环形电流</button>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-head"><span class="badge">右手螺旋定则</span><b id="ruleTitle">直线电流的磁场</b></div>
+      <p id="ruleText"></p>
+    </div>
+
+    <div class="section-label">CONTROL · 控制</div>
+    <div class="switches">
+      <button type="button" class="switch on" id="swField" aria-pressed="true"><i></i>磁感线</button>
+      <button type="button" class="switch on" id="swCurrent" aria-pressed="true"><i></i>电流流动</button>
+      <button type="button" class="switch" id="swRotate" aria-pressed="false"><i></i>自动旋转</button>
+    </div>
+    <label class="control">
+      <span class="control-head"><span class="name">演示速度</span><span class="value"><b id="speedVal">1.0</b><small>×</small></span></span>
+      <input id="speedRange" type="range" min="0.2" max="2.2" step="0.1" value="1" aria-label="演示速度">
+    </label>
+    <div class="actions">
+      <button type="button" class="btn-main" id="playBtn">暂停</button>
+      <button type="button" class="btn-ghost" id="resetBtn">复位视角</button>
+    </div>
+
+    <div class="formula-card">
+      <div class="fc-label">磁感应强度</div>
+      <div class="fc-formula" id="formula"></div>
+      <div class="fc-sub" id="formulaNote"></div>
+    </div>
+
+    <div class="section-label">NOTES · 要点</div>
+    <ul class="points" id="points"></ul>
+
+    <div class="section-label">VIEWS · 三视图说明</div>
+    <div class="view-notes" id="viewNotes"></div>
+
+    <div class="panel-foot">下方三幅小图为严格正交投影（正投影），与上方立体图共用同一时刻的动画状态；立体图可用鼠标 / 触屏旋转、滚轮缩放。</div>
+  </aside>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================================================================
+   0. 基础常量与小工具
+   ================================================================ */
+const TAU = Math.PI * 2;
+const DEG = Math.PI / 180;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+const INK = '#173b3d';
+const INK_SOFT = '#3d5c5d';
+const MUTED = '#7d9896';
+const RED = '#146e76';
+const RED_DEEP = '#0f5b62';
+const GOLD = '#ad6109';
+const GOLD_DEEP = '#8a4d07';
+const TEAL = '#146e76';
+const PAPER_HI = '#f4faf6';
+/* —— 参考「电源驱动单杆」的材质与标注色 —— */
+const CREAM = '#fff3cf';
+const PURPLE = '#6f4aa5';
+const COPPER = '#b96a2e';
+const COPPER_DEEP = '#6d3a16';
+const COPPER_HI = '#ffd9a1';
+const SERIF = '"Noto Serif SC","Songti SC","STSong",Georgia,serif';
+const SANS = '"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif';
+const MONO = '"Cascadia Mono","SFMono-Regular",Consolas,monospace';
+
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const nrm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+/* ---------- 路径（按弧长取点） ---------- */
+function prepPath(o) {
+  if (o._cum) return o;
+  const pts = o.pts, n = pts.length, cum = new Float64Array(n);
+  for (let i = 1; i < n; i++) cum[i] = cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+  o._cum = cum; o._len = cum[n - 1] || 1;
+  return o;
+}
+function pathAt(o, t) {
+  const pts = o.pts, cum = o._cum || prepPath(o)._cum, n = pts.length, len = o._len;
+  let s = (((t % 1) + 1) % 1) * len;
+  let lo = 0, hi = n - 1;
+  while (lo < hi - 1) { const mid = (lo + hi) >> 1; if (cum[mid] <= s) lo = mid; else hi = mid; }
+  const seg = (cum[hi] - cum[lo]) || 1, f = (s - cum[lo]) / seg;
+  const a = pts[lo], b = pts[hi];
+  return {
+    p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f],
+    d: nrm3([b[0] - a[0], b[1] - a[1], b[2] - a[2]])
+  };
+}
+function fracOfIndex(pts, idx) {
+  let total = 0, s = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+    total += d; if (i <= idx) s += d;
+  }
+  return total ? s / total : 0;
+}
+
+/* ================================================================
+   1. 三个场景的几何构造
+   ================================================================ */
+
+/* 水平面内的圆（俯视：逆时针，θ 增加） */
+function ringPts(r, y, n) {
+  const out = [];
+  for (let i = 0; i <= n; i++) { const a = i / n * TAU; out.push([r * Math.cos(a), y, -r * Math.sin(a)]); }
+  return out;
+}
+
+/* ---------- 图一：通电直导线 ---------- */
+function buildWire() {
+  const objs = [], flows = [], marks = [], labels = [];
+  const yH = 1.85;
+
+  /* 导线本体 */
+  const wireObj = { pts: [[0, -yH, 0], [0, yH, 0]], width: 6.6, color: INK, cap: 'round', group: 'wire' };
+  wireObj.arrows = [0.10, 0.30, 0.50, 0.70, 0.90].map(t => ({ t, size: 11.5, color: CREAM }));
+  objs.push(wireObj);
+
+  /* 磁感线：水平面内的一系列同心圆（俯视逆时针） */
+  const radii = [0.82, 1.42, 2.02];
+  const ys = [-1.05, 0, 1.05];
+  let ri = 0;
+  for (const y of ys) {
+    for (const r of radii) {
+      const pts = ringPts(r, y, 60);
+      objs.push({
+        pts, width: 1.75, color: RED, alpha: 0.94, group: 'field', fade: true
+      });
+      flows.push({
+        pts, count: 3, speed: 0.42 / (TAU * r), size: 7.8, color: RED, kind: 'chev',
+        group: 'field', offset: 0.11 * ri
+      });
+      ri++;
+    }
+  }
+
+  /* 电流流动：沿导线上升的金色亮点 */
+  flows.push({ pts: [[0, -yH, 0], [0, yH, 0]], count: 12, speed: 0.32, size: 3.6, color: CREAM, kind: 'dot', group: 'current', hide: ['top'] });
+
+  /* 俯视图中心的「⊙」：电流垂直纸面向外（向上） */
+  marks.push({ p: [0, 0, 0], kind: 'odot', size: 5.6, color: GOLD, views: ['top'] });
+
+  /* 标注（按视图分别放置，避免侧视图里叠在导线上） */
+  labels.push({ p: [0.30, 1.52, 0], text: 'I', size: 25, color: GOLD, italic: true, serif: true, weight: 600, views: ['main', 'front'] });
+  labels.push({ p: [2.20, 0.34, 0], text: 'B', size: 20, color: RED, italic: true, serif: true, weight: 600, views: ['main', 'front'] });
+  labels.push({ p: [0, 1.52, 0.34], text: 'I', size: 25, color: GOLD, italic: true, serif: true, weight: 600, views: ['side'] });
+  labels.push({ p: [0, 0.34, -2.20], text: 'B', size: 20, color: RED, italic: true, serif: true, weight: 600, views: ['side'] });
+  labels.push({ p: [0, 0, 0], text: 'I', size: 15, color: GOLD, italic: true, serif: true, weight: 600, dx: 20, dy: -14, views: ['top'] });
+  labels.push({ p: [1.42, 0.02, 0], text: 'B', size: 17, color: RED, italic: true, serif: true, weight: 600, dx: 12, dy: -16, views: ['top'] });
+
+  return { objects: objs, flows, marks, labels, defYaw: 28 * DEG, defPitch: 16 * DEG };
+}
+
+/* ---------- 图二：通电螺线管 ---------- */
+function solLoop(a, b, h) {
+  const pts = []; const NI = 18, NA = 14;
+  for (let i = 0; i <= NI; i++) pts.push([a - 2 * a * i / NI, h]);
+  const iIn = Math.round(NI * 0.5);
+  for (let i = 1; i <= NA; i++) { const t = Math.PI * i / NA; pts.push([-a - (b / 2) * Math.sin(t), h + b / 2 - (b / 2) * Math.cos(t)]); }
+  const outStart = pts.length;
+  for (let i = 1; i <= NI; i++) pts.push([-a + 2 * a * i / NI, h + b]);
+  const iOut = outStart + Math.round(NI * 0.5);
+  for (let i = 1; i <= NA; i++) { const t = Math.PI * i / NA; pts.push([a + (b / 2) * Math.sin(t), h + b / 2 + (b / 2) * Math.cos(t)]); }
+  return { pts, iIn, iOut };
+}
+
+function buildSolenoid() {
+  const objs = [], flows = [], marks = [], labels = [];
+  const R = 0.78, L = 3.16, turns = 9, NP = 26;
+
+  /* 导线：左引线 → 螺旋 → 右引线（电流方向：s 增大）
+     对照原图：两根引线都在线圈底部竖直引出——左端向上进门，右端向下出门；
+     引线与螺旋之间用 1/4 圆弧（半径 br）平滑转接，不直接折角。 */
+  const wire = [];
+  const br = 0.20;          // 右端底部弯头半径
+  const yBot = -1.30;       // 引线下端
+  /* 左引线：竖直向上，沿切线方向接入螺旋起点（前侧中点，切线正好向上） */
+  wire.push([-L / 2, yBot, R]);
+  wire.push([-L / 2, 0, R]);
+  /* 螺旋：从 θ=0 转到 2πN−π/2，正好停在线圈底部 */
+  const th0 = 0, th1 = TAU * turns - Math.PI / 2;
+  const NHEL = Math.round(turns * NP * (th1 - th0) / TAU);
+  for (let i = 1; i <= NHEL; i++) {
+    const s = i / NHEL, th = th0 + (th1 - th0) * s;
+    wire.push([-L / 2 + L * s, R * Math.sin(th), R * Math.cos(th)]);
+  }
+  /* 右引线：底部经 1/4 圆弧转为竖直向下 */
+  for (let k = 1; k <= 10; k++) {
+    const a = (Math.PI / 2) * k / 10;                  // 0 → π/2
+    wire.push([L / 2, -R - br + br * Math.cos(a), br * Math.sin(a)]);
+  }
+  wire.push([L / 2, yBot, br]);
+
+  /* 分段以得到正确的深度排序 */
+  const CH = 14;
+  for (let i = 0; i < wire.length - 1; i += CH) {
+    const chunk = wire.slice(i, Math.min(wire.length, i + CH + 1));
+    const o = { pts: chunk, width: 3.4, color: INK, cap: 'round', group: 'wire' };
+    if (i === 0) o.arrows = [{ t: 0.72, size: 8.5, color: CREAM }];
+    else if (i + CH >= wire.length - 1) o.arrows = [{ t: 0.7, size: 8.5, color: CREAM }];
+    else if (i % (CH * 3) === 0) o.arrows = [{ t: 0.5, size: 7.5, color: CREAM }];
+    objs.push(o);
+  }
+
+  /* 电流流动 */
+  flows.push({ pts: wire, count: 22, speed: 0.085, size: 3.3, color: CREAM, kind: 'dot', group: 'current' });
+
+  /* 磁感线：绕轴线的闭合回路（管内由 S→N，即 -x 方向；管外由 N→S），三层嵌套 */
+  const a = 1.30;
+  const loopDefs = [{ h: 0, b: 0.52 }, { h: 0, b: 0.94 }, { h: 0, b: 1.38 }];
+  const azis = [0, 45, 90, 135, 180, 225, 270, 315].map(d => d * DEG);
+  let li = 0;
+  for (const phi of azis) {
+    for (const def of loopDefs) {
+      const { pts, iIn, iOut } = solLoop(a, def.b, def.h);
+      const rot = pts.map(([x, y]) => [x, y * Math.cos(phi), y * Math.sin(phi)]);
+      const tIn = fracOfIndex(rot, iIn), tOut = fracOfIndex(rot, iOut);
+      objs.push({
+        pts: rot, width: 1.5, color: RED, alpha: 0.8, group: 'field', fade: true
+      });
+      flows.push({
+        pts: rot, count: 2, speed: 0.42 / (4 * a + Math.PI * def.b), size: 7.2, color: RED, kind: 'chev',
+        group: 'field', offset: (li * 0.137) % 1
+      });
+      li++;
+    }
+  }
+
+  /* N / S 极标注（侧视图中两端投影重合，另用「近/远」文字说明） */
+  labels.push({ p: [-2.42, 0.12, 0], text: 'N', size: 30, color: INK, serif: true, weight: 700, views: ['main', 'front', 'top'] });
+  labels.push({ p: [2.42, 0.12, 0], text: 'S', size: 30, color: INK, serif: true, weight: 700, views: ['main', 'front', 'top'] });
+  labels.push({ p: [-1.78, -1.12, 0.82], text: 'I', size: 20, color: GOLD, italic: true, serif: true, weight: 600, views: ['main', 'front', 'top'] });
+  labels.push({ p: [1.74, -1.12, 0.20], text: 'I', size: 20, color: GOLD, italic: true, serif: true, weight: 600, views: ['main', 'front', 'top'] });
+  labels.push({ p: [0.0, 0.22, 0.0], text: 'B', size: 16, color: RED, italic: true, serif: true, weight: 600, dx: 0, dy: -18, views: ['main', 'front', 'top'] });
+  labels.push({ p: [0, 1.14, 0], text: 'S 端（近）', size: 12, color: INK_SOFT, weight: 600, views: ['side'] });
+  labels.push({ p: [0, -1.14, 0], text: 'N 端（远）', size: 12, color: INK_SOFT, weight: 600, views: ['side'] });
+
+  return { objects: objs, flows, marks, labels, defYaw: 30 * DEG, defPitch: 17 * DEG };
+}
+
+/* ---------- 图三：环形电流 ---------- */
+function buildLoop() {
+  const objs = [], flows = [], marks = [], labels = [];
+  const R = 1.25;
+
+  /* 圆环：俯视逆时针（θ 增加） */
+  const ring = [];
+  const N = 76;
+  for (let i = 0; i <= N; i++) { const th = TAU * i / N; ring.push([R * Math.cos(th), 0, -R * Math.sin(th)]); }
+  const ringObj = { pts: ring, width: 4.5, color: INK, group: 'wire', cap: 'round' };
+  ringObj.arrows = [0.0625, 0.1875, 0.3125, 0.4375, 0.5625, 0.6875, 0.8125, 0.9375].map(t => ({ t, size: 10.5, color: CREAM }));
+  objs.push(ringObj);
+
+  flows.push({ pts: ring, count: 12, speed: 0.17, size: 3.2, color: CREAM, kind: 'dot', group: 'current' });
+
+  /* 磁感线：环形电流的真实场线（Biot–Savart 律数值积分）。
+     每条曲线在通过轴线的竖直面内闭合：环内向上、环外向下；它不是标准圆——
+     只是贴近导线处近似圆，越往外越拉长（坐标以环半径 R 归一化）。 */
+  const FIELD_LOOPS = [[[0.5,0.0],[0.505,0.096],[0.519,0.191],[0.542,0.284],[0.574,0.375],[0.613,0.462],[0.659,0.546],[0.712,0.627],[0.77,0.703],[0.833,0.775],[0.901,0.843],[0.973,0.907],[1.048,0.966],[1.127,1.021],[1.209,1.072],[1.293,1.118],[1.38,1.16],[1.468,1.197],[1.558,1.229],[1.65,1.258],[1.743,1.281],[1.837,1.3],[1.932,1.314],[2.028,1.323],[2.124,1.327],[2.22,1.327],[2.316,1.321],[2.411,1.311],[2.506,1.295],[2.6,1.274],[2.692,1.248],[2.783,1.217],[2.872,1.181],[2.959,1.14],[3.043,1.093],[3.124,1.041],[3.201,0.984],[3.274,0.923],[3.344,0.856],[3.408,0.785],[3.467,0.709],[3.52,0.629],[3.567,0.546],[3.608,0.459],[3.642,0.369],[3.668,0.276],[3.687,0.182],[3.698,0.087],[3.701,-0.009],[3.698,-0.087],[3.687,-0.182],[3.668,-0.276],[3.642,-0.369],[3.608,-0.459],[3.567,-0.546],[3.52,-0.629],[3.467,-0.709],[3.408,-0.785],[3.344,-0.856],[3.274,-0.923],[3.201,-0.984],[3.124,-1.041],[3.043,-1.093],[2.959,-1.14],[2.872,-1.181],[2.783,-1.217],[2.692,-1.248],[2.6,-1.274],[2.506,-1.295],[2.411,-1.311],[2.316,-1.321],[2.22,-1.327],[2.124,-1.327],[2.028,-1.323],[1.932,-1.314],[1.837,-1.3],[1.743,-1.281],[1.65,-1.258],[1.558,-1.229],[1.468,-1.197],[1.38,-1.16],[1.293,-1.118],[1.209,-1.072],[1.127,-1.021],[1.048,-0.966],[0.973,-0.907],[0.901,-0.843],[0.833,-0.775],[0.77,-0.703],[0.712,-0.627],[0.659,-0.546],[0.613,-0.462],[0.574,-0.375],[0.542,-0.284],[0.519,-0.191],[0.505,-0.096]],[[0.62,0.0],[0.622,0.053],[0.629,0.105],[0.64,0.157],[0.655,0.208],[0.674,0.257],[0.697,0.305],[0.724,0.35],[0.754,0.394],[0.786,0.436],[0.822,0.475],[0.86,0.512],[0.9,0.546],[0.942,0.578],[0.986,0.607],[1.032,0.634],[1.079,0.658],[1.128,0.679],[1.177,0.698],[1.228,0.714],[1.279,0.727],[1.331,0.737],[1.383,0.745],[1.436,0.749],[1.489,0.751],[1.542,0.751],[1.595,0.747],[1.647,0.74],[1.699,0.731],[1.751,0.718],[1.801,0.703],[1.851,0.685],[1.899,0.664],[1.947,0.64],[1.992,0.613],[2.036,0.584],[2.078,0.552],[2.118,0.517],[2.155,0.479],[2.19,0.439],[2.222,0.397],[2.25,0.353],[2.276,0.306],[2.298,0.258],[2.316,0.208],[2.33,0.157],[2.34,0.105],[2.346,0.053],[2.349,-0.0],[2.346,-0.053],[2.34,-0.105],[2.33,-0.157],[2.316,-0.208],[2.298,-0.258],[2.276,-0.306],[2.25,-0.353],[2.222,-0.397],[2.19,-0.439],[2.155,-0.479],[2.118,-0.517],[2.078,-0.552],[2.036,-0.584],[1.992,-0.613],[1.947,-0.64],[1.899,-0.664],[1.851,-0.685],[1.801,-0.703],[1.751,-0.718],[1.699,-0.731],[1.647,-0.74],[1.595,-0.747],[1.542,-0.751],[1.489,-0.751],[1.436,-0.749],[1.383,-0.745],[1.331,-0.737],[1.279,-0.727],[1.228,-0.714],[1.177,-0.698],[1.128,-0.679],[1.079,-0.658],[1.032,-0.634],[0.986,-0.607],[0.942,-0.578],[0.9,-0.546],[0.86,-0.512],[0.822,-0.475],[0.786,-0.436],[0.754,-0.394],[0.724,-0.35],[0.697,-0.305],[0.674,-0.257],[0.655,-0.208],[0.64,-0.157],[0.629,-0.105],[0.622,-0.053]],[[0.74,0.0],[0.741,0.028],[0.744,0.056],[0.749,0.083],[0.757,0.11],[0.766,0.137],[0.777,0.163],[0.79,0.187],[0.805,0.211],[0.821,0.234],[0.839,0.256],[0.858,0.276],[0.878,0.295],[0.9,0.313],[0.923,0.329],[0.947,0.344],[0.971,0.358],[0.997,0.37],[1.023,0.38],[1.049,0.389],[1.076,0.396],[1.104,0.402],[1.131,0.406],[1.159,0.408],[1.187,0.409],[1.215,0.409],[1.243,0.406],[1.271,0.402],[1.298,0.397],[1.326,0.389],[1.352,0.381],[1.378,0.37],[1.404,0.359],[1.428,0.345],[1.452,0.33],[1.475,0.314],[1.496,0.296],[1.517,0.277],[1.536,0.256],[1.553,0.235],[1.57,0.212],[1.584,0.188],[1.597,0.163],[1.608,0.137],[1.617,0.11],[1.624,0.083],[1.629,0.056],[1.632,0.028],[1.633,-0.0],[1.632,-0.028],[1.629,-0.056],[1.624,-0.083],[1.617,-0.11],[1.608,-0.137],[1.597,-0.163],[1.584,-0.188],[1.57,-0.212],[1.553,-0.235],[1.536,-0.256],[1.517,-0.277],[1.496,-0.296],[1.475,-0.314],[1.452,-0.33],[1.428,-0.345],[1.404,-0.359],[1.378,-0.37],[1.352,-0.381],[1.326,-0.389],[1.298,-0.397],[1.271,-0.402],[1.243,-0.406],[1.215,-0.409],[1.187,-0.409],[1.159,-0.408],[1.131,-0.406],[1.104,-0.402],[1.076,-0.396],[1.049,-0.389],[1.023,-0.38],[0.997,-0.37],[0.971,-0.358],[0.947,-0.344],[0.923,-0.329],[0.9,-0.313],[0.878,-0.295],[0.858,-0.276],[0.839,-0.256],[0.821,-0.234],[0.805,-0.211],[0.79,-0.187],[0.777,-0.163],[0.766,-0.137],[0.757,-0.11],[0.749,-0.083],[0.744,-0.056],[0.741,-0.028]],[[0.86,0.0],[0.86,0.012],[0.862,0.024],[0.864,0.037],[0.867,0.049],[0.871,0.06],[0.875,0.072],[0.881,0.083],[0.887,0.093],[0.894,0.103],[0.901,0.113],[0.909,0.122],[0.918,0.131],[0.927,0.139],[0.937,0.146],[0.948,0.153],[0.958,0.159],[0.969,0.164],[0.981,0.169],[0.992,0.173],[1.004,0.176],[1.016,0.179],[1.028,0.18],[1.041,0.181],[1.053,0.181],[1.065,0.18],[1.077,0.179],[1.089,0.177],[1.101,0.174],[1.113,0.17],[1.125,0.166],[1.136,0.16],[1.146,0.154],[1.157,0.148],[1.167,0.141],[1.176,0.133],[1.185,0.124],[1.193,0.115],[1.201,0.106],[1.208,0.095],[1.214,0.085],[1.22,0.074],[1.225,0.063],[1.229,0.051],[1.232,0.039],[1.234,0.027],[1.236,0.015],[1.236,0.003],[1.236,-0.01],[1.236,-0.003],[1.236,-0.015],[1.234,-0.027],[1.232,-0.039],[1.229,-0.051],[1.225,-0.063],[1.22,-0.074],[1.214,-0.085],[1.208,-0.095],[1.201,-0.106],[1.193,-0.115],[1.185,-0.124],[1.176,-0.133],[1.167,-0.141],[1.157,-0.148],[1.146,-0.154],[1.136,-0.16],[1.125,-0.166],[1.113,-0.17],[1.101,-0.174],[1.089,-0.177],[1.077,-0.179],[1.065,-0.18],[1.053,-0.181],[1.041,-0.181],[1.028,-0.18],[1.016,-0.179],[1.004,-0.176],[0.992,-0.173],[0.981,-0.169],[0.969,-0.164],[0.958,-0.159],[0.948,-0.153],[0.937,-0.146],[0.927,-0.139],[0.918,-0.131],[0.909,-0.122],[0.901,-0.113],[0.894,-0.103],[0.887,-0.093],[0.881,-0.083],[0.875,-0.072],[0.871,-0.06],[0.867,-0.049],[0.864,-0.037],[0.862,-0.024],[0.86,-0.012]]];
+  const azis = [0, 45, 90, 135, 180, 225, 270, 315].map(d => d * DEG);
+  const loopLens = FIELD_LOOPS.map(raw => {
+    let s = 0;
+    for (let i = 0; i < raw.length; i++) {
+      const a = raw[i], b = raw[(i + 1) % raw.length];
+      s += Math.hypot(b[0] - a[0], b[1] - a[1]);
+    }
+    return s * R;
+  });
+  let li = 0;
+  for (const phi of azis) {
+    for (let k = 0; k < FIELD_LOOPS.length; k++) {
+      const raw = FIELD_LOOPS[k];
+      const pts = raw.map(([u, v]) => [u * R * Math.cos(phi), v * R, -u * R * Math.sin(phi)]);
+      objs.push({
+        pts, width: 1.5, color: RED, alpha: 0.78, group: 'field', fade: true,
+        hide: ['top']
+      });
+      flows.push({ pts, count: 2, speed: 0.42 / loopLens[k], size: 6.8, color: RED, kind: 'chev', group: 'field', offset: (li * 0.19) % 1, hide: ['top'] });
+      li++;
+    }
+  }
+
+  /* 轴线上的场线：环心的磁场竖直向上（截取一段画出来） */
+  const axisPts = [[0, -1.15, 0], [0, 1.15, 0]];
+  objs.push({ pts: axisPts, width: 1.5, color: RED, alpha: 0.8, group: 'field', fade: true, hide: ['top'] });
+  flows.push({ pts: axisPts, count: 2, speed: 0.42 / 2.3, size: 6.8, color: RED, kind: 'chev', group: 'field', hide: ['top'], offset: 0.3 });
+
+  /* 环内 ⊙、环外 ⊗（俯视图与立体图可见） */
+  const dotsR = 0.58, dotsA = [30, 90, 150, 210, 270, 330];
+  for (const d of dotsA) {
+    const a = d * DEG;
+    marks.push({ p: [dotsR * Math.cos(a), 0, -dotsR * Math.sin(a)], kind: 'dot', size: 4.2, color: TEAL, views: ['top'], group: 'field' });
+  }
+  const crossesR = 1.94, crossesA = [22, 68, 112, 158, 202, 248, 292, 338];
+  for (const d of crossesA) {
+    const a = d * DEG;
+    marks.push({ p: [crossesR * Math.cos(a), 0, -crossesR * Math.sin(a)], kind: 'cross', size: 6.6, color: TEAL, views: ['top'], group: 'field' });
+  }
+
+  /* 半径 R 标注（俯视图里更清楚） */
+  objs.push({ pts: [[0, 0, 0], [R, 0, 0]], width: 1.1, color: MUTED, dash: [4, 4], group: 'aux', hide: ['side'] });
+  labels.push({ p: [0.62, 0.03, 0.0], text: 'R', size: 16, color: MUTED, italic: true, serif: true, weight: 500, views: ['top'], dy: -12 });
+
+  labels.push({ p: [1.05, 0.06, -1.0], text: 'I', size: 22, color: GOLD, italic: true, serif: true, weight: 600, dx: 10, dy: -8 });
+  labels.push({ p: [0.0, 0.98, 0.0], text: 'B', size: 18, color: RED, italic: true, serif: true, weight: 600, views: ['main'], dx: 16, dy: -8 });
+
+  return { objects: objs, flows, marks, labels, defYaw: 26 * DEG, defPitch: 27 * DEG };
+}
+
+/* ================================================================
+   2. 场景元信息（面板文案）
+   ================================================================ */
+const META = [
+  {
+    no: '01', name: '通电直导线', ruleTitle: '直线电流的磁场',
+    rule: '用右手握住导线，让拇指指向电流方向（图中 I 向上），四指弯曲的方向就是磁感线的环绕方向。',
+    formula: 'B = μ<sub>0</sub>I / (2πr)',
+    formulaNote: 'r 为场点到导线的距离；离导线越远，磁感线越稀疏。',
+    points: [
+      '磁感线是以导线为轴的一系列同心圆，圆面垂直于导线，绕导线闭合。',
+      '俯视（从上往下看）：磁感线沿逆时针方向。',
+      '俯视图中导线缩成一点，电流向上即垂直纸面向外，用 ⊙ 表示。'
+    ],
+    views: [
+      ['正视图', '导线竖直，磁感线投影成一组水平线段；前侧磁感线向右。'],
+      ['俯视图', '同心圆、逆时针；圆心 ⊙ 表示电流垂直纸面向外。'],
+      ['侧视图', '与正视图相同——每条磁感线仍是一条水平线段。']
+    ]
+  },
+  {
+    no: '02', name: '通电螺线管', ruleTitle: '通电螺线管的磁场',
+    rule: '用右手握住螺线管，四指沿电流的环绕方向，拇指所指的那一端就是 N 极（本题为左端）。',
+    formula: 'B<sub>内</sub> = μ<sub>0</sub>nI',
+    formulaNote: 'n = N/L 为单位长度匝数；管内近似匀强，管外磁场很弱。',
+    points: [
+      '管内磁感线近似平行于轴线，由 S 极指向 N 极（本题向左）；管外由 N 极出发绕回 S 极。',
+      '正面（靠近观察者一侧）电流向上 ⇒ 左端 N、右端 S。',
+      '磁感线是闭合曲线：N 极出、S 极入（管外），管内再由 S 到 N。'
+    ],
+    views: [
+      ['正视图', '螺旋线正投影：正面电流向上；左端 N、右端 S。'],
+      ['俯视图', '线圈压成上下两排导线，可看到绕行方向与磁感线回路。'],
+      ['侧视图', '从右端看：线圈缩成圆环，N 极在远端、S 极在近端。']
+    ]
+  },
+  {
+    no: '03', name: '环形电流', ruleTitle: '环形电流的磁场',
+    rule: '右手四指沿电流方向（俯视逆时针）弯曲，拇指所指的方向就是环内磁场方向——向上（出纸面）。',
+    formula: 'B<sub>圆心</sub> = μ<sub>0</sub>I / (2R)',
+    formulaNote: '轴线上距圆心 x 处：B = μ₀IR² / [2(R²+x²)<sup>3/2</sup>]。',
+    points: [
+      '环内磁场向上（俯视图记 ⊙），环外磁场向下（俯视图记 ⊗）。',
+      '磁感线在通过轴线的竖直面内闭合：穿过环内向上，绕到环外向下。',
+      '磁感线不是正圆：贴近导线处近似圆，越往外越拉长（按 Biot–Savart 定律数值积分绘出）。',
+      '俯视图：圆环上电流逆时针（顶部向左、底部向右）。'
+    ],
+    views: [
+      ['正视图', '圆环退化为一条水平线段；磁感线是竖直面内的闭合曲线。'],
+      ['俯视图', '圆环 + 环内 ⊙、环外 ⊗；这正是原图三的画法。'],
+      ['侧视图', '与正视图相同（圆环边看为线段，磁感线成竖直闭合曲线）。']
+    ]
+  }
+];
+
+const scenes = [];
+(function initScenes() {
+  const builders = [buildWire, buildSolenoid, buildLoop];
+  for (let i = 0; i < 3; i++) {
+    const sc = builders[i]();
+    sc.objects.forEach(prepPath);
+    sc.flows.forEach(prepPath);
+    const all = [];
+    sc.objects.forEach(o => o.pts.forEach(p => all.push(p)));
+    sc.flows.forEach(f => f.pts.forEach(p => all.push(p)));
+    sc.marks.forEach(m => all.push(m.p));
+    sc.labels.forEach(l => all.push(l.p));
+    sc._pts = all;
+    /* 每个视图各自的取景范围：隐藏的场线/标记不参与该视图的缩放 */
+    sc._ptsByView = {};
+    for (const vn of ['main', 'front', 'top', 'side']) {
+      const vp = [];
+      sc.objects.forEach(o => { if (!(o.hide && o.hide.indexOf(vn) >= 0)) o.pts.forEach(p => vp.push(p)); });
+      sc.flows.forEach(f => { if (!(f.hide && f.hide.indexOf(vn) >= 0)) f.pts.forEach(p => vp.push(p)); });
+      sc.marks.forEach(m => { if (!(m.views && m.views.indexOf(vn) < 0)) vp.push(m.p); });
+      sc.labels.forEach(l => { if (!(l.views && l.views.indexOf(vn) < 0)) vp.push(l.p); });
+      sc._ptsByView[vn] = vp.length ? vp : all;
+    }
+    let rmax = 0;
+    for (const p of all) rmax = Math.max(rmax, Math.hypot(p[0], p[1], p[2]));
+    sc.rad = rmax;
+    sc.dist = rmax / Math.sin(18 * DEG) * 1.0;
+    sc.meta = META[i];
+    scenes.push(sc);
+  }
+})();
+
+/* ================================================================
+   3. 相机与投影
+   ================================================================ */
+function camBasis(yaw, pitch, up) {
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const e = [cp * Math.sin(yaw), sp, cp * Math.cos(yaw)];   // 目标 → 眼睛 的方向
+  const f = [-e[0], -e[1], -e[2]];
+  let r = cross3(f, up);
+  if (Math.hypot(r[0], r[1], r[2]) < 1e-6) r = [1, 0, 0];
+  r = nrm3(r);
+  const u = cross3(r, f);
+  return { e, f, r, u };
+}
+
+const ORTHO_VIEW = {
+  front: { yaw: 0, pitch: 0, up: [0, 1, 0] },
+  top: { yaw: 0, pitch: Math.PI / 2, up: [0, 0, -1] },
+  side: { yaw: Math.PI / 2, pitch: 0, up: [0, 1, 0] }
+};
+
+function makeOrthoCam(sc, viewName, w, h) {
+  const v = ORTHO_VIEW[viewName];
+  const { r, u, f } = camBasis(v.yaw, v.pitch, v.up);
+  let xmin = 1e9, xmax = -1e9, ymin = 1e9, ymax = -1e9;
+  const fitPts = sc._ptsByView[viewName] || sc._pts;
+  for (const p of fitPts) {
+    const x = dot3(p, r), y = dot3(p, u);
+    if (x < xmin) xmin = x; if (x > xmax) xmax = x;
+    if (y < ymin) ymin = y; if (y > ymax) ymax = y;
+  }
+  const mx = 0.14, my = 0.14;
+  xmin -= mx; xmax += mx; ymin -= my; ymax += my;
+  const padX = 14, padTop = 24, padBot = 10;
+  const scale = Math.min((w - 2 * padX) / (xmax - xmin), (h - padTop - padBot) / (ymax - ymin));
+  const cx = w / 2 - scale * (xmin + xmax) / 2;
+  const cy = (padTop + (h - padBot)) / 2 + scale * (ymin + ymax) / 2;
+  return {
+    ortho: true, scale, cx, cy, r, u, f,
+    project(p) { const x = dot3(p, r), y = dot3(p, u); return [cx + x * scale, cy - y * scale, dot3(p, f)]; }
+  };
+}
+
+function makePerspCam(sc, w, h, cam) {
+  const { e, f, r, u } = camBasis(cam.yaw, cam.pitch, [0, 1, 0]);
+  const d = sc.dist * cam.zoom;
+  const eye = [e[0] * d, e[1] * d, e[2] * d];
+  const focal = (h / 2) / Math.tan(18 * DEG);
+  return {
+    ortho: false, focal, dist: d,
+    project(p) {
+      const dx = p[0] - eye[0], dy = p[1] - eye[1], dz = p[2] - eye[2];
+      const zc = dx * f[0] + dy * f[1] + dz * f[2];
+      if (zc < 0.12) return null;
+      return [w / 2 + (dx * r[0] + dy * r[1] + dz * r[2]) * focal / zc,
+              h / 2 - (dx * u[0] + dy * u[1] + dz * u[2]) * focal / zc, zc];
+    }
+  };
+}
+
+/* ================================================================
+   4. 渲染
+   ================================================================ */
+function tri(ctx, x, y, ang, size, color, alpha, edge) {
+  const c = Math.cos(ang), s = Math.sin(ang), w = size * 0.40;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x + c * size * 0.62, y + s * size * 0.62);
+  ctx.lineTo(x - c * size * 0.36 - s * w, y - s * size * 0.36 + c * w);
+  ctx.lineTo(x - c * size * 0.36 + s * w, y - s * size * 0.36 - c * w);
+  ctx.closePath();
+  ctx.fill();
+  if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1.1; ctx.lineJoin = 'round'; ctx.stroke(); }
+  ctx.globalAlpha = 1;
+}
+
+function drawAll(ctx, w, h, cam, sc, st, viewName, k) {
+  ctx.clearRect(0, 0, w, h);
+  const items = [];
+  const isMain = viewName === 'main';
+  /* 主视图切到某个正交方向时按该视图的可见性规则过滤（仍用透视投影） */
+  const effView = (viewName === 'main' && st.viewPreset && st.viewPreset !== 'iso') ? st.viewPreset : viewName;
+
+  /* ---- 线状对象 ---- */
+  for (const o of sc.objects) {
+    if (o.hide && o.hide.indexOf(effView) >= 0) continue;
+    if (o.group === 'field' && !st.showField) continue;
+    const pr = []; let dsum = 0, cnt = 0;
+    for (const p of o.pts) { const q = cam.project(p); if (q) { pr.push(q); dsum += q[2]; cnt++; } }
+    if (cnt < 2) continue;
+    items.push({
+      kind: 'poly', depth: dsum / cnt, pr, width: Math.max(0.8, o.width * k),
+      color: o.color, alpha: (o.alpha === undefined ? 1 : o.alpha), dash: o.dash, cap: o.cap || 'round',
+      fade: !!o.fade, group: o.group || ''
+    });
+    if (o.arrows) {
+      for (const a of o.arrows) {
+        const s = pathAt(o, a.t);
+        const q1 = cam.project(s.p);
+        if (!q1) continue;
+        const q2 = cam.project(add(s.p, mul(s.d, 0.06)));
+        if (!q2) continue;
+        const dx = q2[0] - q1[0], dy = q2[1] - q1[1];
+        if (Math.abs(dx) + Math.abs(dy) < 0.4) continue;
+        items.push({
+          kind: 'tri', depth: q1[2] - (o.group === 'wire' ? 1e6 : 0), x: q1[0], y: q1[1], ang: Math.atan2(dy, dx),
+          size: (a.size || 7) * k * (a.k || 1), color: a.color || o.color, alpha: 1
+        });
+      }
+    }
+  }
+
+  /* ---- 标记：⊙ / 实心点 / × ---- */
+  for (const m of sc.marks) {
+    if (m.views && m.views.indexOf(effView) < 0) continue;
+    if (m.group === 'field' && !st.showField) continue;
+    if (m.views && effView === 'top' && m.kind === 'odot' && !st.showCurrent) continue;
+    const q = cam.project(m.p); if (!q) continue;
+    items.push({ kind: m.kind, depth: q[2], x: q[0], y: q[1], size: (m.size || 5) * k, color: m.color || INK, alpha: 1 });
+  }
+
+  /* ---- 动态流动标记 ---- */
+  for (const f of sc.flows) {
+    if (f.hide && f.hide.indexOf(effView) >= 0) continue;
+    if (f.group === 'field' && !st.showField) continue;
+    if (f.group === 'current' && !st.showCurrent) continue;
+    for (let i = 0; i < f.count; i++) {
+      const t = (st.t * f.speed + (f.offset || 0) + i / f.count) % 1;
+      const s = pathAt(f, ((t % 1) + 1) % 1);
+      const q1 = cam.project(s.p);
+      if (!q1) continue;
+      if (f.kind === 'dot') {
+        items.push({ kind: 'dot', depth: q1[2] - (f.group === 'current' ? 1e6 : 0), x: q1[0], y: q1[1], size: f.size * k, color: f.color, alpha: 1 });
+      } else {
+        const q2 = cam.project(add(s.p, mul(s.d, 0.06)));
+        if (!q2) continue;
+        const dx = q2[0] - q1[0], dy = q2[1] - q1[1];
+        if (Math.abs(dx) + Math.abs(dy) < 0.4) continue;
+        items.push({ kind: 'tri', depth: q1[2] - (f.group === 'current' ? 1e6 : 0), x: q1[0], y: q1[1], ang: Math.atan2(dy, dx), size: f.size * k, color: f.color, alpha: 0.95 });
+      }
+    }
+  }
+
+  items.sort((a, b) => b.depth - a.depth);
+
+  /* 深度范围（只用于淡出） */
+  let dmin = 1e9, dmax = -1e9;
+  for (const it of items) { if (it.fade) { if (it.depth < dmin) dmin = it.depth; if (it.depth > dmax) dmax = it.depth; } }
+  const range = (dmax - dmin) || 1;
+
+  for (const it of items) {
+    let alpha = it.alpha;
+    if (it.fade) alpha *= 0.55 + 0.45 * (1 - (it.depth - dmin) / range);
+    if (it.kind === 'poly') {
+      const trace = () => {
+        ctx.beginPath();
+        ctx.moveTo(it.pr[0][0], it.pr[0][1]);
+        for (let i = 1; i < it.pr.length; i++) ctx.lineTo(it.pr[i][0], it.pr[i][1]);
+      };
+      ctx.lineCap = it.cap;
+      ctx.lineJoin = 'round';
+      if (it.dash) ctx.setLineDash(it.dash.map(v => v * k));
+      if (it.group === 'wire') {
+        /* 铜导体：深铜描边 → 主体 → 高光带 → 亮芯，分层描边做出参考图里的金属圆柱质感 */
+        ctx.globalAlpha = alpha;
+        ctx.save();
+        ctx.shadowColor = 'rgba(15,50,48,.30)'; ctx.shadowBlur = 4 + it.width * 0.9; ctx.shadowOffsetY = 2.4;
+        ctx.strokeStyle = COPPER_DEEP; ctx.lineWidth = it.width + 2.4; trace(); ctx.stroke();
+        ctx.restore();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = COPPER; ctx.lineWidth = it.width; trace(); ctx.stroke();
+        ctx.strokeStyle = '#d99a56'; ctx.lineWidth = it.width * 0.64; trace(); ctx.stroke();
+        ctx.strokeStyle = COPPER_HI; ctx.lineWidth = it.width * 0.30; trace(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,249,228,.92)'; ctx.lineWidth = Math.max(0.5, it.width * 0.10); trace(); ctx.stroke();
+      } else {
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = it.color;
+        ctx.lineWidth = it.width;
+        trace(); ctx.stroke();
+      }
+      if (it.dash) ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    } else if (it.kind === 'tri') {
+      tri(ctx, it.x, it.y, it.ang, it.size, it.color, alpha, it.color === CREAM ? 'rgba(104,55,18,.62)' : null);
+    } else if (it.kind === 'dot') {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = it.color;
+      ctx.beginPath(); ctx.arc(it.x, it.y, it.size, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 1;
+    } else if (it.kind === 'odot') {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = it.color; ctx.lineWidth = 1.3; ctx.fillStyle = it.color;
+      ctx.beginPath(); ctx.arc(it.x, it.y, it.size + 2.4, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(it.x, it.y, it.size * 0.62, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 1;
+    } else if (it.kind === 'cross') {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = it.color; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(it.x - it.size, it.y - it.size); ctx.lineTo(it.x + it.size, it.y + it.size);
+      ctx.moveTo(it.x + it.size, it.y - it.size); ctx.lineTo(it.x - it.size, it.y + it.size);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /* ---- 文字标注（最上层，带纸色描边） ---- */
+  for (const l of sc.labels) {
+    if (l.views && l.views.indexOf(effView) < 0) continue;
+    const q = cam.project(l.p); if (!q) continue;
+    const size = (l.size || 18) * k * (isMain ? 1 : 0.92);
+    ctx.font = (l.italic ? 'italic ' : '') + (l.weight || 600) + ' ' + size + 'px ' + (l.serif ? SERIF : SANS);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const x = q[0] + (l.dx || 0) * k, y = q[1] + (l.dy || 0) * k;
+    ctx.lineWidth = 3.6;
+    ctx.strokeStyle = 'rgba(244,250,246,.95)';
+    ctx.strokeText(l.text, x, y);
+    ctx.fillStyle = l.color || INK;
+    ctx.fillText(l.text, x, y);
+  }
+}
+
+/* ================================================================
+   5. 状态 / DOM / 渲染循环
+   ================================================================ */
+const cv = {
+  main: document.getElementById('mainCanvas'),
+  front: document.getElementById('cvFront'),
+  top: document.getElementById('cvTop'),
+  side: document.getElementById('cvSide')
+};
+const ctxs = { main: cv.main.getContext('2d'), front: cv.front.getContext('2d'), top: cv.top.getContext('2d'), side: cv.side.getContext('2d') };
+
+const st = {
+  fig: 0, playing: true, speed: 1, showField: true, showCurrent: true, autoRotate: false,
+  t: 1.6, cam: { yaw: scenes[0].defYaw, pitch: scenes[0].defPitch, zoom: 1 }, tween: null, drag: null, viewPreset: 'iso'
+};
+
+function fitCanvas(c) {
+  const r = c.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return false;
+  const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  c._w = r.width; c._h = r.height; c._dpr = dpr;
+  return true;
+}
+
+function renderAll() {
+  const sc = scenes[st.fig];
+
+  if (fitCanvas(cv.main) && cv.main._w > 2) {
+    const w = cv.main._w, h = cv.main._h;
+    ctxs.main.setTransform(cv.main._dpr, 0, 0, cv.main._dpr, 0, 0);
+    const cam = makePerspCam(sc, w, h, st.cam);
+    drawAll(ctxs.main, w, h, cam, sc, st, 'main', 1);
+  }
+
+  const smalls = ['front', 'top', 'side'];
+  for (const name of smalls) {
+    const c = cv[name];
+    if (!fitCanvas(c) || c._w < 2) continue;
+    const w = c._w, h = c._h;
+    ctxs[name].setTransform(c._dpr, 0, 0, c._dpr, 0, 0);
+    const cam = makeOrthoCam(sc, name, w, h);
+    drawAll(ctxs[name], w, h, cam, sc, st, name, 0.82);
+  }
+}
+
+/* ---------- 面板文案 ---------- */
+function paintPanel() {
+  const meta = scenes[st.fig].meta;
+  document.getElementById('tagNo').textContent = meta.no;
+  document.getElementById('tagName').textContent = meta.name;
+  document.getElementById('ruleTitle').textContent = meta.ruleTitle;
+  document.getElementById('ruleText').textContent = meta.rule;
+  document.getElementById('formula').innerHTML = meta.formula;
+  document.getElementById('formulaNote').innerHTML = meta.formulaNote;
+  const ul = document.getElementById('points');
+  ul.innerHTML = '';
+  for (const p of meta.points) { const li = document.createElement('li'); li.textContent = p; ul.appendChild(li); }
+  const vn = document.getElementById('viewNotes');
+  vn.innerHTML = '';
+  for (const [k, v] of meta.views) {
+    const d = document.createElement('div'); d.className = 'view-note';
+    const b = document.createElement('b'); b.textContent = k;
+    const s = document.createElement('span'); s.textContent = v;
+    d.appendChild(b); d.appendChild(s); vn.appendChild(d);
+  }
+  document.querySelectorAll('#figTabs button').forEach(btn => btn.classList.toggle('on', +btn.dataset.fig === st.fig));
+  const ls = document.getElementById('legendSigns');
+  if (ls) ls.style.display = st.fig === 2 ? '' : 'none';
+}
+
+/* ---------- 交互 ---------- */
+function setCamPill(name) {
+  document.querySelectorAll('#camPills button').forEach(b => b.classList.toggle('on', b.dataset.cam === name));
+}
+function setView(name) {
+  const sc = scenes[st.fig];
+  const targets = {
+    iso: { yaw: sc.defYaw, pitch: sc.defPitch },
+    front: { yaw: 0, pitch: 0 },
+    top: { yaw: 0, pitch: 1.53 },
+    side: { yaw: Math.PI / 2, pitch: 0 }
+  }[name];
+  if (!targets) return;
+  st.tween = { yaw: targets.yaw, pitch: targets.pitch };
+  st.cam.zoom = 1;
+  st.viewPreset = name;
+  setCamPill(name);
+}
+function selectFig(i) {
+  if (i < 0 || i > 2) return;
+  st.fig = i;
+  st.cam.yaw = scenes[i].defYaw; st.cam.pitch = scenes[i].defPitch; st.cam.zoom = 1;
+  st.tween = null; st.drag = null; st.viewPreset = 'iso';
+  setCamPill('iso');
+  paintPanel();
+  dirty = true;
+}
+
+document.querySelectorAll('#figTabs button').forEach(btn => {
+  btn.addEventListener('click', () => selectFig(+btn.dataset.fig));
+});
+document.querySelectorAll('#camPills button').forEach(btn => {
+  btn.addEventListener('click', () => setView(btn.dataset.cam));
+});
+
+/* 开关 */
+function bindSwitch(id, key) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', () => {
+    st[key] = !st[key];
+    el.classList.toggle('on', st[key]);
+    el.setAttribute('aria-pressed', st[key] ? 'true' : 'false');
+    if (key === 'autoRotate') { if (st[key]) { st.tween = null; st.viewPreset = null; setCamPill(null); } }
+    dirty = true;
+  });
+}
+bindSwitch('swField', 'showField');
+bindSwitch('swCurrent', 'showCurrent');
+bindSwitch('swRotate', 'autoRotate');
+
+/* 速度 */
+const speedRange = document.getElementById('speedRange');
+speedRange.addEventListener('input', () => {
+  st.speed = +speedRange.value;
+  document.getElementById('speedVal').textContent = st.speed.toFixed(1);
+  speedRange.style.setProperty('--fill', ((st.speed - 0.2) / 2.0 * 100).toFixed(1) + '%');
+});
+speedRange.style.setProperty('--fill', '40%');
+
+/* 播放 / 复位 */
+const playBtn = document.getElementById('playBtn');
+playBtn.addEventListener('click', () => {
+  st.playing = !st.playing;
+  playBtn.textContent = st.playing ? '暂停' : '播放';
+  dirty = true;
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  st.cam.yaw = scenes[st.fig].defYaw; st.cam.pitch = scenes[st.fig].defPitch; st.cam.zoom = 1;
+  st.tween = null; st.viewPreset = 'iso'; setCamPill('iso'); dirty = true;
+});
+
+/* 拖拽 / 缩放 */
+cv.main.addEventListener('pointerdown', (e) => {
+  st.drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  st.tween = null; st.viewPreset = null;
+  cv.main.classList.add('grabbing');
+  try { cv.main.setPointerCapture(e.pointerId); } catch (err) {}
+  setCamPill(null);
+});
+cv.main.addEventListener('pointermove', (e) => {
+  if (!st.drag) return;
+  const dx = e.clientX - st.drag.x, dy = e.clientY - st.drag.y;
+  st.drag.x = e.clientX; st.drag.y = e.clientY;
+  st.cam.yaw -= dx * 0.0075;
+  st.cam.pitch = clamp(st.cam.pitch - dy * 0.006, -1.15, 1.52);
+  dirty = true;
+});
+function endDrag(e) { if (st.drag) { st.drag = null; cv.main.classList.remove('grabbing'); } }
+cv.main.addEventListener('pointerup', endDrag);
+cv.main.addEventListener('pointercancel', endDrag);
+cv.main.addEventListener('lostpointercapture', endDrag);
+cv.main.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  st.cam.zoom = clamp(st.cam.zoom * (1 + e.deltaY * 0.0011), 0.55, 1.75);
+  dirty = true;
+}, { passive: false });
+cv.main.addEventListener('dblclick', () => {
+  st.cam.yaw = scenes[st.fig].defYaw; st.cam.pitch = scenes[st.fig].defPitch; st.cam.zoom = 1;
+  st.tween = null; st.viewPreset = 'iso'; setCamPill('iso'); dirty = true;
+});
+
+/* 键盘：空格播放/暂停，R 复位 */
+window.addEventListener('keydown', (e) => {
+  if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
+  else if (e.key === 'r' || e.key === 'R') { document.getElementById('resetBtn').click(); }
+});
+
+/* resize */
+window.addEventListener('resize', () => { dirty = true; });
+if (window.ResizeObserver) new ResizeObserver(() => { dirty = true; }).observe(document.getElementById('stage'));
+
+/* ---------- 主循环 ---------- */
+let dirty = true;
+let last = 0;
+function frame(now) {
+  if (!last) last = now;
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+
+  if (st.playing) { st.t += dt * st.speed; dirty = true; }
+
+  if (st.tween) {
+    const c = st.cam, tw = st.tween;
+    const dy = ((tw.yaw - c.yaw + Math.PI) % TAU + TAU) % TAU - Math.PI;
+    c.yaw += dy * Math.min(1, dt * 8.5);
+    c.pitch += (tw.pitch - c.pitch) * Math.min(1, dt * 8.5);
+    if (Math.abs(dy) < 0.002 && Math.abs(tw.pitch - c.pitch) < 0.002) { c.yaw = tw.yaw; c.pitch = tw.pitch; st.tween = null; }
+    dirty = true;
+  } else if (st.autoRotate && !st.drag) {
+    st.cam.yaw += dt * 0.32;
+    dirty = true;
+  }
+
+  if (dirty) { dirty = false; renderAll(); }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- 初始化（支持 #fig=2&still=1&cam=top 供截图） ---------- */
+(function boot() {
+  const raw = (location.hash || '').replace(/^#/, '') || (location.search || '').replace(/^\?/, '');
+  const q = new URLSearchParams(raw);
+  if (q.has('fig')) selectFig(clamp((+q.get('fig') || 1) - 1, 0, 2));
+  if (q.has('cam')) setView(q.get('cam'));
+  if (q.get('still') === '1') { st.playing = false; playBtn.textContent = '播放'; st.t = 1.7; }
+  paintPanel();
+  requestAnimationFrame(frame);
+  /* 同页 hash 改变时也切换图（首页的 #fig= 变体链接） */
+  window.addEventListener('hashchange', () => {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    const q2 = new URLSearchParams(h);
+    if (q2.has('fig')) selectFig(clamp((+q2.get('fig') || 1) - 1, 0, 2));
+    if (q2.has('cam')) setView(q2.get('cam'));
+  });
+})();
+
+})();
+</script>
+</body>
+</html>

@@ -25,6 +25,8 @@
 - `models/particle-devices.html`：质谱仪与回旋加速器，包含质谱仪三区联动模型和可旋转视角的三维回旋加速器。
 - `models/cycloid.html`：配速法与摆线，包含磁场与重力、磁场与电场、三场叠加及有初速度四种复合场模型。
 - `models/generator.html` 交流发电机，支持三维转动、实时调参和交变电流波形对照。
+- `models/current-magnetic-field.html`：电流的磁场——右手螺旋定则的应用，包含直导线、通电螺线管、环形电流三个立体模型与正/俯/侧三视图。
+- `models/left-right-hand-rules.html`：左手定则与右手定则，包含安培力、洛伦兹力、动生电动势、感生电动势四个立体动态模型与正/俯/侧三视图。
 - `models/waves.html`：振动与波，包含单点振动、波的形成和波的叠加。
 - `models/optics.html`：光的干涉与衍射，包含双缝干涉、劈尖干涉、牛顿环、单缝衍射和圆孔衍射。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
@@ -51,6 +53,8 @@ summer-physics/
 │   ├── particle-devices.html
 │   ├── cycloid.html
 │   ├── generator.html
+│   ├── current-magnetic-field.html
+│   ├── left-right-hand-rules.html
 │   ├── waves.html
 │   └── optics.html
 ├── assets/
@@ -70,6 +74,8 @@ summer-physics/
 │   ├── particle-devices-preview.webp
 │   ├── cycloid-preview.webp
 │   ├── generator-preview.webp
+│   ├── current-magnetic-field-preview.webp
+│   ├── left-right-hand-rules-preview.webp
 │   ├── waves-preview.webp
 │   ├── optics-preview.webp
 │   └── rough-double-rod-reference.png
@@ -101,7 +107,7 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库先展示五大物理板块入口，点击后进入对应板块，并可返回板块入口。当前 15 个模型中，力学 7 个（单摆、天体轨道、动量守恒、木块斜面、共点力、连接体、振动与波），电磁学 7 个（静电场、单杆运动、双杆运动、动态圆与磁聚焦、质谱仪与回旋加速器、配速法与摆线、交流发电机），光学 1 个（光的干涉与衍射）；热学和近代物理保留板块与空状态，后续模型继续追加。
+首页模型库先展示五大物理板块入口，点击后进入对应板块，并可返回板块入口。当前 17 个模型中，力学 7 个（单摆、天体轨道、动量守恒、木块斜面、共点力、连接体、振动与波），电磁学 9 个（静电场、单杆运动、双杆运动、动态圆与磁聚焦、质谱仪与回旋加速器、配速法与摆线、交流发电机、电流的磁场、左手定则与右手定则），光学 1 个（光的干涉与衍射）；热学和近代物理保留板块与空状态，后续模型继续追加。
 
 所有模型页左上角都保留“← 返回力学板块”或“← 返回电磁学板块”按钮，点击后通过 `#category-mechanics` / `#category-electromagnetism` 直接返回所属模型列表，同时保留原来的 `← summer物理` 首页链接。
 
@@ -211,6 +217,22 @@ summer-physics/
 2. 首页预览图为 `assets/generator-preview.webp`。
 3. 可拖动线圈或波形定位转角，切换三维视图和轴视图，观察中性面和峰值位置。
 4. 在固定 1 秒或单周期视图中调节磁感应强度、匝数、面积、转动频率和内外电阻，对照磁通量、感应电动势、电流与负载电压。
+
+### 电流的磁场——右手螺旋定则的应用
+
+1. 独立模型：`../physics-anim/电流的磁场-三维三视图.html`
+2. 站内模型页：`models/current-magnetic-field.html`（保留顶部“← 返回电磁学板块”与“summer物理 首页”入口）
+3. 首页预览图：`assets/current-magnetic-field-preview.webp`（通电螺线管界面）
+4. 三幅图通过 `#fig=1`（直导线）、`#fig=2`（通电螺线管）、`#fig=3`（环形电流）直达。
+5. 共享一套三维相机 + 正/俯/侧三视图引擎，可切斜视/正视/俯视/侧视、旋转缩放、暂停与调速。
+
+### 左手定则与右手定则
+
+1. 独立模型：`../physics-anim/左手定则与右手定则-三维三视图.html`
+2. 站内模型页：`models/left-right-hand-rules.html`（保留顶部“← 返回电磁学板块”与“summer物理 首页”入口）
+3. 首页预览图：`assets/left-right-hand-rules-preview.webp`（安培力界面）
+4. 四幅图通过 `#fig=1`（安培力）、`#fig=2`（洛伦兹力）、`#fig=3`（动生电动势）、`#fig=4`（感生电动势）直达；`#mode=2` 可直达反向情形。
+5. 可切换电流方向、电荷正负、运动方向、原磁场变化方向；匀强磁场区域用虚线框与等间距磁感线表示，力矢量统一为红色。
 
 ### 振动与波
 
