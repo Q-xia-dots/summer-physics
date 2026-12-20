@@ -64,7 +64,7 @@
         <a class="btn ghost" href="#models">浏览模型库</a>
       </div>
       <div class="hero-facts" aria-label="网站信息">
-        <div><b>17</b><span>可交互模型</span></div>
+        <div><b>18</b><span>可交互模型</span></div>
         <div><b>04</b><span>可调实验参数</span></div>
         <div><b>实时</b><span>物理计算</span></div>
       </div>
@@ -566,12 +566,37 @@
       </div>
     </article>
 
+    <article class="model-feature">
+      <a class="feature-visual" href="models/projectile.html?mode=flat" aria-label="打开平抛与斜抛三维模型">
+        <img src="assets/projectile-preview.webp" alt="平抛与斜抛三维模型界面预览：斜抛轨迹、速度分解矢量、等时点与速度—时间图像" decoding="async" loading="lazy">
+        <span class="feature-index">19</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>力学</span>
+          <span>抛体运动</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>平抛与斜抛</h3>
+        <p>从高台平抛到斜向上抛，在三维空间里看清同一条抛物线：水平匀速、竖直匀变速。拖动旋转视角，切换立体、正视、俯视，实时查看速度分解、等时点与速度–时间图像。</p>
+        <ul class="feature-list">
+          <li>平抛 / 斜抛双模式</li>
+          <li>三维轨迹 · 正视图 · 俯视图</li>
+          <li>等时点 · 地面投影 · v–t 图</li>
+        </ul>
+        <nav class="model-variants" aria-label="抛体运动两种模式">
+          <a href="models/projectile.html?mode=flat">平抛运动</a>
+          <a href="models/projectile.html?mode=oblique">斜抛运动</a>
+        </nav>
+        <a class="btn primary" href="models/projectile.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
     </div>
 
     <div class="roadmap" aria-label="后续模型计划">
       <span class="label">接下来</span>
       <ul>
-        <li>平抛运动</li>
         <li>圆周运动</li>
         <li>几何光学</li>
         <li>热学规律</li>
@@ -638,6 +663,7 @@
       <a href="models/incline.html">木块斜面</a>
       <a href="models/concurrent-forces.html">共点力</a>
       <a href="models/connected-bodies.html">连接体</a>
+      <a href="models/projectile.html">平抛与斜抛</a>
       <a href="models/single-rod.html">单杆运动</a>
       <a href="models/double-rod.html">双杆运动</a>
       <a href="models/dynamic-circle.html">动态圆与磁聚焦</a>
@@ -654,6 +680,6 @@
 </footer>
 
 <audio id="bgm" src="https://music.163.com/song/media/outer/url?id=495823193.mp3" loop preload="none"></audio>
-<script src="assets/site.js?v=20261219-rules"></script>
+<script src="assets/site.js?v=20261220-projectile"></script>
 </body>
 </html>

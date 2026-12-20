@@ -369,6 +369,7 @@
     "incline.html",
     "concurrent-forces.html",
     "connected-bodies.html",
+    "projectile.html",
     "waves.html",
   ];
   const electromagnetismRoutes = [
