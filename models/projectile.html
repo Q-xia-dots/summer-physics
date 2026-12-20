@@ -947,8 +947,11 @@ function loop(now){
 
 /* ---------------- boot ---------------- */
 initIcons();
-try{const q=new URLSearchParams(location.search);const h=(location.hash||'').replace('#','');if((q.get('mode')||h)==='oblique')state.mode='oblique';}catch(_){}
-resizeCanvas();resizeVT();updateModel();syncParamUI();syncTimeline();updateReadouts();draw();drawVT();
+let startMode='flat';
+try{const q=new URLSearchParams(location.search);const h=(location.hash||'').replace('#','');if((q.get('mode')||h)==='oblique')startMode='oblique';}catch(_){}
+resizeCanvas();resizeVT();
+setMode(startMode);
+syncTimeline();updateReadouts();draw();drawVT();
 new ResizeObserver(resizeAll).observe($('#viewport'));
 new ResizeObserver(()=>{resizeVT();drawVT();}).observe(vt);
 setPlaying(true);last=performance.now();requestAnimationFrame(loop);
