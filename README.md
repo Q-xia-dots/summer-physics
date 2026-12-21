@@ -30,6 +30,7 @@
 - `models/left-right-hand-rules.html`：左手定则与右手定则，包含安培力、洛伦兹力、动生电动势、感生电动势四个立体动态模型与正/俯/侧三视图。
 - `models/waves.html`：振动与波，包含单点振动、波的形成和波的叠加。
 - `models/optics.html`：光的干涉与衍射，包含双缝干涉、劈尖干涉、牛顿环、单缝衍射和圆孔衍射。
+- `models/geometric-optics.html`：光的折射、反射与全反射，包含三种实验模式、正视/立体视角、可拖动光源、介质折射率、临界角、光速与波长、波前演示和公式区。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -58,7 +59,8 @@ summer-physics/
 │   ├── current-magnetic-field.html
 │   ├── left-right-hand-rules.html
 │   ├── waves.html
-│   └── optics.html
+│   ├── optics.html
+│   └── geometric-optics.html
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -80,6 +82,7 @@ summer-physics/
 │   ├── left-right-hand-rules-preview.webp
 │   ├── waves-preview.webp
 │   ├── optics-preview.webp
+│   ├── geometric-optics-preview.webp
 │   └── rough-double-rod-reference.png
 └── README.md
 ```
@@ -109,9 +112,9 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库先展示五大物理板块入口，点击后进入对应板块，并可返回板块入口。当前 18 个模型中，力学 8 个（单摆、天体轨道、动量守恒、木块斜面、共点力、连接体、平抛与斜抛、振动与波），电磁学 9 个（静电场、单杆运动、双杆运动、动态圆与磁聚焦、质谱仪与回旋加速器、配速法与摆线、交流发电机、电流的磁场、左手定则与右手定则），光学 1 个（光的干涉与衍射）；热学和近代物理保留板块与空状态，后续模型继续追加。
+首页模型库先展示五大物理板块入口，点击后进入对应板块，并可返回板块入口。当前 19 个模型中，力学 8 个（单摆、天体轨道、动量守恒、木块斜面、共点力、连接体、平抛与斜抛、振动与波），电磁学 9 个（静电场、单杆运动、双杆运动、动态圆与磁聚焦、质谱仪与回旋加速器、配速法与摆线、交流发电机、电流的磁场、左手定则与右手定则），光学 2 个（光的干涉与衍射、光的折射/反射与全反射）；热学和近代物理保留板块与空状态，后续模型继续追加。
 
-所有模型页左上角都保留“← 返回力学板块”或“← 返回电磁学板块”按钮，点击后通过 `#category-mechanics` / `#category-electromagnetism` 直接返回所属模型列表，同时保留原来的 `← summer物理` 首页链接。
+所有模型页左上角都保留对应板块的返回按钮，点击后通过 `#category-mechanics`、`#category-electromagnetism` 或 `#category-optics` 直接返回所属模型列表，同时保留原来的 `← summer物理` 首页链接。
 
 ## 新模型验收流程
 
@@ -259,5 +262,13 @@ summer-physics/
 2. 五种模式通过 `?mode=double`、`?mode=wedge`、`?mode=newton`、`?mode=single`、`?mode=circle` 直达。
 3. 首页预览图：`assets/optics-preview.webp`
 4. 模型包含三维光学装置、光路原理、图样探针、光强曲线、波长测量与公式推导。
+
+### 光的折射、反射与全反射
+
+1. 独立模型：`../physics-anim/光的折射反射与全反射-交互模型.html`
+2. 站内模型页：`models/geometric-optics.html`
+3. 三种模式通过 `?mode=refraction`、`?mode=reflection`、`?mode=total` 直达。
+4. 首页预览图：`assets/geometric-optics-preview.webp`
+5. 模型包含折射/反射/全反射动态光路、正视与立体视角、介质折射率、临界角、光速与波长、波前演示和公式区。
 
 修改后检查：独立模型可操作、站内模型可操作、首页链接可达、Console 无错误。

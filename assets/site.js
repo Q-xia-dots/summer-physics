@@ -383,7 +383,7 @@
     "current-magnetic-field.html",
     "left-right-hand-rules.html",
   ];
-  const opticsRoutes = ["optics.html"];
+  const opticsRoutes = ["optics.html", "geometric-optics.html"];
 
   const cards = [...catalog.querySelectorAll(":scope > .model-feature")];
   const sectionById = new Map();

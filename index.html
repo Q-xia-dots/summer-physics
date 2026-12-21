@@ -64,7 +64,7 @@
         <a class="btn ghost" href="#models">浏览模型库</a>
       </div>
       <div class="hero-facts" aria-label="网站信息">
-        <div><b>18</b><span>可交互模型</span></div>
+        <div><b>19</b><span>可交互模型</span></div>
         <div><b>04</b><span>可调实验参数</span></div>
         <div><b>实时</b><span>物理计算</span></div>
       </div>
@@ -118,7 +118,7 @@
         <span class="portal-num">03</span>
         <h3>光学</h3>
         <p>几何光学与波动光学</p>
-        <span class="portal-foot"><span class="portal-count">1 个模型</span><span class="portal-enter">进入板块</span></span>
+        <span class="portal-foot"><span class="portal-count">2 个模型</span><span class="portal-enter">进入板块</span></span>
       </button>
       <button class="category-entry" type="button" data-category-entry="thermal">
         <span class="portal-num">04</span>
@@ -592,13 +592,39 @@
       </div>
     </article>
 
+    <article class="model-feature">
+      <a class="feature-visual" href="models/geometric-optics.html?mode=refraction" aria-label="打开光的折射、反射与全反射模型">
+        <img src="assets/geometric-optics-preview.webp?v=20261221a" alt="光的折射、反射与全反射模型界面预览：空气到水界面上的入射光、反射光、折射光、法线与角度读数，右侧可调入射角、折射率和波长" decoding="async" loading="lazy">
+        <span class="feature-index">20</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>光学</span>
+          <span>几何光学</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>光的折射、反射与全反射</h3>
+        <p>拖动光源改变入射角，自由切换折射、反射和全反射，调节两侧介质折射率与真空波长；同步观察光线偏折、临界角、介质中光速和波长以及波前变化。</p>
+        <ul class="feature-list">
+          <li>折射 / 反射 / 全反射 3 种模式</li>
+          <li>正视与立体视角 · 拖动光源或键盘微调</li>
+          <li>实时显示角度、光速、波长与波前</li>
+        </ul>
+        <nav class="model-variants" aria-label="光的折射、反射与全反射模式">
+          <a href="models/geometric-optics.html?mode=refraction">折射</a>
+          <a href="models/geometric-optics.html?mode=reflection">反射</a>
+          <a href="models/geometric-optics.html?mode=total">全反射</a>
+        </nav>
+        <a class="btn primary" href="models/geometric-optics.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
     </div>
 
     <div class="roadmap" aria-label="后续模型计划">
       <span class="label">接下来</span>
       <ul>
         <li>圆周运动</li>
-        <li>几何光学</li>
         <li>热学规律</li>
       </ul>
       <span class="more">持续更新 · 每个模型都可操控</span>
@@ -670,6 +696,7 @@
       <a href="models/particle-devices.html">质谱仪与回旋加速器</a>
       <a href="models/waves.html">振动与波</a>
       <a href="models/optics.html">光的干涉与衍射</a>
+      <a href="models/geometric-optics.html">光的折射、反射与全反射</a>
       <a href="models/cycloid.html">配速法与摆线</a>
       <a href="models/generator.html">交流发电机</a>
       <a href="models/current-magnetic-field.html">电流的磁场</a>
@@ -680,6 +707,6 @@
 </footer>
 
 <audio id="bgm" src="https://music.163.com/song/media/outer/url?id=495823193.mp3" loop preload="none"></audio>
-<script src="assets/site.js?v=20261220-projectile"></script>
+<script src="assets/site.js?v=20261221-geometric-optics"></script>
 </body>
 </html>
