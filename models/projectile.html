@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f2e9">
-<meta name="description" content="在平抛与斜抛三维模型中拖动小球沿轨迹移动，切换立体、正视、俯视，调节初速度、高度和抛射角，观察速度分解、等时点、地面投影和位移/速度之比公式。">
+<meta name="description" content="高中平抛与斜抛三维实验。切换立体、正视、侧视、俯视，拖动小球观察速度分解，结合公式验证等时位移、速度反向延长线、同高对称与互余角射程等二级结论。">
 <title>平抛与斜抛 · summer物理</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -137,6 +137,10 @@ sub { font-size: .74em; }
 .seg button.on { background: var(--dark-teal); color: #fff; font-weight: 650; }
 #camera button { gap: 5px; }
 #camera svg { width: 15px; height: 15px; }
+#viewport.side-view #zoom { top: 10px; bottom: auto; }
+@media (min-width: 651px) {
+  #viewport.side-view #zoom { top: auto; bottom: 6px; right: 8px; }
+}
 
 #viewport {
   position: relative;
@@ -306,7 +310,26 @@ input[type="range"]::-moz-range-thumb {
 .live-grid .vertical b { color: var(--gold); }
 .sign-note { color: #606e62; font-size: 11px; text-align: right; }
 
-.analysis { margin-top: var(--gap); grid-template-columns: minmax(0, 1fr); }
+.analysis { margin-top: var(--gap); grid-template-columns: minmax(0, 1fr) clamp(330px, 28vw, 404px); }
+.conclusions { min-width: 0; padding: 15px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.conclusions article { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.conclusions h3 { font-size: 14px; }
+.conclusions p { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.conclusions output { display: block; margin-top: 5px; color: var(--teal); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.viewbar { flex-wrap: wrap; }
+#camera { flex-wrap: wrap; }
+.cues { display: flex; gap: 5px; flex-wrap: wrap; }
+.cues button { padding: 0 9px; min-height: 31px; font-size: 12px; color: var(--teal); }
+.cues button:disabled { opacity: .56; cursor: default; }
+@media (max-width: 1030px) {
+  .analysis { grid-template-columns: minmax(0,1fr); }
+  .conclusion-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 0 18px; }
+}
+@media (max-width: 600px) {
+  .viewbar { gap: 5px; }
+  #camera button { padding-inline: 6px; }
+  .conclusions { padding: 12px; }
+}
 #formulas { scroll-margin-top: 12px; }
 .formulas .panel-head { margin-bottom: 10px; }
 #formulaMode { color: var(--teal); font-weight: 700; font-size: 13px; text-align: right; }
@@ -475,14 +498,14 @@ input[type="range"]::-moz-range-thumb {
   <header class="masthead">
     <a class="brand" href="../index.html"><i>summer</i>·物理</a>
     <nav class="page-nav" aria-label="页面导航">
-      <a class="back" href="../index.html#category-mechanics" aria-label="返回力学板块模型"><i data-icon="back"></i>力学</a>
-      <a class="jump-link" href="#formulas">运动公式</a>
+      <a class="back" href="../index.html#models" aria-label="返回力学模型"><i data-icon="back"></i>力学</a>
+      <a class="jump-link" href="#formulas">公式与结论</a>
       <button id="screenToggle" aria-pressed="false"><i data-icon="expand"></i><span>全屏</span></button>
     </nav>
   </header>
   <div class="page-intro">
     <h1>平抛与斜抛</h1>
-    <p>调节初速度、高度或抛射角，观察轨迹和分速度。</p>
+    <p>正视观察完整轨迹，侧视观察竖直运动，俯视观察水平运动。</p>
   </div>
   <div class="lab">
     <section class="stage" id="stage" aria-label="抛体运动演示">
@@ -491,6 +514,7 @@ input[type="range"]::-moz-range-thumb {
         <div class="seg" id="camera" role="group" aria-label="观察视角">
           <button data-camera="3d" class="on" aria-pressed="true"><i data-icon="cube"></i>立体</button>
           <button data-camera="front" aria-pressed="false"><i data-icon="front"></i>正视</button>
+          <button data-camera="side" aria-pressed="false"><i data-icon="side"></i>侧视</button>
           <button data-camera="top" aria-pressed="false"><i data-icon="top"></i>俯视</button>
         </div>
       </div>
@@ -515,6 +539,11 @@ input[type="range"]::-moz-range-thumb {
           <span id="velocityKey"><i class="lvec"></i><span id="velocityKeyText">速度分解</span></span>
         </div>
         <span id="hint">拖动小球沿轨迹移动 · 拖动空白处旋转 · 滚轮缩放</span>
+        <div class="cues">
+          <button id="middleTime" type="button">一半时间</button>
+          <button id="symmetricTime" type="button" hidden>对称时刻</button>
+          <button id="landingTime" type="button">落地时刻</button>
+        </div>
       </div>
       <div class="playback">
         <button id="play" aria-pressed="false"><i data-icon="play"></i><span>播放</span></button>
@@ -612,11 +641,10 @@ input[type="range"]::-moz-range-thumb {
           <div><dt>水平射程</dt><dd class="equation"><span><i>R</i> = <i>v</i><sub>0</sub><i>T</i></span></dd></div>
           <div><dt>落地速率</dt><dd class="equation"><span><i>v</i><sub>末</sub> = <span class="radical">√<span>(<i>v</i><sub>0</sub>²+2<i>gh</i>)</span></span></span></dd></div>
         </dl>
-        <details class="formula-detail">
-          <summary>轨迹方程与等时规律</summary>
+        <details class="formula-detail" open>
+          <summary>轨迹方程与坐标约定</summary>
           <div class="equation"><span><i>y</i> = −<span class="fraction"><span><i>gx</i>²</span><span>2<i>v</i><sub>0</sub>²</span></span></span></div>
-          <p>以抛出点为坐标原点，竖直向上为正，下落时 y &lt; 0，落地时 y = −h。从抛出起，相邻等时段的水平位移相等，各段下落距离之比为 1∶3∶5∶…。</p>
-          <p>设 α 为速度偏角，β 为从抛出点到当前位置的位移偏角，两者均从水平正向量起。抛出后有 tan α = 2 tan β。</p>
+          <p>从抛出点 O 开始计时，竖直向上为正。落地时 <var>y = −h</var>，飞行时间只由高度和重力加速度决定。</p>
         </details>
       </article>
       <article id="noteOblique" aria-label="斜抛运动公式" hidden>
@@ -635,11 +663,10 @@ input[type="range"]::-moz-range-thumb {
           <div><dt>水平射程</dt><dd class="equation"><span><i>R</i> = <span class="fraction"><span><i>v</i><sub>0</sub>² sin 2<i>θ</i></span><span><i>g</i></span></span></span></dd></div>
           <div><dt>最大高度</dt><dd class="equation"><span><i>H</i> = <span class="fraction"><span><i>v</i><sub>0</sub>² sin² <i>θ</i></span><span>2<i>g</i></span></span></span></dd></div>
         </dl>
-        <details class="formula-detail">
-          <summary>轨迹方程与射程规律</summary>
+        <details class="formula-detail" open>
+          <summary>轨迹方程与对称轴</summary>
           <div class="equation"><span><i>y</i> = <i>x</i> tan <i>θ</i> − <span class="fraction"><span><i>gx</i>²</span><span>2<i>v</i><sub>0</sub>² cos² <i>θ</i></span></span></span></div>
-          <p>最高点的竖直分速度为零，重力加速度依然向下。起落同高时，落地速率等于初速率，且轨迹与等时点关于最高点所在的竖直线对称。</p>
-          <p>固定初速度大小、起落同高时，θ = 45° 可使射程最大。</p>
+          <p>抛出点与落地点同高，轨迹关于 <var>x = R/2</var> 对称。<var>θ</var> 是初速度与水平方向的夹角。</p>
         </details>
       </article>
       <div class="shared-formula">
@@ -648,9 +675,9 @@ input[type="range"]::-moz-range-thumb {
           <span><i>v</i> = <span class="radical">√<span>(<i>v</i><sub>x</sub>² + <i>v</i><sub>y</sub>²)</span></span></span>
           <span>tan <i>α</i> = <span class="fraction"><span><i>v</i><sub>y</sub></span><span><i>v</i><sub>x</sub></span></span></span>
         </div>
-        <div class="ratio-block" aria-label="位移之比与速度之比的关系">
-          <h3>位移之比 ↔ 速度之比</h3>
-          <p class="ratio-note">α、β 均从水平向右量起，逆时针为正；Δ<i>y</i> 为相对抛出点的竖直位移，向上为正。θ 为初速度与水平方向的夹角，平抛取 θ = 0。</p>
+        <details class="ratio-block formula-detail">
+          <summary>速度偏角与位移偏角的关系</summary>
+          <p class="ratio-note">抛出后，速度偏角 α 和位移偏角 β 均从水平正向量起，逆时针为正。以抛出点为原点，平抛取 θ = 0。</p>
           <div class="equation">
             <span>位移之比：tan <i>β</i> = <span class="fraction"><span>Δ<i>y</i></span><span><i>x</i></span></span></span>
             <span>速度之比：tan <i>α</i> = <span class="fraction"><span><i>v</i><sub>y</sub></span><span><i>v</i><sub>x</sub></span></span></span>
@@ -659,9 +686,45 @@ input[type="range"]::-moz-range-thumb {
             <span>tan <i>α</i> = 2 tan <i>β</i> − tan <i>θ</i></span>
             <span>平抛（θ = 0）：tan <i>α</i> = 2 tan <i>β</i></span>
           </div>
-          <p class="ratio-note"><b>平抛位移之比</b>：<span class="fraction"><span>|Δ<i>y</i>|</span><span><i>x</i></span></span> = <span class="fraction"><span><i>gt</i></span><span>2<i>v</i><sub>0</sub></span></span>，<span class="fraction"><span>|<i>v</i><sub>y</sub>|</span><span><i>v</i><sub>x</sub></span></span> = <span class="fraction"><span><i>gt</i></span><span><i>v</i><sub>0</sub></span></span>，<span class="keep">所以 <span class="fraction"><span><i>v</i><sub>y</sub></span><span><i>v</i><sub>x</sub></span></span> = 2 <span class="fraction"><span>Δ<i>y</i></span><span><i>x</i></span></span>。</span></p>
-          <p class="ratio-note"><b>等时位移之比</b>：平抛相邻等时段的 |Δ<i>y</i>| 之比为 1∶3∶5∶…，Δ<i>x</i> 相等。</p>
-        </div>
+          <p class="ratio-note" id="flatRatios">平抛时，竖直位移与水平位移之比为 −<var>gt</var>/(2<var>v</var><sub>0</sub>)，竖直分速度与水平分速度之比为 −<var>gt</var>/<var>v</var><sub>0</sub>。</p>
+        </details>
+      </div>
+    </section>
+    <section class="conclusions" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">二级结论</h2>
+      <div class="conclusion-list" id="flatRules">
+        <article>
+          <h3>等时位移与逐差法</h3>
+          <p>从抛出起，每隔 Δt 取一点。水平间距相等，连续各段下落距离之比为 1∶3∶5∶…，相邻两段下落距离之差为 <var>g</var>(Δ<var>t</var>)²。</p>
+          <output id="intervalResult"></output>
+        </article>
+        <article>
+          <h3>速度反向延长线过中点</h3>
+          <p>将瞬时速度反向延长，与过 O 的水平线相交。交点的横坐标为 <var>x</var>/2，故 tan α = 2 tan β。</p>
+          <output id="midpointResult"></output>
+        </article>
+        <article>
+          <h3>用一半时间下落四分之一高度</h3>
+          <p>当 <var>t = T</var>/2 时，水平位移为 <var>R</var>/2，下落距离为 <var>h</var>/4。落地速度与水平方向夹角的正切为 2<var>h</var>/<var>R</var>。</p>
+          <output id="halfResult"></output>
+        </article>
+      </div>
+      <div class="conclusion-list" id="obliqueRules" hidden>
+        <article>
+          <h3>最高点的速率最小</h3>
+          <p><var>t = T</var>/2 时，<var>v<sub>y</sub> = 0</var>，速率为 <var>v<sub>0</sub></var> cos <var>θ</var>。加速度仍为 <var>g</var>，方向竖直向下。</p>
+          <output id="apexResult"></output>
+        </article>
+        <article>
+          <h3>等高两点的速度对称</h3>
+          <p>在 <var>t</var> 和 <var>T − t</var> 两个时刻，小球等高、等速率，水平分速度相同，竖直分速度互为相反数。</p>
+          <output id="symmetryResult"></output>
+        </article>
+        <article>
+          <h3>互余角射程相等</h3>
+          <p>初速率相同、起落同高时，θ 与 90° − θ 的射程相等。45° 时射程最大，<var>R</var><sub>最大</sub> = <var>v</var><sub>0</sub>²/<var>g</var>。</p>
+          <output id="rangeResult"></output>
+        </article>
       </div>
     </section>
 
@@ -678,11 +741,11 @@ const clamp=(v,a,b)=>max(a,min(v,b));
 const C={red:'#b9412a', jade:'#176c65', gold:'#915c0c', ink:'#252c27', sub:'#59685d'};
 const MODES={
   flat:{name:'平抛运动', v0:15, h:20, hmin:5, hmax:60, v0min:5, v0max:30},
-  oblique:{name:'斜抛运动', v0:24, angle:45, v0min:10, v0max:40}
+  oblique:{name:'斜抛运动', v0:34, angle:45, v0min:10, v0max:40}
 };
 const state={mode:'flat', v0:15, h:20, angle:45, t:0, playing:true, speed:1, camera:'3d', showVec:true, showMarks:true};
 const cam={yaw:.44, pitch:.34, zoom:1};
-const PRESETS={'3d':{yaw:.44,pitch:.34}, front:{yaw:0,pitch:0}, top:{yaw:0,pitch:PI/2}};
+const PRESETS={'3d':{yaw:.44,pitch:.34}, front:{yaw:0,pitch:0}, side:{yaw:PI/2,pitch:0}, top:{yaw:0,pitch:PI/2}};
 const canvas=$('#canvas'), ctx=canvas.getContext('2d');
 let W=900,H=600,DPR=1;
 let model=null, view=null;
@@ -693,6 +756,7 @@ const icons={
   exit:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
   cube:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10',
   front:'M4 4h16v16H4zM8 12h8m-4-4v8', top:'M4 4h16v16H4zM4 12h16M12 4v16',
+  side:'M4 4h16v16H4zM12 7v10m-3-3 3 3 3-3',
   plus:'M4 12h16M12 4v16', minus:'M4 12h16',
   home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6', reset:'M3 5v6h6M3.6 10a8.7 8.7 0 1 1 2.1 8',
   play:'M6 3l14 9-14 9z', pause:'M8 5v14m8-14v14'
@@ -731,7 +795,8 @@ function sceneBounds(mode,v0,h,angle){
 }
 function updateModel(){
   const cur=derive(state.v0);
-  model={...cur,...sceneBounds(state.mode,state.v0,state.h,state.angle)};
+  const speedLimit=MODES[state.mode].v0max;
+  model={...cur,...sceneBounds(state.mode,speedLimit,state.h,state.angle)};
   state.t=clamp(state.t,0,model.T);
 }
 function posAt(t){
@@ -753,11 +818,18 @@ function makeView(){
     const yv=y*cp-z1*sp;
     return {x:x1, y:-yv, d:y*sp+z1*cp};
   };
+  if(state.camera==='side'){
+    const ox=W>=650?W*.29:W*.5;
+    const oy=H-(W>=650?78:52);
+    const scale=(oy-50)/model.H;
+    view={raw,ox,oy,s:scale*cam.zoom};
+    return;
+  }
   const compact=W<600;
   // Fix the projection anchor for each mode. In flat mode this is the foot of
   // the tower; in oblique mode it is the launch point at the origin.
-  const ax=W*(compact?.28:.20);
-  const ay=H*(compact?.74:model.mode==='flat'?.68:.62);
+  const ax=model.mode==='flat'?W*(compact?.28:.20):W*(compact?.17:.14);
+  const ay=state.camera==='front'?H*.73:H*(compact?.62:model.mode==='flat'?.64:.60);
   const margins=compact?{left:26,right:12,top:54,bottom:26}:{left:64,right:15,top:38,bottom:40};
   const fitScale=bounds=>{
     const pts=[[bounds.xmin,0,-bounds.zmax],[bounds.xmin,0,bounds.zmax],
@@ -773,22 +845,9 @@ function makeView(){
     ];
     return max(.08,Math.min(...limits));
   };
-  let baseScale;
-  if(model.mode==='flat'){
-    // Size against the tallest/longest reference scene. The tower top then
-    // rises or falls with h while its foot stays fixed; v0 does not change
-    // the scale, so the launch point also stays fixed when v0 changes.
-    const reference=sceneBounds('flat',MODES.flat.v0max,MODES.flat.hmax,0);
-    baseScale=fitScale(reference)*Math.pow(MODES.flat.hmax/max(1,state.h),.42);
-  }else{
-    // Reserve room for the maximum speed at the current angle. A mild,
-    // inverse v0 zoom keeps the trajectory comfortably visible while the
-    // plotted range remains proportional to v0 across the whole slider range.
-    const reference=sceneBounds('oblique',MODES.oblique.v0max,0,state.angle);
-    baseScale=fitScale(reference)*(MODES.oblique.v0max/max(1,state.v0));
-  }
-  // Let manual zoom approach zero directly; keep the same anchor at every scale.
-  view={raw,ox:ax,oy:ay,s:clamp(baseScale*cam.zoom,.08,Infinity)};
+  // Keep the background fixed throughout the speed slider's range.
+  const baseScale=fitScale(model);
+  view={raw,ox:ax,oy:ay,s:max(.08,baseScale*cam.zoom)};
 }
 function P(x,y,z){const r=view.raw(x,y,z); return {x:view.ox+r.x*view.s,y:view.oy+r.y*view.s,d:r.d};}
 function S2(p){return {x:p.x,y:p.y};}
@@ -858,7 +917,7 @@ function drawFloor(){
     line3([m.xmin,0,z],[m.xmax,0,z],'rgba(84,114,93,.15)',1);
   }
   const step=niceStep(m.xmax,5);
-  for(let x=step;x<=min(m.xmax*.98,m.R*1.005);x+=step){
+  for(let x=step;x<=m.xmax*.98;x+=step){
     line3([x,0,-m.zmax],[x,0,m.zmax],'rgba(84,114,93,.16)',1);
     const p=P(x,0,m.zmax);
     if(W>620) plain(fmtTick(x),p.x,p.y+11,'rgba(97,87,69,.78)',10.2,'center');
@@ -881,7 +940,7 @@ function drawPlane(){
 }
 function drawTriad(){
   const scale=W<500?25:32;
-  const origin={x:scale+15,y:scale+14};
+  const origin={x:scale+20,y:scale+22};
   const axes=[
     ['x',view.raw(1,0,0),C.jade],
     ['y',view.raw(0,1,0),C.gold],
@@ -950,17 +1009,14 @@ function drawLaunch(){
     arrow(p0,p1,'rgba(11,115,116,.60)',1.4,6);
     pill('初速度 v₀',p1.x+4,p1.y-12,{color:C.jade,align:'left',size:11.5});
   }else{
-    const th=m.th, r=min(m.xmax*.20,m.ymax*.62);
+    const th=m.th, r=min(m.R*.17,m.H*.70,48/view.s);
     const p0=P(0,0,0), pe=P(r*1.28,0,0), pr=P(r*1.14*cos(th),r*1.14*sin(th),0);
     ctx.save();ctx.strokeStyle='rgba(188,57,37,.55)';ctx.lineWidth=1.25;ctx.setLineDash([4,4]);
     ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(pe.x,pe.y);ctx.stroke();
     ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(pr.x,pr.y);ctx.stroke();ctx.restore();
     ctx.save();ctx.strokeStyle=C.gold;ctx.lineWidth=1.7;ctx.beginPath();
     for(let i=0;i<=30;i++){const a=th*i/30;const p=P(r*cos(a),r*sin(a),0);if(!i)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}ctx.stroke();ctx.restore();
-    const am=P(r*1.03*cos(th*.5),r*1.03*sin(th*.5),0);
-    pill('θ = '+state.angle+'°',am.x+10,am.y-3,{color:C.gold,align:'left',size:12});
-    const dm=P(r*.62*cos(th*.5),r*.62*sin(th*.5),0);
-    plain('v₀',dm.x,dm.y-8,C.jade,11.5,'center','600');
+    pill('θ = '+state.angle+'°',p0.x,p0.y+27,{color:C.gold,align:'center',size:12});
   }
 }
 function drawShadowAndRange(){
@@ -972,14 +1028,15 @@ function drawShadowAndRange(){
   const q=P(m.R,0,0);
   ctx.save();ctx.strokeStyle='rgba(55,52,45,.58)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(q.x-6,q.y-7);ctx.lineTo(q.x+6,q.y+7);ctx.stroke();ctx.restore();
   const rl='R = '+fmt(m.R,1)+' m';
-  pill(rl,q.x+12,q.y+20,{color:C.ink,align:'left',size:12});
+  const nearZoom=q.x>W-212&&q.y>H-90;
+  pill(rl,q.x+(nearZoom?-12:12),q.y+20,{color:C.ink,align:nearZoom?'right':'left',size:12});
   // height mark for oblique
   if(m.mode==='oblique'&&state.camera!=='top'){
     const apex=P(m.R/2,m.H,0), top=P(0,m.H,0), base=P(m.R/2,0,0);
     ctx.save();ctx.strokeStyle='rgba(151,96,8,.48)';ctx.lineWidth=1.2;ctx.setLineDash([4,5]);
     ctx.beginPath();ctx.moveTo(top.x,top.y);ctx.lineTo(apex.x,apex.y);ctx.stroke();
     ctx.beginPath();ctx.moveTo(apex.x,apex.y);ctx.lineTo(base.x,base.y);ctx.stroke();ctx.restore();
-    pill('H = '+fmt(m.H,1)+' m',top.x-22,top.y-23,{color:C.gold,align:'right',size:12,bg:'rgba(255,252,244,.93)'});
+    pill('H = '+fmt(m.H,1)+' m',apex.x,apex.y-30,{color:C.gold,size:12,bg:'rgba(255,252,244,.93)'});
     // small apex dot
     ctx.save();ctx.fillStyle='rgba(151,96,8,.9)';ctx.beginPath();ctx.arc(apex.x,apex.y,3,0,TAU);ctx.fill();ctx.restore();
   }
@@ -1029,7 +1086,9 @@ function drawBallAndVectors(){
       pill(text,vxEnd.x+8,vxEnd.y-12,{color:C.jade,align:'left',size:12});
     }
   }
-  // projectile
+  drawProjectile(s);
+}
+function drawProjectile(s){
   ctx.save();
   ctx.shadowColor='rgba(145,89,8,.30)';ctx.shadowBlur=18;
   const gr=ctx.createRadialGradient(s.x-3.5,s.y-4,1,s.x,s.y,12);
@@ -1039,10 +1098,134 @@ function drawBallAndVectors(){
   ctx.beginPath();ctx.arc(s.x,s.y,15,0,TAU);ctx.strokeStyle='rgba(188,57,37,.32)';ctx.lineWidth=1.1;ctx.stroke();
   ctx.restore();
 }
+// The +x end view collapses the flight plane to a vertical line.
+// A height-time graph at the same scale distinguishes the two passes.
+function drawSideGraph(ball){
+  const left=W*.55, right=W-58, base=view.oy;
+  const top=P(0,model.H,0).y;
+  const zero=model.mode==='flat'?top:base;
+  const timeX=t=>left+(right-left)*t/model.T;
+  const current=timeX(state.t);
+  ctx.save();
+  ctx.strokeStyle='#bccabb';
+  ctx.lineWidth=1;
+  ctx.setLineDash([4,5]);
+  ctx.beginPath();
+  for(let i=0;i<=4;i++){
+    const x=timeX(model.T*i/4);
+    ctx.moveTo(x,top);
+    ctx.lineTo(x,base);
+  }
+  ctx.moveTo(left,model.mode==='flat'?base:top);
+  ctx.lineTo(right,model.mode==='flat'?base:top);
+  ctx.stroke();
+  ctx.strokeStyle='#4b887d88';
+  ctx.beginPath();
+  ctx.moveTo(ball.x,ball.y);
+  ctx.lineTo(current,ball.y);
+  ctx.lineTo(current,zero);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  arrow({x:left,y:base+6},{x:left,y:top-15},C.sub,1,5);
+  arrow({x:left-4,y:zero},{x:right+18,y:zero},C.sub,1,5);
+  plain('竖直位移 y / m',left,top-29,C.sub,12,'left','600');
+  plain('t / s',right+26,zero-12,C.sub,12);
+  const labelY=zero+(model.mode==='flat'?-14:15);
+  for(const fraction of [0,.5,1]){
+    plain(fmt(model.T*fraction),timeX(model.T*fraction),labelY,C.sub,11);
+  }
+  ctx.beginPath();
+  for(let i=0;i<=100;i++){
+    const t=model.T*i/100;
+    ctx.lineTo(timeX(t),pathPoint(t).y);
+  }
+  ctx.strokeStyle=C.jade;
+  ctx.lineWidth=2.4;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(current,ball.y,5,0,TAU);
+  ctx.fillStyle=C.red;
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawSide(){
+  const p=posAt(state.t), ball=pathPoint(state.t);
+  const {ox,oy}=view;
+  const top=P(0,model.H,0).y;
+  const flat=model.mode==='flat';
+  const halfWidth=min(140,W*.32);
+  ctx.save();
+  const floor=ctx.createLinearGradient(0,oy,0,oy+26);
+  floor.addColorStop(0,'#c7d8c7');
+  floor.addColorStop(1,'#e8eee100');
+  ctx.fillStyle=floor;
+  ctx.fillRect(ox-halfWidth,oy,2*halfWidth,26);
+  ctx.strokeStyle='#869983';
+  ctx.beginPath();
+  ctx.moveTo(ox-halfWidth,oy);
+  ctx.lineTo(ox+halfWidth,oy);
+  ctx.stroke();
+  if(flat){
+    const stone=ctx.createLinearGradient(ox-25,0,ox+25,0);
+    stone.addColorStop(0,'#e1d5be');
+    stone.addColorStop(.45,'#f5ecdc');
+    stone.addColorStop(1,'#e6dbc7');
+    ctx.fillStyle=stone;
+    ctx.fillRect(ox-25,top,50,oy-top);
+    ctx.strokeStyle='#baad94';
+    ctx.strokeRect(ox-25,top,50,oy-top);
+  }
+  const ruler=ox-halfWidth*.69;
+  const step=niceStep(model.H,5);
+  ctx.strokeStyle='#9da69a';
+  ctx.beginPath();
+  ctx.moveTo(ruler,top);
+  ctx.lineTo(ruler,oy);
+  for(let d=0;d<=model.H+1e-8;d+=step){
+    const y=flat?top+d*view.s:oy-d*view.s;
+    ctx.moveTo(ruler-4,y);
+    ctx.lineTo(ruler+5,y);
+    plain(fmtTick(flat?-d:d).replace('-','−'),ruler-10,y,C.sub,11,'right');
+  }
+  ctx.stroke();
+  plain('y / m',ruler,top-19,C.sub,12);
+  pill((flat?'h':'H')+' = '+fmt(model.H,2)+' m',ox,W<650?top-28:top-19,{color:C.gold,size:12});
+  if(W>=650)drawSideGraph(ball);
+  drawPath();
+  if(state.showMarks){
+    for(let i=0;i<=(flat?6:3);i++){
+      const dot=pathPoint(model.T*i/6);
+      ctx.beginPath();
+      ctx.arc(dot.x,dot.y,4,0,TAU);
+      ctx.fillStyle=state.t>=model.T*i/6?'#c58b2f':'#fffcf4';
+      ctx.fill();
+      ctx.strokeStyle=C.gold;
+      ctx.stroke();
+    }
+  }
+  const phase=state.t===0?'抛出':state.t===model.T?'落地':abs(p.vy)<1e-7?'最高点':p.vy>0?'上升':'下降';
+  pill(phase+'   y = '+fmt(p.y-model.h)+' m',ox,oy+28,{color:C.ink,size:12});
+  if(state.showVec){
+    const speedScale=min(64,H*.16)/(flat?G*model.T:model.vy0);
+    const end={x:ox+39,y:clamp(ball.y-p.vy*speedScale,15,H-13)};
+    if(abs(end.y-ball.y)>2)arrow({x:end.x,y:ball.y},end,C.gold,2.4,8);
+    pill('vᵧ = '+fmt(p.vy,1)+' m/s',ox+49,ball.y+4,{color:C.gold,align:'left',size:12});
+  }
+  plain('O',ox-34,(flat?top:oy)-9,C.ink,13,'right','600');
+  drawProjectile(ball);
+  drawTriad();
+  ctx.restore();
+}
+
 function draw(){
   if(!model||!W||!H)return;
   makeView();
   ctx.clearRect(0,0,W,H);
+  if(state.camera==='side'){
+    drawSide();
+    return;
+  }
   drawFloor();
   if(state.camera!=='top')drawPlane();
   if(model.mode==='flat')drawPlatform();
@@ -1075,9 +1258,11 @@ function setSelected(button,pressed){
 }
 function syncCamera(){
   for(const button of $$('#camera button'))setSelected(button,button.dataset.camera===state.camera);
-  $('#groundKey').hidden=state.camera==='top';
-  $('#velocityKeyText').textContent=state.camera==='top'?'水平速度':'速度分解';
-  const viewHint=state.camera==='top'?'俯视只显示水平投影':
+  const side=state.camera==='side';
+  $('#viewport').classList.toggle('side-view',side);
+  $('#groundKey').hidden=state.camera==='top'||side;
+  $('#velocityKeyText').textContent=side?'竖直分速度':state.camera==='top'?'水平速度':'速度分解';
+  const viewHint=side?'沿 x 轴看竖直运动':state.camera==='top'?'俯视只显示水平投影':
     state.camera==='front'?'正视显示完整的运动平面':'拖动空白处旋转 · 滚轮缩放';
   $('#hint').textContent='拖动小球沿轨迹移动 · '+viewHint;
   $('#zoomOut').disabled=cam.zoom<=.55;
@@ -1107,6 +1292,11 @@ function syncParamUI(){
   $('#angleRow').hidden=isFlat;
   $('#noteFlat').hidden=!isFlat;
   $('#noteOblique').hidden=isFlat;
+  $('#flatRules').hidden=!isFlat;
+  $('#obliqueRules').hidden=isFlat;
+  $('#flatRatios').hidden=!isFlat;
+  $('#middleTime').textContent=isFlat?'一半时间':'最高点';
+  $('#symmetricTime').hidden=isFlat;
   $('#formulaMode').textContent=isFlat?'平抛 · 以抛出点为原点':'斜抛 · 起落同高';
   $('#meterHLabel').innerHTML=isFlat?'抛出高度 <var>h</var>':'最大高度 <var>H</var>';
   $('#v0Range').min=m.v0min;
@@ -1137,6 +1327,15 @@ function updateReadouts(){
   $('#liveVy').textContent=fmt(p.vy,2);
   $('#liveV').textContent=fmt(p.v,2);
   $('#liveA').textContent=fmt(p.a,1);
+  if(model.mode==='flat'){
+    $('#midpointResult').textContent=state.t===0?'抛出后可观察交点位置':'当前 x = '+fmt(p.x)+' m，交点横坐标 '+fmt(p.x/2)+' m';
+  }else{
+    const other=model.T-state.t;
+    const atApex=abs(p.vy)<1e-7;
+    $('#symmetricTime').disabled=atApex;
+    $('#symmetryResult').textContent=atApex?'当前在最高点，两时刻重合':
+      '对称时刻 '+fmt(other)+' s，届时 vᵧ = '+fmt(-p.vy)+' m/s';
+  }
   timeRange.value=clamp(state.t/model.T,0,1).toFixed(3);
   timeRange.setAttribute('aria-valuetext',fmt(state.t,2)+' 秒');
   rangeFill(timeRange);
@@ -1147,6 +1346,16 @@ function updateSummary(){
   $('#duration').textContent=duration;
   $('#meterR').textContent=fmt(model.R,2);
   $('#meterH').textContent=fmt(model.H,2);
+  if(model.mode==='flat'){
+    const interval=model.T/6;
+    $('#intervalResult').textContent='每隔 '+fmt(interval,3)+' s，水平前进 '+fmt(model.R/6)+' m，下落距离递增 '+fmt(G*interval**2)+' m';
+    $('#halfResult').textContent=fmt(model.T/2)+' s 时，水平前进 '+fmt(model.R/2)+' m，下落 '+fmt(model.h/4)+' m';
+  }else{
+    $('#apexResult').textContent='到顶用时 '+fmt(model.T/2)+' s，最小速率 '+fmt(model.vx0)+' m/s';
+    const maximum=fmt(model.v0**2/G);
+    $('#rangeResult').textContent=model.angle===45?'当前射程已达最大值 '+maximum+' m':
+      '改为 '+(90-model.angle)+'° 时射程仍为 '+fmt(model.R)+' m，最大射程 '+maximum+' m';
+  }
 }
 function drawTime(){
   updateReadouts();
@@ -1171,14 +1380,15 @@ function setMode(mode){
   if(mode==='flat')state.h=defaults.h;
   else state.angle=defaults.angle;
   state.t=0;
-  state.camera='3d';
-  Object.assign(cam,PRESETS['3d'],{zoom:1});
+  cam.zoom=1;
   updateModel();
   syncParamUI();
   updateSummary();
   drawTime();
 }
 function resetMode(){
+  state.camera='3d';
+  Object.assign(cam,PRESETS['3d']);
   setMode(state.mode);
   setPlaying(true);
 }
@@ -1206,6 +1416,9 @@ function setZoom(zoom){
   draw();
 }
 
+$('#middleTime').addEventListener('click',()=>seekTime(model.T/2));
+$('#symmetricTime').addEventListener('click',()=>seekTime(model.T-state.t));
+$('#landingTime').addEventListener('click',()=>seekTime(model.T));
 /* ---------------- events ---------------- */
 $('#modeTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b||b.dataset.mode===state.mode)return;setMode(b.dataset.mode);setPlaying(true);try{history.replaceState(null,'','?mode='+state.mode);}catch(_){}});
 for(const param of params){
@@ -1251,6 +1464,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(isOverBall(e)){
     const pointer=canvasPoint(e), ball=pathPoint(state.t);
     drag={kind:'ball', id:e.pointerId, offsetX:pointer.x-ball.x, offsetY:pointer.y-ball.y};
+    drag.descending=state.t>=model.T/2;
     setPlaying(false);
   }else{
     drag={kind:'camera', id:e.pointerId, x:e.clientX, y:e.clientY, yaw:cam.yaw, pitch:cam.pitch};
@@ -1266,7 +1480,15 @@ canvas.addEventListener('pointermove',e=>{
   if(e.pointerId!==drag.id||!canvas.hasPointerCapture(e.pointerId))return;
   if(drag.kind==='ball'){
     const pointer=canvasPoint(e);
-    seekTime(timeOnPath(pointer.x-drag.offsetX,pointer.y-drag.offsetY));
+    const y=pointer.y-drag.offsetY;
+    if(state.camera==='side'){
+      const height=clamp((view.oy-y)/view.s,0,model.H);
+      const fromPeak=sqrt(2*(model.H-height)/G);
+      if(model.mode==='flat')seekTime(fromPeak);
+      else seekTime(model.T/2+(drag.descending?fromPeak:-fromPeak));
+    }else{
+      seekTime(timeOnPath(pointer.x-drag.offsetX,y));
+    }
     return;
   }
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
