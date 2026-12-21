@@ -680,19 +680,6 @@ const MODES={
   flat:{name:'平抛运动', v0:15, h:20, hmin:5, hmax:60, v0min:5, v0max:30},
   oblique:{name:'斜抛运动', v0:24, angle:45, v0min:10, v0max:40}
 };
-// Fixed coordinate paper for each mode and viewport class. These bounds never
-// depend on the current parameters, so the grid and ticks stay perfectly still
-// while the tower, ball and trajectory move inside them.
-const FRAMES={
-  flat:{
-    wide:{xmin:-24,xmax:280,ymin:-66,ymax:0,zmax:8},
-    compact:{xmin:-18,xmax:130,ymin:-62,ymax:0,zmax:5}
-  },
-  oblique:{
-    wide:{xmin:-10,xmax:340,ymin:0,ymax:96,zmax:12},
-    compact:{xmin:-8,xmax:180,ymin:0,ymax:90,zmax:8}
-  }
-};
 const state={mode:'flat', v0:15, h:20, angle:45, t:0, playing:true, speed:1, camera:'3d', showVec:true, showMarks:true};
 const cam={yaw:.44, pitch:.34, zoom:1};
 const PRESETS={'3d':{yaw:.44,pitch:.34}, front:{yaw:0,pitch:0}, top:{yaw:0,pitch:PI/2}};
@@ -724,16 +711,35 @@ function derive(v0){
   const T=2*vy0/g, R=vx0*T, H=vy0*vy0/(2*g), vLand=v0;
   return {mode:'oblique', v0, h:0, angle:state.angle, th, T, R, H, vx0, vy0, vLand};
 }
+function sceneBounds(mode,v0,h,angle){
+  let range, height;
+  if(mode==='flat'){
+    range=v0*sqrt(2*h/G);
+    height=h;
+  }else{
+    const th=angle*PI/180;
+    range=v0*v0*sin(2*th)/G;
+    height=v0*v0*sin(th)*sin(th)/(2*G);
+  }
+  const xmax=max(9,range*1.13);
+  const ymax=max(6,height*(mode==='flat'?1.17:1.24));
+  const xmin=mode==='flat'?-max(6,xmax*.11,h*.35):-xmax*.045;
+  // Keep the depth of the ground plane restrained so the anchored trajectory
+  // can stay large without the floor forcing an unnecessarily tiny scale.
+  const zmax=mode==='flat'?max(3.2,min(12,xmax*.11)):max(3.2,min(14,max(xmax,ymax)*.27));
+  return {xmin,xmax,ymax,zmax};
+}
 function updateModel(){
-  model=derive(state.v0);
+  const cur=derive(state.v0);
+  model={...cur,...sceneBounds(state.mode,state.v0,state.h,state.angle)};
   state.t=clamp(state.t,0,model.T);
 }
 function posAt(t){
   const m=model;
   const vx=m.vx0, vy=m.mode==='flat'? -G*t : m.vy0-G*t;
   const x=vx*t;
-  const y=m.mode==='flat' ? -.5*G*t*t : m.vy0*t-.5*G*t*t;
-  return {x, y:m.mode==='flat'?y:max(0,y), vx, vy, v:hypot(vx,vy), a:atan2(vy,vx)*180/PI};
+  const y=m.mode==='flat' ? m.h-.5*G*t*t : m.vy0*t-.5*G*t*t;
+  return {x, y:max(0,y), vx, vy, v:hypot(vx,vy), a:atan2(vy,vx)*180/PI};
 }
 const fmt=(n,d=2)=>{if(!Number.isFinite(n))return '—'; if(abs(n)<.5*10**(-d))n=0; return n.toFixed(d).replace('-','−');};
 const fmtTick=n=>{const r=round(n*1000)/1000; return String(r);};
@@ -748,25 +754,41 @@ function makeView(){
     return {x:x1, y:-yv, d:y*sp+z1*cp};
   };
   const compact=W<600;
-  const frame=FRAMES[model.mode][compact?'compact':'wide'];
-  // The launch origin stays at this screen point in both modes. Parameter
-  // changes never alter the anchor, frame or base scale.
-  const ax=W*(compact?.18:.16);
-  const ay=H*(compact?(model.mode==='flat'?.24:.72):(model.mode==='flat'?.20:.62));
-  const margins=compact?{left:18,right:12,top:50,bottom:22}:{left:64,right:15,top:38,bottom:40};
-  const pts=[[frame.xmin,frame.ymin,-frame.zmax],[frame.xmin,frame.ymin,frame.zmax],
-    [frame.xmax,frame.ymin,-frame.zmax],[frame.xmax,frame.ymin,frame.zmax],
-    [frame.xmin,frame.ymax,0],[frame.xmax,frame.ymax,0]];
-  let minx=Infinity,maxx=-Infinity,miny=Infinity,maxy=-Infinity;
-  for(const [x,y,z] of pts){const p=raw(x,y,z);minx=min(minx,p.x);maxx=max(maxx,p.x);miny=min(miny,p.y);maxy=max(maxy,p.y);}
-  const limits=[
-    minx<0?(ax-margins.left)/(-minx):Infinity,
-    maxx>0?(W-margins.right-ax)/maxx:Infinity,
-    miny<0?(ay-margins.top)/(-miny):Infinity,
-    maxy>0?(H-margins.bottom-ay)/maxy:Infinity
-  ];
-  const baseScale=max(.08,Math.min(...limits));
-  view={raw,frame:{...frame},ox:ax,oy:ay,s:clamp(baseScale*cam.zoom,.08,Infinity),baseScale};
+  // Fix the projection anchor for each mode. In flat mode this is the foot of
+  // the tower; in oblique mode it is the launch point at the origin.
+  const ax=W*(compact?.28:.20);
+  const ay=H*(compact?.74:model.mode==='flat'?.68:.62);
+  const margins=compact?{left:26,right:12,top:54,bottom:26}:{left:64,right:15,top:38,bottom:40};
+  const fitScale=bounds=>{
+    const pts=[[bounds.xmin,0,-bounds.zmax],[bounds.xmin,0,bounds.zmax],
+      [bounds.xmax,0,-bounds.zmax],[bounds.xmax,0,bounds.zmax],
+      [bounds.xmin,bounds.ymax,0],[bounds.xmax,bounds.ymax,0],[0,bounds.ymax,0]];
+    let minx=Infinity,maxx=-Infinity,miny=Infinity,maxy=-Infinity;
+    for(const [x,y,z] of pts){const p=raw(x,y,z); minx=min(minx,p.x); maxx=max(maxx,p.x); miny=min(miny,p.y); maxy=max(maxy,p.y);}
+    const limits=[
+      minx<0?(ax-margins.left)/(-minx):Infinity,
+      maxx>0?(W-margins.right-ax)/maxx:Infinity,
+      miny<0?(ay-margins.top)/(-miny):Infinity,
+      maxy>0?(H-margins.bottom-ay)/maxy:Infinity
+    ];
+    return max(.08,Math.min(...limits));
+  };
+  let baseScale;
+  if(model.mode==='flat'){
+    // Size against the tallest/longest reference scene. The tower top then
+    // rises or falls with h while its foot stays fixed; v0 does not change
+    // the scale, so the launch point also stays fixed when v0 changes.
+    const reference=sceneBounds('flat',MODES.flat.v0max,MODES.flat.hmax,0);
+    baseScale=fitScale(reference)*Math.pow(MODES.flat.hmax/max(1,state.h),.42);
+  }else{
+    // Reserve room for the maximum speed at the current angle. A mild,
+    // inverse v0 zoom keeps the trajectory comfortably visible while the
+    // plotted range remains proportional to v0 across the whole slider range.
+    const reference=sceneBounds('oblique',MODES.oblique.v0max,0,state.angle);
+    baseScale=fitScale(reference)*(MODES.oblique.v0max/max(1,state.v0));
+  }
+  // Let manual zoom approach zero directly; keep the same anchor at every scale.
+  view={raw,ox:ax,oy:ay,s:clamp(baseScale*cam.zoom,.08,Infinity)};
 }
 function P(x,y,z){const r=view.raw(x,y,z); return {x:view.ox+r.x*view.s,y:view.oy+r.y*view.s,d:r.d};}
 function S2(p){return {x:p.x,y:p.y};}
@@ -825,41 +847,37 @@ function niceStep(range,target=5){
 
 /* ---------------- scene drawing ---------------- */
 function drawFloor(){
-  const f=view.frame;
-  const floorY=model.mode==='flat'?-model.h:0;
-  const A=P(f.xmin,floorY,-f.zmax),B=P(f.xmax,floorY,-f.zmax),Cc=P(f.xmax,floorY,f.zmax),D=P(f.xmin,floorY,f.zmax);
+  const m=model;
+  const A=P(m.xmin,0,-m.zmax),B=P(m.xmax,0,-m.zmax),Cc=P(m.xmax,0,m.zmax),D=P(m.xmin,0,m.zmax);
   const gr=ctx.createLinearGradient(0,min(A.y,B.y),0,max(Cc.y,D.y));
   gr.addColorStop(0,'rgba(255,253,247,.77)');gr.addColorStop(1,'rgba(226,237,224,.59)');
   poly([A,B,Cc,D],gr,'rgba(116,143,124,.45)',1.1);
   // depth lines
   for(let k=0;k<=6;k++){
-    const z=-f.zmax+2*f.zmax*k/6;
-    line3([f.xmin,floorY,z],[f.xmax,floorY,z],'rgba(84,114,93,.15)',1);
+    const z=-m.zmax+2*m.zmax*k/6;
+    line3([m.xmin,0,z],[m.xmax,0,z],'rgba(84,114,93,.15)',1);
   }
-  const step=niceStep(f.xmax-f.xmin,W<600?5:7);
-  for(let x=step;x<=f.xmax*.98;x+=step) line3([x,floorY,-f.zmax],[x,floorY,f.zmax],'rgba(84,114,93,.16)',1);
+  const step=niceStep(m.xmax,5);
+  for(let x=step;x<=min(m.xmax*.98,m.R*1.005);x+=step){
+    line3([x,0,-m.zmax],[x,0,m.zmax],'rgba(84,114,93,.16)',1);
+    const p=P(x,0,m.zmax);
+    if(W>620) plain(fmtTick(x),p.x,p.y+11,'rgba(97,87,69,.78)',10.2,'center');
+  }
 }
 function drawPlane(){
-  const f=view.frame;
-  const A=P(f.xmin,f.ymin,0),B=P(f.xmax,f.ymin,0),Cc=P(f.xmax,f.ymax,0),D=P(f.xmin,f.ymax,0);
+  const m=model;
+  const A=P(0,0,0),B=P(m.xmax,0,0),Cc=P(m.xmax,m.ymax,0),D=P(0,m.ymax,0);
   poly([A,B,Cc,D],'rgba(255,253,247,.42)','rgba(166,151,125,.34)',1.05);
-  const xStep=niceStep(f.xmax-f.xmin,W<600?5:8);
-  for(let x=xStep;x<=f.xmax*.98;x+=xStep) line3([x,f.ymin,0],[x,f.ymax,0],'rgba(103,113,102,.12)',1);
-  const ySpan=f.ymax-f.ymin;
-  const yStep=niceStep(ySpan,W<600?4:6);
-  const firstY=Math.ceil(f.ymin/yStep-1e-9)*yStep;
-  for(let y=firstY;y<=f.ymax+1e-9;y+=yStep){
-    if(abs(y)>1e-9) line3([f.xmin,y,0],[f.xmax,y,0],'rgba(103,113,102,.10)',1);
+  const step=niceStep(m.xmax,5);
+  for(let x=step;x<=m.xmax*.98;x+=step) line3([x,0,0],[x,m.ymax,0],'rgba(103,113,102,.12)',1);
+  const ys=niceStep(m.ymax,4), yTicks=[0];
+  for(let y=ys;y<=m.ymax*.97+1e-9;y+=ys)yTicks.push(y);
+  if(m.mode==='flat')yTicks.push(m.h);
+  for(const y of [...new Set(yTicks)].sort((a,b)=>a-b)){
+    if(y>1e-9)line3([0,y,0],[m.xmax,y,0],'rgba(103,113,102,.10)',1);
   }
-  // Fixed horizontal and vertical coordinate axes through the launch origin.
-  line3([0,0,0],[f.xmax,0,0],'rgba(127,112,88,.42)',1.15);
-  line3([0,0,0],[0,f.ymin,0],'rgba(127,112,88,.42)',1.15);
-  if(state.camera!=='top'&&W>620){
-    for(let x=xStep;x<=f.xmax*.98;x+=xStep){
-      const p=P(x,f.ymin,0);
-      plain(fmtTick(x),p.x,p.y+12,'rgba(97,87,69,.78)',10.2,'center');
-    }
-  }
+  // left vertical edge accent
+  line3([0,0,0],[0,m.ymax,0],'rgba(127,112,88,.38)',1.1);
 }
 function drawTriad(){
   const scale=W<500?25:32;
@@ -879,43 +897,44 @@ function drawTriad(){
   }
 }
 function drawOrigin(){
-  const p=P(0,0,0);
+  const y0=model.mode==='flat'?model.h:0;
+  const p=P(0,y0,0);
   ctx.save();ctx.fillStyle='#fffdf7';ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,3.6,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
   pill('O',p.x-13,p.y-14,{color:C.ink,size:10.5,bg:'rgba(255,252,244,.90)'});
 }
 function drawYAxisLabels(){
-  if(state.camera==='top')return;
-  const f=view.frame, span=f.ymax-f.ymin;
-  const step=niceStep(span,W<600?4:6);
-  const first=Math.ceil(f.ymin/step-1e-9)*step;
-  for(let y=first;y<=f.ymax+1e-9;y+=step){
-    const p=P(0,y,0),size=W<600?9.2:10.2;
-    if(model.mode==='flat')plain(fmtTick(y).replace('-','−'),p.x+8,p.y,'rgba(97,87,69,.78)',size,'left');
-    else plain(fmtTick(y).replace('-','−'),p.x-8,p.y,'rgba(97,87,69,.78)',size,'right');
+  const m=model;
+  if(state.camera==='top'||W<=620)return;
+  const ys=niceStep(m.ymax,4), ticks=[0];
+  for(let y=ys;y<=m.ymax*.97+1e-9;y+=ys)ticks.push(y);
+  if(m.mode==='flat')ticks.push(m.h);
+  for(const y of [...new Set(ticks)].sort((a,b)=>a-b)){
+    const p=P(0,y,0),v=m.mode==='flat'?y-m.h:y;
+    plain(fmtTick(v).replace('-','−'),p.x-8,p.y,'rgba(97,87,69,.74)',10.2,'right');
   }
 }
 function drawPlatform(){
   const towerPx=W<600?42:56;
   const u=towerPx/(view.s*Math.max(.35,abs(cos(cam.yaw))));
-  const X0=-u,X1=0,Z0=-u*.3125,Z1=u*.3125,Y0=-model.h,Y1=0;
+  const X0=-u,X1=0,Z0=-u*.3125,Z1=u*.3125,Y=model.h;
   const faces=[
-    [[[X0,Y0,Z0],[X0,Y0,Z1],[X0,Y1,Z1],[X0,Y1,Z0]],'#e4d8c2'],
-    [[[X0,Y0,Z0],[X1,Y0,Z0],[X1,Y1,Z0],[X0,Y1,Z0]],'#e8ddc8'],
-    [[[X0,Y0,Z1],[X1,Y0,Z1],[X1,Y1,Z1],[X0,Y1,Z1]],'#f1e6d1'],
-    [[[X1,Y0,Z0],[X1,Y0,Z1],[X1,Y1,Z1],[X1,Y1,Z0]],'#f4ebda'],
-    [[[X0,Y1,Z0],[X1,Y1,Z0],[X1,Y1,Z1],[X0,Y1,Z1]],'#fbf4e5']
+    [[[X0,0,Z0],[X0,0,Z1],[X0,Y,Z1],[X0,Y,Z0]],'#e4d8c2'],
+    [[[X0,0,Z0],[X1,0,Z0],[X1,Y,Z0],[X0,Y,Z0]],'#e8ddc8'],
+    [[[X0,0,Z1],[X1,0,Z1],[X1,Y,Z1],[X0,Y,Z1]],'#f1e6d1'],
+    [[[X1,0,Z0],[X1,0,Z1],[X1,Y,Z1],[X1,Y,Z0]],'#f4ebda'],
+    [[[X0,Y,Z0],[X1,Y,Z0],[X1,Y,Z1],[X0,Y,Z1]],'#fbf4e5']
   ];
   for(const [pts,fill] of faces){
     const sp=pts.map(q=>P(...q));
     poly(sp,fill,'rgba(155,137,106,.58)',1.05);
   }
   // soft top rim near launch point
-  const p=P(X1,Y1,0);
+  const p=P(X1,Y,0);
   ctx.save();ctx.strokeStyle='rgba(188,57,37,.42)';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(p.x,p.y,9,0,TAU);ctx.stroke();ctx.restore();
   if(state.camera==='top')return;
   // height dimension
   const hx=X0-u*.3,hz=Z1;
-  const a=P(hx,Y0,hz),b=P(hx,Y1,hz);
+  const a=P(hx,0,hz),b=P(hx,Y,hz);
   ctx.save();ctx.strokeStyle='rgba(151,96,8,.55)';ctx.lineWidth=1.2;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
   ctx.beginPath();ctx.moveTo(a.x-5,a.y);ctx.lineTo(a.x+5,a.y);ctx.moveTo(b.x-5,b.y);ctx.lineTo(b.x+5,b.y);ctx.stroke();ctx.restore();
   const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
@@ -925,13 +944,13 @@ function drawLaunch(){
   const m=model;
   if(state.camera==='top')return;
   if(m.mode==='flat'){
-    const len=min(view.frame.xmax*.15,10);
-    const p0=P(0,0,0), p1=P(len,0,0);
+    const len=min(m.xmax*.20,9);
+    const p0=P(0,m.h,0), p1=P(len,m.h,0);
     ctx.save();ctx.strokeStyle='rgba(11,115,116,.62)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();ctx.restore();
     arrow(p0,p1,'rgba(11,115,116,.60)',1.4,6);
     pill('初速度 v₀',p1.x+4,p1.y-12,{color:C.jade,align:'left',size:11.5});
   }else{
-    const th=m.th, r=min(view.frame.xmax*.18,(view.frame.ymax-view.frame.ymin)*.30);
+    const th=m.th, r=min(m.xmax*.20,m.ymax*.62);
     const p0=P(0,0,0), pe=P(r*1.28,0,0), pr=P(r*1.14*cos(th),r*1.14*sin(th),0);
     ctx.save();ctx.strokeStyle='rgba(188,57,37,.55)';ctx.lineWidth=1.25;ctx.setLineDash([4,4]);
     ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(pe.x,pe.y);ctx.stroke();
@@ -946,16 +965,14 @@ function drawLaunch(){
 }
 function drawShadowAndRange(){
   const m=model;
-  const floorY=m.mode==='flat'?-m.h:0;
   if(state.camera!=='top'){
-    line3([0,floorY,0],[m.R,floorY,0],'rgba(23,108,101,.57)',1.7,[5,6]);
+    line3([0,0,0],[m.R,0,0],'rgba(23,108,101,.57)',1.7,[5,6]);
   }
   // range end tick + label
-  const q=P(m.R,floorY,0);
+  const q=P(m.R,0,0);
   ctx.save();ctx.strokeStyle='rgba(55,52,45,.58)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(q.x-6,q.y-7);ctx.lineTo(q.x+6,q.y+7);ctx.stroke();ctx.restore();
   const rl='R = '+fmt(m.R,1)+' m';
-  const shortOblique=m.mode==='oblique'&&m.R<24;
-  pill(rl,q.x+(shortOblique?4:12),q.y+(shortOblique?32:20),{color:C.ink,align:'left',size:12});
+  pill(rl,q.x+12,q.y+20,{color:C.ink,align:'left',size:12});
   // height mark for oblique
   if(m.mode==='oblique'&&state.camera!=='top'){
     const apex=P(m.R/2,m.H,0), top=P(0,m.H,0), base=P(m.R/2,0,0);
@@ -979,11 +996,10 @@ function drawPath(){
 }
 function drawMarks(){
   const m=model,N=6;
-  const floorY=m.mode==='flat'?-m.h:0;
   for(let k=0;k<=N;k++){
     const tk=m.T*k/N, p=posAt(tk), q=P(p.x,p.y,0), seen=tk<=state.t+1e-7;
     // faint drop line
-    const g=P(p.x,floorY,0);
+    const g=P(p.x,0,0);
     if(state.camera!=='top'){
       ctx.save();ctx.strokeStyle='rgba(151,96,8,.13)';ctx.lineWidth=1;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(g.x,g.y);ctx.stroke();ctx.restore();
     }
@@ -991,10 +1007,10 @@ function drawMarks(){
   }
 }
 function drawBallAndVectors(){
-  const m=model,p=posAt(state.t),s=P(p.x,p.y,0),floorY=m.mode==='flat'?-m.h:0,gnd=P(p.x,floorY,0);
+  const m=model,p=posAt(state.t),s=P(p.x,p.y,0),gnd=P(p.x,0,0);
   if(state.camera!=='top'){
     ctx.save();ctx.fillStyle='rgba(65,52,30,.16)';ctx.beginPath();ctx.ellipse(gnd.x,gnd.y,12,4,0,0,TAU);ctx.fill();ctx.restore();
-    line3([p.x,p.y,0],[p.x,floorY,0],'rgba(70,78,65,.30)',1,[3,5]);
+    line3([p.x,p.y,0],[p.x,0,0],'rgba(70,78,65,.30)',1,[3,5]);
   }
   if(state.showVec){
     const screenSize=clamp(W*.13,45,106);
@@ -1116,7 +1132,7 @@ function updateReadouts(){
   const p=posAt(state.t);
   $('#liveT').textContent=fmt(state.t,2);
   $('#liveX').textContent=fmt(p.x,2);
-  $('#liveY').textContent=fmt(p.y,2);
+  $('#liveY').textContent=fmt(p.y-(state.mode==='flat'?model.h:0),2);
   $('#liveVx').textContent=fmt(p.vx,2);
   $('#liveVy').textContent=fmt(p.vy,2);
   $('#liveV').textContent=fmt(p.v,2);
@@ -1320,7 +1336,7 @@ setPlaying(true);last=performance.now();requestAnimationFrame(loop);
 
 window.__projectile={
   get state(){return {mode:state.mode,v0:state.v0,h:state.h,angle:state.angle,t:state.t,playing:state.playing,speed:state.speed,camera:state.camera,showVec:state.showVec,showMarks:state.showMarks,model:{...model},cam:{...cam}};},
-  get view(){return view?{ox:view.ox,oy:view.oy,s:view.s,baseScale:view.baseScale,frame:{...view.frame}}:null;},
+  get view(){return view?{ox:view.ox,oy:view.oy,s:view.s}:null;},
   setMode(m,play=true){setMode(m);setPlaying(play);},
   setTime:seekTime,
   setCamera(v){setCameraPreset(v);},
