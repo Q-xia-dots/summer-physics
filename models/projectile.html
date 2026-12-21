@@ -364,6 +364,11 @@ input[type="range"]::-moz-range-thumb {
 .formula-detail p + p { margin-top: 5px; }
 .shared-formula { padding-top: 8px; margin-top: 8px; border-top: 1px solid #e1e3d8; }
 .shared-formula .equation { margin-top: 4px; }
+.ratio-block { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e0e4d8; }
+.ratio-block h3 { color: #4d5c50; font-size: 12px; }
+.ratio-block .equation { margin-top: 4px; }
+.ratio-note { margin-top: 3px; color: var(--muted); font-size: 12.5px; line-height: 1.62; }
+.ratio-note b { color: var(--teal); font-weight: 650; }
 
 .vt-box figcaption { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
 .vt-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; color: #4b5b50; font-size: 13px; font-family: var(--math); }
@@ -650,6 +655,19 @@ input[type="range"]::-moz-range-thumb {
         <div class="equation">
           <span><i>v</i> = <span class="radical">√<span>(<i>v</i><sub>x</sub>² + <i>v</i><sub>y</sub>²)</span></span></span>
           <span>tan <i>α</i> = <span class="fraction"><span><i>v</i><sub>y</sub></span><span><i>v</i><sub>x</sub></span></span></span>
+        </div>
+        <div class="ratio-block" aria-label="位移之比与速度之比的关系">
+          <h3>位移之比 ↔ 速度之比</h3>
+          <p class="ratio-note">α、β 均从水平向右量起，逆时针为正；Δ<i>y</i> 为相对抛出点的竖直位移，向上为正。θ 为初速度与水平方向的夹角，平抛取 θ = 0。</p>
+          <div class="equation">
+            <span>位移之比：tan <i>β</i> = <span class="fraction"><span>Δ<i>y</i></span><span><i>x</i></span></span></span>
+            <span>速度之比：tan <i>α</i> = <span class="fraction"><span><i>v</i><sub>y</sub></span><span><i>v</i><sub>x</sub></span></span></span>
+          </div>
+          <div class="equation">
+            <span>tan <i>α</i> = 2 tan <i>β</i> − tan <i>θ</i></span>
+            <span>平抛（θ = 0）：tan <i>α</i> = 2 tan <i>β</i></span>
+          </div>
+          <p class="ratio-note"><b>平抛位移之比</b>：<span class="fraction"><span>|Δ<i>y</i>|</span><span><i>x</i></span></span> = <span class="fraction"><span><i>gt</i></span><span>2<i>v</i><sub>0</sub></span></span>，<span class="fraction"><span>|<i>v</i><sub>y</sub>|</span><span><i>v</i><sub>x</sub></span></span> = <span class="fraction"><span><i>gt</i></span><span><i>v</i><sub>0</sub></span></span>，所以 <span class="fraction"><span><i>v</i><sub>y</sub></span><span><i>v</i><sub>x</sub></span></span> = 2 <span class="fraction"><span>Δ<i>y</i></span><span><i>x</i></span></span>。相邻等时段的 |Δ<i>y</i>| 之比为 1∶3∶5∶…，Δ<i>x</i> 相等。</p>
         </div>
       </div>
     </section>
