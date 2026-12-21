@@ -716,8 +716,8 @@ function updateModel(){
   // keeps the trajectory large and readable instead of reserving room for the maximum slider value.
   const cur=derive(state.v0), isFlat=state.mode==='flat';
   const xmax=max(9,cur.R*1.13), ymax=max(6,(isFlat?cur.h:cur.H)*(isFlat?1.17:1.24));
-  const xmin=isFlat?-max(6,xmax*.11):-xmax*.045;
-  const zmax=max(3.2,max(xmax,ymax)*.27);
+  const xmin=isFlat?-max(6,xmax*.11,cur.h*.35):-xmax*.045;
+  const zmax=isFlat?max(3.2,xmax*.11):max(3.2,max(xmax,ymax)*.27);
   model={...cur, xmin, xmax, ymax, zmax};
   state.t=clamp(state.t,0,model.T);
 }
@@ -744,6 +744,20 @@ function makeView(){
     [model.xmin,model.ymax,0],[model.xmax,model.ymax,0],[0,model.ymax,0]];
   let minx=Infinity,maxx=-Infinity,miny=Infinity,maxy=-Infinity;
   for(const [x,y,z] of pts){const p=raw(x,y,z); minx=min(minx,p.x); maxx=max(maxx,p.x); miny=min(miny,p.y); maxy=max(maxy,p.y);}
+  if(model.mode==='flat'){
+    // Keep the launch tower's base anchored at a fixed screen point while the trajectory fits around it.
+    const ax=W*(W<600?.36:.22), ay=H*.61;
+    const mL=W<600?24:64, mR=W<600?12:15, mT=W<600?62:38, mB=W<600?36:40;
+    const limits=[
+      minx<0?(ax-mL)/(-minx):Infinity,
+      maxx>0?(W-mR-ax)/maxx:Infinity,
+      miny<0?(ay-mT)/(-miny):Infinity,
+      maxy>0?(H-mB-ay)/maxy:Infinity
+    ];
+    const baseScale=Math.max(.1,Math.min(...limits));
+    view={raw,ox:ax,oy:ay,s:baseScale*cam.zoom};
+    return;
+  }
   const dx=max(1e-3,maxx-minx), dy=max(1e-3,maxy-miny);
   const padX=W<600?66:134, padY=W<600?80:88;
   const baseScale=max(.1,min((W-padX)/dx,(H-padY)/dy));
@@ -876,7 +890,8 @@ function drawYAxisLabels(){
   }
 }
 function drawPlatform(){
-  const X0=-4,X1=0,Z0=-1.25,Z1=1.25,Y=model.h;
+  const u=clamp(56/(view.s*Math.max(.35,abs(cos(cam.yaw)))),.8,model.h*.4);
+  const X0=-u,X1=0,Z0=-u*.3125,Z1=u*.3125,Y=model.h;
   const faces=[
     [[[X0,0,Z0],[X0,0,Z1],[X0,Y,Z1],[X0,Y,Z0]],'#e4d8c2'],
     [[[X0,0,Z0],[X1,0,Z0],[X1,Y,Z0],[X0,Y,Z0]],'#e8ddc8'],
@@ -893,7 +908,7 @@ function drawPlatform(){
   ctx.save();ctx.strokeStyle='rgba(188,57,37,.42)';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(p.x,p.y,9,0,TAU);ctx.stroke();ctx.restore();
   if(state.camera==='top')return;
   // height dimension
-  const hx=X0-1.2,hz=Z1;
+  const hx=X0-u*.3,hz=Z1;
   const a=P(hx,0,hz),b=P(hx,Y,hz);
   ctx.save();ctx.strokeStyle='rgba(151,96,8,.55)';ctx.lineWidth=1.2;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
   ctx.beginPath();ctx.moveTo(a.x-5,a.y);ctx.lineTo(a.x+5,a.y);ctx.moveTo(b.x-5,b.y);ctx.lineTo(b.x+5,b.y);ctx.stroke();ctx.restore();
