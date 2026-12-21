@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f2e9">
-<meta name="description" content="在平抛与斜抛三维模型中拖动小球沿轨迹移动，切换立体、正视、俯视，调节初速度、高度和抛射角，观察速度分解、等时点、地面投影和速度–时间图像。">
+<meta name="description" content="在平抛与斜抛三维模型中拖动小球沿轨迹移动，切换立体、正视、俯视，调节初速度、高度和抛射角，观察速度分解、等时点、地面投影和位移/速度之比公式。">
 <title>平抛与斜抛 · summer物理</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -102,7 +102,7 @@ sub { font-size: .74em; }
   gap: var(--gap);
   align-items: start;
 }
-.stage, .settings, .readouts, .formulas, .vt-box {
+.stage, .settings, .readouts, .formulas {
   min-width: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -122,7 +122,7 @@ sub { font-size: .74em; }
   background: var(--white);
 }
 .stage-caption { display: grid; gap: 2px; }
-.stage-caption small, .model-assumptions, .control-bounds, .chart-note { color: var(--muted); }
+.stage-caption small, .model-assumptions, .control-bounds { color: var(--muted); }
 .stage-caption small { font-size: 12px; }
 .seg {
   display: flex;
@@ -176,9 +176,9 @@ sub { font-size: .74em; }
   border-bottom: 1px solid #e6e7db;
 }
 .legend-items { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 17px; }
-.legend-items span, .vt-legend span { white-space: nowrap; }
+.legend-items span { white-space: nowrap; }
 .legend-items span { display: inline-flex; align-items: center; gap: 5px; color: #4e594f; font-size: 13px; }
-.legend-items i, .vt-legend i { display: inline-block; width: 16px; height: 2px; border-radius: 2px; }
+.legend-items i { display: inline-block; width: 16px; height: 2px; border-radius: 2px; }
 .legend-items .lpath { background: var(--rust); height: 3px; }
 .legend-items .lshadow { height: 0; border-top: 2px dashed #4c8e85; }
 .legend-items .lmark { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #a56b0f; background: #fffaf0; }
@@ -208,7 +208,7 @@ sub { font-size: .74em; }
 #speedSeg button { padding: 0 9px; font-size: 12px; }
 
 .side { min-width: 0; display: grid; gap: 12px; }
-.settings, .readouts, .formulas, .vt-box { padding: 15px 16px; }
+.settings, .readouts, .formulas { padding: 15px 16px; }
 .panel-head { min-height: 29px; }
 #resetAll {
   min-height: 33px;
@@ -306,7 +306,7 @@ input[type="range"]::-moz-range-thumb {
 .live-grid .vertical b { color: var(--gold); }
 .sign-note { color: #606e62; font-size: 11px; text-align: right; }
 
-.analysis { margin-top: var(--gap); grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); }
+.analysis { margin-top: var(--gap); grid-template-columns: minmax(0, 1fr); }
 #formulas { scroll-margin-top: 12px; }
 .formulas .panel-head { margin-bottom: 10px; }
 #formulaMode { color: var(--teal); font-weight: 700; font-size: 13px; text-align: right; }
@@ -360,7 +360,7 @@ input[type="range"]::-moz-range-thumb {
 .formula-detail { margin-top: 10px; border-top: 1px solid #e0e4d8; padding-top: 9px; }
 .formula-detail summary { cursor: pointer; color: var(--teal); font-size: 13px; font-weight: 700; }
 .formula-detail .equation { margin: 7px 0; }
-.formula-detail p, .chart-note { font-size: 13px; line-height: 1.65; }
+.formula-detail p { font-size: 13px; line-height: 1.65; }
 .formula-detail p + p { margin-top: 5px; }
 .shared-formula { padding-top: 8px; margin-top: 8px; border-top: 1px solid #e1e3d8; }
 .shared-formula .equation { margin-top: 4px; }
@@ -370,15 +370,8 @@ input[type="range"]::-moz-range-thumb {
 .ratio-note { margin-top: 3px; color: var(--muted); font-size: 12.5px; line-height: 1.62; }
 .ratio-note + .ratio-note { margin-top: 4px; }
 .ratio-note b { color: var(--teal); font-weight: 650; }
+.ratio-note .keep { white-space: nowrap; }
 
-.vt-box figcaption { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
-.vt-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; color: #4b5b50; font-size: 13px; font-family: var(--math); }
-.vt-legend i { vertical-align: middle; margin-right: 4px; }
-.vt-legend .lvx { background: var(--teal); }
-.vt-legend .lvy { background: var(--gold); }
-.vt-legend .lv { background: var(--ink); }
-#vtCanvas { display: block; width: 100%; height: 207px; margin: 5px 0 0; cursor: crosshair; touch-action: pan-y; }
-.chart-note { margin-top: 4px; }
 #app.expanded {
   position: fixed;
   inset: 0;
@@ -395,7 +388,6 @@ input[type="range"]::-moz-range-thumb {
   #app { padding-inline: 14px; }
   .legend { justify-content: flex-start; }
   .readouts .sign-note { font-size: 10px; }
-  .analysis { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 }
 @media (min-width: 861px) {
   .side { align-self: stretch; grid-template-rows: auto minmax(0, 1fr); }
@@ -456,7 +448,7 @@ input[type="range"]::-moz-range-thumb {
   #play svg { width: 14px; height: 14px; }
   #speedSeg { grid-column: 2; justify-self: end; }
   #speedSeg button { padding-inline: 7px; min-height: 30px; }
-  .settings, .readouts, .formulas, .vt-box { padding: 12px; }
+  .settings, .readouts, .formulas { padding: 12px; }
   #formulaMode { font-size: 12px; }
   .motion-block { padding-inline: 8px; }
   .formula-values { gap: 5px; }
@@ -464,7 +456,6 @@ input[type="range"]::-moz-range-thumb {
   .formula-values dt { font-size: 11px; }
   .formula-values .equation { font-size: 15px; }
   .live-grid b { font-size: 17px; }
-  #vtCanvas { height: 185px; }
 }
 @media (max-width: 345px) {
   .page-nav .jump-link { display: none; }
@@ -668,20 +659,12 @@ input[type="range"]::-moz-range-thumb {
             <span>tan <i>α</i> = 2 tan <i>β</i> − tan <i>θ</i></span>
             <span>平抛（θ = 0）：tan <i>α</i> = 2 tan <i>β</i></span>
           </div>
-          <p class="ratio-note"><b>平抛位移之比</b>：<span class="fraction"><span>|Δ<i>y</i>|</span><span><i>x</i></span></span> = <span class="fraction"><span><i>gt</i></span><span>2<i>v</i><sub>0</sub></span></span>，<span class="fraction"><span>|<i>v</i><sub>y</sub>|</span><span><i>v</i><sub>x</sub></span></span> = <span class="fraction"><span><i>gt</i></span><span><i>v</i><sub>0</sub></span></span>，所以 <span class="fraction"><span><i>v</i><sub>y</sub></span><span><i>v</i><sub>x</sub></span></span> = 2 <span class="fraction"><span>Δ<i>y</i></span><span><i>x</i></span></span>。</p>
+          <p class="ratio-note"><b>平抛位移之比</b>：<span class="fraction"><span>|Δ<i>y</i>|</span><span><i>x</i></span></span> = <span class="fraction"><span><i>gt</i></span><span>2<i>v</i><sub>0</sub></span></span>，<span class="fraction"><span>|<i>v</i><sub>y</sub>|</span><span><i>v</i><sub>x</sub></span></span> = <span class="fraction"><span><i>gt</i></span><span><i>v</i><sub>0</sub></span></span>，<span class="keep">所以 <span class="fraction"><span><i>v</i><sub>y</sub></span><span><i>v</i><sub>x</sub></span></span> = 2 <span class="fraction"><span>Δ<i>y</i></span><span><i>x</i></span></span>。</span></p>
           <p class="ratio-note"><b>等时位移之比</b>：平抛相邻等时段的 |Δ<i>y</i>| 之比为 1∶3∶5∶…，Δ<i>x</i> 相等。</p>
         </div>
       </div>
     </section>
 
-    <figure class="vt-box" aria-labelledby="chartTitle">
-      <figcaption>
-        <h2 id="chartTitle">速度–时间图像</h2>
-        <span class="vt-legend"><span><i class="lvx"></i><var>v<sub>x</sub></var></span><span><i class="lvy"></i><var>v<sub>y</sub></var></span><span><i class="lv"></i><var>v</var></span></span>
-      </figcaption>
-      <canvas id="vtCanvas" aria-label="速度随时间变化图像，点击选取运动时刻"></canvas>
-      <p class="chart-note">点击图像或拖动时间轴，对照同一时刻的轨迹和速度。</p>
-    </figure>
   </div>
 </main>
 
@@ -701,8 +684,7 @@ const state={mode:'flat', v0:15, h:20, angle:45, t:0, playing:true, speed:1, cam
 const cam={yaw:.44, pitch:.34, zoom:1};
 const PRESETS={'3d':{yaw:.44,pitch:.34}, front:{yaw:0,pitch:0}, top:{yaw:0,pitch:PI/2}};
 const canvas=$('#canvas'), ctx=canvas.getContext('2d');
-const vt=$('#vtCanvas'), vctx=vt.getContext('2d');
-let W=900,H=600,DPR=1,vtW=300,vtH=110,VDPR=1;
+let W=900,H=600,DPR=1;
 let model=null, view=null;
 
 /* ---------------- icons ---------------- */
@@ -730,17 +712,13 @@ function derive(v0){
   return {mode:'oblique', v0, h:0, angle:state.angle, th, T, R, H, vx0, vy0, vLand};
 }
 function updateModel(){
-  // Fit the 3D scene and the v–t graph to the current trajectory, so changing v0/h/θ
+  // Fit the 3D scene to the current trajectory, so changing v0/h/θ
   // keeps the trajectory large and readable instead of reserving room for the maximum slider value.
   const cur=derive(state.v0), isFlat=state.mode==='flat';
   const xmax=max(9,cur.R*1.13), ymax=max(6,(isFlat?cur.h:cur.H)*(isFlat?1.17:1.24));
   const xmin=isFlat?-max(6,xmax*.11):-xmax*.045;
   const zmax=max(3.2,max(xmax,ymax)*.27);
-  const vyEnd=cur.vy0-G*cur.T;
-  model={
-    ...cur, xmin, xmax, ymax, zmax,
-    chartT:cur.T, chartPeak:max(cur.v0,cur.vLand)*1.06, chartVyMin:min(0,vyEnd)*1.04
-  };
+  model={...cur, xmin, xmax, ymax, zmax};
   state.t=clamp(state.t,0,model.T);
 }
 function posAt(t){
@@ -1018,87 +996,6 @@ function draw(){
   drawTriad();
 }
 
-/* ---------------- velocity–time chart ---------------- */
-function resizeVT(){
-  const rect=vt.getBoundingClientRect();
-  VDPR=min(2,window.devicePixelRatio||1);
-  vtW=max(1,rect.width);
-  vtH=max(1,rect.height);
-  vt.width=round(vtW*VDPR);
-  vt.height=round(vtH*VDPR);
-  vctx.setTransform(VDPR,0,0,VDPR,0,0);
-}
-function chartBounds(){
-  return {left:40,right:vtW-13,top:27,bottom:vtH-25};
-}
-function drawVT(){
-  if(!model||vtW<100||vtH<80)return;
-  const c=vctx,{left,right,top,bottom}=chartBounds();
-  const {T,vx0,vy0,chartT,chartPeak,chartVyMin}=model;
-  const vyMin=vy0-G*T;
-  const step=niceStep(chartPeak-chartVyMin,5);
-  const upper=Math.ceil((chartPeak+step*.12)/step)*step;
-  const lower=floor((chartVyMin-step*.1)/step)*step;
-  const X=t=>left+t/chartT*(right-left);
-  const Y=v=>bottom-(v-lower)/(upper-lower)*(bottom-top);
-  const label=(value,x,y,align='center')=>{
-    c.fillStyle=C.sub;
-    c.font='11px "Microsoft YaHei", sans-serif';
-    c.textAlign=align;
-    c.textBaseline='middle';
-    c.fillText(value,x,y);
-  };
-  const line=(x1,y1,x2,y2,color,width=1)=>{
-    c.strokeStyle=color;
-    c.lineWidth=width;
-    c.beginPath();
-    c.moveTo(x1,y1);
-    c.lineTo(x2,y2);
-    c.stroke();
-  };
-  c.clearRect(0,0,vtW,vtH);
-  c.save();
-  label('速度 / (m/s)',0,12,'left');
-  label('时间 / s',vtW-1,12,'right');
-  for(let v=lower;v<=upper;v+=step){
-    const y=Y(v);
-    line(left,y,right,y,v===0?'#98aa9b':'#e1e5dc');
-    label(fmtTick(v),left-7,y,'right');
-  }
-  for(let i=0;i<=4;i++){
-    const t=chartT*i/4,x=X(t);
-    line(x,top,x,bottom,'#e7e9e1');
-    label(i?fmtTick(round(t*100)/100):'0',x,bottom+14);
-  }
-  line(left,top,left,bottom,'#aab7ab');
-  c.lineCap='round';
-  c.lineJoin='round';
-  line(X(0),Y(vx0),X(T),Y(vx0),C.jade,2);
-  line(X(0),Y(vy0),X(T),Y(vyMin),C.gold,2);
-  c.strokeStyle=C.ink;
-  c.lineWidth=2.1;
-  c.beginPath();
-  for(let i=0;i<=100;i++){
-    const t=T*i/100,y=Y(posAt(t).v);
-    if(i===0)c.moveTo(X(t),y);else c.lineTo(X(t),y);
-  }
-  c.stroke();
-  const p=posAt(state.t),xNow=X(state.t);
-  c.setLineDash([4,4]);
-  line(xNow,top,xNow,bottom,'#75867a',1.1);
-  c.setLineDash([]);
-  for(const [value,color] of [[p.vx,C.jade],[p.vy,C.gold],[p.v,C.ink]]){
-    c.beginPath();
-    c.arc(xNow,Y(value),3.6,0,TAU);
-    c.fillStyle='#fffefa';
-    c.fill();
-    c.strokeStyle=color;
-    c.lineWidth=1.8;
-    c.stroke();
-  }
-  c.restore();
-}
-
 /* ---------------- controls and readouts ---------------- */
 const params=[
   {key:'v0',digits:1,unit:' m/s'},
@@ -1193,19 +1090,12 @@ function updateSummary(){
 function drawTime(){
   updateReadouts();
   draw();
-  drawVT();
 }
 function seekTime(t){
   state.t=clamp(t,0,model.T);
   setPlaying(false);
   drawTime();
 }
-function readChart(e){
-  const {left,right}=chartBounds();
-  const x=e.clientX-vt.getBoundingClientRect().left;
-  seekTime(model.chartT*clamp((x-left)/(right-left),0,1));
-}
-
 /* ---------------- state changes ---------------- */
 function setPlaying(playing){
   state.playing=Boolean(playing);
@@ -1269,14 +1159,6 @@ for(const param of params){
   });
 }
 timeRange.addEventListener('input',()=>seekTime(+timeRange.value*model.T));
-vt.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary)return;
-  vt.setPointerCapture(e.pointerId);
-  readChart(e);
-});
-vt.addEventListener('pointermove',e=>{
-  if(vt.hasPointerCapture(e.pointerId))readChart(e);
-});
 $('#toggleSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-toggle]');if(!b)return;if(b.dataset.toggle==='vec')state.showVec=!state.showVec;else state.showMarks=!state.showMarks;syncToggles();draw();});
 $('#speedSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-speed]');if(!b)return;state.speed=+b.dataset.speed;syncToggles();});
 $('#camera').addEventListener('click',e=>{const b=e.target.closest('button[data-camera]');if(!b)return;setCameraPreset(b.dataset.camera);});
@@ -1354,7 +1236,7 @@ function full(on){
   $('#screenToggle').setAttribute('aria-label',on?'退出全屏':'全屏');
   icon($('#screenToggle i'),on?'exit':'expand');
   if(on)app.scrollTop=0;
-  setTimeout(()=>{resizeCanvas();resizeVT();draw();drawVT();},60);
+  setTimeout(()=>{resizeCanvas();draw();},60);
 }
 $('#screenToggle').onclick=async()=>{
   if(document.fullscreenElement){await document.exitFullscreen();return;}
@@ -1370,7 +1252,7 @@ function resizeCanvas(){
   W=max(1,r.width);H=max(1,r.height);
   canvas.width=round(W*DPR);canvas.height=round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
 }
-function resizeAll(){if(!model)return;resizeCanvas();resizeVT();draw();drawVT();}
+function resizeAll(){if(!model)return;resizeCanvas();draw();}
 let last=performance.now();
 function loop(now){
   const dt=min(.05,max(0,(now-last)/1000));last=now;
@@ -1386,10 +1268,9 @@ function loop(now){
 initIcons();
 let startMode='flat';
 try{const q=new URLSearchParams(location.search);const h=(location.hash||'').replace('#','');if((q.get('mode')||h)==='oblique')startMode='oblique';}catch(_){}
-resizeCanvas();resizeVT();
+resizeCanvas();
 setMode(startMode);
 new ResizeObserver(resizeAll).observe($('#viewport'));
-new ResizeObserver(()=>{resizeVT();drawVT();}).observe(vt);
 setPlaying(true);last=performance.now();requestAnimationFrame(loop);
 
 window.__projectile={
