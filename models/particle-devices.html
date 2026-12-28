@@ -112,10 +112,227 @@
   @media(max-width:600px){
     .kicker .category-return{min-height:26px;padding:0 9px;font-size:9px}
   }
+  /* The two instruments share a canvas. These styles apply only to the spectrometer. */
+  body:not(.is-ms) .ms-only{display:none}
+  .is-ms{--sea:#076c69;--paper-hi:#fffcf5;--dim:#6f695e;--glass:#e3f0e9;--red:#c0432b;--type:Georgia,"Times New Roman","Songti SC","SimSun",serif;--paper:#f3eee4;--rim:#d7cfc0;--gap:clamp(14px,1.4vw,24px)}
+  .is-ms .shell{width:min(1610px,calc(100% - clamp(32px,5vw,84px)));padding:0 0 26px}
+  .is-ms .shell>header,.is-ms .stage-top,.is-ms .stage-bottom,.is-ms .stage::after,.is-ms .panel-head,.is-ms .panel>.rule,.is-ms .mode-summary,.is-ms .metric-grid{display:none}
+  .is-ms button,.is-ms select{font-family:var(--sans);font-size:13px;line-height:1.3;transition:background-color .15s,color .15s,border-color .15s}
+  .is-ms button,.is-ms select,.is-ms a{touch-action:manipulation}
+  .is-ms button:not(.btn){border:0;background:none;padding:0;color:inherit}
+  .is-ms :is(button,select,input,a,canvas):focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+  .is-ms :is(.ms-only,#massControls) svg{width:16px;height:16px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;fill:none;flex-shrink:0}
+  .is-ms #msHead{display:flex;align-items:center;gap:clamp(14px,2vw,36px);padding:clamp(15px,2.6vh,28px) 2px clamp(13px,2.2vh,26px)}
+  .ms-brand{flex:1}
+  .ms-crumb,.ms-crumb a,.ms-title,#msLearn{display:flex;align-items:center;gap:10px}
+  .ms-crumb{font:600 10px/1.2 var(--sans);color:var(--red);letter-spacing:.16em}
+  .ms-crumb span{width:24px;height:1px;background:currentColor;opacity:.55}
+  .ms-crumb a,#msLearn,.ms-lesson-heading a{color:inherit;text-decoration:none;letter-spacing:0;font:600 13px/1.25 var(--sans);gap:6px}
+  .ms-title{margin-top:7px;gap:18px;align-items:baseline}
+  .ms-title h1{font:700 clamp(35px,3.25vw,52px)/1.09 var(--type);letter-spacing:.03em}
+  .ms-title p{margin:0;color:var(--ink-soft);font:15px/1.6 var(--sans);letter-spacing:.05em}
+  .is-ms .mode-dock{position:static;transform:none;width:278px;max-width:none;border-radius:14px;padding:4px;background:#ebe5da;border:1px solid #dcd4c7;box-shadow:inset 0 1px 3px #65421208;gap:0}
+  .is-ms .mode-dock button{font-size:14px;min-height:36px;border-radius:10px;font-weight:600;color:var(--dim)}
+  .is-ms .mode-dock button.active{background:#273330;color:white;box-shadow:0 2px 5px #1b33252b}
+  .is-ms a:hover,.is-ms .mode-dock button:not(.active):hover{color:var(--sea)}
+  .is-ms #msLearn{color:#315753;gap:6px}
+  .is-ms #msLearn svg:last-child{width:12px}
+  .is-ms .lab{grid-template-columns:minmax(0,1fr) clamp(314px,26vw,404px);align-items:stretch;gap:var(--gap)}
+  .is-ms .stage,.is-ms .panel,.ms-proof{border:1px solid var(--rim);box-shadow:0 2px 2px #85673a06,0 15px 24px -17px #7458393b;background:var(--paper-hi);border-radius:19px}
+  .is-ms .stage{height:auto;min-height:clamp(590px,calc(100svh - 143px),876px);display:grid;grid-template-rows:auto minmax(400px,1fr) auto auto;background:linear-gradient(135deg,#fffdf7,#faf7ee)}
+  .is-ms .ms-bar,.is-ms .ms-tools,.is-ms #msStatus,.ms-tools>div,.ms-tools button,.ms-under,.ms-key,.ms-key>span,.ms-playback,.ms-speed{align-items:center;display:flex}
+  .is-ms .ms-bar{padding:12px 18px 6px;gap:8px;justify-content:space-between}
+  .is-ms #msStatus{gap:12px;white-space:nowrap;color:var(--ink-soft);font-size:13px;min-width:0}
+  #msStatusName{display:flex;align-items:center;gap:7px;border-radius:8px;color:var(--sea);background:#e2f0e9;padding:8px 12px;line-height:1.3}
+  #msStatusName::before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 3px #0b807119}
+  #msStatus.missed #msStatusName{background:#f9e9d8;color:#97470a}
+  #msStatus.missed #msStatusName::before{box-shadow:0 0 0 3px #ae520f19}
+  .ms-tools{gap:9px}
+  .ms-tools>div{padding:3px;border-radius:10px;gap:2px;background:#ece8de}
+  .is-ms .ms-tools button{justify-content:center;gap:5px;color:#645f54;font-weight:500;padding:0 11px;min-height:32px;border-radius:7px;white-space:nowrap}
+  .is-ms .ms-tools>div button[aria-pressed=true]{background:#fffdf6;color:#213630;box-shadow:0 1px 3px #50300324}
+  .is-ms .ms-tools>button{border:1px solid var(--rim);border-radius:9px;min-height:36px}
+  .is-ms #msKeep[aria-pressed=true]{color:var(--sea);background:var(--glass);border-color:#bfd6cb}
+  .is-ms .ms-tools button:not(:disabled):hover,.is-ms .btn:not(.primary):hover{color:var(--sea);background-color:#f1efe5}
+  .is-ms #msFull{padding:0;width:36px}
+  .is-ms #msFull svg{width:19px;height:19px}
+  #msFull[aria-pressed=false] svg:last-child,#msFull[aria-pressed=true] svg:first-child{display:none}
+  .is-ms button:disabled{opacity:.48;cursor:default}
+  .is-ms #msWindow{display:block;position:relative;overflow:hidden;min-height:0}
+  .is-ms #deviceCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+  .is-ms #deviceCanvas[data-drag=on]{cursor:grabbing}
+  .is-ms #deviceCanvas:focus-visible{outline-offset:-3px}
+  .is-ms .ms-under{justify-content:space-between;gap:12px;font-size:12px;color:var(--dim);padding:6px 20px 12px}
+  .ms-key{gap:16px}
+  .ms-key>span{gap:6px;white-space:nowrap}
+  .ms-key b,.ms-key i{font:700 19px/1 Georgia,serif;color:var(--sea)}
+  .ms-key i{font-size:21px;color:#b65b12}
+  .ms-key em{position:relative;width:20px;height:2px;background:var(--red)}
+  .ms-key em::before{content:"";position:absolute;left:7px;top:-2.5px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .is-ms .ms-playback{border-top:1px solid var(--line);padding:10px 19px 11px;gap:clamp(18px,2.3vw,44px);background:#f8f5ed}
+  .is-ms .transport{display:flex;gap:7px;margin:0}
+  .is-ms .btn{min-height:40px;padding:0 14px;background:#fffdf7;border-radius:10px;white-space:nowrap;font-size:14px;gap:8px}
+  .is-ms .btn.primary{width:94px;background:var(--sea);border-color:var(--sea);font-weight:600}
+  .is-ms .btn.primary:hover{background:#0b5958}
+  .is-ms .btn.primary::before{content:"";width:4px;height:12px;border-inline:3px solid currentColor}
+  .is-ms .btn.primary.ms-paused::before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+  .ms-timeline{flex:1;min-width:0}
+  .is-ms #msTime{--red:var(--sea);margin-top:0;cursor:pointer}
+  #msSteps{display:flex;justify-content:space-between}
+  .is-ms #msSteps button{font-size:12px;color:var(--dim);padding:2px 3px}
+  .is-ms #msSteps button:is(:hover,.current){color:var(--sea);font-weight:700}
+  .ms-speed{font-size:12px;gap:9px;color:var(--dim)}
+  .ms-speed select{background:#fffdf7;color:var(--ink);border:1px solid var(--rim);border-radius:9px;font-weight:600;text-align:center;padding:8px 3px;cursor:pointer}
+  .is-ms .stage:fullscreen,.is-ms.ms-expanded .stage{width:100%;height:100%;min-height:0;border:0;border-radius:0;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--paper-hi)}
+  .is-ms.ms-expanded{overflow:hidden}
+  .is-ms.ms-expanded .stage{position:fixed;inset:0;z-index:50}
+  .is-ms .panel{display:flex;flex-direction:column;overflow:visible;max-height:none;min-width:0;padding:clamp(16px,1.4vw,24px)}
+  .is-ms #massControls{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:clamp(8px,1.35vh,18px)}
+  .ms-panel-head,.ms-panel-head button,.ms-charge,.ms-knob>div,.ms-data-head,.ms-data-head b,.ms-lesson-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .is-ms .ms-panel-head h2{font:700 24px/1.3 var(--type);margin:0}
+  .is-ms .ms-panel-head button{color:var(--dim);font-size:12px;min-height:32px}
+  .is-ms .ms-panel-head button:hover{color:var(--sea)}
+  .ms-charge,.ms-knob{font-size:14px;font-weight:500}
+  .ms-charge em,.ms-knob em,.ms-grid em{font:italic 17px/1 var(--type);margin-left:3px;color:#57584e}
+  .ms-charge>div{display:flex;background:#f0ede3;border-radius:9px;gap:2px;padding:3px}
+  .is-ms .ms-charge button{border:1px solid transparent;padding:7px clamp(9px,1vw,16px);border-radius:7px;font-weight:600;color:var(--dim)}
+  .is-ms .ms-charge button.active{background:#fff8ef;color:#af3725;border-color:#e8b8a5;box-shadow:0 1px 3px #ae6d3617}
+  .is-ms .ms-charge button.active[data-charge="-1"]{color:var(--sea);background:#e9f6f2;border-color:#aacfc5}
+  .ms-knob>div{min-height:23px;gap:7px}
+  .ms-knob>div>span{margin-left:auto;font:14px/1 var(--type);color:var(--dim);white-space:nowrap}
+  .ms-knob output{color:var(--ink);font:600 16px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .is-ms #syncSelector{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rim);color:var(--dim);padding:4px 7px;border-radius:6px;font-size:11px;line-height:1.3}
+  .is-ms #syncSelector::before{content:"";width:6px;height:6px;border-radius:50%;background:#b9ad9c}
+  .is-ms #syncSelector[aria-pressed=true]{background:var(--glass);border-color:#cee1d5;color:var(--sea)}
+  .is-ms #syncSelector[aria-pressed=true]::before{background:var(--sea)}
+  .is-ms #syncSelector:hover{border-color:var(--sea)}
+  .is-ms .ms-knob input{height:21px;cursor:pointer;accent-color:var(--red)}
+  .is-ms input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--red) 0 var(--fill),#e0dacf var(--fill) 100%)}
+  .is-ms input[type=range]::-webkit-slider-thumb{height:16px;width:16px;border-width:2.5px;box-shadow:0 1px 3px #5945301f}
+  .is-ms input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px #63503611}
+  .is-ms #msData{display:block;margin-top:clamp(10px,1.6vh,21px);background:linear-gradient(110deg,#eff4eb,#e4f0eb);border:1px solid #d4e1d8;border-radius:13px;padding:clamp(12px,1.3vw,18px);color:#284e49}
+  .ms-data-head{font-size:14px}
+  .ms-data-head span{font:italic 16px/1.1 Georgia,serif;color:var(--sea)}
+  .ms-grid{display:grid;grid-template-columns:1fr 1fr;row-gap:clamp(10px,1.4vh,16px);margin:12px 0}
+  .ms-grid>div{font-size:12px;color:#52625b}
+  .ms-grid>div:nth-child(2n){padding-left:15px;border-left:1px solid #c6d8cb}
+  .ms-grid em{color:inherit;font-size:15px}
+  .ms-grid strong{display:block;font:600 clamp(20px,1.65vw,26px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums;color:#143f3c;margin-top:3px}
+  .ms-grid small{font-size:13px;font-weight:400}
+  #msNote{border-top:1px solid #c5dacf;padding-top:9px;color:#28635d;font-size:12px;line-height:1.55}
+  #msNote.warn,.ms-data-head .warn{color:#984608}
+  .is-ms .examples{margin-top:clamp(26px,3.2vh,40px)}
+  .ms-lesson-heading{margin:0 3px 14px}
+  .ms-lesson-heading h2{margin:0;font:700 26px/1.4 var(--type)}
+  .ms-lesson-heading a{color:var(--dim)}
+  .ms-proof{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+  .ms-proof section{padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;gap:10px;min-width:0}
+  .ms-proof section+section{border-left:1px solid var(--line)}
+  .ms-proof h3{margin:0;font:700 21px/1.4 var(--type)}
+  .ms-proof h3 span{color:var(--red);margin-right:7px;font:italic 18px/1 Georgia,serif}
+  .ms-proof p,.ms-footnote{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.85}
+  .ms-proof math{font-family:"Cambria Math","STIX Two Math",math;font-size:23px;color:#253f3a;display:block math;margin:auto 0;min-height:62px;align-content:center}
+  .ms-proof strong{color:var(--sea);font:600 14px/1.6 var(--sans);background:#eff3eb;padding:10px 12px;text-align:center;border-radius:9px}
+  .ms-footnote{font-size:13px;margin:15px 4px;color:var(--dim)}
+  @media(min-width:921px) and (max-height:820px){
+    .is-ms #msHead{padding-block:13px}.ms-title{margin-top:4px}.ms-title h1{font-size:38px}
+    .is-ms .stage{min-height:max(610px,calc(100svh - 104px))}
+    .is-ms #massControls{gap:5px}.is-ms .panel{padding:16px 19px}
+    .is-ms #msData{padding:12px 14px;margin-top:8px}.ms-grid{margin:9px 0;row-gap:8px}.ms-grid strong{font-size:20px}
+    .is-ms .ms-under{padding-bottom:8px}.is-ms .ms-bar{padding-top:10px}
+  }
+  @media(max-width:1180px){
+    .is-ms .ms-tools{gap:6px}.is-ms .ms-tools button{padding-inline:8px}
+    .is-ms .ms-bar{padding-inline:12px}.is-ms #msStatus{gap:7px;font-size:12px}
+    .is-ms #msStatusName{padding-inline:9px}.ms-speed span{display:none}
+    .is-ms .ms-under{font-size:11px;padding-inline:14px}.ms-key{gap:10px}
+    .ms-title p{font-size:13px;letter-spacing:0}.ms-title{gap:12px}
+    .is-ms .ms-playback{padding-inline:14px;gap:18px}
+    .ms-proof math{font-size:20px}
+  }
+  @media(max-width:1080px){
+    .is-ms .shell{width:calc(100% - 30px)}
+    .is-ms .ms-tools>div svg{display:none}
+    .is-ms #msStatusText{font-size:11px}
+    .is-ms .mode-dock{width:234px}
+  }
+  @media(max-width:920px){
+    .is-ms .lab{grid-template-columns:1fr}
+    .is-ms .stage{min-height:0;height:clamp(575px,84vw,735px)}
+    .is-ms .panel{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+    .is-ms #msData{margin:0;display:flex;flex-direction:column;justify-content:space-evenly}
+    .is-ms #massControls{gap:10px}.ms-grid{grid-template-columns:1fr}
+    .ms-grid>div:nth-child(2n){padding:0;border:0}
+    .ms-grid>div{display:flex;align-items:baseline;justify-content:space-between}.ms-grid em{margin-right:auto}
+    .is-ms #msLearn{display:none}
+    .ms-proof{grid-template-columns:1fr}.ms-proof section+section{border-left:0;border-top:1px solid var(--line)}
+    .ms-proof math{font-size:23px}
+  }
+  @media(max-width:660px){
+    .is-ms .shell{width:calc(100% - 20px)}
+    .is-ms #msHead{gap:6px;padding:13px 4px 11px;align-items:flex-end}
+    .ms-title p,.ms-crumb span{display:none}
+    .ms-crumb{font-size:0;letter-spacing:0}.ms-crumb a{font-size:12px}
+    .ms-title{margin-top:5px}.ms-title h1{font-size:32px}
+    .is-ms .mode-dock{width:202px;padding:3px;border-radius:12px}
+    .is-ms .mode-dock button{min-height:32px;font-size:13px}
+    .is-ms .ms-bar{padding:9px 10px 3px;gap:5px}
+    .is-ms .ms-tools{gap:4px}.is-ms .ms-tools button{font-size:12px;min-height:30px;padding:0 9px}
+    .is-ms #msFull{width:34px;min-height:34px}
+    .is-ms #msKeep{min-height:34px}.is-ms #msKeep svg{display:none}
+    #msStatusText{display:none}
+    .is-ms .ms-under{padding:5px 10px 8px;gap:4px;font-size:11px;justify-content:space-between}
+    .ms-key{gap:9px}.ms-key>span{gap:3px}.ms-key b,.ms-key i{font-size:16px}
+    .is-ms .stage{height:clamp(472px,118vw,628px);grid-template-rows:auto minmax(0,1fr) auto auto}
+    .is-ms .ms-playback{gap:13px;padding:7px 10px 9px}
+    .is-ms .btn{font-size:12px;min-height:36px;padding:0 8px;gap:5px}
+    .is-ms .btn.primary{width:63px}
+    .is-ms .transport{gap:4px}
+    .ms-speed select{width:53px;font-size:12px;padding:7px 0}
+    .is-ms #msSteps button{font-size:11px;padding:2px 0}
+    .is-ms .panel{display:flex;padding:16px;gap:15px}
+    .is-ms .ms-knob input{height:28px}
+    .ms-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .ms-grid>div{display:block}.ms-grid>div:nth-child(2n){padding-left:14px;border-left:1px solid #c6d8cb}
+    .ms-grid strong{font-size:22px}.is-ms #msData{padding:15px}
+    .is-ms .ms-panel-head h2,.ms-lesson-heading h2{font-size:22px}
+    .ms-proof section{padding:18px}
+  }
+  @media(max-width:374px){
+    .ms-title h1{font-size:26px}.is-ms .mode-dock{width:178px}
+    .is-ms .ms-bar{padding-inline:6px}.is-ms #msStatusName{padding:7px;font-size:11px}
+    .is-ms .ms-tools button{padding:0 6px}
+    .is-ms .ms-playback{gap:9px;padding-inline:6px}
+    .is-ms .ms-under{font-size:10px;padding-inline:6px}
+    .is-ms .panel{padding:12px}
+    .ms-knob{font-size:13px}.ms-knob>div{gap:4px}
+    .is-ms #syncSelector{font-size:10px;padding:4px}
+    .ms-proof math{font-size:19px}
+  }
+  @media(max-height:540px) and (orientation:landscape){
+    .is-ms :is(.stage:fullscreen,.ms-expanded .stage) .ms-under,.is-ms.ms-expanded .ms-under{display:none}
+    .is-ms .stage:fullscreen,.is-ms.ms-expanded .stage{grid-template-rows:auto minmax(0,1fr) auto}
+    .is-ms .ms-bar{padding-block:3px}.is-ms .ms-playback{padding-block:3px}
+  }
+  .is-ms #deviceCanvas[data-drag=near]{cursor:grab}
+  .is-ms #msTouch{display:none;position:absolute;width:42px;height:42px;top:-21px;left:-21px;z-index:1;touch-action:none;border-radius:50%;cursor:grab}
+  .is-ms #msSteps button[hidden]{display:none}
+  .ms-scale::before{content:"";height:12px;width:1px;background:var(--rim);margin-right:5px}
+  @media(pointer:coarse){.is-ms #msTouch{display:block}}
+  @media(max-width:660px){.is-ms .ms-scale{display:none}}
+  @media(min-width:661px) and (max-width:1200px){.ms-key{gap:8px}}
 </style>
 </head>
 <body>
 <div class="shell">
+  <div id="msHead" class="ms-only">
+    <div class="ms-brand">
+      <div class="ms-crumb"><a href="../index.html#category-electromagnetism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg> 电磁学</a><span></span>MASS SPECTROMETER</div>
+      <div class="ms-title"><h1>质谱仪</h1><p>从离子的落点，测出它的比荷</p></div>
+    </div>
+    <div id="msModes"></div>
+    <a href="#massExample" id="msLearn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-5-2-10 1v14"/></svg> 实验原理 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+  </div>
   <header>
     <div>
       <div class="kicker"><a class="category-return" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块模型">← 返回电磁学板块</a><a href="../index.html" title="返回 summer物理首页">← summer物理</a><span class="kicker-slash">/</span><span>PARTICLE DYNAMICS · MASS SPECTROMETER / CYCLOTRON</span></div>
@@ -127,6 +344,35 @@
 
   <main class="lab">
     <section class="stage" aria-label="质谱仪与回旋加速器动态实验台">
+      <div class="ms-only ms-bar">
+        <div id="msStatus"><b id="msStatusName">直线通过</b><span id="msStatusText"></span></div>
+        <div class="ms-tools">
+          <button type="button" id="msKeep" aria-pressed="false" title="记录当前轨迹，再调节参数比较落点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 1-11 5M7 3v9M2.5 7.5h9M8 15a5 5 0 1 0 6-8"/></svg><span>保留轨迹</span></button>
+          <div role="group" aria-label="模型视角">
+            <button type="button" id="msAngled" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>立体</button>
+            <button type="button" id="msFront" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg>正视</button>
+          </div>
+          <button type="button" id="msFull" title="全屏" aria-label="全屏" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></svg></button>
+        </div>
+      </div>
+      <div id="msWindow" class="ms-only"><div id="msTouch" aria-hidden="true"></div></div>
+      <div class="ms-only ms-under">
+        <div class="ms-key"><span><b>×</b> 磁场向里</span><span><i>→</i> 电场</span><span><em></em> 离子轨迹</span><span class="ms-scale">探测板刻度 / cm</span></div>
+        <span id="msHint">拖动离子查看轨迹 · 前两区放大示意</span>
+      </div>
+      <div class="ms-only ms-playback">
+        <div id="msTransport"></div>
+        <div class="ms-timeline">
+          <input id="msTime" type="range" min="0" max="1000" step="1" value="0" aria-label="分段慢放进度">
+          <div id="msSteps">
+            <button type="button" data-phase="0">加速</button>
+            <button type="button" data-phase="1">选速</button>
+            <button type="button" data-phase="2">偏转</button>
+            <button type="button" data-phase="3">落点</button>
+          </div>
+        </div>
+        <div class="ms-speed"><span>分段慢放</span><select id="msSpeed" aria-label="演示倍速"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+      </div>
       <canvas id="deviceCanvas" role="img" aria-label="带电粒子在质谱仪或回旋加速器中的动态轨迹"></canvas>
       <nav class="mode-dock" role="group" aria-label="粒子模型切换">
         <button type="button" data-mode="mass" class="active">质谱仪</button>
@@ -148,13 +394,38 @@
     <aside class="panel" aria-label="实验参数">
       <div class="panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>动态参数</h2></div><span class="panel-note">实时计算</span></div>
       <div id="massControls">
-        <label class="control"><span class="control-head"><span class="name">粒子质量 <em>m</em></span><span class="value"><b id="massMOut">1.00</b><small>相对值</small></span></span><input id="massM" type="range" min=".8" max="2" step=".1" value="1"></label>
-        <div class="control"><span class="control-head"><span class="name">电荷性质 <em>q</em></span><span class="value"><b id="chargeSignOut">+q</b></span></span><div class="charge-toggle" role="group" aria-label="粒子电荷性质"><button type="button" data-charge="1" class="active">正电荷 +q</button><button type="button" data-charge="-1">负电荷 −q</button></div></div>
-        <label class="control"><span class="control-head"><span class="name">加速电压 <em>U₁</em></span><span class="value"><b id="accelUOut">1.00</b><small>相对值</small></span></span><input id="accelU" type="range" min=".8" max="1.5" step=".05" value="1"></label>
-        <label class="control"><span class="control-head"><span class="name">选择器磁场 <em>B₁</em></span><span class="value"><b id="selectorBOut">1.00</b><small>相对值</small></span></span><input id="selectorB" type="range" min=".8" max="1.4" step=".05" value="1"></label>
-        <label class="control"><span class="control-head"><span class="name">选择器电压 <em>U</em></span><span class="value"><b id="selectorUOut">1.41</b><small>相对值</small></span></span><input id="selectorU" type="range" min=".8" max="2.2" step=".02" value="1.41"></label>
-        <button class="btn sync-btn" id="syncSelector" type="button">匹配速度选择器</button>
-        <label class="control"><span class="control-head"><span class="name">分离器磁场 <em>B₂</em></span><span class="value"><b id="separatorBOut">1.00</b><small>相对值</small></span></span><input id="separatorB" type="range" min=".8" max="1.6" step=".05" value="1"></label>
+        <div class="ms-panel-head"><h2>实验参数</h2><button type="button" id="msDefaults"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.8 7.6M3 4v7h7"/></svg> 恢复默认</button></div>
+        <div class="ms-charge"><span>电荷 <em>q</em></span><div role="group" aria-label="电荷性质"><button type="button" data-charge="1" class="active" aria-pressed="true">正离子 +e</button><button type="button" data-charge="-1" aria-pressed="false">负离子 −e</button></div></div>
+        <div class="ms-knob">
+          <div><label for="massM">离子质量 <em>m</em></label><span><output id="massMOut" for="massM">32</output> u</span></div>
+          <input id="massM" type="range" min="12" max="40" step="1" value="32">
+        </div>
+        <div class="ms-knob">
+          <div><label for="accelU">加速电压 <em>U₁</em></label><span><output id="accelUOut" for="accelU">1.2</output> kV</span></div>
+          <input id="accelU" type="range" min="0.6" max="1.5" step="0.05" value="1.2">
+        </div>
+        <div class="ms-knob">
+          <div><label for="selectorB">选速磁场 <em>B₁</em></label><span><output id="selectorBOut" for="selectorB">0.2</output> T</span></div>
+          <input id="selectorB" type="range" min="0.12" max="0.26" step="0.01" value="0.2">
+        </div>
+        <div class="ms-knob">
+          <div><label for="selectorU">选速电压 <em>U</em></label><button id="syncSelector" type="button" aria-pressed="true" title="启用后，选速电压会跟随入射速度自动调节">自动匹配</button><span><output id="selectorUOut" for="selectorU">340</output> V</span></div>
+          <input id="selectorU" type="range" min="60" max="900" step=".01" value="340">
+        </div>
+        <div class="ms-knob">
+          <div><label for="separatorB">偏转磁场 <em>B₂</em></label><span><output id="separatorBOut" for="separatorB">0.28</output> T</span></div>
+          <input id="separatorB" type="range" min="0.24" max="0.5" step="0.01" value="0.28">
+        </div>
+      </div>
+      <div id="msData" class="ms-only">
+        <div class="ms-data-head"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4 6v12M8 14l4-5 3 2 5-7"/></svg> 实验读数</b><span id="msMatched"></span></div>
+        <div class="ms-grid">
+          <div>入射速率 <em>v</em><strong><output id="msV"></output><small> km/s</small></strong></div>
+          <div>选中速率 <em>v₀</em><strong><output id="msV0"></output><small> km/s</small></strong></div>
+          <div>偏转半径 <em>r</em><strong><output id="msR"></output><small> cm</small></strong></div>
+          <div>落点距离 <em>D</em><strong><output id="msD"></output><small> cm</small></strong></div>
+        </div>
+        <div id="msNote"></div>
       </div>
       <div id="cyclotronControls" hidden>
         <label class="control"><span class="control-head"><span class="name">D 形盒半径 <em>R</em></span><span class="value"><b id="cycROut">4.00</b><small>相对值</small></span></span><input id="cycR" type="range" min="3" max="5" step=".1" value="4"></label>
@@ -172,39 +443,28 @@
 
   <section class="examples">
     <article class="example-panel" id="massExample" aria-labelledby="massExampleTitle">
-      <div class="example-card">
-        <div class="example-head"><div><div class="eyebrow">MASS SPECTROMETER · 三区推导</div><h2 id="massExampleTitle">三个区域的公式推导</h2></div><div class="answer-chip">Ⅰ → Ⅱ → Ⅲ</div></div>
-        <div class="region-grid">
-          <article class="region-card">
-            <div class="region-kicker"><span>Ⅰ</span>加速区</div>
-            <h3>电场做功，获得速度</h3>
-            <div class="region-formulas">
-              <div class="region-formula">qU<sub>1</sub> = <span class="frac"><span>1</span><span>2</span></span>mv<sup>2</sup></div>
-              <div class="region-formula">v = <span class="sqrt"><span><span class="frac"><span>2qU<sub>1</sub></span><span>m</span></span></span></span></div>
-            </div>
-            <p>粒子从静止开始，电场力做正功，电势能转化为动能。</p>
-          </article>
-          <article class="region-card">
-            <div class="region-kicker"><span>Ⅱ</span>速度选择区</div>
-            <h3>电场力与洛伦兹力平衡</h3>
-            <div class="region-formulas">
-              <div class="region-formula">qE = qvB<sub>1</sub></div>
-              <div class="region-formula">U = Ed = B<sub>1</sub>dv</div>
-              <div class="region-formula">U = B<sub>1</sub>d<span class="sqrt"><span><span class="frac"><span>2qU<sub>1</sub></span><span>m</span></span></span></span></div>
-            </div>
-            <p>只有速度满足 <span class="formula-inline">v=E/B₁</span> 的粒子能够沿直线通过；速度偏大或偏小都会发生偏转。</p>
-          </article>
-          <article class="region-card">
-            <div class="region-kicker"><span>Ⅲ</span>磁偏转分离区</div>
-            <h3>洛伦兹力提供向心力</h3>
-            <div class="region-formulas">
-              <div class="region-formula">qvB<sub>2</sub> = <span class="frac"><span>mv<sup>2</sup></span><span>r</span></span></div>
-              <div class="region-formula">r = <span class="frac"><span>mv</span><span>qB<sub>2</sub></span></span></div>
-            </div>
-            <p>通过选择器的粒子速度相同，因此在 B₂ 中按 m/q 分离；质量越大，轨道半径越大。</p>
-          </article>
-        </div>
+      <div class="ms-lesson-heading"><h2 id="massExampleTitle">从加速到测量比荷</h2><a href="#msHead">回到实验 ↑</a></div>
+      <div class="ms-proof">
+        <section><h3><span>01</span> 电场加速</h3>
+          <p>离子从静止出发。电场力做正功，离子获得动能。切换电荷正负时，加速极板也交换极性。</p>
+          <math display="block" aria-label="电荷量的绝对值乘加速电压等于动能"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>q</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math>
+          <math display="block"><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>q</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><msub><mi>U</mi><mn>1</mn></msub></mrow><mi>m</mi></mfrac></msqrt></math>
+          <strong id="msDeriveV"></strong>
+        </section>
+        <section><h3><span>02</span> 速度选择</h3>
+          <p>电场向左，磁场垂直纸面向里。电场力与洛伦兹力平衡时，离子匀速直线穿过出口狭缝。</p>
+          <math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>q</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mi>E</mi><mo>=</mo><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>q</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><msub><mi>v</mi><mn>0</mn></msub><msub><mi>B</mi><mn>1</mn></msub></math>
+          <math display="block"><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>E</mi><msub><mi>B</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mi>U</mi><mrow><msub><mi>B</mi><mn>1</mn></msub><mi>d</mi></mrow></mfrac></math>
+          <strong id="msDeriveU"></strong>
+        </section>
+        <section><h3><span>03</span> 磁场偏转</h3>
+          <p>磁场只改变速度方向。离子做半圆运动，从狭缝 O 到落点 P 的直线距离恰好是直径 D。</p>
+          <math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>q</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mi>v</mi><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>r</mi></mfrac><mo>,</mo><mspace width=".6em"/><mi>D</mi><mo>=</mo><mn>2</mn><mi>r</mi></math>
+          <math display="block"><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mrow><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>q</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><msub><mi>B</mi><mn>2</mn></msub></mrow></mfrac><mo>⇒</mo><mfrac><mrow><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>q</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></mrow><mi>m</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>v</mi></mrow><mrow><msub><mi>B</mi><mn>2</mn></msub><mi>D</mi></mrow></mfrac></math>
+          <strong id="msDeriveQ"></strong>
+        </section>
       </div>
+      <p class="ms-footnote">模型取单电荷离子，选速极板间距 d = 2.00 cm、长度 4.00 cm，采用理想窄缝和匀强场，忽略重力与边缘效应。前两区放大显示，动画分段慢放。红色虚线表示预计轨迹，探测板刻度以 O 为零点。</p>
     </article>
 
     <article class="example-panel" id="cyclotronExample" hidden aria-labelledby="cyclotronExampleTitle">
@@ -296,7 +556,7 @@
   const colors = ["#2d6f78", "#c9442f", "#a6621d", "#47715d", "#7b5d8d", "#3f6f92"];
   const state = {
     mode: "mass", playing: true, time: 0, last: 0, raf: 0,
-    massM: 1, massQ: 1, accelU: 1, selectorB: 1, selectorU: 1.41, separatorB: 1,
+    massM: 32, massQ: 1, accelU: 1.2, selectorB: .20, selectorU: 340, separatorB: .28,
     cycR: 4, cycB: 1, cycU: 1, cycM: 1, cycQ: 1
   };
   let W = 1000, H = 700, DPR = 1;
@@ -311,6 +571,7 @@
   };
   function resize(){
     const rect=canvas.getBoundingClientRect();
+    if(rect.width<36||rect.height<1)return; // Ignore transient collapsed layouts during reparenting.
     W=rect.width;H=rect.height;DPR=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
     ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -341,125 +602,614 @@
     ctx.strokeStyle="rgba(45,111,120,.18)";ctx.strokeRect(x-6,y-13,w+12,lines.length*16+8);
     ctx.fillStyle=color;lines.forEach((line,i)=>ctx.fillText(line,x,y+i*16));ctx.restore();
   }
-  function massPhysics(){
-    const q=1,d=1;
-    const v=Math.sqrt(2*q*state.accelU/state.massM);
-    const requiredU=state.selectorB*d*v;
-    const matched=Math.abs(state.selectorU-requiredU)<=.018*Math.max(1,requiredU);
-    const r=state.massM*v/(q*state.separatorB);
-    return {v,requiredU,matched,r,difference:state.selectorU-requiredU};
-  }
-  function drawMass(){
-    ctx.clearRect(0,0,W,H);
-    const ph=massPhysics();
-    const cx=W*.5;
-    const topPlateY=H*.2,selectorTop=H*.3,selectorBottom=H*.58,sepBottom=H*.92;
-    const plateHalf=Math.min(W*.24,190);
-    const selectorHalf=Math.min(W*.14,100);
-    const sectionX=Math.max(18,W*.055);
-
-    ctx.save();ctx.font="12px Cascadia Mono";ctx.fillStyle="#59554b";
-    ctx.fillText("Ⅰ",sectionX,topPlateY-20);
-    ctx.fillText("Ⅱ",sectionX,(selectorTop+selectorBottom)/2);
-    ctx.fillText("Ⅲ",sectionX,(selectorBottom+sepBottom)/2);
-    ctx.restore();
-
-    ctx.strokeStyle="#24231f";ctx.lineWidth=3;
-    ctx.beginPath();ctx.moveTo(cx-plateHalf,topPlateY);ctx.lineTo(cx+plateHalf,topPlateY);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(cx-plateHalf,selectorTop);ctx.lineTo(cx-18,selectorTop);ctx.moveTo(cx+18,selectorTop);ctx.lineTo(cx+plateHalf,selectorTop);ctx.stroke();
-    ctx.beginPath();ctx.arc(cx,topPlateY-10,7,0,TAU);ctx.strokeStyle="#24231f";ctx.lineWidth=1.5;ctx.stroke();
-    ctx.beginPath();ctx.moveTo(cx-4,topPlateY-10);ctx.lineTo(cx+4,topPlateY-10);if(state.massQ>0){ctx.moveTo(cx,topPlateY-14);ctx.lineTo(cx,topPlateY-6);}ctx.stroke();
-    ctx.fillStyle="#a72f1e";ctx.font="11px Cascadia Mono";ctx.fillText(state.massQ>0?"+q":"−q",cx+14,topPlateY-8);ctx.fillText("U₁",cx+plateHalf-18,topPlateY-8);
-    ctx.fillText("+",cx-plateHalf+12,topPlateY-8);
-    for(const fraction of [-.76,-.38,.38,.76]){
-      const x=cx+plateHalf*fraction;
-      arrow({x,y:topPlateY+10},{x,y:selectorTop-9},"rgba(201,68,47,.25)",1,5);
+  // 质谱仪 · 独立的运动方程、仪器绘制和交互状态
+  const ms=(()=>{
+    // SI units. +x right, +y down the page, B into the page; E points left in the selector.
+    const e=1.602176634e-19, atomicMass=1.66053906660e-27;
+    const gap=.020, length=.040, cycle=8.4;
+    const defaults={massM:32,massQ:1,accelU:1.2,selectorB:.20,separatorB:.28};
+    const accelEnd=.215, selectorEnd=.49, arcEnd=.915;
+    let auto=true, comparison=null, data=null, layout=null, backdrop=null, dragging=null;
+    let yaw=.058, tilt=.48, front=false;
+    function solve(){
+      const mass=state.massM*atomicMass, s=state.massQ;
+      const v=Math.sqrt(2*e*1000*state.accelU/mass), required=v*state.selectorB*gap;
+      if(auto)state.selectorU=required;
+      const u=state.selectorU/(gap*state.selectorB);
+      const match=Math.abs(u-v)<1e-8;
+      const omega=s*e*state.selectorB/mass, radius=mass*v/(e*state.separatorB);
+      // Solve for the first impact with the side plates or exit screen.
+      // With the available settings the first quarter-turn always reaches a boundary.
+      const path=t=>match ? [0,v*t] : [
+        (v-u)*2*Math.sin(omega*t/2)**2/omega,
+        u*t+(v-u)*Math.sin(omega*t)/omega
+      ];
+      let tEnd=length/v;
+      if(!match){
+        let a=0,b=Math.PI/(2*Math.abs(omega));
+        for(let i=0;i<52;i++){
+          const mid=(a+b)/2, [x,y]=path(mid);
+          if(Math.abs(x)>=gap/2 || y>=length)b=mid;else a=mid;
+        }
+        tEnd=b;
+      }
+      const [offset,depth]=path(tEnd);
+      return {mass,s,v,required,u,match,radius,offset,depth,plate:depth<length-1e-10,
+        path:f=>path(tEnd*f), side:offset<0?"左":"右"};
     }
-    ctx.fillStyle="#a72f1e";ctx.fillText("E₁ ↓",cx-plateHalf+10,topPlateY+22);
-
-    ctx.strokeStyle="#24231f";ctx.lineWidth=3;
-    ctx.beginPath();ctx.moveTo(cx-selectorHalf,selectorTop);ctx.lineTo(cx-selectorHalf,selectorBottom);ctx.moveTo(cx+selectorHalf,selectorTop);ctx.lineTo(cx+selectorHalf,selectorBottom);ctx.stroke();
-    ctx.fillStyle="#a72f1e";ctx.font="11px Cascadia Mono";
-    ctx.fillText("−",cx-selectorHalf-15,selectorTop+12);ctx.fillText("+",cx+selectorHalf+10,selectorTop+12);
-    for(let i=0;i<4;i++){
-      const y=selectorTop+32+i*(selectorBottom-selectorTop-48)/3;
-      arrow({x:cx+selectorHalf-20,y},{x:cx-selectorHalf+20,y},"rgba(201,68,47,.35)",1,5);
+    function progress(){
+      // A single pass ends with a short exposure of the detector or stopped ion.
+      return Math.min(1,(state.time/cycle)%1);
     }
-    crosses(cx-selectorHalf+24,selectorTop+27,cx+selectorHalf-10,selectorBottom-12,42);
-    ctx.fillStyle="#a72f1e";ctx.fillText("B₁ ×  E ←",cx-selectorHalf+10,selectorTop+18);
-
-    ctx.save();ctx.beginPath();ctx.rect(W*.08,selectorBottom,W*.84,sepBottom-selectorBottom);ctx.clip();
-    crosses(W*.08+24,selectorBottom+28,W*.92-8,sepBottom-8,44);ctx.restore();
-    ctx.strokeStyle="rgba(166,98,29,.55)";ctx.lineWidth=1.2;ctx.setLineDash([4,5]);
-    ctx.strokeRect(W*.08,selectorBottom,W*.84,sepBottom-selectorBottom);ctx.setLineDash([]);
-    ctx.fillStyle="#a72f1e";ctx.font="11px Cascadia Mono";ctx.fillText("B₂ ×",W*.08+12,selectorBottom+18);
-
-    ctx.strokeStyle="rgba(45,111,120,.22)";ctx.lineWidth=1.2;ctx.setLineDash([4,5]);
-    ctx.beginPath();ctx.moveTo(cx,topPlateY);ctx.lineTo(cx,selectorBottom);ctx.stroke();ctx.setLineDash([]);
-
-    let particle={x:cx,y:topPlateY};
-    const cycle=state.playing?(state.time/7.6)%1:0;
-    const difference=state.selectorU-ph.requiredU;
-    const side=(difference>0?-1:1)*state.massQ;
-    const mismatch=clamp((state.selectorU-ph.requiredU)/Math.max(.3,ph.requiredU),-1,1);
-    const selectorExitX=cx+side*Math.abs(mismatch)*selectorHalf*.92;
-    const drawOrbit=(center,rPx,a0,aEnd,color,width,dashed=false)=>{
-      ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;if(dashed)ctx.setLineDash([4,5]);
-      ctx.beginPath();
-      for(let i=0;i<=80;i++){const angle=a0+(aEnd-a0)*i/80;const px=center.x+rPx*Math.cos(angle),py=center.y+rPx*Math.sin(angle);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
-      ctx.stroke();ctx.restore();
+    function stageAt(f){
+      return f<accelEnd?0:f<selectorEnd?1:f<arcEnd&&data.match?2:3;
+    }
+    function locate(f,a){
+      if(f<accelEnd)return [0,a.start+(a.entry-a.start)*(f/accelEnd)**2];
+      if(f<selectorEnd||!data.match){
+        const [x,y]=data.path(Math.min(1,(f-accelEnd)/(selectorEnd-accelEnd)));
+        return [a.width*x/gap, a.entry+(a.stop-a.entry)*y/length];
+      }
+      const angle=Math.PI*clamp((f-selectorEnd)/(arcEnd-selectorEnd),0,1);
+      const radius=data.radius*1000;
+      return [data.s*radius*(1-Math.cos(angle)),radius*Math.sin(angle)];
+    }
+    // The first two sections are magnified. In the analyser one drawing unit = 1 mm.
+    const ink="#253b39", teal="#066f6d", red="#be4027", gold="#ab550e";
+    const serif='Georgia,"Times New Roman","Songti SC","SimSun",serif';
+    const sans='"Microsoft YaHei","PingFang SC",system-ui,sans-serif';
+    const metal=["#757871","#fbf8e8","#c8c7b9","#878f89","#f7f5df","#8b8e82"];
+    const dark=["#26312f","#697671","#404e4e","#233335","#586862","#24302f"];
+    const brass=["#82431d","#e4ac5b","#fff0b4","#d28732","#a65e25","#e4a34b","#77431f"];
+    let g=ctx;
+    function geometry(){
+      const tiny=W<600, narrow=W<760;
+      const a=front?0:tilt,b=front?0:tiny?yaw/2:yaw;
+      const c=Math.cos(a),h=Math.sin(a),sn=Math.sin(b),cs=Math.cos(b);
+      const maxK=(W-(narrow?16:46))/(668+Math.abs(sn)*180);
+      const free=((H-26)/maxK-14)/c-183-Math.abs(sn)*430;
+      const stretch=clamp(free/248,1,tiny?1.96:1.65);
+      const top=-248*stretch, low=177;
+      const v0=c*(cs*top-Math.abs(sn)*28)-h*13;
+      const v1=c*(cs*low+Math.abs(sn)*330)+h*3;
+      const k=Math.min(maxK,(H-19)/(v1-v0));
+      const ox=W/2+sn*k*74, oy=(H-(v1+v0)*k)/2;
+      const point=(x,y,z=0)=>[ox+k*(x*cs-y*sn),oy+k*(c*(x*sn+y*cs)-z*h)];
+      return {tiny,narrow,c,h,cs,sn,point,k,ox,oy,stretch,top,
+        start:-206*stretch,entry:-128*stretch,stop:0,width:64*stretch};
+    }
+    function linear(x,y,X,Y,colors){
+      const grad=g.createLinearGradient(x,y,X,Y);
+      colors.forEach((col,i)=>grad.addColorStop(i/(colors.length-1),col));
+      return grad;
+    }
+    function ellipse(x,y,r,fill,stroke,w=1){
+      g.beginPath();g.arc(x,y,r,0,TAU);
+      if(fill){g.fillStyle=fill;g.fill()}
+      if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+    }
+    function box(x,y,w,h,r,fill,stroke,th=1){
+      g.beginPath();g.roundRect(x,y,w,h,r);
+      if(fill){g.fillStyle=fill;g.fill()}
+      if(stroke){g.lineWidth=th;g.strokeStyle=stroke;g.stroke()}
+    }
+    function line(x,y,X,Y,color,w=1,dash=[]){
+      g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=color;g.lineWidth=w;
+      if(dash.length)g.setLineDash(dash);
+      g.stroke();if(dash.length)g.setLineDash([]);
+    }
+    function head(x,y,angle,color,size){
+      g.save();g.translate(x,y);g.rotate(angle);g.fillStyle=color;g.beginPath();
+      g.moveTo(0,0);g.lineTo(-size,-size*.43);g.lineTo(-size*.78,0);
+      g.lineTo(-size,size*.43);g.closePath();g.fill();g.restore();
+    }
+    function vector(x,y,X,Y,color,w=1.6,t=8){
+      const l=Math.hypot(X-x,Y-y);
+      if(l<1)return;
+      const s=Math.min(t,l*.62),a=Math.atan2(Y-y,X-x);
+      line(x,y,X-.62*s*Math.cos(a),Y-.62*s*Math.sin(a),color,w);
+      head(X,Y,a,color,s);
+    }
+    function label(str,x,y,size,color=ink,align="center",font=sans,weight=500){
+      g.font=`${weight} ${size}px ${font}`;
+      g.fillStyle=color;g.textAlign=align;g.textBaseline="middle";g.fillText(str,x,y);
+    }
+    function soft(blur,dx,dy,color,fn){
+      g.save();g.shadowColor=color;g.shadowBlur=blur*DPR;g.shadowOffsetX=dx*DPR;
+      g.shadowOffsetY=dy*DPR;fn();g.restore();
+    }
+    function plane(a,z=0){
+      const {k,cs,sn,c,h,ox,oy}=a;
+      g.transform(k*cs,k*c*sn,-k*sn,k*c*cs,ox,oy-k*z*h);
+    }
+    function slab(a,x,y,w,d,z,r,fill,edge,sides,shadow=0){
+      const dy=z*a.h/a.c,dx=dy*a.sn,sy=dy*a.cs;
+      if(shadow)soft(shadow,1,shadow*.48,"#40291041",()=>box(x,y,w,d,r,"#4c412e6b"));
+      const steps=Math.ceil(dy*1.3);
+      for(let j=0;j<steps;j++){
+        const f=j/steps;box(x-dx*f,y-sy*f,w,d,r,sides);
+      }
+      g.save();g.translate(-dx,-sy);
+      box(x,y,w,d,r,fill,edge,1);
+      if(w>5&&d>4)box(x+1.3,y+1,w-2.6,d-2.3,Math.max(1,r-1),"","#ffffff76",.7);
+      g.restore();
+    }
+    function screw(x,y,r=3.5,angle=-.6){
+      g.save();g.translate(x,y);g.rotate(angle);
+      ellipse(0,.6,r+.8,"#f7f0d9a5");
+      ellipse(0,0,r,linear(-r,0,r,0,metal),"#464536",.85);
+      line(-r*.68,0,r*.68,0,"#383c37",1.25);g.restore();
+    }
+    function ion(x,y,r,sign,halo=false){
+      const pos=sign>0;
+      if(halo){
+        const glow=g.createRadialGradient(x,y,0,x,y,r*2.5);
+        glow.addColorStop(0,pos?"#ff8123ab":"#2dc6ddb8");glow.addColorStop(1,"#fff4c900");
+        ellipse(x,y,r*2.5,glow);
+      }
+      const gr=g.createRadialGradient(x-r*.35,y-r*.45,r*.03,x,y,r);
+      (pos?["#ffe5bc","#ed7951","#d24625","#ad2a17","#742214"]:
+        ["#dbfbff","#42aeb6","#087d88","#095f69","#08414b"]).forEach((t,i)=>gr.addColorStop(i/4,t));
+      ellipse(x,y,r+.85,"#fffbf1");
+      ellipse(x,y,r,gr,pos?"#8e291b":"#10515a",.8);
+      ellipse(x,y,r*.81,null,"#ffffff76",.65);
+      line(x-.44*r,y,x+.44*r,y,"white",r*.18);
+      if(pos)line(x,y-r*.44,x,y+r*.44,"white",r*.18);
+    }
+    function fieldGrid(x1,x2,y1,y2,step,rad,alpha=.46){
+      g.save();g.globalAlpha=alpha;g.beginPath();
+      for(let x=x1;x<=x2;x+=step)for(let y=y1;y<=y2;y+=step){
+        g.moveTo(x-rad,y-rad);g.lineTo(x+rad,y+rad);
+        g.moveTo(x+rad,y-rad);g.lineTo(x-rad,y+rad);
+      }
+      g.lineWidth=Math.max(1.15,1.1/layout.k);g.strokeStyle=teal;g.stroke();g.restore();
+    }
+    function drawAnalyser(a){
+      const small=a.tiny;
+      // Milled case, glass field window and calibrated emulsion strip.
+      g.save();g.translate(a.sn*9*a.h/a.c,a.cs*9*a.h/a.c);
+      slab(a,-330,-21,660,191,9,14,linear(-262,-27,-250,189,["#a9aea3","#606f69","#adb3a6","#dedecb","#777e75"]),"#566761",linear(0,100,0,183,["#485452","#4b5652","#303e39"]),16);
+      g.restore();g.save();
+      box(-324,-15,648,178,10,"#414f4c","#ebe9d9",1.1);
+      box(-320,-11,640,170,7,linear(-190,-10,60,205,["#c4dfd7","#d6eae0","#e7f3e9","#c9e5db"]),"#133e3f",.8);
+      g.save();g.clip();
+      box(-320,-11,640,170,7,linear(0,0,0,162,["#00524b20","#fffef505","#fffef540","#486e5d1a"]));
+      g.fillStyle="#ffffff20";g.beginPath();g.moveTo(-280,-20);g.lineTo(-130,-20);g.lineTo(-235,160);g.lineTo(-390,160);g.fill();
+      if(small)fieldGrid(-300,300,26,152,40,4,.4);
+      else fieldGrid(-300,300,18,151,30,3,.42);
+      g.restore();
+      for(let i of [-1,1]){
+        const x=i===-1?-319:5;
+        soft(3,0,2,"#203b345e",()=>box(x,-18,314,18,2,linear(0,-18,0,0,["#1e2829","#53615a","#35423f","#223331"]),"#233b37",.9));
+        box(x+1,-17,312,2,1,"#a8b1a4");
+        line(x+1,-.5,x+313,-.5,"#f2b755",1.6);
+        for(let j=1;j<=31;j++){
+          const X=i*j*10;
+          line(X,-1.5,X,j%5===0?-6:-4.3,"#fff9ddc2",j%5===0?1.2:.7);
+          if(j%5===0&&(!small||j%10===0)&&j>=5){
+            label(j,X,-11.5,small?15.5:11.7,"#fffbf0","center",'"Times New Roman",serif',700);
+          }
+        }
+        screw(315*i,-8,2.65,i*.8);screw(i*322,159,2.65,i*.8);
+      }
+      g.restore();
+    }
+    function drawSource(a){
+      const {start:y,entry:Y,width:w,stretch:s,top}=a,r=w/2,span=Math.min(a.tiny?98:119,85*s);
+      const sep=Y-y;
+      // Porcelain insulation and the two accelerating electrodes.
+      box(-span+4,y+4,2*span-8,sep-6,4,linear(0,y,0,Y,["#e9b9694a","#ffedbc43","#cf9d353b"]));
+      for(let sign of [-1,1]){
+        const x=sign*(span-5);
+        box(x-3.4,y+1,6.8,sep,1,linear(x-3.4,0,x+3.4,0,metal),"#b7aa8f",.8);
+        for(let q of [y+9,Y-11])box(x-5.5,q,11,6,2,linear(x-6,0,x+6,0,dark));
+        for(const f of [.28,.63]){
+          const X=span*sign*f;
+          const [y1,y2]=data.s>0?[y+14,Y-17]:[Y-17,y+14];
+          vector(X,y1,X,y2,"#c57a20",1.45*s,8.2*s);
+        }
+        for(const [j,yy] of [y,Y].entries()){
+          const x0=sign===-1?-span-5:7;
+          const plus=(j===0)===(data.s===1);
+          slab(a,x0,yy-2,span-2,9,8,2.8,linear(0,yy-2,0,yy+7,brass),"#96591d","#794420",4);
+          box(x0+1,yy+1,span-4,1,0,"#fff2be8a");
+          const X=sign*(span+19*s);
+          label(plus?"+":"−",X,yy,18*s,plus?red:teal,"center",serif,700);
+        }
+      }
+      // Turned brass ion source with ceramic and graphite rings.
+      const D=top+3*s;
+      for(const [xHalf,Y0,dy,col] of [[12,2,8,dark],[21,8,21,brass],[23,9,4,metal],[23,24,5,dark],[14,29,6,metal],[8,35,6,brass]]){
+        const X=xHalf*s,Y1=D+Y0*s;
+        soft(2,0,1,"#58361d36",()=>box(-X,Y1,2*X,dy*s,2*s,linear(-X,0,X,0,col),"#59381ecb",.7));
+      }
+      for(let t=-3;t<=3;t++)line(t*5*s,D+15*s,t*5*s,D+21*s,"#87531a9c",1.1*s);
+      const eY=Y+10*s,base=-14;
+      // Crossed fields. The selector is drawn to its own 2:1 length-to-gap ratio.
+      box(-r,Y,w,-Y,1,linear(-r,Y,r,-10,["#92cbb998","#d7ece58c","#a4d3c68c"]));
+      const step=w/4;
+      fieldGrid(-r+step/2,r-1,eY+step/2,base,step,2.45*s,.64);
+      for(let i=1;i<=3;i++){
+        const yy=eY+step*i*2;
+        vector(r-4*s,yy,-r+4*s,yy,"#ac6014",1.5*s,7*s);
+      }
+      for(const j of [-1,1]){
+        const xx=j===-1?-r-12*s:r;
+        const side=j*(r+6*s),height=base-eY;
+        slab(a,xx,eY,12*s,height,9,3,linear(xx,0,xx+12*s,0,brass),"#825221","#4c3524",4);
+        for(let yy of [eY+1,base-9*s]){
+          box(side-8*s,yy,16*s,9*s,2*s,linear(side-8*s,0,side+8*s,0,dark),"#334139");
+          screw(side,yy+4.4*s,2.55*s);
+        }
+        for(let ii=1;ii<4;ii++)label(j<0?"−":"+",j*(r+23*s),eY+ii*height/4,16*s,j<0?teal:red,"center",serif,700);
+      }
+      for(const j of [-1,1]){
+        const half=Math.min(38,r+9*s);
+        box(j===1?5:-half,-18,half-5,18,2,linear(0,-18,0,0,dark),"#33423e");
+        line(j*7,-15,j*(half-2),-15,"#b9c8bb",.9);
+      }
+    }
+    function entryForces(a){
+      const {tiny,k,point,entry,start}=a;
+      const cx=point(0,entry)[0];
+      const room=W-cx-(tiny?64:Math.max(113*k,105));
+      const center=Math.min(W-Math.max(56,room*.49),cx+220*k);
+      const mid=point(0,entry*(tiny?.58:.67))[1];
+      const size=clamp(k*13,11,18);
+      const wing=Math.max(33,Math.min(k*84,room*.417));
+      const factor=Math.max(data.v,data.u);
+      const qe=-data.s*wing*data.u/factor, qb=data.s*wing*data.v/factor;
+      const radius=clamp(8.5*k,6,12);
+      const color=data.match?teal:gold;
+      const dy=clamp(19*k,15,25);
+      if(!tiny)label("选速入口受力",center,mid-dy*2.45,size,ink,"center",sans,600);
+      for(const [d,title,col] of [[qe,"电场力",gold],[qb,"洛伦兹力",teal]]){
+        const side=Math.sign(d);
+        vector(center,mid,center+d,mid,col,clamp(2.1*k,1.6,2.8),clamp(9*k,6,11));
+        if(!tiny)label(title,center+side*wing*.63,mid-dy,size*.93,col);
+        else label(title,center+side*wing*.60,mid-dy,10,col);
+      }
+      ion(center,mid,radius,data.s);
+      label(data.match?"两力平衡":"合力向"+data.side,center,mid+dy*1.16,size,color,"center",sans,600);
+      if(!tiny){
+        const [x,y]=point(0,a.top+18*a.stretch);
+        const end=x+25*k*a.stretch;
+        line(end,y,end+23*k,y,"#998f7c",1);
+        label("离子源",end+29*k,y,size*.94,"#716958","left");
+      }
+    }
+    function callouts(a){
+      const {k,point,start,entry,tiny,stretch}=a;
+      const left=tiny?9:Math.max(21,point(-302,0)[0]);
+      const scale=clamp(k,.79,1.52);
+      const font=clamp(16*scale,12.5,24);
+      const numR=clamp(12*k,9,17);
+      function heading(n,name,x,y){
+        ellipse(x+numR,y,numR,"#fffaf1","#c4b89e",1);
+        label(n,x+numR,y+.2,numR*1.04,teal,"center",serif,600);
+        const xx=x+2*numR+scale*7;
+        label(name,xx,y,font,ink,"left",serif,700);
+        return xx+g.measureText(name).width;
+      }
+      for(const [n,name,desc,y,x] of [
+        ["01","电场加速",`U₁ = ${state.accelU.toFixed(2)} kV`,(start+entry)/2-7*stretch,-Math.min(tiny?98:119,85*stretch)-10],
+        ["02","速度选择",`B₁ = ${state.selectorB.toFixed(2)} T`,entry*.67,-a.width/2-35*stretch]
+      ]){
+        const [ex,ey]=point(x,y);
+        const end=heading(n,name,left,ey-font*.64);
+        const x0=left+2*numR+scale*7;
+        label(desc,x0,ey+font,clamp(font*.96,12,22),"#755538","left",serif,"italic 500");
+        if(ex>end+16){
+          const off=font*.64;
+          line(end+9,ey-off,ex-14,ey-off,"#ad9e88",1);
+          line(ex-14,ey-off,ex-3,ey,"#ad9e88",1);
+          ellipse(ex-3,ey,2.1,"#938065");
+        }
+      }
+      entryForces(a);
+      const f=clamp(15*k,11.5,22);
+      if(data.match&&comparison&&comparison.s!==data.s)return;
+      const cardSide=data.match?-data.s:comparison?-comparison.s:-1;
+      let [x,y]=point(cardSide*181,83);
+      const ww=clamp(k*205,114,310),hh=Math.min(92*k,145);
+      const h=Math.max(45,hh);
+      x=clamp(x,ww/2+7,W-7-ww/2);
+      box(x-ww/2,y-h/2,ww,h,Math.min(11,8*k),"#f7faf1e8","#779c8b7a",1);
+      heading("03","磁场偏转",x-ww/2+clamp(15*k,7,23),y-h*.22);
+      label(`B₂ = ${state.separatorB.toFixed(2)} T`,x,y+h*.19,f,teal,"center",serif,"italic 600");
+    }
+    function arc(a,r,s,to=1){
+      // Transform a true semicircle instead of approximating it with a Bézier curve.
+      g.save();plane(a);g.beginPath();
+      g.arc(s*r,0,r,s>0?Math.PI:0,s>0?Math.PI*(1-to):Math.PI*to,s>0);
+      g.restore();
+    }
+    function trajectory(a,f){
+      g.save();plane(a);g.beginPath();g.moveTo(0,a.start);
+      if(f<accelEnd)g.lineTo(...locate(f,a));
+      else{
+        g.lineTo(0,a.entry);
+        const t=Math.min(1,(f-accelEnd)/(selectorEnd-accelEnd));
+        if(!data.match)for(let i=1;i<=64;i++){
+          const [x,y]=data.path(t*i/64);
+          g.lineTo(a.width*x/gap,a.entry+(a.stop-a.entry)*y/length);
+        }
+        else{
+          g.lineTo(0,a.entry*(1-t));
+          if(f>selectorEnd){
+            const r=data.radius*1000,s=data.s,ang=Math.PI*clamp((f-selectorEnd)/(arcEnd-selectorEnd),0,1);
+            g.arc(s*r,0,r,s>0?Math.PI:0,s>0?Math.PI-ang:ang,s>0);
+          }
+        }
+      }
+      g.restore();
+    }
+    function details(a){
+      const {k,point,tiny}=a,{s,match,radius}=data;
+      const r=radius*1000;
+      const [ox,oy]=point(0,0),[px,py]=point(2*s*r,0);
+      const c=point(s*r,0),end=point(s*r,r);
+      const fs=clamp(14*k,11,20);
+      if(comparison){
+        arc(a,comparison.r,comparison.s);
+        g.setLineDash([5,4]);g.strokeStyle="#76548e";g.lineWidth=clamp(k*2,1.7,3);g.stroke();g.setLineDash([]);
+        const pt=point(2*comparison.r*comparison.s,0);
+        ellipse(...pt,4.4,"#8a649b","#fffbe9",1.5);
+      }
+      if(!match&&!comparison){
+        const [x,y]=point(165,78);
+        label(data.plate?"撞到侧板":"未通过狭缝",x,y,fs,ink,"center",sans,600);
+        label(`向${data.side}偏移 ${displacement()}`,x,y+fs*1.65,fs*.94,gold);
+      }else if(match){
+        const dimCol="#315950";
+        ellipse(...c,2.5,dimCol,"#faf2df",.9);
+        line(...c,...end,dimCol,1.1,[4,4]);
+        if(k*r>36){
+          const [rx,ry]=point(s*r,r*.67);
+          label("r",rx+10,ry,fs*1.13,dimCol,"center",serif,"italic 600");
+        }
+        const [tx,ty]=point(s*r,Math.min(23,r*.33));
+        const edge=point(.1*s*r,Math.min(23,r*.33)),far=point(1.9*s*r,Math.min(23,r*.33));
+        const l=tiny||k*r<80?"D":`D = ${(radius*200).toFixed(2)} cm`;
+        g.font=`italic 600 ${fs}px ${serif}`;
+        const tw=g.measureText(l).width+9;
+        if(Math.abs(tx-edge[0])>tw/2+8){
+          const d=s*(tw*.5+1);
+          vector(tx-d,ty-d*a.c*a.sn/a.cs,...edge,dimCol,1.05,6);
+          vector(tx+d,ty+d*a.c*a.sn/a.cs,...far,dimCol,1.05,6);
+        }
+        if(k*r>31){
+          box(tx-tw/2,ty-.69*fs,tw,1.38*fs,3,"#e2f0e7ec");
+          label(l,tx,ty,fs,dimCol,"center",serif,"italic 600");
+        }
+        ellipse(px,py,clamp(3.85*k,3,6),"#fffff3",red,1.7);
+        const adjust=Math.max(0,a.width/2+40*a.stretch-2*r);
+        const px2=px+s*adjust*k,py2=py-Math.max(13,30*k);
+        if(adjust>0)line(px+s*4,py-2,px2-s*6,py2+2,red,1);
+        label("P",px2,py2,fs*1.15,red,"center",serif,"italic 700");
+      }
+      if(match)label("O",ox-12*s,oy+Math.max(fs*1.05,13),fs*1.05,ink,"center",serif,"italic 600");
+      trajectory(a,1);
+      g.setLineDash([5,4]);g.lineWidth=clamp(k*1.95,1.5,3.2);g.strokeStyle=match?"#c14c36c9":"#b36614ce";g.stroke();g.setLineDash([]);
+      for(const f of (match?[.172,.313,.426,.60,.818]:[.172,.313,.426])){
+        const p=point(...locate(f,a)),q=point(...locate(f+.002,a));
+        head(...p,Math.atan2(q[1]-p[1],q[0]-p[0]),match?"#b84426":"#a6600a",clamp(k*8,6,12));
+      }
+    }
+    function background(a){
+      const {tiny,k}=a;
+      const step=clamp(Math.round(k*18),13,32);
+      const shade=g.createRadialGradient(W*.47,H*.43,20,W*.5,H*.45,W*.59);
+      shade.addColorStop(0,"#fffef8");shade.addColorStop(1,"#f7f3e900");
+      g.fillStyle=shade;g.fillRect(0,0,W,H);
+      for(let x=(W/2)%step;x<W;x+=step)for(let y=6;y<H;y+=step){
+        g.fillStyle="#70644e2b";g.fillRect(x,y,1,1);
+      }
+      g.save();plane(a);drawAnalyser(a);drawSource(a);g.restore();
+      callouts(a);details(a);
+    }
+    function drawParticle(a,f){
+      const {point,k}=a;
+      const [x,y]=point(...locate(f,a));
+      const width=clamp(k*2.9,2,4.5),rad=clamp(8.7*k,6.4,14);
+      trajectory(a,f);
+      g.strokeStyle="#ffedcdbf";g.lineWidth=width+2;g.stroke();
+      g.strokeStyle="#c74426";g.lineWidth=width;g.stroke();
+      const last=data.match?arcEnd:selectorEnd;
+      if(f>=last){
+        const u=(f-last)/(1-last);
+        ellipse(x,y,rad*(1.5+u),null,`rgba(201,86,30,${1-u})`,1.65);
+      }
+      soft(3,1,2,"#66361057",()=>ion(x,y,rad,data.s,true));
+    }
+    function render(){
+      if(W<2||H<2||!data)return;
+      if(!backdrop || backdrop.width!==canvas.width || backdrop.height!==canvas.height || layout.dpr!==DPR){
+        layout=geometry();layout.dpr=DPR;
+        backdrop=document.createElement("canvas");backdrop.width=canvas.width;backdrop.height=canvas.height;
+        g=backdrop.getContext("2d");g.setTransform(DPR,0,0,DPR,0,0);g.lineCap="round";g.lineJoin="round";
+        background(layout);g=ctx;
+      }
+      const f=progress();
+      g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(backdrop,0,0);
+      g.setTransform(DPR,0,0,DPR,0,0);g.lineCap="round";g.lineJoin="round";
+      drawParticle(layout,f);g.restore();timeline(f);
+    }
+    const stage=canvas.closest(".stage"), nav=document.querySelector(".mode-dock");
+    const transport=$("playBtn").parentElement, panel=transport.parentElement;
+    const stageTop=document.querySelector(".stage-top"),rule=panel.querySelector(".rule");
+    const pageTitle=document.title, phases=[...document.querySelectorAll("[data-phase]")];
+    const puts=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value};
+    const pressed=(el,bool)=>el.setAttribute("aria-pressed",String(bool));
+    const rates=()=>Number($("msSpeed").value);
+    const isMass=()=>state.mode==="mass";
+    function displacement(){
+      const mm=Math.abs(data.offset)*1000;
+      return mm<.00001?"< 0.01 μm":mm<.01?(mm*1000).toFixed(2)+" μm":mm.toFixed(2)+" mm";
+    }
+    function readings(){
+      const {v,u,required,radius,match,s,mass,side,plate}=data;
+      const sign=s>0?"+":"−";
+      for(const [key,places,unit] of [["massM",0,"u"],["accelU",2,"kV"],["selectorB",2,"T"],["selectorU",2,"V"],["separatorB",2,"T"]]){
+        const input=$(key), value=state[key];
+        input.value=value;setFill(input);
+        const shown=value.toFixed(places);
+        puts(key+"Out",shown);input.setAttribute("aria-valuetext",shown+" "+unit);
+      }
+      document.querySelectorAll("[data-charge]").forEach(b=>{
+        const chosen=+b.dataset.charge===s;pressed(b,chosen);b.classList.toggle("active",chosen);
+      });
+      pressed($("syncSelector"),auto);
+      $("syncSelector").title=auto?"关闭自动匹配，固定当前选速电压":"自动调节选速电压，使离子直线通过";
+      $("msStatus").classList.toggle("missed",!match);
+      puts("msStatusName",match?"直线通过":plate?"撞到侧板":"偏离狭缝");
+      puts("msStatusText",match?`${sign}e 离子进入偏转区后向${s===1?"右":"左"}偏转`:`向${side}偏移 ${displacement()}，未进入偏转区`);
+      const prec=!match&&Math.abs(v-u)<10?3:2;
+      puts("msV",(v/1000).toFixed(prec));puts("msV0",(u/1000).toFixed(prec));
+      puts("msR",match?(radius*100).toFixed(2):"—");
+      puts("msD",match?(radius*200).toFixed(2):"—");
+      puts("msMatched",match?"v = v₀":v>u?"v > v₀":"v < v₀");
+      $("msMatched").classList.toggle("warn",!match);
+      puts("msDeriveV",`加速后的速率为 ${(v/1000).toFixed(prec)} km/s`);
+      puts("msDeriveU",`匹配电压 U = B₁dv ≈ ${required.toFixed(2)} V`);
+      puts("msDeriveQ",match?`比荷大小约为 ${(e/mass/1e6).toFixed(3)} × 10⁶ C/kg`:"离子未通过，探测板上没有落点");
+      let note=`落点在 O 点${s>0?"右":"左"}侧，D = 2r ≈ ${(radius*200).toFixed(2)} cm`;
+      if(comparison){
+        const delta=radius*200-comparison.r/5;
+        note=comparison.s===s
+          ?`对照 D = ${(comparison.r/5).toFixed(2)} cm　ΔD = ${delta>0?"+":""}${delta.toFixed(2)} cm`
+          :`落点分居两侧，相距 ${(radius*200+comparison.r/5).toFixed(2)} cm`;
+      }
+      if(!match)note=`入口合力向${side}，匹配电压约 ${required.toFixed(2)} V`;
+      puts("msNote",note);$("msNote").classList.toggle("warn",!match);
+      $("msKeep").disabled=!match&&!comparison;pressed($("msKeep"),!!comparison);
+      $("msKeep").querySelector("span").textContent=comparison?"清除对照":"保留轨迹";
+      $("msKeep").title=comparison?"清除紫色对照轨迹":match?"记录当前轨迹，再调节参数比较落点":"匹配速度后才能保留轨迹";
+      $("msTime").max=match?1000:Math.round(selectorEnd*1000);
+      phases[2].hidden=!match;phases[3].textContent=match?"落点":"拦截";
+      if(layout){timeline(progress());setFill($("msTime"))}
+      puts("msHint",comparison?(W<660?"紫色为对照":"紫色虚线为对照轨迹"):W<660?"刻度 / cm":W<840?"前两区放大示意":"拖动离子查看轨迹 · 前两区放大示意");
+      if($("metricGrid").firstChild)$("metricGrid").replaceChildren();
+    }
+    function timeline(f){
+      const idx=stageAt(f),input=$("msTime");
+      const [x,y]=layout.point(...locate(f,layout));
+      $("msTouch").style.transform=`translate3d(${x}px,${y}px,0)`;
+      const progressValue=Math.min(+input.max,Math.round(f*1000));
+      if(+input.value!==progressValue){input.value=progressValue;setFill(input)}
+      if(input.dataset.phase!==String(idx)||input.getAttribute("aria-valuetext")!==phases[idx].textContent){
+        input.dataset.phase=idx;input.setAttribute("aria-valuetext",phases[idx].textContent);
+        phases.forEach((b,i)=>{b.classList.toggle("current",idx===i);b.setAttribute("aria-current",idx===i?"step":"false")});
+      }
+    }
+    function change(key){
+      if(key==="selectorU"){
+        auto=false;
+        if(Math.abs(state.selectorU-data.required)<.005)state.selectorU=data.required;
+      }
+      data=solve();backdrop=null;
+    }
+    function match(){
+      auto=!auto;change();
+    }
+    function playIcon(){
+      $("playBtn").classList.toggle("ms-paused",!state.playing);
+      $("playBtn").title=state.playing?"暂停（空格）":"播放（空格）";
+    }
+    function mount(on){
+      document.body.classList.toggle("is-ms",on);document.title=on?"质谱仪 · summer物理":pageTitle;
+      if(on){
+        $("msWindow").append(canvas);$("msModes").append(nav);$("msTransport").append(transport);
+        stage.setAttribute("aria-label","质谱仪动态实验台");
+        canvas.setAttribute("aria-label","质谱仪离子轨迹。拖动离子或点击轨迹定位，用左右方向键调节进度，空格切换播放。");
+        canvas.tabIndex=0;playIcon();change();
+      }else if(nav.parentElement!==stage){
+        stage.insertBefore(canvas,stageTop);stage.insertBefore(nav,stageTop);
+        panel.insertBefore(transport,rule);$("playBtn").classList.remove("ms-paused");$("playBtn").removeAttribute("title");
+        stage.setAttribute("aria-label","质谱仪与回旋加速器动态实验台");
+        canvas.removeAttribute("data-drag");dragging=null;backdrop=null;layout=null;
+        document.body.classList.remove("ms-expanded");updateFull();
+      }
+    }
+    function seek(f){
+      if(!isMass())return;
+      if(state.playing)play();
+      state.time=cycle*clamp(f,0,data.match?.999999:selectorEnd);state.last=0;render();
+    }
+    function setFace(flat){
+      front=flat;pressed($("msAngled"),!front);pressed($("msFront"),front);backdrop=null;render();
+    }
+    $("msAngled").onclick=()=>setFace(false);
+    $("msFront").onclick=()=>setFace(true);
+    $("msTime").addEventListener("input",event=>seek(+event.target.value/1000));
+    phases.forEach((b,i)=>b.onclick=()=>seek([.145,.355,.70,data.match?.95:selectorEnd][i]));
+    $("msDefaults").onclick=()=>{
+      Object.assign(state,defaults);comparison=null;auto=true;change();
+      $("msSpeed").value="1";setFace(false);draw();
     };
-    if(cycle<.2){
-      const p=cycle/.2;
-      particle={x:cx,y:topPlateY+(selectorTop-topPlateY)*p*p};
-      ctx.save();ctx.strokeStyle="rgba(45,111,120,.32)";ctx.lineWidth=1.2;ctx.setLineDash([3,4]);
-      ctx.beginPath();ctx.moveTo(cx,topPlateY);ctx.lineTo(particle.x,particle.y);ctx.stroke();ctx.restore();
-      arrow({x:particle.x+9,y:particle.y},{x:particle.x+9,y:particle.y+16+34*p},"#2d6f78",1.4,6);
-      ctx.fillStyle="#2d6f78";ctx.font="10px Cascadia Mono";ctx.fillText("v 增大",particle.x+16,particle.y+23+18*p);
-    }else if(cycle<.48){
-      const p=(cycle-.2)/.28;
-      particle={x:cx+side*Math.abs(mismatch)*selectorHalf*.92*p,y:selectorTop+(selectorBottom-selectorTop)*p};
-    }else if(cycle<.9){
-      const p=(cycle-.48)/.42;
-      const rPx=clamp(ph.r*62,34,Math.min(W*.23,H*.2));
-      const entryX=ph.matched?cx:selectorExitX;
-      const turn=ph.matched?0:side*Math.min(.72,Math.abs(mismatch)*.95);
-      const velocityAngle=Math.PI/2-turn;
-      const centerAngle=velocityAngle-state.massQ*Math.PI/2;
-      const center={x:entryX+rPx*Math.cos(centerAngle),y:selectorBottom+rPx*Math.sin(centerAngle)};
-      const a0=centerAngle+Math.PI;
-      const aEnd=a0-state.massQ*Math.PI*(ph.matched?.94:.62);
-      const a=a0+(aEnd-a0)*p;
-      particle={x:center.x+rPx*Math.cos(a),y:center.y+rPx*Math.sin(a)};
-      const orbitColor=ph.matched?"#2d6f78":"#c9442f";
-      drawOrbit(center,rPx,a0,aEnd,ph.matched?"rgba(45,111,120,.2)":"rgba(201,68,47,.16)",1.2,true);
-      drawOrbit(center,rPx,a0,a,orbitColor,2.2);
-      ctx.fillStyle=orbitColor;ctx.font="10px Cascadia Mono";ctx.fillText("r = mv/(qB₂)",center.x-rPx*.35,center.y+rPx+16);
-    }else{
-      const entryX=ph.matched?cx:selectorExitX;
-      const rPx=clamp(ph.r*62,34,Math.min(W*.23,H*.2));
-      const turn=ph.matched?0:side*Math.min(.72,Math.abs(mismatch)*.95);
-      const velocityAngle=Math.PI/2-turn;
-      const centerAngle=velocityAngle-state.massQ*Math.PI/2;
-      const center={x:entryX+rPx*Math.cos(centerAngle),y:selectorBottom+rPx*Math.sin(centerAngle)};
-      const a0=centerAngle+Math.PI;
-      const aEnd=a0-state.massQ*Math.PI*(ph.matched?.94:.62);
-      drawOrbit(center,rPx,a0,aEnd,ph.matched?"#2d6f78":"#c9442f",2.2);
-      particle={x:center.x+rPx*Math.cos(aEnd),y:center.y+rPx*Math.sin(aEnd)};
+    $("msKeep").onclick=()=>{
+      if(comparison)comparison=null;
+      else if(data.match)comparison={r:data.radius*1000,s:data.s};
+      backdrop=null;draw();
+    };
+    function updateFull(){
+      const on=document.fullscreenElement===stage||document.body.classList.contains("ms-expanded");
+      const btn=$("msFull");pressed(btn,on);btn.title=on?"退出全屏":"全屏";btn.setAttribute("aria-label",btn.title);
     }
-    if(!ph.matched&&cycle>=.2){
-      ctx.fillStyle="#a72f1e";ctx.font="10px Cascadia Mono";
-      ctx.fillText(side<0?"← 向左偏转":"向右偏转 →",cx+(side<0?-92:20),selectorTop+54);
+    document.addEventListener("fullscreenchange",updateFull);
+    $("msFull").onclick=async()=>{
+      if(document.fullscreenElement===stage)await document.exitFullscreen();
+      else if(document.body.classList.contains("ms-expanded"))document.body.classList.remove("ms-expanded");
+      else{
+        try{await stage.requestFullscreen()}
+        catch{document.body.classList.add("ms-expanded")}
+      }
+      updateFull();
+    };
+    const local=event=>{const r=canvas.getBoundingClientRect();return [event.clientX-r.left,event.clientY-r.top]};
+    function nearest(pos){
+      const end=data.match?arcEnd:selectorEnd;
+      let best=Infinity,f=0;
+      for(let i=0;i<=520;i++){
+        const t=i/520*end;
+        const [x,y]=layout.point(...locate(t,layout));
+        const dist=(pos[0]-x)**2+(pos[1]-y)**2;
+        if(dist<best){best=dist;f=t}
+      }
+      return [f,Math.sqrt(best)];
     }
-    dot(particle,ph.matched?"#2d6f78":"#c9442f",5);
-    if(cycle>=.25&&cycle<.55){
-      ctx.fillStyle="#a72f1e";ctx.font="10px Cascadia Mono";ctx.fillText("+q",particle.x+7,particle.y-7);
+    function startDrag(event){
+      if(!isMass()||!layout||!event.isPrimary||event.button!==0)return;
+      const pos=local(event), [f,d]=nearest(pos);
+      if(d>(event.pointerType==="touch"?24:16))return;
+      event.preventDefault();canvas.setPointerCapture(event.pointerId);dragging=event.pointerId;
+      canvas.dataset.drag="on";seek(f);
     }
-    panelText([
-      `v = ${ph.v.toFixed(2)}   选择器需要 U = ${ph.requiredU.toFixed(2)}`,
-      ph.matched ? "速度匹配：竖直通过" : (ph.difference>0 ? `电场力较大：向${side>0?"右":"左"}板偏转` : `洛伦兹力较大：向${side>0?"右":"左"}板偏转`)
-    ],Math.max(38,W*.09),selectorBottom+54,ph.matched?"#2d6f78":"#a72f1e");
-  }
+    canvas.addEventListener("pointerdown",startDrag);
+    $("msTouch").addEventListener("pointerdown",startDrag);
+    canvas.addEventListener("pointermove",event=>{
+      if(!isMass()||!layout||!event.isPrimary)return;
+      const [f,d]=nearest(local(event));
+      if(dragging===event.pointerId)seek(f);
+      else canvas.dataset.drag=d<15?"near":"";
+    });
+    canvas.addEventListener("lostpointercapture",()=>{
+      if(isMass()){dragging=null;canvas.removeAttribute("data-drag")}
+    });
+    document.addEventListener("keydown",ev=>{
+      if(!isMass()||ev.ctrlKey||ev.altKey||ev.metaKey||ev.target.closest("button,select,input,a"))return;
+      if(ev.code==="Space"){ev.preventDefault();if(!ev.repeat)play()}
+      if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){
+        ev.preventDefault();seek(Math.min(progress(),data.match?1:selectorEnd)+(ev.key==="ArrowRight"?.01:-.01));
+      }
+      if(ev.key==="Escape"&&document.body.classList.contains("ms-expanded")){
+        document.body.classList.remove("ms-expanded");updateFull();
+      }
+    });
+    return {mount,render,readings,match,change,playIcon,rate:rates};
+  })();
+  function drawMass(){ms.render()}
+
   // A positive charge moves in the xy plane. B points towards negative z.
   // The slit is drawn wider than its ideal, negligible physical width.
   const camera = { yaw: .36, elevation: .53, field: true };
@@ -888,8 +1638,7 @@
   function updateMetrics(){
     const grid=$("metricGrid");
     if(state.mode==="mass"){
-      const p=massPhysics();
-      grid.innerHTML=`<div class="metric"><span>加速后速度 v</span><b>${p.v.toFixed(2)}</b></div><div class="metric"><span>所需选择电压</span><b>${p.requiredU.toFixed(2)}</b></div><div class="metric"><span>分离轨道半径 r</span><b>${p.r.toFixed(2)}</b></div><div class="metric"><span>选择器状态</span><b>${p.matched?"匹配":"偏离"}</b></div>`;
+      ms.readings();
     }else{
       const vmax=state.cycQ*state.cycB*state.cycR/state.cycM;
       const frequency=state.cycQ*state.cycB/(TAU*state.cycM);
@@ -899,7 +1648,7 @@
   function tick(now){
     if(!state.playing){state.raf=0;return;}
     if(!state.last)state.last=now;
-    state.time+=(now-state.last)/1000;state.last=now;
+    state.time+=(now-state.last)/1000*(state.mode==="mass"?ms.rate():1);state.last=now;
     if(state.mode==="cyclotron") drawCyclotron();
     else drawMass();
     state.raf=requestAnimationFrame(tick);
@@ -907,6 +1656,7 @@
   function play(){
     if(state.playing){state.playing=false;cancelAnimationFrame(state.raf);state.raf=0;$("playBtn").textContent="播放";$("statusText").textContent="已暂停";}
     else{state.playing=true;state.last=0;$("playBtn").textContent="暂停";$("statusText").textContent="播放中";state.raf=requestAnimationFrame(tick);}
+    if(state.mode==="mass")ms.playIcon();
   }
   function setMode(mode){
     state.mode=mode;state.time=0;state.last=0;
@@ -919,13 +1669,10 @@
     $("massControls").hidden=mode!=="mass";$("cyclotronControls").hidden=mode!=="cyclotron";
     $("massExample").hidden=mode!=="mass";$("cyclotronExample").hidden=mode!=="cyclotron";
     const m=meta[mode];$("stageIndex").textContent=m.index;$("stageName").textContent=m.name;$("summaryKicker").textContent=`CASE 0${mode==="mass"?1:2}`;$("summaryTitle").textContent=m.title;$("summaryText").textContent=m.text;
-    draw();
+    ms.mount(!isCyclotron);
+    resize();
   }
-  function syncSelector(){
-    const p=massPhysics();
-    state.selectorU=clamp(p.requiredU,+$("selectorU").min,+$("selectorU").max);
-    $("selectorU").value=state.selectorU;$("selectorUOut").textContent=state.selectorU.toFixed(2);setFill($("selectorU"));draw();
-  }
+  function syncSelector(){ms.match();draw()}
   const controls=[
     ["massM","massM","massMOut"],["accelU","accelU","accelUOut"],["selectorB","selectorB","selectorBOut"],["selectorU","selectorU","selectorUOut"],["separatorB","separatorB","separatorBOut"],
     ["cycR","cycR","cycROut"],["cycB","cycB","cycBOut"],["cycU","cycU","cycUOut"],["cycM","cycM","cycMOut"],["cycQ","cycQ","cycQOut"]
@@ -940,7 +1687,7 @@
         cyclotronOrbit=null;
         state.time=0;
         state.last=0;
-      }
+      }else ms.change(key);
       draw();
     });
     setFill(input);
@@ -949,7 +1696,7 @@
     button.addEventListener("click",()=>{
       state.massQ=+button.dataset.charge;
       document.querySelectorAll("[data-charge]").forEach(item=>item.classList.toggle("active",item===button));
-      $("chargeSignOut").textContent=state.massQ>0?"+q":"−q";
+      ms.change("massQ");
       draw();
     });
   });
