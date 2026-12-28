@@ -391,6 +391,36 @@ body.locked{overflow:hidden}
  .stagebar #stageTools{justify-content:space-between;width:100%}
  .stagebar #stageTools .seg>button{padding-inline:7px}
 }
+#fieldModes{margin-left:6px;padding:3px;gap:2px;flex:none}
+#fieldModes button{min-height:28px;padding:4px 12px;gap:0}
+#fieldModes button[aria-pressed=true]{color:#086865}
+#fieldModes.inactive button[aria-pressed=true]{box-shadow:none;background:transparent;color:var(--soft);font-weight:520}
+.currents #floating:not(:empty){display:flex;align-items:center;gap:8px;padding:5px 9px;border-radius:7px;border:1px solid #15695e30;background:#fffcf1e8;font-weight:610}
+.currents #floating:not(:empty):before{content:"";width:7px;height:7px;border-radius:50%;background:#087771}
+@container(max-width:620px){
+ #fieldModes{margin-left:0}
+ #fieldModes button{padding:3px 7px;min-height:27px;font-size:11.5px}
+ .currents #bar{gap:6px;padding-inline:9px}
+ .currents #bar .major span{display:none}
+ .currents #bar .major{padding-inline:6px;min-width:32px}
+ .currents #bar #pace button{min-width:26px;font-size:11px;padding-inline:4px}
+ .currents #floating:not(:empty){font-size:11px;gap:6px;padding:4px 6px}
+}
+@container(max-width:465px){
+ #fieldModes button span{display:none}
+ #fieldModes button{padding-inline:5px}
+}
+@container(max-width:370px){
+ .currents #bar{gap:3px;padding-inline:5px}
+ .currents #bar #pace button{padding-inline:2px;min-width:22px}
+ #fieldModes{gap:1px;padding:2px}
+ #fieldModes button{font-size:11px;padding-inline:4px}
+}
+@container(max-width:325px){
+ .currents #bar #pace button{font-size:10px;min-width:19px;padding-inline:1px}
+ .currents #bar .solo,.currents #bar .major{min-width:28px;width:28px}
+ #fieldModes button{padding-inline:3px}
+}
 </style>
 </head>
 <body class="currents">
@@ -610,7 +640,7 @@ function setup3D(){
  $('tri').innerHTML=namesView.slice(1).map(([v,name],i)=>`<button class="projection" data-view="${v}" type="button" aria-label="切换到${name}" title="${['从前方看','从正上方看','从右侧看'][i]}"><canvas aria-hidden="true"></canvas><span>${name}</span></button>`).join('');
  $('zoom').innerHTML=btn('closer','放大',icon('plus'),'')+btn('farther','缩小',icon('minus'),'')+btn('center','恢复立体视角',icon('home'),'');
  const cv=$('main'),ptr=new Map();
- function zoom(k){S.tween=null;S.cam.scale=clamp(k,.55,2.8);dirty=true}
+ function zoom(k){S.tween=null;S.cam.scale=clamp(k,app.minScale?.()??.55,2.8);dirty=true}
  $('closer').onclick=()=>zoom(S.cam.scale*1.17);
  $('farther').onclick=()=>zoom(S.cam.scale/1.17);
  $('center').onclick=()=>restoreCamera(true);
@@ -623,13 +653,17 @@ function setup3D(){
    if(ptr.size>=2){S.drag=null;S.gest={dist:max(10,gap()),z:S.cam.scale};return}
    let hit=app.hit?.(x,y,primary);
    S.drag={id:e.pointerId,x,y,yaw:S.cam.yaw,tilt:S.cam.tilt,hit,halt:!!hit};
-   if(hit){P.auto=false;S.tween=null;app.grab?.(hit);updateControls()}
+   if(hit&&!hit.tap){P.auto=false;S.tween=null;app.grab?.(hit,x,y,primary);updateControls()}
  };
  cv.onpointermove=e=>{
     const [x,y]=pointerXY(e);if(!ptr.has(e.pointerId)){if(!S.drag&&e.pointerType==='mouse')cv.style.cursor=app.hit?.(x,y,primary)?'pointer':'grab';return}
     ptr.set(e.pointerId,[x,y]);
     if(S.gest&&ptr.size>=2){zoom(S.gest.z*gap()/S.gest.dist);return}
     const d=S.drag;if(!d||d.id!==e.pointerId)return;
+    if(d.hit?.tap){
+      if(hypot(x-d.x,y-d.y)<5)return;
+      d.hit=null;d.halt=false
+    }
     if(d.hit){app.move?.(d.hit,x,y,primary);dirtyAll();return}
     if(!d.moved&&hypot(x-d.x,y-d.y)>2){freeCam();d.moved=true}
     if(d.moved){
@@ -639,7 +673,10 @@ function setup3D(){
  };
  const end=e=>{
     ptr.delete(e.pointerId);
-    if(S.drag?.id===e.pointerId){app.drop?.(S.drag.hit);S.drag=null}
+    if(S.drag?.id===e.pointerId){
+       if(e.type==='pointerup'&&S.drag.hit?.tap)app.trace?.(S.drag.hit);
+       app.drop?.(S.drag.hit);S.drag=null
+    }
     if(ptr.size<=1)S.gest=null;
     if(!ptr.size){cv.classList.remove('moving');cv.style.cursor='grab'}
  };
@@ -716,11 +753,11 @@ function scene(cv,view,shape,opt={}){
      const p=u[2]>v[2]?u:v;if(abs(v[2]-u[2])/vlen(diff(a,b))>.41)job(p[2]+.01,()=>tubeCap(g,p[0],p[1],W/2,kind));
     }
  }
- function cord(points,r,kind='copper',clipBack=false){
+ function cord(points,r,kind='copper',clipBack=false,dim=false){
     const pp=points.map(project),W=sz(r*2,mini?1.8:4.5);
     for(let i=0;i<pp.length-1;i++){
       const a=pp[i],b=pp[i+1],dep=(a[2]+b[2])*.5;
-      job(dep,()=>alpha(g,clipBack?clamp(.96+dep*.14,.77,1):1,()=>metal(g,a,b,W,kind,true)))
+      job(dep,()=>alpha(g,dim?.29:clipBack?clamp(.96+dep*.14,.77,1):1,()=>metal(g,a,b,W,kind,true)))
     }
  }
  function trace(vals,c,width,op=1,options={}){
@@ -901,6 +938,319 @@ function paintInspection(){
  }
 }
 
+/* coilField */
+/* Magnetic meridians. Integrate the physical field first. An optional smooth
+   reparametrization of the solenoid exterior makes the return paths visible
+   at classroom scale. All local readings use SI distances, never this map. */
+function resampleLine(points,n){
+ const distance=[0];
+ for(let i=1;i<points.length;i++){
+   const [x,y]=points[i],p=points[i-1];
+   distance.push(distance[i-1]+hypot(x-p[0],y-p[1]))
+ }
+ let j=0;
+ return seq(n+1,i=>{
+   if(!i)return points[0];
+   if(i===n)return points.at(-1);
+   const d=distance.at(-1)*i/n;
+   while(j+1<distance.length-1&&distance[j+1]<d)j++;
+   const f=(d-distance[j])/max(1e-14,distance[j+1]-distance[j]);
+   const a=points[j],b=points[j+1];
+   return [lerp(a[0],b[0],f),lerp(a[1],b[1],f)]
+ })
+}
+function compactReturn([x,y]){
+ // Nested confocal ellipses in units of R. Both new semiaxes increase with t,
+ // so two separate meridians never intersect. The cylinder is inside t < t0.
+ const f2=12.5,d=x*x+y*y-f2,t=sqrt(.5*(d+hypot(d,2*sqrt(f2)*y)));
+ const t0=1.66;
+ if(t<=t0)return [x,y];
+ const p=.32,h=.094,s=t0+h/p*Math.expm1(p*Math.log1p((t-t0)/h));
+ return [x*((s*s+f2)/(t*t+f2))**.348,y*(s/t)]
+}
+const coilFamily=new Map();
+function meridian(sol,r,compact){
+ const sign=(sol?'s':'r')+r+(sol&&compact?'c':'');
+ if(coilFamily.has(sign))return coilFamily.get(sign);
+ const raw=fluxPath(r,sol?3:0);
+ const half=raw.slice(0,(raw.length+1)/2);
+ // Parameterize by arc length again after compression. Only one half is
+ // evaluated and both joins, including the point inside the coil, are exact.
+ const arc=resampleLine(sol&&compact?half.map(compactReturn):half,sol?160:88);
+ const path=arc.concat(arc.slice(0,-1).reverse().map(([u,v])=>[-u,v]));
+ coilFamily.set(sign,path);return path
+}
+const coilRadii=[2.88,8.85,16,36];
+const ringRadii=[1.56,2.13,2.90];
+function sightExtent(sol,a,d,normal){
+ const h=abs(dot(d,normal)),w=sqrt(max(0,1-h*h));
+ const far=meridian(sol,sol?coilRadii.at(-1):ringRadii.at(-1),true);
+ let best=0;
+ for(let j=0;j<far.length/2;j+=3){
+   const [x,y]=far[j];best=max(best,h*x+w*y)
+ }
+ if(sol)return max(best*a,3.56*h,abs(d[1])*1.76+2.045*h,a*w+1.86*h+.1);
+ return max(best*max(1.045,a),1.73*h,1.44*w)
+}
+function fieldLayers(sol,mini,flat,view,thin){
+ const r=sol?coilRadii:ringRadii;
+ if(mini)return [{r:r[sol?1:0],n:2},{r:r.at(-1),n:2}];
+ if(thin)return r.map(v=>({r:v,n:2}));
+ if(view!=='space')return (sol?[r[0],r[1],r[3]]:r).map(v=>({r:v,n:2}));
+ return sol?
+    [{r:r[0],n:2},{r:r[1],n:2},{r:r[3],n:8}]:
+    [{r:r[0],n:2},{r:r[1],n:flat?2:6},{r:r[2],n:10}]
+}
+function closestTurn(lines,x,y,limit){
+ let best=limit*limit,hit=null;
+ for(const lane of lines){
+   const {points}=lane;
+   for(let i=1;i<points.length;i++){
+     const p=points[i-1],q=points[i];
+     if(x<min(p[0],q[0])-limit||x>max(p[0],q[0])+limit||y<min(p[1],q[1])-limit||y>max(p[1],q[1])+limit)continue;
+     const dx=q[0]-p[0],dy=q[1]-p[1],t=clamp(((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1));
+     const d=(x-p[0]-t*dx)**2+(y-p[1]-t*dy)**2;
+     if(d<best){
+       best=d;
+       hit={tap:true,e:lane.e,r:lane.r,f:(i-1+t)/(points.length-1)}
+     }
+   }
+ }
+ return hit
+}
+function fieldRay(sol,beta){
+ return sol?[0,cos(beta),sin(beta)]:[cos(beta),0,sin(beta)]
+}
+function fieldPlane(o,sol){
+ if(sol)return o.view==='top'?Z:Y;
+ return o.view==='side'?Z:X
+}
+function projectLine(o,arc,axis,radial,a){
+ const e=o.project(mul(axis,a)),v=o.project(mul(radial,a));
+ const ax=e[0]-o.cx,ay=e[1]-o.cy,rx=v[0]-o.cx,ry=v[1]-o.cy;
+ return arc.map(([x,y])=>[o.cx+x*ax+y*rx,o.cy+x*ay+y*ry,x*e[2]+y*v[2]])
+}
+function currentMarks(o,sol,a,head){
+ const {g,mini,k}=o;
+ const inside=head*(sol?-P.dir:P.dir)>0;
+ const fields=mini?[[.50,3],[1.55,6]]:[[.52,6],[1.42,10],[1.91,12]];
+ const R=a*k;
+ for(let j=0;j<fields.length;j++){
+    let [r,n]=fields[j];
+    if(!mini&&r>1.8&&R<44)continue;
+    const radius=mini?clamp(.117*R,1.9,3.4):clamp(.084*R,3.6,9.6);
+    for(let k=0;k<n;k++){
+       const t=TAU*(k+(j===1?.33:.08))/n,dx=r*R*cos(t),dy=r*R*sin(t);
+       const alpha0=(r<1?.99:j===1?.86:.53);
+       o.job(4,()=>alpha(g,alpha0,()=>endMark(g,o.cx+dx,o.cy+dy,radius,C.aqua,r<1?inside:!inside)))
+    }
+ }
+ if(!mini&&o.w>R*5.85+80){
+   for(let j of [0,1]){
+     const inn=j===0,side=inn?-1:1,sgn=inn?1:-1;
+     const effective=min(o.w/2-48,R*2.59)/k;
+     const pt=at(mul(o.R,side*effective),o.U,sgn*a*.95);
+     const end=at(mul(o.R,side*a*(inn?.5:1.52)),o.U,sgn*a*(inn?.27:.65));
+     o.trace([at(pt,o.R,-side*.44*a),end],C.steel,1.15,.65,{z:5});
+     o.label(pt,(sol?'管':'环')+(inn?'内':'外')+((inside===inn)?' ⊙':' ⊗'),C.aqua,0,0,14,'s')
+   }
+ }
+}
+// The conductor is seen end-on in a meridional section. The charge goes
+// toward the observer for a dot, away for a cross. Both sides are opposite.
+function wireSection(o,sol,a,normal,radial,spin){
+ const {g,k}=o,sign=dot(o.D,normal===X?[0,-radial[2],radial[1]]:[radial[2],0,-radial[0]])*spin;
+ const n=sol?P.turns:1,step=sol?3.72*k/n:40;
+ const size=sol?clamp(min(step*.35,a*k*.168),3.65,12):clamp(a*k*.123,5.5,16);
+ for(const s of [-1,1])for(let j=0;j<n;j++){
+    const u=sol?3.72*((j+.5)/n-.5):0;
+    const p=at(mul(normal,u),radial,a*s),[x,y]=o.project(p);
+    o.job(7,()=>{
+       const z=size;
+       disc(g,x,y,z+1.2,'#78340d');
+       disc(g,x,y,z+.45,grad(g,x-z,y-z,x+z,y+z,['#ea913e','#ffedb8','#c05712','#8b3f1b']));
+       disc(g,x,y,z*.83,'#fff2d0');
+       if(P.currentFlow)endMark(g,x,y,z*.76,'#963d08',s*sign>0,false)
+    });
+    if(!sol&&P.currentFlow)o.label(p,'I',C.gold,-size-8,-size-6,17)
+ }
+}
+
+let lastTrace=null;
+function fieldStroke(o,points,style){
+ const {g,thick,mini,w,h}=o;
+ const {sol,main,near,focus,ghost,phase,spin,level}=style;
+ const color=focus?'#00756e':main?'#006d6b':near>=0?'#138c8d':'#418d93';
+ const weight=clamp(sqrt(level),.53,1.65);
+ const width=(focus?2.9:main?1.92:near>0?1.65:1.36)*thick*(.64+weight*.36);
+ const opacity=(ghost?.20:focus?1:(main?.96:near>0?.8:.67)*(.75+.25*weight))*(style.vis??1);
+ const dz=sol?.26:.33;
+ if(ghost){o.job(-3,()=>alpha(g,opacity*.8,()=>path(g,points,color,width)));return}
+ if(focus)o.job(9,()=>{path(g,points,'#fffdf3ed',width+4.5);path(g,points,color,width)});
+ if(!mini&&!focus){
+   o.job(-90,()=>alpha(g,opacity*clamp(.75+.20*weight),()=>{
+     const p=points[0],q=points[(points.length-1)/2];
+     if(hypot(p[0]-q[0],p[1]-q[1])<4)return;
+     const wash=grad(g,p[0],p[1],q[0],q[1],main?['#0c908309','#1baca609','#69c8bd02']:['#12918a05','#519c9f04','#40bab402']);
+     path(g,points,null,0,[],wash)
+   }))
+ }
+ const gran=mini?20:8,pad=.4/(g.canvas.width/w||1);
+ for(let i=0;!focus&&i<points.length-1;i+=gran){
+    const pts=points.slice(i,i+gran+1),mid=pts[pts.length>>1];
+    const d=mid[2],light=clamp(.83+d*dz,.39,1);
+    o.job(d,()=>alpha(g,opacity*light,()=>{
+       // A butt join prevents overlapping translucent end caps from forming
+       // dots along a streamline; extend the join by half a physical pixel.
+       const e=pts.at(-1),p=pts.at(-2);
+       const dx=e[0]-p[0],dy=e[1]-p[1],l=hypot(dx,dy)||1;
+       pts[pts.length-1]=[e[0]+pad*dx/l,e[1]+pad*dy/l];
+       g.lineCap='butt';path(g,pts,color,width);g.lineCap='round'
+    }))
+ }
+ const total=mini?2:focus?(sol?5:3):main?(sol?(o.flat?4:6):4):sol?4:3;
+ const sz=(mini?7.5:main?11.4:9.7)*thick*clamp(.91+.075*weight,.88,1.08);
+ for(let j=0;j<total;j++){
+   const f=mod((j+.18+phase)/total);
+   const [x,y,z]=trackAt(points,f);
+   if(x<3||y<3||x>w-3||y>h-3)continue;
+   const before=trackAt(points,mod(f-.005*spin)),after=trackAt(points,mod(f+.005*spin));
+   const dx=after[0]-before[0],dy=after[1]-before[1],l=hypot(dx,dy);
+   const visual=l/(hypot(l,(after[2]-before[2])*o.k)||1);
+   const alpha1=(focus?.87:clamp(opacity*1.22)*clamp(.92+z*dz,.44,1))*clamp((visual-.17)/.46);
+   if(alpha1<.21||(!main&&!focus&&min(f,1-f)<(sol?.145:.116)))continue;
+   if(focus&&min(mod(f-style.follow),mod(style.follow-f))<.045)continue;
+   const separation=mini||focus?1:o.reserveArrow(x,y,sz);
+   if(separation<=.04)continue;
+   const turn=atan2(dy,dx);
+   o.job(focus?10:z+.042,()=>alpha(g,alpha1*separation,()=>{
+     if(!mini&&!focus&&main){
+       const p=trackAt(points,mod(f-spin*.012));
+       line(g,p[0],p[1],x,y,color,width+.55)
+     }
+     if(!mini&&main)dart(g,x,y,turn,sz+1.8,'#fffcf6cd',.41);
+     dart(g,x,y,turn,sz,color,.36)
+   }))
+ }
+}
+function tracer(o,points,arc,sol,spin){
+ const {g,thick}=o;
+ const f=mod(.5+spin*S.phase);
+ const pos=trackAt(points,f),next=trackAt(points,mod(f+.003*spin)),last=trackAt(points,mod(f-.003*spin));
+ const [x,y]=pos,dir=atan2(next[1]-last[1],next[0]-last[0]);
+ const [u,v]=trackAt(arc,f);
+ lastTrace={points,spin,f,sol,view:o};
+ o.job(16,()=>{
+   for(let j=14;j>0;j--){
+     const a=trackAt(points,mod(f-spin*j*.0037)),b=trackAt(points,mod(f-spin*(j-1)*.0037));
+     alpha(g,(15-j)/15,()=>line(g,a[0],a[1],b[0],b[1],'#039f90',4.5*thick))
+   }
+   disc(g,x,y,15*thick,'#087d761b');disc(g,x,y,14.5*thick,'#076e6a73',1);
+   dart(g,x,y,dir,22*thick,'#fffefa',.42);dart(g,x,y,dir,18*thick,'#005f59',.387)
+ });
+ const a=trackAt(arc,mod(f-.003*spin)),b=trackAt(arc,mod(f+.003*spin));
+ const ax=b[0]-a[0],rad=b[1]-a[1],out=rad>0;
+ let text;
+ if(sol){
+   if(abs(rad)>.65*abs(ax))text=out?'从管内转向外侧':'从外侧转向管内';
+   else if(v<1&&abs(u)<3)text='管内　S → N';
+   else if(ax*spin<0)text='管外　N → S';
+   else text=u*spin>0?'从 N 端穿出':'从 S 端进入'
+ }else{
+   if(abs(rad)>.82*abs(ax))text=(u>0?'环的上方':'环的下方')+(out?'　向外弯':'　向内弯');
+   else text=(v<1?'环内':'环外')+'　'+(ax>0?'向上':'向下')
+ }
+ update('traceNote',text);
+}
+function centerArrow(o,sol,axis,spin,l,subtle){
+ const {g,mini}=o;
+ const p=mul(axis,spin*l),q=mul(p,-1);
+ const start=o.project(q),end=o.project(p);
+ const angle=atan2(end[1]-start[1],end[0]-start[0]);
+ o.trace([q,p],'#006766',subtle?1.35:2.35,subtle?.33:.94,{gran:1});
+ if(subtle)return;
+ const count=mini?3:sol?6:4;
+ for(let i=0;i<count;i++){
+    const t=mod((i+.40+spin*S.time*.48)/count);
+    const u=lerp(-l,l,t),[x,y,z]=o.project(mul(axis,u));
+    const a=clamp(min(t,1-t)*count*5);
+    if(!mini&&P.probe&&abs(u-(sol?.155:.126)*P.pos)*o.k<37)continue;
+    if(!mini&&!sol&&abs(u*o.k)*hypot(dot(o.R,axis),dot(o.U,axis))<max(26,1.22*o.k*.28))continue;
+    const size=(mini?8.5:12)*o.thick;
+    o.reserveArrow(x,y,size);
+    o.job(z+.054,()=>alpha(g,a,()=>dart(g,x,y,angle,size,'#006766',.39)))
+ }
+ if(!sol){
+    if(!mini&&(!P.probe||abs(P.pos)>.23)){
+       const [x,y]=o.project(O);
+       if(!P.probe||abs(P.pos*.126)*o.k>32)o.job(.01,()=>dart(g,x,y,angle,15*o.thick,'#006766',.355))
+    }
+    o.label(p,'B',C.aqua,-16,1,20)
+ }
+}
+function drawCoilField(o,sol,a,spin,axis,head,axial,edge){
+ const {mini,D,view,flat}=o;
+ o.fieldHits=[];
+ if(!mini)lastTrace=null;
+ const fixed=view!=='space',single=!mini&&P.field&&P.show==='line';
+ const slice=!mini&&P.show==='cut',cut=slice&&edge&&!axial;
+ const plane=slice&&view==='space'&&!axial?unit(sol?[0,D[2],-D[1]]:[D[2],0,-D[0]]):fieldPlane(o,sol);
+ if(!mini)update('hint',axial&&P.field?'磁场方向　⊙ 向外　⊗ 向里':slice&&!cut?'切到正视图可查看绕线切口':app.hint());
+ const compressed=mini||P.compact;
+ if(axial){
+   if(P.field)currentMarks(o,sol,a,head);
+   if(single)update('traceNote','沿轴观察　⊙ 向外　⊗ 向里');
+   return false
+ }
+ const taken=[];
+ if(P.probe&&!mini){
+   const p=o.project(fieldPoint());taken.push([p[0],p[1],28])
+ }
+ o.reserveArrow=(x,y,r)=>{
+    let free=1;
+    for(const p of taken){
+      const s=(r+p[2]),d=((p[0]-x)**2+(p[1]-y)**2)/(s*s);
+      if(d<.45)return 0;
+      free=min(free,clamp((d-.45)/.65))
+    }
+    if(free>.34)taken.push([x,y,r]);return free
+ };
+ if(P.field){
+   const strength=sol?P.turns*P.current/36:8*P.current/(4*P.radius);
+   centerArrow(o,sol,axis,spin,sol?3.55:max(1.66,1.44*a),single);
+   const layers=fieldLayers(sol,mini,flat,view,slice);
+   for(let j=0;j<layers.length;j++){
+      const {r,n}=layers[j],mer=meridian(sol,r,compressed);
+      for(let i=0;i<n;i++){
+        const e=fixed||slice?mul(plane,i===0?1:-1):fieldRay(sol,TAU*i/n);
+        const front=dot(e,D),main=i===0||i*2===n,near=front;
+        const projected=sqrt(max(0,1-head*head-front*front));
+        const vis=single||slice||fixed?1:clamp((projected-.177)/.205);
+        if(!vis||(!main&&single))continue;
+        const pts=projectLine(o,mer,axis,e,a);
+        if(!mini&&vis>.4&&!single)o.fieldHits.push({points:pts,r,e});
+        const phase=(j*.39+i*.177)+S.time*spin*.48;
+        fieldStroke(o,pts,{main,near,phase,sol,spin,level:strength,ghost:single,vis})
+      }
+   }
+   if(single){
+      const ray=P.chosenLine;
+      const mer=meridian(sol,ray?.r??(sol?(compressed?coilRadii.at(-1):3.83):ringRadii.at(-1)),compressed);
+      let e=ray?.e||plane;
+      if(fixed&&abs(dot(e,D))>.96)e=plane;
+      const pts=projectLine(o,mer,axis,e,a);
+      fieldStroke(o,pts,{main:true,near:0,phase:0,sol,spin,level:1,focus:true,follow:mod(.5+spin*S.phase)});
+      tracer(o,pts,mer,sol,spin)
+   }
+ }
+ if(cut){
+   wireSection(o,sol,a,axis,plane,spin);
+   if(sol)for(const s of [-1,1])o.label(mul(axis,s*3.22),s===spin?'N':'S',s===spin?C.red:C.blue,0,-20,22);
+   return true
+ }
+ return false
+}
+
 /* currents */
 /* Axisymmetric field lines of a circular filament, or a continuous sheet of turns.
    u is axial distance and v is distance from the axis, both in radius units.
@@ -926,16 +1276,19 @@ const linesCache=new Map();
 function fluxPath(outer,b){
  const key=outer+':'+b;
  if(linesCache.has(key))return linesCache.get(key);
- let u=0,v=outer,delta=b?.004:.009;
+ let u=0,v=outer;
  let half=[[0,v]];
- for(let i=0;i<5000;i++){
+ for(let i=0;i<18000;i++){
+   // Increase step only in the smooth far field, and never join a truncated path.
+   const delta=(b?.004:.007)*max(1,.63*max(u,v));
    let [du,dv]=magneticDirection(u,v,b);
    const [a,c]=magneticDirection(u-du*delta/2,v-dv*delta/2,b);
    if(u-delta*a<0){half.push([0,v-u*c/a]);break}
    u-=delta*a;v-=delta*c;half.push([u,v])
  }
- const n=b?432:92;
- const sample=seq(n+1,i=>trackAt(half,i/n));
+ if(half.at(-1)[0]!==0)throw Error('Field integration failed to return to symmetry plane');
+ const n=b?max(432,round(outer*40)):120;
+ const sample=resampleLine(half,n);
  const line=[...sample].reverse().concat(sample.slice(1).map(([x,y])=>[-x,y]));
  linesCache.set(key,line);
  return line
@@ -1006,55 +1359,11 @@ function wireScene(o){
 }
 function magneticBody(o,sol){
  const {g,mini,thick,flat,view,k,D}=o;
- const dir=P.dir,spin=sol?-dir:dir;
+ const dir=P.dir,spin=sol?-dir:dir,dim=!mini&&(P.fade||P.show==='cut'||(P.field&&P.show==='line'));
  const axis=sol?X:Y,head=dot(axis,D),axial=abs(head)>.981,edge=abs(head)<.07;
  const a=sol?.62:P.radius*.126,b=sol?1.86:0,phase=S.time*.57*sqrt(P.current/4);
- let planes=sol?[Y,Z]:[X,Z];
- if(P.field){
-    if(axial){
-       const spread=sol?1.625:1.48;
-       const normal=head*spin>0;
-       const seeds=mini?[[.6,4],[1.47,6]]:[[.56,6],[spread,10]];
-       for(const [r,n] of seeds)for(let j=0;j<n;j++){
-          let angle=TAU*(j+.38)/n;
-          const p=at(mul(planes[0],a*r*cos(angle)),planes[1],a*r*sin(angle)),t=o.project(p);
-          const radius=mini?2.8:clamp(a*k*.072,4.2,9);
-          o.job(4,()=>endMark(g,t[0],t[1],radius,C.aqua,r<1?normal:!normal))
-       }
-       if(!mini){
-          const wide=o.w>k*a*4.8+24;
-          if(wide){
-            for(const side of [-1,1]){
-              const inside=side===-1,pt=at(mul(o.R,-a*2.23),o.U,-side*a*.99),target=at(mul(o.R,-a*(inside?.36:1.15)),o.U,-side*a*(inside?.37:.87));
-              const pad=at(pt,o.R,a*.45);
-              o.trace([pad,target],C.steel,1.05,.72,{z:5});
-              o.label(pt,(inside?(sol?'管内':'环内'):(sol?'管外':'环外'))+((normal===inside)?' ⊙':' ⊗'),C.aqua,0,0,13,'s')
-            }
-          }
-       }
-    }else{
-       const choices=sol?(mini?[1.58,2.85]:[1.42,2.18,3.02]):(mini?[1.52,2.48]:[1.36,1.86,2.54]);
-       let areas=edge?[o.R]:planes;
-       if(edge&&sol)areas=[o.U];
-       if(edge&&!sol&&view==='side')areas=[Z];
-       if(!edge&&abs(dot(D,areas[0]))>abs(dot(D,areas[1])))areas.reverse();
-       for(let j=0;j<areas.length;j++){
-         if(j===1&&(mini||P.section||abs(dot(D,areas[j]))>.963))continue;
-         const e=areas[j];
-         const list=j===1?[choices[1]]:choices;
-         for(let r of list)for(let s of [-1,1]){
-            const line3=fluxPath(r,b/a).map(([x,y])=>at(mul(axis,x*a),e,y*s*a));
-            o.trace(line3,C.aqua,j?1.13:1.58,(j?.47:.75)*(.84+P.current*.039),{fade:!edge});
-            walk(o,line3,spin,mini?3:sol?7:5,phase,false,{size:j?8.4:10.4,color:C.aqua,cycle:true})
-         }
-       }
-       let l=sol?3.21:1.74;
-       const x1=mul(axis,l*spin);
-       o.trace([mul(x1,-1),x1],C.aqua,2.35,.89);
-       walk(o,[mul(x1,-1),x1],1,sol?6:4,phase,false,{size:12,color:C.aqua});
-       if(!sol)o.label(x1,'B',C.aqua,-17,0,21)
-    }
- }
+ const cut=drawCoilField(o,sol,a,spin,axis,head,axial,edge);
+ if(cut)return;
  if(sol){
    const n=P.turns,resolution=mini?28:64,pts=seq(n*resolution+1,j=>{
       const f=j/(n*resolution),t=f*TAU*n-.5*PI;
@@ -1066,7 +1375,7 @@ function magneticBody(o,sol){
         o.tube(end,joint,.051);o.tube(joint,tail,.052,'copper',6);
         o.tube(tail,at(tail,Y,-.14),.085,'black');o.tube(at(tail,Y,-.08),at(tail,Y,-.087),.088,'brass');
         if(P.currentFlow)walk(o,[joint,tail],dir*s,1,S.time*.32*P.current,true,{size:9.6});
-        if(!mini&&abs(dot(Y,D))<.92)o.label(tail,s===dir?'I 出':'I 入',C.gold,24*s,5,13,'s')
+        if(!mini&&abs(dot(Y,D))<.92)o.label(tail,s===dir?'I 出':'I 入',C.gold,(o.flat?18:24)*s*(o.R[0]>=0?1:-1),3,13,'s')
       }
    }
    const r=clamp(.071*9/n,.046,.084);
@@ -1074,16 +1383,16 @@ function magneticBody(o,sol){
      const ring=ring3(a,96,X).map(v=>at(v,X,b*Math.sign(head)));
      o.cord(ring,r*1.22);if(P.currentFlow)walk(o,ring,dir,6,phase,true,{size:14,cycle:true,z:.23})
    }else{
-     o.cord(pts,r,'copper',true);
+     o.cord(pts,r,'copper',true,dim);
      if(P.currentFlow)walk(o,pts,dir,n*2,S.time*.28*P.current+.225,true,{size:mini?8.4:12.5,z:r*1.26})
    }
    if(!axial)for(const s of [-1,1]){
       let north=s===spin;
-      const u=mul(axis,s*2.95);o.label(u,north?'N':'S',north?C.red:C.blue,0,mini?-8:-19,25,'i',true)
+      const u=mul(axis,s*3.25);o.label(u,north?'N':'S',north?C.red:C.blue,0,mini?-8:-22,24,'i',true)
    }else o.label(mul(o.R,a*2.1),head*spin>0?'近端 N':'近端 S',head*spin>0?C.red:C.blue,0,0,14,'s');
  }else{
    const pts=ring3(a,112);
-   o.cord(pts,.086);
+   o.cord(pts,.086,'copper',false,dim);
    if(P.currentFlow)walk(o,pts,dir,9,phase*1.65,true,{size:13.5,cycle:true,z:.14});
    if(!mini&&!edge){const v=at(mul(X,.72*a),Z,.7*a);o.label(v,'I',C.gold,14,16,21)}
    if(!mini&&edge)o.label(mul(o.R,.54*a),'I',C.gold,0,-21,18)
@@ -1113,20 +1422,48 @@ function probe(o){
       g.restore();disc(g,x,y,5.3,'#fff8d9');disc(g,x,y,4,'#78481e',1.25);
       const ang=atan2(q[1]-y,q[0]-x);
       const tx=x+(l+10)*cos(ang),ty=y+(l+10)*sin(ang);
-      if(tx>12&&tx<o.w-12&&ty>11&&ty<o.h-11)tag(g,'N',tx,ty,14,C.red);
+      if(!S.fig&&tx>12&&tx<o.w-12&&ty>11&&ty<o.h-11)tag(g,'N',tx,ty,14,C.red);
    }else endMark(g,x,y,10,C.red,dot(dir,o.D)>0);
-   disc(g,x,y,13*thick,'#9f6027a6',1.2)
+   disc(g,x,y,(S.fig?11.5:13)*thick,S.fig?'#9f602797':'#9f6027a6',S.fig?1.1:1.2)
  });
- const ang=atan2(q[1]-y,q[0]-x);o.label(a,'P',C.gold,abs(sin(ang))>.56?20:0,abs(sin(ang))>.56?-4:-22,18)
+ const vertical=abs(sin(atan2(q[1]-y,q[0]-x)))>.56;
+ o.label(a,'P',C.gold,vertical?(S.fig?19:20):0,vertical?-4:(S.fig?-18:-22),S.fig?17:18)
+}
+function showModes(){
+ const menu=$('fieldModes'),note=$('floating');
+ if(!S.fig){if(menu)menu.remove();note.replaceChildren();return}
+ if(!menu){
+   const labels=[['all','空间','磁场'],['cut','截面',''],['line','单线','追踪']];
+   $('timeBox').insertAdjacentHTML('afterend',group('show',labels.map(([key,base,end])=>[key,base+'<span>'+end+'</span>']),'磁感线显示方式'));
+   const bar=$('timeBox').nextElementSibling;bar.id='fieldModes';
+   bar.addEventListener('click',e=>{
+     const b=e.target.closest('[data-pick]');
+     if(b&&b.dataset.value===P.show){
+       if(!P.field){P.field=true;content(false)}
+       else switchView(P.show==='cut'?'front':'space')
+     }
+   });
+   for(const [k,s,t] of labels){
+     const b=bar.querySelector('[data-value="'+k+'"]');
+     b.setAttribute('aria-label',s+t);
+     if(k==='cut')b.id='section';
+     b.title=({all:'从不同角度看空间磁场',cut:'正视轴截面，观察导线切口与磁场方向',line:'用箭头追踪一条闭合的磁感线，可拖动箭头'})[k]
+   }
+ }
+ const focus=P.field&&P.show==='line';
+ if(focus){if(!$('traceNote'))note.innerHTML='<span id="traceNote">追踪一条磁感线</span>'}
+ else note.replaceChildren();
+ $('fieldModes').classList.toggle('inactive',!P.field)
 }
 const app={
  names:['直导线','螺线管','环形电流'],
  titles:['通电直导线','通电螺线管','环形电流的磁场'],
- init(i){return {dir:1,current:4,radius:i?8:5,theta:-26,pos:i===2?6:i===1?-7:0,turns:9,field:true,probe:true,section:true,currentFlow:true,auto:false}},
- angle:()=>[[.31,.48],[.36,.27],[.12,.52]][S.fig],
+ init(i){return {dir:1,current:4,radius:i?8:5,theta:-26,pos:i===2?7:i===1?-17:0,turns:9,field:true,probe:true,show:'all',chosenLine:null,compact:true,fade:false,currentFlow:true,auto:false}},
+ angle:()=>[[.31,.48],[.435,.212],[0,.435]][S.fig],
+ minScale:()=>S.fig===1&&!P.compact?.058:.55,
  period:()=>8,
  time:()=>fixed(S.phase*8,1)+' s',
- enter(){$('timeBox').hidden=true},
+ enter(){$('timeBox').hidden=true;if(P.show==='cut')switchView('front',false)},
  controls(){
    const i=S.fig;
    return choose('dir',i===2?'俯视电流':'电流方向',[[1,['向上 ↑','左端流入','逆时针 ↺'][i]],[-1,['向下 ↓','右端流入','顺时针 ↻'][i]]])+
@@ -1135,27 +1472,84 @@ const app={
    (i===0?slide('theta','观测点方位（俯视）',-180,180,1,0,'°'):slide('pos',i===1?'轴上位置（向右为正）':'轴上位置（向上为正）',i===1?-18:-10,i===1?18:10,.1,1,'cm'));
  },
  side(){
+   showModes();
    const i=S.fig,d=P.dir>0,b=fieldUnit(readMag(i,P)),center=fieldUnit(readMag(i,{...P,pos:0,radius:i?P.radius:5})),
    word=[d?'逆时针 ↺':'顺时针 ↻',d?'左 N　右 S':'左 S　右 N',d?'向上 ↑':'向下 ↓'][i];
    $('live').innerHTML=verdict(['俯视磁场','磁极位置','环心磁场'][i],word)+
      nums([['P 点磁感应强度',...b],[i?'中心磁感应强度':'距导线 5 cm 处',...center]]);
    $('guide').innerHTML=`<div><h3>右手螺旋定则</h3><p>${[
     '拇指指向电流方向，四指弯曲的方向就是磁场方向。切到俯视图，拖动磁针看切线方向。',
-    '四指沿线圈中的电流方向弯曲，拇指指向 N 极。管内磁场从 S 指向 N，管外从 N 返回 S。',
+    '四指顺着电流绕行，拇指指向 N 极。管内磁场从 S 指向 N，管外从 N 返回 S。',
     '四指顺着电流弯曲，拇指指向环心的磁场方向。俯视图中，环内和环外的磁场方向相反。'
    ][i]}</p></div>`;
  },
- switches(){return tog('field','磁感线','swField')+tog('currentFlow','电流箭头','swCurrent')+tog('probe','小磁针')+(S.fig?tog('section','单一截面'):'')+tog('auto','自动旋转','swRotate')},
+ switches(){return tog('field','磁感线','swField')+tog('currentFlow','电流箭头','swCurrent')+tog('probe','小磁针')+(S.fig?tog('fade','淡化线圈'):'')+(S.fig===1?tog('compact','压缩远场'):'')+tog('auto','自动旋转','swRotate')},
  legend(){return [[C.aqua,'磁场 B'],[C.orange,'电流 I'],...(P.probe?[[C.red,'磁针 N 极']]:[])]},
- hint(){return P.probe?(S.fig?'拖动轴上磁针测量，拖空白处旋转':'拖动磁针测量，拖空白处旋转'):'拖空白处旋转，滚轮或双指缩放'},
- toggle(k){if(k==='probe'){$('legend').innerHTML=lg(this.legend());update('hint',this.hint())}},
- change(k){if(['radius','pos','theta'].includes(k))P.probe=true},
- hit(x,y,o){
-   if(!o||!P.probe)return null;
-   const [u,v]=o.project(fieldPoint());
-   return hypot(x-u,y-v)<(touch?28:21)?'probe':null
+ hint(){
+   if(S.fig&&P.field&&P.show==='line')return '拖动高亮箭头，沿磁感线观察方向';
+   if(S.fig&&P.show==='cut')return P.currentFlow?'切口电流　⊙ 向外　⊗ 向里':'轴截面　观察内外磁场方向';
+   if(S.fig===1&&!P.compact&&P.field)return '已按实际比例显示，缩小可看远场';
+   if(S.fig&&P.field)return P.probe?'点选磁感线追踪，拖动磁针测量':'点选磁感线追踪，拖空白处旋转';
+   return P.probe?(S.fig?'拖动轴上磁针测量，拖空白处旋转':'拖动磁针测量，拖空白处旋转'):'拖空白处旋转，滚轮或双指缩放'
  },
+ toggle(k){
+   if(k==='probe')$('legend').innerHTML=lg(this.legend());
+   if(k==='compact'&&P.compact&&S.cam.scale<.55)S.cam.scale=1;
+   if(k==='field'||k==='compact')showModes();
+   update('hint',this.hint())
+ },
+ change(k){
+   if(['radius','pos','theta'].includes(k))P.probe=true;
+   if(k==='show'){
+     P.field=true;P.chosenLine=null;
+     if(P.show==='cut')switchView('front');
+     else if(P.show==='all'||P.show==='line')switchView('space')
+   }
+   if(k==='dir'&&S.fig){
+     if(P.show==='line'){S.phase=mod(1-S.phase);S.time=S.phase*8}
+     else S.time=-S.time
+   }
+ },
+ hit(x,y,o){
+   if(!o)return null;
+   if(P.field&&P.show==='line'&&lastTrace&&lastTrace.view===o){
+     const p=trackAt(lastTrace.points,lastTrace.f);
+     if(hypot(p[0]-x,p[1]-y)<(touch?28:18))return 'trace'
+   }
+   if(P.probe){
+      const [u,v]=o.project(fieldPoint());
+      if(hypot(x-u,y-v)<(touch?27:18))return 'probe'
+   }
+   if(!S.fig||!P.field||S.tween)return null;
+   const reach=touch?10:6;
+   if(P.show==='line'){
+     return lastTrace&&closestTurn([lastTrace],x,y,reach)?'trace':null
+   }
+   return o.fieldHits?closestTurn(o.fieldHits,x,y,reach):null
+ },
+ trace(hit){
+   if(!S.fig||!P.field||!hit?.e)return;
+   P.auto=false;
+   P.chosenLine={r:hit.r,e:hit.e};
+   P.show='line';
+   const f=mod(.5+(S.fig===1?-1:1)*P.dir*hit.f);
+   scrub(f,false);
+   content(false)
+ },
+ grab(hit,x,y,o){if(hit==='trace'){this.move(hit,x,y,o);playback(false)}},
  move(hit,x,y,o){
+   if(hit==='trace'){
+     if(!lastTrace)return;
+     const {points,spin}=lastTrace;
+     let best=Infinity,t=0;
+     for(let i=0;i<points.length-1;i++){
+       const p=points[i],q=points[i+1],a=q[0]-p[0],b=q[1]-p[1];
+       const f=clamp(((x-p[0])*a+(y-p[1])*b)/(a*a+b*b||1));
+       const d=(x-p[0]-f*a)**2+(y-p[1]-f*b)**2;
+       if(d<best){best=d;t=(i+f)/(points.length-1)}
+     }
+     scrub(mod(.5+spin*t),false);return
+   }
    if(!S.fig){
      const p=o.plane(x,y,X,Z);
 
@@ -1177,14 +1571,17 @@ const app={
  draw(c,view){
    const i=S.fig,a=P.radius*.126;
    const opt={size:(R,U)=>[R,U].map(d=>{
-     const A=abs(d[0]),V=abs(d[1]),z=hypot(d[0],d[2]);
+     const V=abs(d[1]),z=hypot(d[0],d[2]);
      if(i===0)return max(2.44*z,V*1.93,V*1.14+z*1.39);
-     if(i===1){
-        const e=max(3.2*A,1.86*A+.66*hypot(d[1],d[2]),2.04*A+1.78*V,hypot(3.02*A,1.93*hypot(d[1],d[2])));
-        return lerp(1.33,e,clamp(hypot(R[0],U[0])/.21))
+     const sol=i===1,n=sol?0:1;
+     const t=hypot(R[n],U[n]),axis=sol?X:Y;
+     let projected=sightExtent(sol,sol?.62:a,d,axis);
+     if(sol&&!view&&P.show==='line'&&!P.compact){
+       const mer=meridian(true,P.chosenLine?.r??3.83,false);
+       const radial=P.chosenLine?.e||fieldPlane({view:S.view},true),h=dot(d,axis),w=dot(d,radial);
+       for(const [u,v] of mer)projected=max(projected,abs(u*h+v*w)*.62)
      }
-     const extent=max(1.82*V,hypot(3.49*z,1.16*V));
-     return lerp(2.56,extent,clamp(hypot(R[1],U[1])/.34))
+     return lerp(sol?1.49:max(1.87,a*2.22),projected,clamp((t-.18)/.27))
    })};
    const o=scene(c,view,[3.25,1.9,1.89],opt);
    if(!i)wireScene(o);else magneticBody(o,i===1);
@@ -1198,11 +1595,11 @@ const app={
    ],['俯视时电流垂直纸面向外，在导线右侧放一枚小磁针，它的 N 极指向哪里？',['纸面上方','纸面下方','导线中心'],0,'右手拇指朝向自己，四指逆时针弯曲，所以右侧磁场指向纸面上方。']);
    else if(S.fig===1)lessons('从绕线方向找到磁极',[
      ['判断 N 极','四指随 <span class="copper"><i>I</i></span>　拇指指 <span class="force">N</span>','从某一端沿轴线看，电流逆时针绕行，这一端就是 N 极。切到侧视图，相当于从右端看。'],
-     ['比较轴上场强','<i>B</i>₀ = '+frac('μ₀<i>NI</i>','√(ℓ² + 4<i>R</i>²)'),'均匀绕制的空心线圈长 ℓ = 24 cm、半径 R = 4 cm。读数按有限长的连续绕组计算，忽略引线。上式为中心值。'],
-     ['线圈足够长','<i>B</i> ≈ μ₀<i>nI</i>　<i>n</i> = '+frac('<i>N</i>','ℓ'),'当长度远大于直径时，中部磁场近似均匀。单位长度匝数越多、电流越大，磁场就越强。']
+     ['比较轴上场强','<i>B</i>₀ = '+frac('μ₀<i>NI</i>','√(ℓ² + 4<i>R</i>²)'),'均匀绕制的空心线圈长 ℓ = 24 cm、半径 R = 4 cm。按连续绕组计算中心值，忽略引线。压缩远场只改变画法，不影响读数。'],
+     ['线圈足够长','<i>B</i> ≈ μ₀<i>nI</i>　<i>n</i> = '+frac('<i>N</i>','ℓ'),'长度远大于直径时，管内中部的磁感线近似平行、等距。箭头移动只标示磁场方向。']
    ],['保持绕线方式不变，只把电源两极对调，螺线管的磁极如何变化？',['保持不变','N、S 互换','两端都是 N 极'],1,'电流反向后，右手四指的弯曲方向和拇指的指向都随之反转。']);
    else lessons('把一匝线圈看成环形电流',[
-     ['俯视判断','<span class="copper">↺</span> 环内 <span class="field">⊙</span>　环外 <span class="field">⊗</span>','从上方看，若电流沿逆时针，环内磁场向上，环外向下。符号表示圆环所在平面上的方向。'],
+     ['俯视判断','<span class="copper">↺</span> 环内 <span class="field">⊙</span>　环外 <span class="field">⊗</span>','从上方看，若电流沿逆时针，环内磁场向上，环外向下。符号表示圆环平面上的方向。箭头移动只标示磁场方向。'],
      ['圆心处','<i>B</i>₀ = '+frac('μ₀<i>I</i>','2<i>R</i>'),'在真空中，细圆环的中心磁感应强度与电流成正比，与环半径成反比。'],
      ['移到轴上','<i>B</i> = '+frac('μ₀<i>IR</i>²','2(<i>R</i>² + <i>z</i>²)<sup>3/2</sup>'),'拓展公式。z 为沿圆环轴线到圆心的有向距离。取 z = 0 就得到圆心磁场，向上下两侧移动时大小对称。']
    ],['从上方看，电流沿顺时针方向流动。环心处磁场如何标记？',['⊙ 向外','⊗ 向里','场强为零'],1,'右手四指顺时针弯曲，拇指指向纸面内。']);
