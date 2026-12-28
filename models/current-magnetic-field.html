@@ -421,6 +421,113 @@ body.locked{overflow:hidden}
  .currents #bar .solo,.currents #bar .major{min-width:28px;width:28px}
  #fieldModes button{padding-inline:3px}
 }
+/* 3D probe. Use the same page furniture as the lab and keep the stage clear. */
+#probePad{display:grid;gap:1px;border-top:1px solid var(--rule);padding-top:8px}
+.padTitle{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:4px;font-weight:550}
+.padTitle>span{white-space:nowrap}
+.padTitle small{font-size:12px;color:var(--muted);font-weight:480}
+.padTitle>div{display:flex;gap:5px}
+.padTitle button,#placeProbe,#findProbe{min-height:25px;padding:2px 9px;border:1px solid #46817746;background:#f3f6ee;color:var(--jade);font:550 12px var(--sans);border-radius:7px}
+.padTitle button:last-child{color:var(--soft);background:#fffdf6;border-color:var(--rule)}
+.coordinate{display:grid;grid-template-columns:16px 1fr 65px;min-height:28px;gap:10px;align-items:center;--axis:var(--amber)}
+.coordinate>label{font:italic 600 16px var(--math);color:var(--axis);cursor:pointer}
+.coordinate>input[type=number]{appearance:textfield;-moz-appearance:textfield;min-width:0;width:100%;padding:2px 4px;height:25px;font:600 13.5px var(--num);color:var(--axis);background:#fffdf8;border:1px solid #80562d2e;border-radius:6px;text-align:center;font-variant-numeric:tabular-nums}
+.coordinate>input[type=number].long{font-size:11px}
+.coordinate>input::-webkit-inner-spin-button,.coordinate>input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.coordinate>input[type=number]:focus{border-color:var(--axis);outline:2px solid color-mix(in srgb,var(--axis) 20%,transparent);outline-offset:0}
+.coordinate output{text-align:center;font:550 13px var(--num);color:var(--axis)}
+.coordinate input[type=range]{--red:var(--axis);height:24px}
+.coordinate input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,transparent calc(50% - .6px),var(--axis) calc(50% - .6px),var(--axis) calc(50% + .6px),transparent calc(50% + .6px)),linear-gradient(to right,color-mix(in srgb,var(--axis) 65%,white) 0 var(--p),#dfdcd2 var(--p))}
+.coordinate input[type=range]::-webkit-slider-thumb{width:13px;height:13px;margin-top:-5px}
+#probeTools,#probeTools label{display:flex;align-items:center}
+#probeTools{gap:10px;white-space:nowrap;color:var(--soft);font-size:12px}
+#probeTools label{gap:6px}
+#probeTools label span{cursor:pointer}
+#probeTools input{width:clamp(64px,9cqw,106px);--red:var(--jade);height:28px;touch-action:pan-y}
+#probeTools input::-webkit-slider-runnable-track{background:linear-gradient(to right,#b8ccc7 49%,#578481 49%,#578481 51%,#b8ccc7 51%)}
+#probeTools.noNeedle label{opacity:.46}
+#placeProbe{gap:4px;height:28px;min-width:81px}
+#placeProbe[aria-pressed=true]{background:#0c726f;color:white;border-color:#0a7672}
+#placeProbe svg{height:15px;width:15px}
+#main.placing{cursor:crosshair!important}
+#findProbe{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);background:#fffaf0f7;box-shadow:0 2px 8px #3026161a;color:#934410;border-color:#b686545e}
+.drawing.inspect #findProbe{left:31%}
+#keyFoot{min-height:39px;padding-top:2px;padding-bottom:8px;gap:4px 10px}
+#hint{margin-inline:auto;text-align:center}
+#legend{gap:6px 13px}
+#live.warn #pCaption,#live.warn #pStrength{color:#9e4317}
+.currents #guide p{line-height:1.58}
+.currents #live .numbers b{font-size:clamp(17px,1.35vw,20px)}
+@media(hover:hover){#probePad button:hover,#findProbe:hover,#placeProbe[aria-pressed=false]:hover{background:#e2f1ea}}
+@media(min-width:901px){
+ .currents #controls{gap:clamp(10px,calc(4vh - 20px),17px)}
+ .currents #options{gap:clamp(6px,calc(3.5vh - 20px),12px)}
+}
+@media(min-width:901px) and (max-height:795px){
+ .currents #controls{gap:9px;padding-block:12px}
+ .currents #options{gap:6px}
+ .currents #live{padding-block:9px;gap:7px}
+ .currents #guide p{font-size:12.5px}
+ .currents #guide h3+p{margin-top:2px}
+ .coordinate{min-height:25px}
+ .coordinate>input[type=number]{height:23px}
+ #probePad{padding-top:5px}
+ .padTitle{margin-bottom:2px}
+}
+@media(max-width:900px){
+ .coordinate{min-height:34px;grid-template-columns:18px 1fr 78px}
+ .coordinate>input[type=number]{height:30px;font-size:16px}
+ .coordinate input[type=range]{height:32px}
+ .padTitle button{min-height:29px}
+}
+@container(max-width:820px){
+ #keyFoot #hint{display:none}
+}
+@container(max-width:515px){
+ #keyFoot{padding:2px 9px 7px;gap:4px}
+ #legend{font-size:10.5px;gap:6px}
+ #legend span{gap:3px}#legend em{width:10px}
+ #probeTools{gap:7px;font-size:11px}
+ #probeTools label{gap:4px}
+ #placeProbe{min-width:69px;font-size:11px;padding:2px 6px}
+}
+@container(max-width:371px){
+ #legend{font-size:10px;gap:4px}
+ #legend em{width:7px}
+ #probeTools{gap:5px}
+ #placeProbe{padding:2px 4px;min-width:48px}
+ #placeProbe svg{display:none}
+ #probeTools input{width:55px}
+}
+@container(max-width:315px){
+ #legend em{display:none}
+ #legend span{color:var(--ink)}
+ #legend span:nth-child(1){color:var(--jade)}
+ #legend span:nth-child(2){color:var(--amber)}
+ #legend span:nth-child(3){color:var(--red)}
+}
+@media(max-height:600px) and (orientation:landscape){
+ .currents .lab.screen #keyFoot{display:flex;min-height:29px;padding:0 9px 3px}
+ .currents .lab.screen #probeTools{margin-left:auto}
+ .currents .lab.screen #probePad .coordinate{min-height:26px;grid-template-columns:14px 1fr 60px}
+ .currents .lab.screen #probePad input{height:24px;font-size:13px}
+ .currents .lab.screen .padTitle button{font-size:11px;padding:2px 6px}
+}
+@media(max-width:355px){
+ .padTitle button{padding-inline:6px}
+}
+@media(min-width:901px) and (max-height:750px){
+ .currents #controls{padding:10px 14px;gap:6px}
+ .currents #options{gap:5px}
+ .currents #live{padding-block:7px;gap:5px}
+ .currents #switches{padding-top:6px;gap:4px 8px}
+ .currents .toggle{font-size:11.5px;gap:4px;min-height:23px}
+ .currents .toggle:before{width:22px}
+ .currents .toggle[aria-pressed=true]:before{background-position:-2px center}
+ .currents #guide p{font-size:12.5px;line-height:1.5}
+ .currents #guide h3{font-size:16px}
+ .currents .slide input{margin-top:2px}
+}
 </style>
 </head>
 <body class="currents">
@@ -645,18 +752,18 @@ function setup3D(){
  $('farther').onclick=()=>zoom(S.cam.scale/1.17);
  $('center').onclick=()=>restoreCamera(true);
  const gap=()=>{let [[x,y],[u,v]]=[...ptr.values()];return hypot(x-u,y-v)};
- cv.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();zoom(S.cam.scale*exp(-e.deltaY*.0014))},{passive:false});
+ cv.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();if(!app.wheel?.(e,primary))zoom(S.cam.scale*exp(-e.deltaY*.0014))},{passive:false});
  cv.addEventListener('dblclick',()=>restoreCamera(true));
  cv.onpointerdown=e=>{
    if(e.button!==0)return;
    const [x,y]=pointerXY(e);ptr.set(e.pointerId,[x,y]);cv.setPointerCapture(e.pointerId);cv.classList.add('moving');
-   if(ptr.size>=2){S.drag=null;S.gest={dist:max(10,gap()),z:S.cam.scale};return}
+   if(ptr.size>=2){if(S.drag?.hit)app.drop?.(S.drag.hit);S.drag=null;S.gest={dist:max(10,gap()),z:S.cam.scale};return}
    let hit=app.hit?.(x,y,primary);
    S.drag={id:e.pointerId,x,y,yaw:S.cam.yaw,tilt:S.cam.tilt,hit,halt:!!hit};
-   if(hit&&!hit.tap){P.auto=false;S.tween=null;app.grab?.(hit,x,y,primary);updateControls()}
+   if(hit&&!hit.tap){P.auto=false;S.tween=null;app.grab?.(hit,x,y,primary,e);updateControls()}
  };
  cv.onpointermove=e=>{
-    const [x,y]=pointerXY(e);if(!ptr.has(e.pointerId)){if(!S.drag&&e.pointerType==='mouse')cv.style.cursor=app.hit?.(x,y,primary)?'pointer':'grab';return}
+    const [x,y]=pointerXY(e);if(!ptr.has(e.pointerId)){if(!S.drag&&e.pointerType==='mouse'){const h=app.hit?.(x,y,primary);cv.style.cursor=app.hover?.(h)??(h?'pointer':'grab')}return}
     ptr.set(e.pointerId,[x,y]);
     if(S.gest&&ptr.size>=2){zoom(S.gest.z*gap()/S.gest.dist);return}
     const d=S.drag;if(!d||d.id!==e.pointerId)return;
@@ -664,7 +771,7 @@ function setup3D(){
       if(hypot(x-d.x,y-d.y)<5)return;
       d.hit=null;d.halt=false
     }
-    if(d.hit){app.move?.(d.hit,x,y,primary);dirtyAll();return}
+    if(d.hit){app.move?.(d.hit,x,y,primary,e);dirtyAll();return}
     if(!d.moved&&hypot(x-d.x,y-d.y)>2){freeCam();d.moved=true}
     if(d.moved){
       S.cam.yaw=d.yaw-(x-d.x)*.008;S.cam.tilt=clamp(d.tilt+(y-d.y)*.008,-PI/2,PI/2);
@@ -726,6 +833,7 @@ function scene(cv,view,shape,opt={}){
  const extent=A=>abs(A[0])*shape[0]+abs(A[1])*shape[1]+abs(A[2])*shape[2];
  let hw=extent(R),hh=extent(U);
  if(opt.size)[hw,hh]=opt.size(R,U);
+ if(mini&&opt.include){hw=max(hw,abs(dot(opt.include,R))*1.13);hh=max(hh,abs(dot(opt.include,U))*1.15)}
  const unit0=min(maxW/(max(.1,hw)*2),maxH/(max(.1,hh)*2));
  let k=unit0*cam.scale*(mini?1:opt.mag||1),cx=(w+leftInset)*.5,cy=(h+head)*.5;
  if(!mini&&opt.shift)cy+=opt.shift*k;
@@ -805,7 +913,7 @@ function scene(cv,view,shape,opt={}){
  }
  function finish(){
    jobs.sort((a,b)=>a[0]-b[0]);for(const [,fn] of jobs)fn();
-   const taken=[];
+   const taken=[...(o.keepClear||[])];
    if(!mini)taken.push([w-45,h-106,w, h]);
    if(mini)taken.push([0,0,52,18]);
    for(let {x,y,name,col,dx,dy,size,style} of notes){
@@ -882,9 +990,9 @@ function setupInspection(){
    else param(!S.fig?'radius':'pos',round(lerp(studyMap.lo,studyMap.hi,clamp(x))*10)/10)
  }
  function drag(e){if(!studyMap)return;apply((e.clientX-c.getBoundingClientRect().left-studyMap.x)/studyMap.w)}
- c.onpointerdown=e=>{if(!studyMap||e.button!==0)return;dragging=true;c.setPointerCapture(e.pointerId);drag(e)};
+ c.onpointerdown=e=>{if(!studyMap||e.button!==0)return;dragging=true;if(!isRules)chartLock=studyMap;c.setPointerCapture(e.pointerId);drag(e)};
  c.onpointermove=e=>{if(dragging)drag(e)};
- c.onpointerup=c.onlostpointercapture=c.onpointercancel=()=>{dragging=false};
+ c.onpointerup=c.onlostpointercapture=c.onpointercancel=()=>{dragging=false;if(!isRules){chartLock=null;dirtyAll()}};
  c.onkeydown=e=>{
    if(!studyMap)return;
    let sign=({ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1})[e.key];
@@ -894,6 +1002,7 @@ function setupInspection(){
  new ResizeObserver(dirtyAll).observe(c)
 }
 function numericalPlot(cv){
+ if(!isRules)return probeChart(cv);
  const {g,w,h}=cv,isTime=isRules,sol=S.fig===1,wire=!S.fig;
  const W=w-64,x0=42,y0=26,H=h-62,lo=isTime?0:wire?2:sol?-18:-10,hi=isTime?3:wire?10:sol?18:10;
  const key=wire?'radius':'pos',value=isTime?S.phase*3:P[key],n=105,unit=isTime?'s':'cm';
@@ -1174,16 +1283,19 @@ function centerArrow(o,sol,axis,spin,l,subtle){
     const t=mod((i+.40+spin*S.time*.48)/count);
     const u=lerp(-l,l,t),[x,y,z]=o.project(mul(axis,u));
     const a=clamp(min(t,1-t)*count*5);
-    if(!mini&&P.probe&&abs(u-(sol?.155:.126)*P.pos)*o.k<37)continue;
+    if(!mini&&P.probe){
+       const [px,py]=o.project(fieldPoint(o));
+       if(hypot(x-px,y-py)<37)continue
+    }
     if(!mini&&!sol&&abs(u*o.k)*hypot(dot(o.R,axis),dot(o.U,axis))<max(26,1.22*o.k*.28))continue;
     const size=(mini?8.5:12)*o.thick;
     o.reserveArrow(x,y,size);
     o.job(z+.054,()=>alpha(g,a,()=>dart(g,x,y,angle,size,'#006766',.39)))
  }
  if(!sol){
-    if(!mini&&(!P.probe||abs(P.pos)>.23)){
-       const [x,y]=o.project(O);
-       if(!P.probe||abs(P.pos*.126)*o.k>32)o.job(.01,()=>dart(g,x,y,angle,15*o.thick,'#006766',.355))
+    if(!mini){
+       const [x,y]=o.project(O),[px,py]=o.project(fieldPoint(o));
+       if(!P.probe||hypot(x-px,y-py)>32)o.job(.01,()=>dart(g,x,y,angle,15*o.thick,'#006766',.355))
     }
     o.label(p,'B',C.aqua,-16,1,20)
  }
@@ -1195,8 +1307,8 @@ function drawCoilField(o,sol,a,spin,axis,head,axial,edge){
  const fixed=view!=='space',single=!mini&&P.field&&P.show==='line';
  const slice=!mini&&P.show==='cut',cut=slice&&edge&&!axial;
  const plane=slice&&view==='space'&&!axial?unit(sol?[0,D[2],-D[1]]:[D[2],0,-D[0]]):fieldPlane(o,sol);
- if(!mini)update('hint',axial&&P.field?'磁场方向　⊙ 向外　⊗ 向里':slice&&!cut?'切到正视图可查看绕线切口':app.hint());
- const compressed=mini||P.compact;
+ if(!mini)update('hint',placingProbe||P.probe&&!probeReading().valid?app.hint():axial&&P.field?'磁场方向　⊙ 向外　⊗ 向里':slice&&!cut?'切到正视图可查看绕线切口':app.hint());
+ const compressed=P.compact;
  if(axial){
    if(P.field)currentMarks(o,sol,a,head);
    if(single)update('traceNote','沿轴观察　⊙ 向外　⊗ 向里');
@@ -1204,7 +1316,7 @@ function drawCoilField(o,sol,a,spin,axis,head,axial,edge){
  }
  const taken=[];
  if(P.probe&&!mini){
-   const p=o.project(fieldPoint());taken.push([p[0],p[1],28])
+   const p=o.project(fieldPoint(o));taken.push([p[0],p[1],28])
  }
  o.reserveArrow=(x,y,r)=>{
     let free=1;
@@ -1251,12 +1363,618 @@ function drawCoilField(o,sol,a,spin,axis,head,axial,edge){
  return false
 }
 
+/* compass */
+/* The probe lives in model coordinates (cm), never canvas coordinates.
+   Front = XY, overhead = XZ, right end = YZ. Positive Z points out of the page. */
+const cmScale=i=>[.20,.155,.126][i];
+const axialIndex=i=>i===1?0:1;
+const probeAxis=i=>i===1?X:Y;
+function initialPoint(i,p){
+ if(i)return mul(probeAxis(i),p.pos);
+ const a=p.theta*DEG;
+ return [p.radius*cos(a),0,-p.radius*sin(a)]
+}
+function probeCM(){return P.point||initialPoint(S.fig,P)}
+function radialCM(i,q){return i===1?hypot(q[1],q[2]):hypot(q[0],q[2])}
+function setPoint(q){
+ if(!q.every(Number.isFinite))return;
+ const i=S.fig,point=q.map(v=>abs(v)<1e-9?0:v);
+ P.point=point;
+ P.pos=point[axialIndex(i)];
+ if(!i){
+    P.radius=radialCM(0,point);
+    if(P.radius>1e-9)P.theta=atan2(-point[2],point[0])/DEG;
+ }
+}
+function setAxial(v){
+ const q=probeCM().slice();q[axialIndex(S.fig)]=v;setPoint(q)
+}
+function setPolar(){
+ const q=initialPoint(0,P);q[1]=probeCM()[1];setPoint(q)
+}
+/* Close to the wire the azimuthal kernel has a narrow peak at angle 0.
+   Integrate geometrically spaced subintervals with Gauss-Legendre nodes.
+   Elsewhere use exactly the same angular average as the field trajectories. */
+const probeQuad=[
+ [.1252334085114689,.2491470458134028],[.3678314989981802,.2334925365383548],
+ [.5873179542866175,.2031674267230659],[.7699026741943047,.1600783285433462],
+ [.9041172563704749,.1069393259953184],[.9815606342467192,.0471753363865118]
+];
+function preciseField(u,v,b,dist){
+ if(dist>.30)return regularField(u,v,b);
+ let axial=0,radial=0;
+ for(let start=0,end=max(dist,1e-12);start<PI;start=end,end=min(PI,end*2)){
+    const mid=(start+end)*.5,span=(end-start)*.5;
+    for(const [node,w] of probeQuad)for(const a of [mid-span*node,mid+span*node]){
+       const m=2*sin(.5*a)**2,p=(1-v)**2+2*v*m,top=(1-v)+v*m,k=span*w/PI;
+       if(!b){
+          const d=p+u*u,c=k/(d*sqrt(d));
+          axial+=top*c;radial+=(1-m)*u*c
+       }else{
+          const hi=u+b,lo=u-b,H=1/sqrt(p+hi*hi),L=1/sqrt(p+lo*lo);
+          axial+=top*(hi*H-lo*L)*k/p;radial+=(1-m)*(L-H)*k
+       }
+    }
+ }
+ return [axial,radial]
+}
+/* Return a signed three-component B in teslas. The finite solenoid is
+   modelled by a uniform surface current, with its leads neglected. */
+function fieldAt(i,p,q){
+ const sol=i===1,dir=p.dir,ax=probeAxis(i),z=q[axialIndex(i)],r=radialCM(i,q);
+ const R=sol?4:p.radius;
+ if(!i){
+    if(r<1e-8)return null;
+    return mul([q[2],0,-q[0]],mu*p.current*dir*100/(TAU*r*r))
+ }
+ if(r<1e-9)return mul(ax,(sol?-dir:dir)*readMag(i,{...p,pos:z}));
+ const b=sol?3:0,u=z/R,v=r/R;
+ const d=hypot(1-v,max(0,abs(u)-b));
+ if(d*R<1e-8)return null;  // singular filament or discontinuous current sheet
+ const m=mu*p.current*(sol?-dir*p.turns/.24:dir*100/R)*.5;
+ const er=mul(at(q,ax,-z),1/r);
+ let a,c;
+ if(hypot(u,v)>10000){
+    // Far-field limit avoids subtracting nearly equal terms at extreme zoom.
+    const k=1/(2*hypot(u,v)**5)*(sol?2*b:1);
+    a=k*(2*u*u-v*v);c=k*3*u*v
+ }else [a,c]=preciseField(u,v,b,d);
+ return mul(at(mul(ax,a),er,c),m)
+}
+function measurement(i,p,q){
+ const B=fieldAt(i,p,q);
+ if(!B)return {valid:false,B:O,dir:O,strength:null};
+ const strength=vlen(B);
+ return {valid:true,B,dir:unit(B),strength}
+}
+let lastProbeReading;
+function probeReading(){
+ const i=S.fig,q=probeCM(),id=[i,...q,P.dir,P.current,P.radius,P.turns].join('|');
+ if(lastProbeReading?.id!==id)lastProbeReading={id,...measurement(i,P,q)};
+ return lastProbeReading
+}
+function fieldDir(){return probeReading().dir}
+function fieldUnit(t){
+ if(t==null)return ['—',''];
+ return t>=1?[fixed(t,3),'T']:t>=1e-3?[fixed(t*1e3,3),'mT']:t>=1e-7?[fixed(t*1e6,2),'μT']:
+        t>=1e-10?[fixed(t*1e9,2),'nT']:t>=1e-13?[fixed(t*1e12,2),'pT']:[t.toExponential(2),'T']
+}
+/* Exact inverse of the exterior display map in compactReturn. The deformed
+   ellipses remain nested. Solve for their original semiminor axis, t. */
+function expandReturn(x,y){
+ const f2=12.5,t0=1.66;
+ if(x*x/(t0*t0+f2)+(y/t0)**2<=1)return [x,y];
+ function ratio(t){
+    const s=compactReturn([0,t])[1];
+    const a=((s*s+f2)/(t*t+f2))**.348;
+    return [x*x/(a*a*(t*t+f2))+(y/s)**2,a,s/t]
+ }
+ let lo=t0,hi=max(2,hypot(x,y));
+ while(ratio(hi)[0]>1&&hi<1e17)hi*=2;
+ for(let j=0;j<50;j++){
+   const mid=(lo+hi)*.5;
+   if(ratio(mid)[0]>1)lo=mid;else hi=mid
+ }
+ const [,sx,sy]=ratio((lo+hi)*.5);
+ return [x/sx,y/sy]
+}
+function mapCM(q,compact,inverse=false){
+ if(!compact)return q;
+ const x=q[0]/4,y=hypot(q[1],q[2])/4;
+ const [u,v]=inverse?expandReturn(x,y):compactReturn([x,y]);
+ const f=y?v/y:1;
+ return [4*u,f*q[1],f*q[2]]
+}
+function usesCompact(){return S.fig===1&&P.compact}
+function fieldPoint(o){return mul(mapCM(probeCM(),usesCompact(o)),cmScale(S.fig))}
+function pointFromScene(v,o){
+ return mapCM(mul(v,1/cmScale(S.fig)),usesCompact(o),true)
+}
+function displayField(o){
+ const d=fieldDir();
+ if(!usesCompact(o))return d;
+ // Draw the local tangent in the same projection as the compressed line.
+ const q=probeCM(),h=.00001*max(1,vlen(q));
+ return unit(diff(mapCM(at(q,d,h),true),mapCM(at(q,d,-h),true)))
+}
+/* Intersect a viewing ray with the physical plane of the grip, not a plane
+   in the compressed diagram. Thus dragging in front view keeps Z constant
+   even outside the coil, and side/top views likewise hold X/Y constant. */
+function intersectProbePlane(v,o,depthCM){
+ const q=pointFromScene(v,o);
+ if(!usesCompact(o)||abs(dot(q,o.D)-depthCM)<1e-8)return q;
+ const sign=dot(q,o.D)<depthCM?1:-1;
+ const evalAt=t=>pointFromScene(at(v,o.D,t*sign),o);
+ let lo=0,hi=.125;
+ while(sign*(dot(evalAt(hi),o.D)-depthCM)<0&&hi<1e6)hi*=2;
+ for(let j=0;j<36;j++){
+   const m=(lo+hi)*.5;
+   if(sign*(dot(evalAt(m),o.D)-depthCM)<0)lo=m;else hi=m
+ }
+ return evalAt((lo+hi)*.5)
+}
+
+/* probeUI */
+/* Three independent Cartesian inputs and a view-normal depth control. */
+const probeColors=['#b64c34','#087b74','#4169a4'];
+const probeLimits=[[12,12,12],[20,12,12],[22,16,22]];
+let placingProbe=false,adjustingDepth=false,activeAxis=-1,probeHover=false,wheelGrip=null;
+function pointControls(){
+ const i=S.fig;
+ const preset=[['右侧','后方'],['管心','管外'],['环心','环外']][i];
+ const row=j=>{
+   const cap=probeLimits[i][j],ax='XYZ'[j];
+   return `<div class="coordinate" style="--axis:${probeColors[j]}">
+    <label for="point${ax}">${ax}</label>
+    <input type="range" min="-${cap}" max="${cap}" step="0.1" id="point${ax}" data-coordinate="${j}" aria-label="磁针 ${ax} 坐标，厘米">
+    <input type="number" id="coord${ax}" data-number="${j}" step="0.1" inputmode="decimal" aria-label="输入磁针 ${ax} 坐标，厘米" title="输入 ${ax} 坐标，单位厘米">
+   </div>`
+ };
+ const polar=i?'':`<div class="coordinate polar"><label for="thetaRange" title="俯视时，从 X 正向开始逆时针量取的方位角">φ</label><input type="range" data-key="theta" min="-180" max="180" step="1" id="thetaRange" data-digits="0" data-out="thetaOut" data-unit="°" aria-label="观测点俯视方位角，度"><output for="thetaRange"><b id="thetaOut"></b>°</output></div>`;
+ return `<div id="probePad" role="group" aria-label="小磁针空间位置">
+   <div class="padTitle"><span>磁针坐标 <i>P</i> <small>/ cm</small></span><div>
+    ${btn('pOrigin',i?'移到'+preset[0]:'放到导线右侧',preset[0],'')}
+    ${btn('pOuter',i?'移到'+preset[1]:'放到导线后方',preset[1],'')}
+    ${btn('pReset','恢复磁针初始位置','复位','')}
+   </div></div>${seq(3,row).join('')}${polar}</div>`
+}
+function syncPoint(){
+ if(!$('probePad'))return;
+ const i=S.fig,q=probeCM();
+ for(let j=0;j<3;j++){
+   const ax='XYZ'[j],range=$('point'+ax),number=$('coord'+ax);
+   const v=q[j],base=probeLimits[i][j];
+   if(activeAxis!==j){
+      const span=max(base,ceil(abs(v)/base)*base);
+      range.min=-span;range.max=span;
+   }
+   range.value=v;
+   const text=abs(v)<1e4?fixed(v,1):v.toExponential(2);
+   range.setAttribute('aria-valuetext',text+' cm');
+   if(document.activeElement!==number)number.value=text;
+   number.classList.toggle('long',text.length>=6);
+   number.title=ax+' = '+text+' cm';
+   fillRange(range)
+ }
+ if(!i&&activeAxis!==3){
+    $('radiusRange').max=max(12,ceil(P.radius));
+ }
+ syncProbeTools()
+}
+/* Screen-plane movement preserves depth. The wheel, Shift+drag and depth
+   slider change only the view-normal component. No pick uses a hard-coded
+   axial plane. Grabbing either half retains the original grip offset. */
+function nearProbe(o,x,y){
+ if(!o||!P.probe)return false;
+ const [u,v]=o.project(fieldPoint(o)),a=x-u,b=y-v;
+ if(hypot(a,b)<(touch?23:16))return true;
+ const geom=o.needle;
+ if(!geom||geom.face)return false;
+ const l=a*geom.dx+b*geom.dy;
+ return l>=-geom.len-4&&l<=geom.len+4&&abs(b*geom.dx-a*geom.dy)<(touch?14:8)
+}
+function grabPoint(x,y,o,e){
+ const target=fieldPoint(o);
+ const from=o.project(target);
+ const d=S.drag;
+ d.grip={point:target,x,y,shift:e.shiftKey,plane:dot(o.D,probeCM())};
+ if(placingProbe){
+   d.grip.x=from[0];d.grip.y=from[1];d.grip.shift=false;
+   placingProbe=false;
+   dragPoint(x,y,o,false);
+   d.grip={point:fieldPoint(o),x,y,shift:false,plane:dot(o.D,probeCM())};
+   syncProbeTools()
+ }
+ dirtyAll()
+}
+function dragPoint(x,y,o,shift){
+ const g=S.drag?.grip;
+ if(!g||!o)return;
+ if(g.shift!==shift){
+   Object.assign(g,{point:fieldPoint(o),shift,x,y,plane:dot(o.D,probeCM())})
+ }
+ if(shift){setDepth(o,g.plane+(g.y-y)/(o.k*cmScale(S.fig)));return}
+ const [u,v]=o.project(g.point),margin=8;
+ const dx=(clamp(u+x-g.x,margin,o.w-margin)-u)/o.k,dy=(v-clamp(v+y-g.y,margin,o.h-margin))/o.k;
+ const target=at(at(g.point,o.R,dx),o.U,dy);
+ putPoint(intersectProbePlane(target,o,g.plane))
+}
+function scrollPoint(e,o){
+ if(!o||!P.probe)return false;
+ const [px,py]=pointerXY(e);
+ const held=wheelGrip?.p===P&&e.timeStamp-wheelGrip.t<350&&hypot(px-wheelGrip.x,py-wheelGrip.y)<6;
+ if(!held&&!e.shiftKey&&!nearProbe(o,px,py)&&S.drag?.hit!=='probe')return false;
+ wheelGrip={p:P,x:px,y:py,t:e.timeStamp};
+ const dy=e.deltaY*(e.deltaMode===1?14:e.deltaMode===2?o.h:1);
+ setDepth(o,dot(probeCM(),o.D)-clamp(dy,-240,240)*.01);
+ const d=S.drag;
+ if(d?.grip){
+   const [x,y]=pointerXY(e);
+   Object.assign(d.grip,{point:fieldPoint(o),x,y,plane:dot(o.D,probeCM())})
+ }
+ return true
+}
+function hoverPoint(hit){
+ const over=hit==='probe';
+ if(probeHover!==over){probeHover=over;dirty=true}
+ return placingProbe?'crosshair':over?'move':hit?'pointer':'grab'
+}
+function probeActive(){
+ return S.drag?.hit==='probe'||adjustingDepth||activeAxis>=0
+}
+function needleGeometry(o){
+ const d=displayField(o);
+ const u=dot(d,o.R),v=-dot(d,o.U),m=hypot(u,v);
+ const face=m<.125,valid=probeReading().valid;
+ const normal=dot(d,o.D);
+ const l=o.mini?clamp(.072*o.h,5.6,9):clamp(.079*min(o.w,o.h),22,34);
+ return {face,valid,normal,dx:u/(m||1),dy:v/(m||1),len:l*(.37+.63*m)}
+}
+function drawNeedle(o,x,y,a){
+ const {g,mini}=o,{face,normal,valid,dx,dy,len}=a;
+ const rim=mini?3.8:(o.flat?10:11.5),size=mini?1.96:(o.flat?5.1:5.9);
+ const active=!mini&&(probeActive()||probeHover);
+ if(!valid){
+    disc(g,x,y,rim,'#fffae8');
+    disc(g,x,y,rim,'#aa550f',mini?1:1.35);tag(g,'!',x,y+.7,mini?7:15,'#aa550f','center','m',0);return
+ }
+ if(!mini){
+    const r=active?rim+5:rim+2;
+    disc(g,x,y,r,'#fffaf0be');
+    disc(g,x,y,r,active?'#b27332ac':'#9d632657',1);
+    for(let j=0;j<12;j++){
+       let t=j*PI/6;
+       const p=r-(j%3===0?3.3:1.65);
+       line(g,x+p*cos(t),y+p*sin(t),x+r*cos(t),y+r*sin(t),'#8551228c',.87)
+    }
+ }
+ if(face){endMark(g,x,y,mini?3.6:8.4,C.red,normal>0);return}
+ g.save();g.translate(x,y);g.rotate(atan2(dy,dx));
+ if(!mini){g.shadowColor='#3a1b0940';g.shadowBlur=4;g.shadowOffsetY=2}
+ const wing=(sign,fill,edge)=>{
+    const l=sign*len;
+    const triangle=[[0,-size],[l,0],[0,size],[0,-size]];
+    path(g,triangle,'#fffaf3',mini?1.65:2.65,[],fill);
+    path(g,triangle,edge,mini?.6:.97,[],fill);
+    path(g,[[0,-size*.85],[l*.86,0],[0,.26*size]],null,0,[],'#ffffff4f');
+ };
+ wing(-1,'#427493','#234461');
+ wing(1,'#d84528','#9d2812');
+ g.restore();
+ if(mini){disc(g,x,y,1.15,'#fff8c3');return}
+ disc(g,x,y,5.1,'#784825');disc(g,x,y,4.15,grad(g,x-3,y-4,x+3,y+4,['#fff8cf','#d5a353','#875113']));
+ disc(g,x,y,2.72,'#fff9da');disc(g,x-.1,y+.1,1.36,'#aa712e');
+ if(active)disc(g,x,y,rim+8,'#b2733265',1.2)
+}
+function probe(o){
+ if(!P.probe)return;
+ const p=fieldPoint(o),[x,y]=o.project(p),{g,mini}=o;
+ if(!onScreen(o,p,-2))return;
+ const a=o.needle=needleGeometry(o),{face,dx,dy,len,valid}=a;
+ const active=!mini&&probeActive();
+ const axis=probeAxis(S.fig);
+ if(!mini){
+    const foot=mul(axis,dot(p,axis)),[u,v]=o.project(foot);
+    if((!S.fig||active||probeHover)&&hypot(x-u,y-v)>17){
+       o.trace([foot,p],C.steel,1.25,.66,{dash:[4,4],z:6});
+       o.job(7,()=>{disc(g,u,v,3,'#fffafa');disc(g,u,v,2.55,C.steel,1.2)});
+       if(!S.fig&&hypot(x-u,y-v)>62)o.label(mul(plus(p,foot),.5),'r',C.ink,0,-13,16)
+    }
+    if(S.fig&&!P.field)o.trace([mul(axis,-2.7),mul(axis,2.7)],C.ink,1.25,.43,{dash:[6,6]});
+    if(active){
+       // Cartesian projection onto the plane through the model origin.
+       const q=probeCM(),shadow=mul(mapCM([q[0],0,q[2]],usesCompact(o)),cmScale(S.fig));
+       const [sx,sy]=o.project(shadow);
+       if(hypot(x-sx,y-sy)>22&&hypot(u-sx,v-sy)>6){
+          o.trace([p,shadow,O],C.aqua,1.2,.54,{dash:[3,5],z:6});
+          o.job(7,()=>disc(g,sx,sy,3.2,C.aqua,1.3))
+       }
+    }
+    o.keepClear=[[x-9,y-9,x+9,y+9]];
+    if(!face&&valid){
+       for(const s of [-1,1]){
+          const tx=x+dx*len*s,ty=y+dy*len*s;
+          o.keepClear.push([tx-3,ty-3,tx+3,ty+3])
+       }
+    }
+    const texts=[];
+    const push=(name,tx,ty,sz,col)=>{
+       if(tx<9||ty<8||tx>o.w-9||ty>o.h-8)return false;
+       o.keepClear.push([tx-8,ty-8,tx+8,ty+8]);
+       texts.push([name,tx,ty,sz*o.thick,col]);return true
+    };
+    const offset=(active?25:22)*o.thick;
+    const turn=valid&&!face?atan2(dy,dx):0;
+    const s=abs(dx)>.7?(dx<0?1:-1):(dy<0?1:-1);
+    for(const sign of [s,-s,0]){
+       const t=turn+sign*PI/2;
+       if(push('P',x+offset*cos(t),y+offset*sin(t),16,C.gold))break
+    }
+    if(valid&&!face&&(!S.fig||active||probeHover||radialCM(S.fig,probeCM())>.01)){
+       push('N',x+dx*(len+11),y+dy*(len+11),14,C.red)
+    }
+    o.job(20,()=>{for(const args of texts)tag(g,...args,'center','i',4.2)})
+ }
+ o.job(19,()=>drawNeedle(o,x,y,a))
+}
+function axisWidget(o){
+ const {g,flat}=o,l=flat?18:22,x=flat?33:43,y=o.h-(flat?33:41);
+ if(o.h<138||o.w<215)return;
+ const axes=[X,Y,Z].map((a,j)=>[dot(a,o.R),-dot(a,o.U),dot(a,o.D),j]);
+ axes.sort((a,b)=>a[2]-b[2]);
+ for(const [dx,dy,n,j] of axes){
+    const d=hypot(dx,dy),color=probeColors[j];
+    if(d<.13)continue;
+    const t=l*(.65+.35*d)/d;
+    const u=x+t*dx,v=y+t*dy;
+    arrow(g,x,y,u,v,color,1.5,6.2,true);
+    tag(g,'XYZ'[j],u+dx/d*7.5,v+dy/d*7.5,flat?10.5:12,color,'center','m',3.8)
+ }
+ const normal=axes.find(([dx,dy])=>hypot(dx,dy)<.13);
+ if(!normal){disc(g,x,y,2.15,C.steel);return}
+ const [, ,n,j]=normal;
+ endMark(g,x,y,4.2,probeColors[j],n>0);
+ tag(g,'XYZ'[j],x-8,y+9,flat?10:11,probeColors[j],'center','m',3)
+}
+function probeOverlay(o){
+ syncDepth(o);
+ if(!P.probe)return;
+ if(onScreen(o,fieldPoint(o))){const [a,b]=o.project(fieldPoint(o));if(a>94||b<o.h-94)axisWidget(o)}else axisWidget(o);
+ const {w,h,g,flat}=o;
+ const active=probeActive(),p=fieldPoint(o),[x,y]=o.project(p);
+ const warn=!probeReading().valid;
+ const facing=o.needle?.valid&&o.needle.face;
+ if(!active&&!warn&&!placingProbe&&!probeHover&&!facing&&!$('lab').classList.contains('collapsed')&&w>=760)return;
+ if(!active&&!warn&&!placingProbe&&!probeHover&&P.show==='line')return;
+ const cm=probeCM().map(v=>abs(v)<1000?fixed(v,1):v.toExponential(1));
+ const text=placingProbe?'点击主图放置磁针':warn?'理想模型在此无确定方向，请移开磁针':('P  '+fieldUnit(probeReading().strength).join(' ')+(facing?(o.needle.normal>0?'   ·   ⊙ N 极向外':'   ·   ⊗ N 极向里'):''));
+ const coords='('+cm.join(', ')+') cm';
+ const pos=active||probeHover;
+ const title=pos&&!warn&&!placingProbe&&w>515?text+'   ·   '+coords:text;
+ const fs=flat?11.5:12.5;
+ g.save();g.font='600 '+fs+'px '+SS;
+ const tw=min(w-14,g.measureText(title).width+20);
+ const left=P.field&&P.show==='line'||(y<56&&x<tw+32)?w-tw-9:9;
+ const top=8;
+ g.beginPath();g.roundRect(left,top,tw,25,7);
+ g.fillStyle='#fffbf1ee';g.fill();g.strokeStyle=warn?'#bf60135c':'#90662e3d';g.lineWidth=1;g.stroke();
+ tag(g,title,left+tw/2,top+13,fs,warn?'#97411a':'#865323','center','s',0);
+ g.restore()
+}
+function syncProbeTools(){
+ if(!$('probeTools'))return;
+ const b=$('placeProbe');
+ b.setAttribute('aria-pressed',!!placingProbe);
+ $('placeLabel').textContent=placingProbe?'取消':'放磁针';
+ $('main').classList.toggle('placing',placingProbe);
+ $('probeTools').classList.toggle('noNeedle',!P.probe&&!placingProbe);
+ $('probePad')?.classList.toggle('noNeedle',!P.probe);
+ $('depthRange').disabled=!P.probe&&!placingProbe;
+}
+function updateReading(){
+ const {valid,strength}=probeReading(),b=fieldUnit(strength);
+ const note=['导线轴线上','绕组表面','理想导线上'][S.fig];
+ update('pStrength',b[0]);update('pUnit',b[1]);
+ update('pCaption',valid?'P 点磁感应强度':note);
+ $('live').classList.toggle('warn',!valid);
+ $('pCaption').title=valid?'小磁针所在位置的磁感应强度':'该位置的理想磁场不确定，请将磁针稍移开';
+ update('hint',app.hint());
+}
+function putPoint(q){
+ if(!q.every(v=>Number.isFinite(v)&&abs(v)<=1e10))return;
+ const old=P.probe;
+ P.auto=false;P.probe=true;S.tween=null;
+ setPoint(q);
+ if(!old)$('legend').innerHTML=lg(app.legend());
+ syncPoint();updateReading();updateControls();dirtyAll()
+}
+function presetPoint(id){
+ placingProbe=false;
+ const i=S.fig;
+ let q;
+ if(id==='pReset')q=initialPoint(i,app.init(i));
+ else if(id==='pOrigin')q=i?[0,0,0]:[5,0,0];
+ else q=[[0,0,-5],[0,6,0],[P.radius+4,0,0]][i];
+ putPoint(q);
+ if(primary&&!onScreen(primary,fieldPoint(primary),22))bringIntoView(primary)
+}
+function onScreen(o,q,pad=10){
+ const [x,y]=o.project(q);
+ return x>=pad&&x<=o.w-pad&&y>=pad&&y<=o.h-pad
+}
+function bringIntoView(o){
+ if(!o)return;
+ const target=fieldPoint(o);
+ const f=min((o.w*.5-35)/max(.001,abs(dot(target,o.R))*o.k),(o.h*.5-30)/max(.001,abs(dot(target,o.U))*o.k));
+ S.tween=null;P.auto=false;S.cam.scale*=clamp(f,.00000000001,1);
+ updateControls();dirtyAll()
+}
+function probeCommand(id){
+ if(['pReset','pOrigin','pOuter'].includes(id)){presetPoint(id);return}
+ if(id==='findProbe'){bringIntoView(primary);return}
+ if(id!=='placeProbe')return;
+ placingProbe=!placingProbe;
+ if(placingProbe){
+    P.auto=false;S.tween=null;
+    if(!P.probe){P.probe=true;$('legend').innerHTML=lg(app.legend())}
+    if(S.detail&&$('drawing').clientWidth<605)inspection(false);
+ }
+ syncProbeTools();updateControls();update('hint',app.hint());dirtyAll()
+}
+// Depth increments use centimetres, including in the foreshortened exterior.
+function depthSpan(o){return max([12,20,22][S.fig],abs(dot(probeCM(),o.D)))}
+function setDepth(o,z){
+ if(!o)return;
+ const q=probeCM();
+ putPoint(at(q,o.D,z-dot(q,o.D)))
+}
+function syncDepth(o){
+ const e=$('depthRange');
+ if(!e)return;
+ const p=fieldPoint(o),z=dot(probeCM(),o.D);
+ if(!adjustingDepth){
+   const v=round(z/depthSpan(o)*1000);
+   if(+e.value!==v){e.value=v;fillRange(e)}
+ }
+ const tip=abs(z)<.05?'过中心的平面':(z>0?'靠近观察者 ':'远离观察者 ')+fixed(abs(z),1)+' cm';
+ if(e.getAttribute('aria-valuetext')!==tip){e.setAttribute('aria-valuetext',tip);e.title=tip+' · 双击回到中心平面'}
+ const hidden=!P.probe||onScreen(o,p,5);
+ if($('findProbe').hidden!==hidden)$('findProbe').hidden=hidden
+}
+function installProbeUI(){
+ placingProbe=adjustingDepth=probeHover=false;activeAxis=-1;wheelGrip=null;
+ if($('probeTools')){syncProbeTools();return}
+ const icon='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="M10 0v5m0 10v5M0 10h5m10 0h5"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>';
+ $('keyFoot').insertAdjacentHTML('beforeend',`<div id="probeTools">
+   ${btn('placeProbe','点此按钮，再在主图上点击放置小磁针',icon+'<span id="placeLabel">放磁针</span>','')}
+   <label for="depthRange" title="沿当前视线前后移动磁针"><span>远</span><input id="depthRange" type="range" min="-1000" max="1000" step="1" value="0" aria-label="磁针深度，向右移近，向左移远"><span>近</span></label>
+ </div>`);
+ $('drawing').insertAdjacentHTML('beforeend','<button id="findProbe" type="button" hidden title="调整缩放，显示完整的测量位置">找回磁针</button>');
+ let depthSize=0;
+ const depth=$('depthRange');
+ depth.onpointerdown=()=>{
+    if(!primary)return;
+    S.tween=null;P.auto=false;depthSize=depthSpan(primary);adjustingDepth=true;updateControls();dirty=true
+ };
+ depth.oninput=()=>{if(primary)setDepth(primary,(adjustingDepth?depthSize:depthSpan(primary))*+depth.value/1000)};
+ depth.onpointerup=depth.onlostpointercapture=depth.onpointercancel=depth.onblur=()=>{adjustingDepth=false;dirtyAll()};
+ depth.ondblclick=()=>setDepth(primary,0);
+ const panel=$('options');
+ panel.addEventListener('pointerdown',e=>{
+   const el=e.target;
+   if(el.dataset.coordinate!==undefined)activeAxis=+el.dataset.coordinate;
+   else if(el.id==='radiusRange'&&!S.fig)activeAxis=3;
+   if(activeAxis>=0)dirty=true
+ });
+ const endAxis=()=>{if(activeAxis>=0){activeAxis=-1;syncPoint();dirtyAll()}};
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])panel.addEventListener(name,endAxis);
+ panel.addEventListener('input',e=>{
+    const el=e.target,key=el.dataset.coordinate??el.dataset.number;
+    if(key===undefined||!Number.isFinite(el.valueAsNumber))return;
+    const q=probeCM().slice();q[+key]=el.valueAsNumber;
+    putPoint(q)
+ });
+ let preEdit=0;
+ panel.addEventListener('focusin',e=>{if(e.target.dataset.number!==undefined){preEdit=probeCM()[+e.target.dataset.number];e.target.select()}});
+ panel.addEventListener('focusout',e=>{
+    if(e.target.dataset.number!==undefined){
+       e.target.value=fixed(probeCM()[+e.target.dataset.number],1);syncPoint()
+    }
+    endAxis()
+ });
+ panel.addEventListener('keydown',e=>{
+    const el=e.target;
+    if(el.dataset.number===undefined)return;
+    if(e.key==='Escape'){
+      e.preventDefault();e.stopPropagation();
+      const q=probeCM().slice();q[+el.dataset.number]=preEdit;putPoint(q);el.blur()
+    }else if(e.key==='Enter'){e.preventDefault();el.blur()}
+ });
+ window.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&placingProbe){e.preventDefault();e.stopImmediatePropagation();probeCommand('placeProbe')}
+ },true);
+ $('main').addEventListener('pointerleave',()=>{if(probeHover){probeHover=false;dirty=true}});
+ syncProbeTools()
+}
+/* A graph follows the probe's actual cylindrical radius. Off the axis,
+   sweep along a parallel line rather than silently measuring the center. */
+let probeGraph=null,chartLock=null;
+function probeChart(cv){
+ const {g,w,h}=cv,i=S.fig,sol=i===1,wire=!i,key=wire?'radius':'pos';
+ const W=w-66,H=h-64,x0=43,y0=26;
+ if(W<35||H<40)return;
+ const cm=probeCM(),r=radialCM(i,cm),value=P[key],base=wire?10:sol?18:10;
+ const end=max(base,ceil(abs(value)/base)*base);
+ const lo=chartLock?.lo??(wire?(value>=2?2:value>=.5?.5:0):-end);
+ const hi=chartLock?.hi??end;
+ studyMap={x:x0,w:W,lo,hi};
+ const id=[i,P.turns,P.current,wire?0:P.radius,wire?0:r,lo,hi].join('/');
+ if(probeGraph?.id!==id){
+   const values=[],n=192;
+   let top=0;
+   for(let j=0;j<=n;j++){
+     const z=lerp(lo,hi,j/n);
+     const q=wire?[z,0,0]:sol?[z,r,0]:[r,z,0];
+     const b=fieldAt(i,P,q);
+     const v=b?vlen(b):null;
+     if(v!==null)top=max(top,v);
+     values.push([z,v])
+   }
+   probeGraph={id,top,values}
+ }
+ const {strength,valid}=probeReading();
+ const maxB=max(probeGraph.top,strength||0,1e-35);
+ const [scale,unit]=maxB>=.99?[1,'T']:maxB>=.001?[1e3,'mT']:maxB>=1e-7?[1e6,'μT']:maxB>=1e-10?[1e9,'nT']:[1e12,'pT'];
+ const step=10**floor(log10(maxB*scale))/2;
+ const peak=max(step,ceil(maxB*scale/step)*step);
+ const xAt=t=>x0+W*(t-lo)/(hi-lo),yAt=b=>y0+H*(1-b*scale/peak);
+ const text=(t,x,y,col=C.muted,a='center',fs=11.5,style='m')=>tag(g,t,x,y,fs,col,a,style,0);
+ const fmt=t=>t===0?'0':abs(t)>9999||abs(t)<.001?t.toExponential(0):String(+t.toPrecision(4));
+ text('B / '+unit,x0-7,10,C.aqua,'left',13,'s');
+ for(let j=0;j<=4;j++){
+    const t=lerp(lo,hi,j/4),u=xAt(t),b=peak*j/4,v=y0+H*(1-j/4);
+    line(g,x0,v,x0+W,v,'#59756235',1,[3,4]);line(g,u,y0,u,y0+H,'#59756235',1,[3,4]);
+    const s=fmt(b);
+    text(s,x0-6,v,C.muted,'right',s.length>=6?9:11.5);
+    if(W>170||j%2===0)text(fmt(t),u,y0+H+13,C.muted,'center',fmt(t).length>4?10:11.5)
+ }
+ line(g,x0,y0+H,x0+W+4,y0+H,'#62706c',1.3);line(g,x0,y0-1,x0,y0+H,'#62706c',1.3);
+ const ax=wire?'r':sol?'X':'Y',title=wire?'距导线越远，磁场越弱':(r<1e-6?(sol?'沿螺线管轴线测量':'沿圆环轴线测量'):'平行于 '+ax+' 轴测量');
+ update('studyTitle',title);
+ text((wire?'距离 ':'坐标 ')+ax+' / cm',x0+W,h-6,C.steel,'right',11.5,'n');
+ let points=[];
+ function strokeSegment(){
+    if(points.length>1){
+       const base=yAt(0);
+       path(g,[[points[0][0],base],...points,[points.at(-1)[0],base]],null,0,[],grad(g,0,y0,0,y0+H,['#218e823d','#218e8206']));
+       path(g,points,C.aqua,2.4)
+    }
+    points=[]
+ }
+ for(const [z,b] of probeGraph.values){
+    if(b===null)strokeSegment();else points.push([xAt(z),yAt(b)])
+ }
+ strokeSegment();
+ if(valid){
+   const x=xAt(value),y=yAt(strength);
+   path(g,[[x,yAt(0)],[x,y],[x0,y]],C.gold,1.3,[3,4]);
+   disc(g,x,y,5.8,'white');disc(g,x,y,4.4,C.red);
+   const align=x>x0+W*.53?'right':'left',t=strength*scale;
+   const label=t>=.01&&t<1e4?fixed(t,2):fmt(t);
+   tag(g,label,x+(align==='left'?9:-9),y+(y<y0+30?13:-13),13,C.red,align,'m',3.6)
+ }
+ const el=$('studyCanvas');
+ el.setAttribute('aria-label',title);el.setAttribute('aria-valuemin',lo);el.setAttribute('aria-valuemax',hi);
+ el.setAttribute('aria-valuenow',fixed(value,2));el.setAttribute('aria-valuetext',fixed(value,2)+' cm');
+ update('studyNote',valid?(wire||r<1e-6?'拖动曲线测量':'距轴 '+fmt(r)+' cm')+'　·　'+ax+' = '+fmt(value)+' cm':'请移开磁针，避开电流所在位置')
+}
+
 /* currents */
 /* Axisymmetric field lines of a circular filament, or a continuous sheet of turns.
    u is axial distance and v is distance from the axis, both in radius units.
    The axial integral for a uniform current sheet is evaluated analytically. */
 const cosTable=seq(48,k=>cos((k+.5)*PI/48));
-function magneticDirection(u,v,b){
+function regularField(u,v,b){
  let axial=0,radial=0;
  for(const a of cosTable){
     const p=1+v*v-2*a*v;
@@ -1269,6 +1987,10 @@ function magneticDirection(u,v,b){
        radial+=a*(L-H)
     }
  }
+ return [axial/cosTable.length,radial/cosTable.length]
+}
+function magneticDirection(u,v,b){
+ const [axial,radial]=regularField(u,v,b);
  const length=hypot(axial,radial)||1;
  return [axial/length,radial/length];
 }
@@ -1301,25 +2023,16 @@ function readMag(i,p){
  const b=.12,rad=.04,h=t=>t/hypot(rad,t);
  return mu*I*p.turns/(4*b)*(h(z+b)-h(z-b))
 }
-function fieldUnit(t){return t>=.001?[fixed(t*1000,3),'mT']:[fixed(t*1e6,2),'μT']}
-function fieldPoint(){
- if(S.fig===0){const a=P.theta*DEG;return [P.radius/5*cos(a),0,-P.radius/5*sin(a)]}
- if(S.fig===1)return [P.pos*.155,0,0];
- return [0,P.pos*.126,0]
-}
-function fieldDir(){
- if(S.fig===0){const a=P.theta*DEG;return mul([-sin(a),0,-cos(a)],P.dir)}
- return S.fig===1?mul(X,-P.dir):mul(Y,P.dir)
-}
 function wireScene(o){
  const {g,mini,k,view,project,job,thick,flat}=o;
  const surf=abs(o.D[1])>.987,edge=abs(o.D[1])<.075;
  const phase=S.time*.5*sqrt(P.current/4),sign=P.dir;
  if(P.field){
   let radii=mini?[.64,1.3,2]:[.52,.985,1.45,1.92,2.38];
-  const radial=P.radius/5;
-  radii=radii.filter(r=>!P.probe||abs(r-radial)>.19);
-  if(P.probe)radii.push(radial);
+  const radial=P.radius/5,height=probeCM()[1]*cmScale(0),highlight=P.probe&&radial>.055&&radial*o.k<max(o.h,o.w)*1.55;
+  radii=radii.filter(r=>!highlight||abs(height)>.35||abs(r-radial)>.19);
+  const highIndex=radii.length;
+  if(highlight)radii.push(radial);
   if(!mini&&!edge&&!surf)for(const yy of [-1.14,1.14]){
      const curve=ring3(1.38,80).map(p=>plus(p,[0,yy,0]));
      o.trace(curve,C.teal,1,.24,{dash:[4,6]});
@@ -1331,11 +2044,11 @@ function wireScene(o){
     }
     if(!mini)o.label(at([0,1.12,0],o.R,2.24),'B',C.aqua,0,-22,19)
   }else{
-    for(let r of radii){
-       const curve=ring3(r,92);
-       const high=P.probe&&abs(r-radial)<.001;
+    for(const [j,r] of radii.entries()){
+       const high=j===highIndex;
+       const curve=ring3(r,92).map(p=>high?at(p,Y,height):p);
        o.trace(curve,high?C.aqua:C.teal,high?2:1.46,high?.92:.61+P.current*.023,{fade:true});
-       walk(o,curve,sign,mini?2:max(2,round(3*r)),phase,false,{size:mini?8:10.8,color:C.aqua,cycle:true});
+       walk(o,curve,sign,mini?2:clamp(round(3*r),2,14),phase,false,{size:mini?8:10.8,color:C.aqua,cycle:true});
     }
     if(!mini)o.label([0,0,2.38],'B',C.aqua,-9,13,20)
   }
@@ -1398,37 +2111,6 @@ function magneticBody(o,sol){
    if(!mini&&edge)o.label(mul(o.R,.54*a),'I',C.gold,0,-21,18)
  }
 }
-function probe(o){
- if(!P.probe||o.mini)return;
- const a=fieldPoint(),dir=fieldDir(),[x,y]=o.project(a),{g,k,flat,thick}=o;
- const L=clamp(sqrt(readMag(S.fig,P)*1e6/(S.fig===1?200:34))*.46,.27,.78);
- if(S.fig===0){
-    o.trace([O,a],C.ink,1.4,.64,{dash:[5,4]});
-    o.label(mul(a,.53),'r',C.ink,0,-14,16);
- }
- if(S.fig!==0){
-    const ax=S.fig===1?X:Y,d=S.fig===1?2.8:1.22;
-    if(abs(dot(o.D,ax))<.97)o.trace([mul(ax,-d),mul(ax,d)],C.ink,1.25,.44,{dash:[6,6]})
- }
- const q=o.project(at(a,dir,L)),len=hypot(q[0]-x,q[1]-y);
- o.job(14,()=>{
-   if(len>5){
-      g.save();g.translate(x,y);g.rotate(atan2(q[1]-y,q[0]-x));
-      const l=clamp(len,17,58)*thick;
-      g.shadowColor='#41230740';g.shadowBlur=5;g.shadowOffsetY=2;
-      path(g,[[0,-6],[l,0],[0,6],[0,-6]],'#8f2b19',.8,[],'#ce4127');
-      path(g,[[0,-6],[-l*.78,0],[0,6],[0,-6]],'#214956',.8,[],'#568498');
-      path(g,[[0,-5],[l-1,0],[-l*.75,0]],null,0,[],'#ffffff42');
-      g.restore();disc(g,x,y,5.3,'#fff8d9');disc(g,x,y,4,'#78481e',1.25);
-      const ang=atan2(q[1]-y,q[0]-x);
-      const tx=x+(l+10)*cos(ang),ty=y+(l+10)*sin(ang);
-      if(!S.fig&&tx>12&&tx<o.w-12&&ty>11&&ty<o.h-11)tag(g,'N',tx,ty,14,C.red);
-   }else endMark(g,x,y,10,C.red,dot(dir,o.D)>0);
-   disc(g,x,y,(S.fig?11.5:13)*thick,S.fig?'#9f602797':'#9f6027a6',S.fig?1.1:1.2)
- });
- const vertical=abs(sin(atan2(q[1]-y,q[0]-x)))>.56;
- o.label(a,'P',C.gold,vertical?(S.fig?19:20):0,vertical?-4:(S.fig?-18:-22),S.fig?17:18)
-}
 function showModes(){
  const menu=$('fieldModes'),note=$('floating');
  if(!S.fig){if(menu)menu.remove();note.replaceChildren();return}
@@ -1458,25 +2140,31 @@ function showModes(){
 const app={
  names:['直导线','螺线管','环形电流'],
  titles:['通电直导线','通电螺线管','环形电流的磁场'],
- init(i){return {dir:1,current:4,radius:i?8:5,theta:-26,pos:i===2?7:i===1?-17:0,turns:9,field:true,probe:true,show:'all',chosenLine:null,compact:true,fade:false,currentFlow:true,auto:false}},
+ init(i){const p={dir:1,current:4,radius:i?8:5,theta:-26,pos:i===2?7:i===1?-17:0,turns:9,field:true,probe:true,show:'all',chosenLine:null,compact:true,fade:false,currentFlow:true,auto:false};p.point=initialPoint(i,p);return p},
  angle:()=>[[.31,.48],[.435,.212],[0,.435]][S.fig],
  minScale:()=>S.fig===1&&!P.compact?.058:.55,
  period:()=>8,
  time:()=>fixed(S.phase*8,1)+' s',
- enter(){$('timeBox').hidden=true;if(P.show==='cut')switchView('front',false)},
+ enter(){
+   $('timeBox').hidden=true;installProbeUI();
+   $('main').setAttribute('aria-label',this.names[S.fig]+'。拖动磁针移动，滚轮或按住 Shift 上下拖动调远近。拖动空白处旋转。可在实验参数中输入三维坐标。');
+   if(P.show==='cut')switchView('front',false)
+ },
+ act:probeCommand,hover:hoverPoint,wheel:scrollPoint,
  controls(){
    const i=S.fig;
    return choose('dir',i===2?'俯视电流':'电流方向',[[1,['向上 ↑','左端流入','逆时针 ↺'][i]],[-1,['向下 ↓','右端流入','顺时针 ↻'][i]]])+
    slide('current','电流 <i>I</i>',1,8,.1,1,'A')+
-   (i===1?slide('turns','线圈匝数 <i>N</i>',6,14,1,0,'匝'):slide('radius',i?'圆环半径 <i>R</i>':'到导线的距离 <i>r</i>',i?6:2,i?11:10,.1,1,'cm'))+
-   (i===0?slide('theta','观测点方位（俯视）',-180,180,1,0,'°'):slide('pos',i===1?'轴上位置（向右为正）':'轴上位置（向上为正）',i===1?-18:-10,i===1?18:10,.1,1,'cm'));
+   (i===1?slide('turns','线圈匝数 <i>N</i>',6,14,1,0,'匝'):slide('radius',i?'圆环半径 <i>R</i>':'到导线的距离 <i>r</i>',i?6:0,i?11:12,.1,1,'cm'))+
+   pointControls()
  },
  side(){
-   showModes();
-   const i=S.fig,d=P.dir>0,b=fieldUnit(readMag(i,P)),center=fieldUnit(readMag(i,{...P,pos:0,radius:i?P.radius:5})),
+   showModes();syncPoint();
+   const i=S.fig,d=P.dir>0,center=fieldUnit(readMag(i,{...P,pos:0,radius:i?P.radius:5})),
    word=[d?'逆时针 ↺':'顺时针 ↻',d?'左 N　右 S':'左 S　右 N',d?'向上 ↑':'向下 ↓'][i];
    $('live').innerHTML=verdict(['俯视磁场','磁极位置','环心磁场'][i],word)+
-     nums([['P 点磁感应强度',...b],[i?'中心磁感应强度':'距导线 5 cm 处',...center]]);
+     nums([['<span id="pCaption">P 点磁感应强度</span>','—','<span id="pUnit"></span>','pStrength'],[i?'中心磁感应强度':'距导线 5 cm 处',...center]]);
+   updateReading();
    $('guide').innerHTML=`<div><h3>右手螺旋定则</h3><p>${[
     '拇指指向电流方向，四指弯曲的方向就是磁场方向。切到俯视图，拖动磁针看切线方向。',
     '四指顺着电流绕行，拇指指向 N 极。管内磁场从 S 指向 N，管外从 N 返回 S。',
@@ -1486,20 +2174,25 @@ const app={
  switches(){return tog('field','磁感线','swField')+tog('currentFlow','电流箭头','swCurrent')+tog('probe','小磁针')+(S.fig?tog('fade','淡化线圈'):'')+(S.fig===1?tog('compact','压缩远场'):'')+tog('auto','自动旋转','swRotate')},
  legend(){return [[C.aqua,'磁场 B'],[C.orange,'电流 I'],...(P.probe?[[C.red,'磁针 N 极']]:[])]},
  hint(){
+   if(placingProbe)return '点击主图放置，滑杆调远近';
+   if(P.probe&&!probeReading().valid)return '此处方向不确定，请稍移开磁针';
    if(S.fig&&P.field&&P.show==='line')return '拖动高亮箭头，沿磁感线观察方向';
    if(S.fig&&P.show==='cut')return P.currentFlow?'切口电流　⊙ 向外　⊗ 向里':'轴截面　观察内外磁场方向';
    if(S.fig===1&&!P.compact&&P.field)return '已按实际比例显示，缩小可看远场';
-   if(S.fig&&P.field)return P.probe?'点选磁感线追踪，拖动磁针测量':'点选磁感线追踪，拖空白处旋转';
-   return P.probe?(S.fig?'拖动轴上磁针测量，拖空白处旋转':'拖动磁针测量，拖空白处旋转'):'拖空白处旋转，滚轮或双指缩放'
+   if(P.probe)return touch?'拖动磁针，滑杆调远近':S.fig&&P.field?'拖磁针测量 · 滚轮调远近 · 点线追踪':'拖动磁针 · 滚轮调远近 · 拖空白旋转';
+   return S.fig&&P.field?'点选磁感线追踪，拖空白处旋转':'拖空白处旋转，滚轮或双指缩放'
  },
  toggle(k){
-   if(k==='probe')$('legend').innerHTML=lg(this.legend());
+   if(k==='probe'){placingProbe=false;syncProbeTools();$('legend').innerHTML=lg(this.legend())}
    if(k==='compact'&&P.compact&&S.cam.scale<.55)S.cam.scale=1;
    if(k==='field'||k==='compact')showModes();
    update('hint',this.hint())
  },
  change(k){
-   if(['radius','pos','theta'].includes(k))P.probe=true;
+   if(k==='pos'||(!S.fig&&(k==='radius'||k==='theta'))){
+     P.probe=true;P.auto=false;
+     if(k==='pos')setAxial(P.pos);else setPolar()
+   }
    if(k==='show'){
      P.field=true;P.chosenLine=null;
      if(P.show==='cut')switchView('front');
@@ -1512,14 +2205,12 @@ const app={
  },
  hit(x,y,o){
    if(!o)return null;
+   if(placingProbe)return 'probe';
    if(P.field&&P.show==='line'&&lastTrace&&lastTrace.view===o){
      const p=trackAt(lastTrace.points,lastTrace.f);
      if(hypot(p[0]-x,p[1]-y)<(touch?28:18))return 'trace'
    }
-   if(P.probe){
-      const [u,v]=o.project(fieldPoint());
-      if(hypot(x-u,y-v)<(touch?27:18))return 'probe'
-   }
+   if(nearProbe(o,x,y))return 'probe';
    if(!S.fig||!P.field||S.tween)return null;
    const reach=touch?10:6;
    if(P.show==='line'){
@@ -1536,8 +2227,12 @@ const app={
    scrub(f,false);
    content(false)
  },
- grab(hit,x,y,o){if(hit==='trace'){this.move(hit,x,y,o);playback(false)}},
- move(hit,x,y,o){
+ grab(hit,x,y,o,e){
+   if(hit==='trace'){this.move(hit,x,y,o);playback(false)}
+   else if(hit==='probe')grabPoint(x,y,o,e)
+ },
+ drop(hit){if(hit==='probe'){probeHover=false;dirtyAll()}},
+ move(hit,x,y,o,e){
    if(hit==='trace'){
      if(!lastTrace)return;
      const {points,spin}=lastTrace;
@@ -1550,27 +2245,11 @@ const app={
      }
      scrub(mod(.5+spin*t),false);return
    }
-   if(!S.fig){
-     const p=o.plane(x,y,X,Z);
-
-     if(p){
-       P.radius=clamp(round(hypot(...p)*50)/10,2,10);
-       if(hypot(...p)>.12)P.theta=round(atan2(-p[1],p[0])/DEG);
-     }else{
-       let t=(x-o.cx)/o.k;
-       P.radius=clamp(round(abs(t)*50)/10,2,10);
-       P.theta=round(atan2(-o.R[2]*Math.sign(t),o.R[0]*Math.sign(t))/DEG)
-     }
-   }else{
-     const n=S.fig===1,[u,v]=o.project(mul(n?X:Y,n?.155:.126)),dx=u-o.cx,dy=v-o.cy,t=dx*dx+dy*dy;
-     let s=t>.5?((x-o.cx)*dx+(y-o.cy)*dy)/t:((n?x-o.cx:o.cy-y)/o.k/(n?.155:.126));
-     P.pos=clamp(round(s*10)/10,n?-18:-10,n?18:10)
-   }
-   this.side();updateControls()
+   if(hit==='probe')dragPoint(x,y,o,e.shiftKey)
  },
  draw(c,view){
    const i=S.fig,a=P.radius*.126;
-   const opt={size:(R,U)=>[R,U].map(d=>{
+   const opt={include:view&&P.probe?fieldPoint({mini:true}):null,size:(R,U)=>[R,U].map(d=>{
      const V=abs(d[1]),z=hypot(d[0],d[2]);
      if(i===0)return max(2.44*z,V*1.93,V*1.14+z*1.39);
      const sol=i===1,n=sol?0:1;
@@ -1585,7 +2264,7 @@ const app={
    })};
    const o=scene(c,view,[3.25,1.9,1.89],opt);
    if(!i)wireScene(o);else magneticBody(o,i===1);
-   probe(o);o.finish()
+   probe(o);o.finish();if(!o.mini)probeOverlay(o)
  },
  lessons(){
    if(S.fig===0)lessons('从电流判断磁场方向',[
@@ -1595,13 +2274,13 @@ const app={
    ],['俯视时电流垂直纸面向外，在导线右侧放一枚小磁针，它的 N 极指向哪里？',['纸面上方','纸面下方','导线中心'],0,'右手拇指朝向自己，四指逆时针弯曲，所以右侧磁场指向纸面上方。']);
    else if(S.fig===1)lessons('从绕线方向找到磁极',[
      ['判断 N 极','四指随 <span class="copper"><i>I</i></span>　拇指指 <span class="force">N</span>','从某一端沿轴线看，电流逆时针绕行，这一端就是 N 极。切到侧视图，相当于从右端看。'],
-     ['比较轴上场强','<i>B</i>₀ = '+frac('μ₀<i>NI</i>','√(ℓ² + 4<i>R</i>²)'),'均匀绕制的空心线圈长 ℓ = 24 cm、半径 R = 4 cm。按连续绕组计算中心值，忽略引线。压缩远场只改变画法，不影响读数。'],
+     ['比较轴上场强','<i>B</i>₀ = '+frac('μ₀<i>NI</i>','√(ℓ² + 4<i>R</i>²)'),'均匀绕制的空心线圈长 ℓ = 24 cm、半径 R = 4 cm。线圈按连续绕组计算，忽略引线。压缩远场时，磁针沿图示切线，坐标和读数仍按实际位置计算。'],
      ['线圈足够长','<i>B</i> ≈ μ₀<i>nI</i>　<i>n</i> = '+frac('<i>N</i>','ℓ'),'长度远大于直径时，管内中部的磁感线近似平行、等距。箭头移动只标示磁场方向。']
    ],['保持绕线方式不变，只把电源两极对调，螺线管的磁极如何变化？',['保持不变','N、S 互换','两端都是 N 极'],1,'电流反向后，右手四指的弯曲方向和拇指的指向都随之反转。']);
    else lessons('把一匝线圈看成环形电流',[
      ['俯视判断','<span class="copper">↺</span> 环内 <span class="field">⊙</span>　环外 <span class="field">⊗</span>','从上方看，若电流沿逆时针，环内磁场向上，环外向下。符号表示圆环平面上的方向。箭头移动只标示磁场方向。'],
      ['圆心处','<i>B</i>₀ = '+frac('μ₀<i>I</i>','2<i>R</i>'),'在真空中，细圆环的中心磁感应强度与电流成正比，与环半径成反比。'],
-     ['移到轴上','<i>B</i> = '+frac('μ₀<i>IR</i>²','2(<i>R</i>² + <i>z</i>²)<sup>3/2</sup>'),'拓展公式。z 为沿圆环轴线到圆心的有向距离。取 z = 0 就得到圆心磁场，向上下两侧移动时大小对称。']
+     ['移到轴上','<i>B</i> = '+frac('μ₀<i>IR</i>²','2(<i>R</i>² + <i>y</i>²)<sup>3/2</sup>'),'圆环平放在 xOz 平面，y 轴穿过环心。这条公式只适用于轴上。移到轴外时，需叠加整圈电流产生的磁场。']
    ],['从上方看，电流沿顺时针方向流动。环心处磁场如何标记？',['⊙ 向外','⊗ 向里','场强为零'],1,'右手四指顺时针弯曲，拇指指向纸面内。']);
  }
 };
