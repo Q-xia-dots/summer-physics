@@ -253,11 +253,17 @@ section[id]{scroll-margin-top:100px}
   display:flex;align-items:center;gap:22px;flex-wrap:wrap;
   margin-top:26px;padding-top:17px;border-top:1px solid var(--line);
 }
-.roadmap .label{font-size:8px;font-weight:700;letter-spacing:.18em;color:var(--red)}
+.roadmap .label{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--red)}
 .roadmap ul{display:flex;flex-wrap:wrap;gap:9px 24px;list-style:none;margin:0;padding:0}
-.roadmap li{position:relative;padding-left:12px;font-size:9.5px;letter-spacing:.05em;color:var(--muted)}
+.roadmap li{position:relative;padding-left:12px;font-size:12px;letter-spacing:.05em;color:var(--ink-soft)}
 .roadmap li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;border:1px solid rgba(36,35,31,.28)}
-.roadmap .more{margin-left:auto;font-size:9px;color:var(--muted);letter-spacing:.06em}
+.model-catalog:not([hidden]) + .roadmap{display:none}
+.roadmap a{display:inline-block;text-decoration:none}
+.roadmap a:hover{color:var(--red-deep);text-decoration:underline;text-underline-offset:4px}
+.category-view-bar{scroll-margin-top:94px}
+.category-heading h3{scroll-margin-top:196px}
+.category-entry{scroll-margin-block:90px 20px}
+.model-feature[data-category="thermal"] .feature-copy h3{font-size:clamp(29px,3.65vw,50px);line-height:1.18}
 
 /* ------------------------------------------------------------------ principles */
 .principles{
@@ -342,7 +348,7 @@ section[id]{scroll-margin-top:100px}
   .model-feature{padding:22px 0 24px}
   .feature-copy h3{font-size:40px}
   .roadmap{gap:12px}
-  .roadmap .more{display:none}
+  .roadmap li{line-height:2}
   .principles .section{padding:56px 0 42px}
   .principle h3{font-size:23px}
   .about{padding:64px 0 58px}
@@ -499,6 +505,12 @@ section[id]{scroll-margin-top:100px}
   .category-entry p{min-height:54px}
   .category-entry .portal-foot{padding-top:12px}
   .category-view-bar{margin-bottom:0}
+}
+@media(max-width:360px){
+  .nav-inner{gap:6px}
+  .nav-inner .brand{gap:5px}
+  .nav-inner .brand-name{font-size:17px}
+  .nav-cta{gap:4px;padding-inline:8px}
 }
 @media(max-width:420px){
   .category-entry{min-height:176px}

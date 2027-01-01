@@ -31,6 +31,11 @@
 - `models/waves.html`：振动与波，包含单点振动、波的形成和波的叠加。
 - `models/optics.html`：光的干涉与衍射，包含双缝干涉、劈尖干涉、牛顿环、单缝衍射和圆孔衍射。
 - `models/geometric-optics.html`：光的折射、反射与全反射，包含三种实验模式、正视/立体视角、可拖动光源、介质折射率、临界角、光速与波长、波前演示和公式区。
+- `models/molecular-kinetic-theory.html` 分子动理论（热学），支持扩散、布朗运动、分子力与势能。
+- `models/ideal-gas.html` 理想气体的状态变化（热学），支持等温变化、等压变化、等容变化。
+- `models/bohr-levels.html` 玻尔能级图（近代物理），支持发射光子、吸收与电离、谱线计数。
+- `models/photoelectric-effect.html` 光电效应（近代物理），支持光电管、伏安特性、能量与频率。
+- `models/vertical-circle.html` 竖直圆周运动（力学），支持轻绳、轻杆、同速对照。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -60,7 +65,12 @@ summer-physics/
 │   ├── left-right-hand-rules.html
 │   ├── waves.html
 │   ├── optics.html
-│   └── geometric-optics.html
+│   ├── geometric-optics.html
+│   ├── molecular-kinetic-theory.html
+│   ├── ideal-gas.html
+│   ├── bohr-levels.html
+│   ├── photoelectric-effect.html
+│   └── vertical-circle.html
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -83,6 +93,11 @@ summer-physics/
 │   ├── waves-preview.webp
 │   ├── optics-preview.webp
 │   ├── geometric-optics-preview.webp
+│   ├── molecular-kinetic-theory-preview.webp
+│   ├── ideal-gas-preview.webp
+│   ├── bohr-levels-preview.webp
+│   ├── photoelectric-effect-preview.webp
+│   ├── vertical-circle-preview.webp
 │   └── rough-double-rod-reference.png
 └── README.md
 ```
@@ -112,7 +127,21 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库先展示五大物理板块入口，点击后进入对应板块，并可返回板块入口。当前 19 个模型中，力学 8 个（单摆、天体轨道、动量守恒、木块斜面、共点力、连接体、平抛与斜抛、振动与波），电磁学 9 个（静电场、单杆运动、双杆运动、动态圆与磁聚焦、质谱仪与回旋加速器、配速法与摆线、交流发电机、电流的磁场、左手定则与右手定则），光学 2 个（光的干涉与衍射、光的折射/反射与全反射）；热学和近代物理保留板块与空状态，后续模型继续追加。
+首页模型库有 24 个入口，力学 9 个、电磁学 9 个、光学 2 个、热学 2 个、近代物理 2 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
+
+首页按每张模型卡片的 `data-category` 属性分组，取值与板块按钮的 `data-category-entry` 对应。添加模型时一并更新静态计数、预览图、模式链接和页脚。浏览器会按卡片数量校准计数。
+
+### 五个基础模型
+
+每个模型独立运行。页面右上角可返回所属板块，切换实验时网址中的 `?mode=` 参数同步更新，便于分享课堂演示。
+
+| 板块 | 页面 | 可直达的实验模式 |
+| --- | --- | --- |
+| 热学 | [分子动理论](models/molecular-kinetic-theory.html) | [扩散](models/molecular-kinetic-theory.html?mode=diffusion) · [布朗运动](models/molecular-kinetic-theory.html?mode=brown) · [分子力与势能](models/molecular-kinetic-theory.html?mode=force) |
+| 热学 | [理想气体的状态变化](models/ideal-gas.html) | [等温变化](models/ideal-gas.html?mode=isothermal) · [等压变化](models/ideal-gas.html?mode=isobaric) · [等容变化](models/ideal-gas.html?mode=isochoric) |
+| 近代物理 | [玻尔能级图](models/bohr-levels.html) | [发射光子](models/bohr-levels.html?mode=emit) · [吸收与电离](models/bohr-levels.html?mode=absorb) · [谱线计数](models/bohr-levels.html?mode=series) |
+| 近代物理 | [光电效应](models/photoelectric-effect.html) | [光电管](models/photoelectric-effect.html?mode=tube) · [伏安特性](models/photoelectric-effect.html?mode=voltage) · [能量与频率](models/photoelectric-effect.html?mode=energy) |
+| 力学 | [竖直圆周运动](models/vertical-circle.html) | [轻绳](models/vertical-circle.html?mode=string) · [轻杆](models/vertical-circle.html?mode=rod) · [同速对照](models/vertical-circle.html?mode=compare) |
 
 所有模型页左上角都保留对应板块的返回按钮，点击后通过 `#category-mechanics`、`#category-electromagnetism` 或 `#category-optics` 直接返回所属模型列表，同时保留原来的 `← summer物理` 首页链接。
 

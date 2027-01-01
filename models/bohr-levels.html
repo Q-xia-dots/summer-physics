@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e6">
+<meta name="description" content="点选两条能级，读出光子的能量和波长。比较一个原子与一群原子，理解谱线数的差别。"><title>玻尔能级图 · summer物理</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23b9432c'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;--ink:#252b27;--soft:#555e55;--sub:#706f62;--paper:#f4efe4;--ivory:#fffcf5;--wash:#efeadd;--r:#b03d26;--red:#c54b32;--teal:#126864;--gold:#915a12;--greenbg:#e7f0e9;--border:#ded9cc;--a:rgba(39,51,42,.13);--serif:"Noto Serif SC","Songti SC","STSong",SimSun,serif;--math:"Cambria Math","Times New Roman",Georgia,serif;--number:"Cascadia Mono",Consolas,monospace;font:15px/1.6 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 0 0,#faf7ef,transparent 52%),var(--paper);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}button,a,input,select,summary{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,select{cursor:pointer}button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;font-weight:590;gap:6px;line-height:1.28;transition:color .14s,background .14s,border-color .14s}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #c2702d;outline-offset:3px}button:disabled{opacity:.42;cursor:default}svg{height:18px;width:18px;flex:none}a{color:var(--teal);text-underline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.26}i{font-family:var(--math)}h2{font-size:23px}h3{font-size:19px}small,.code,.smallTitle{font-size:11px;font-weight:670;letter-spacing:.13em;color:var(--r)}
+.wrap{max-width:1720px;margin:auto;padding:0 clamp(22px,2.45vw,42px) 18px}.brandrow,.headtools,.mast,.lab,.sceneTop,.state,.transport,.consoleHd,.rline,.chapter,.quizHead,footer,.tips,.speed,.toptools{display:flex;align-items:center}.brandrow,.headtools{gap:14px}.brandrow{height:60px;border-bottom:1px solid var(--a)}.brand{font:800 21px/1 var(--serif);gap:10px}.brand svg{width:38px;height:26px}.brand i{font:italic 700 25px Georgia,"Times New Roman",serif}.slash{font:italic 16px Georgia;color:#b3ab99}.topic{color:var(--soft);font-size:14px;letter-spacing:.1em}.code{font-size:12px}.headtools{margin-left:auto;gap:24px}.iconText,.link{color:var(--soft);font-size:13px;letter-spacing:.025em}.iconText svg,.link svg{width:16px;height:16px}.link{color:var(--teal);gap:4px}
+.mast{justify-content:space-between;gap:12px;padding:22px 0 19px}.mast h1{font-size:clamp(37px,3.35vw,55px);letter-spacing:.045em;line-height:1.16}.question{color:var(--soft);margin-top:8px;font-size:clamp(14px,1.02vw,17px)}#modes,.group,.speed,.smalltabs{display:flex;background:#eae5d9;border:1px solid #e0dacb;padding:4px;border-radius:12px;gap:3px}#modes{flex:none;align-self:center}#modes button,.group button,.speed button,.smalltabs button{border-radius:8px;color:var(--soft);min-height:34px;padding:7px 12px;flex:1 1 auto;font-size:14px;white-space:nowrap}#modes button{min-height:41px;padding:9px clamp(15px,1.55vw,28px);font-size:15px}#modes button[aria-pressed=true],.play{background:var(--ink);color:#fffdf6;box-shadow:0 3px 6px #2a231415}.smalltabs{display:none}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(347px,27vw,415px);gap:clamp(15px,1.45vw,24px);align-items:start}.arena,.console,.quiz{border:1px solid var(--border);border-radius:22px;background:#fffdf7d9;box-shadow:0 8px 20px -11px #6f51361f,inset 0 1px #fff}.arena{background:radial-gradient(#9b814415 .87px,transparent .93px) 7px 9px/19px 19px,radial-gradient(ellipse at 40% 34%,#fffdf7,#f9f5eb 84%);min-width:0;overflow:hidden;align-self:stretch;display:flex;flex-direction:column}.sceneTop{padding:15px 20px 6px;min-height:55px;gap:9px}.state{gap:9px;flex:1 1 0;min-width:0;font-size:14px;line-height:1.4;letter-spacing:.015em}.state b{font-weight:660}.lamp{border-radius:100%;flex:none;width:8px;height:8px;background:var(--teal);box-shadow:0 0 0 4px #1e797311;margin:0 2px 0 3px}.paused .lamp{background:#aa701d;box-shadow:0 0 0 4px #ba841717}.toptools{gap:6px}.sqr,.chip,.transport>button,.quick button,.options button{border:1px solid #dcd7c8;border-radius:8px;min-height:34px;background:#fffdf6cc;padding:6px 12px;font-size:13px}.sqr{width:35px;padding:0;flex:none}.chip.on,.quick button[aria-pressed=true],.chip[aria-pressed=true]{border-color:#b4cbc3;background:var(--greenbg);color:var(--teal)}
+.machines{display:grid;grid-template-columns:56fr 44fr;align-items:center;flex:1;margin:3px 8px 0;position:relative}.pane{min-width:0;position:relative}.pane.right:after{content:"";position:absolute;left:0;top:5%;height:90%;width:1px;background:linear-gradient(transparent,#ddd7c9 14%,#ddd7c9 86%,transparent);pointer-events:none}.pane canvas{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}.left canvas{aspect-ratio:560/455}.right canvas{aspect-ratio:440/455}.tips{justify-content:center;gap:7px;color:#655f52;font-size:13px;min-height:37px;padding:1px 15px 12px;text-align:center}.tips>span:first-child{display:flex;align-items:center;color:var(--gold)}.tips svg{width:16px;height:16px}
+.metrics{background:#f6f3e9e6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 3px;border-block:1px solid var(--a);margin-top:auto}.reading{padding-inline:6px;text-align:center;font-variant-numeric:tabular-nums}.reading+.reading{border-left:1px solid var(--a)}.key{color:var(--soft);font-size:13px;display:block;line-height:1.44}.reading strong{line-height:1.23;display:block;margin-top:6px;font-family:var(--number),sans-serif;font-size:clamp(18px,1.55vw,25px);font-weight:620;white-space:nowrap}.reading em{font-style:normal;font-family:system-ui,sans-serif;font-size:.66em;font-weight:540;margin-left:.22em}.hot{color:var(--r)}.fresh{color:var(--teal)}.brass{color:var(--gold)}
+.transport{padding:14px 20px;gap:9px;background:#fffcf6ce}.transport>button{padding:9px 18px;min-height:40px;font-size:14px}.transport .play{background:var(--ink);color:white;min-width:118px;border-color:var(--ink)}.transport svg{width:17px;height:17px}.speed{margin-left:auto;padding:3px;background:#eeeade;border-color:transparent}.speed button{font-variant-numeric:tabular-nums;font-size:13px;min-width:48px;min-height:31px}.group button[aria-pressed=true],.speed button[aria-pressed=true],.smalltabs button[aria-pressed=true]{background:#fffdf7;color:var(--teal);box-shadow:0 2px 4px #37230b10}
+.console{padding:21px 23px 22px;display:flex;flex-direction:column;align-self:stretch;min-width:0}.consoleHd,.rline,.chapter,.quizHead,footer{justify-content:space-between;gap:15px}.consoleHd{padding-bottom:14px;border-bottom:1px solid var(--a)}.consoleHd small{font:700 10px/1.4 system-ui;letter-spacing:.175em;display:block;margin-bottom:4px}.consoleHd h2{letter-spacing:.05em}.consoleHd .link{align-self:flex-end;margin-bottom:2px}.control{margin-top:15px}.control .label,.rline label,.smallTitle{font-size:14px;letter-spacing:.015em;font-weight:660}.control .label{margin-bottom:6px;display:block}.note,.control .note{color:var(--sub);font-size:12.5px;line-height:1.58;margin:6px 0 0}.group{background:#efebe1;border:0;border-radius:9px;padding:3px}.group button{min-height:33px;font-size:13px;padding:7px 6px;border-radius:6px;min-width:0}.quick{display:flex;gap:7px;flex-wrap:wrap}.quick button{flex:auto;padding:8px 8px;min-height:36px;white-space:normal}.quick .emphasis{color:var(--teal);border-color:#afc8bb;background:#f0f6ef}.rline{min-height:29px}.rline i,.key i{font:italic 1.16em var(--math)}.inputpair{display:inline-flex;gap:6px;align-items:baseline;color:var(--soft);font-size:13px;flex:none;font-variant-numeric:tabular-nums}.inputpair input{appearance:textfield;-moz-appearance:textfield;border-radius:6px;border:1px solid #e2dfd4;background:#fbf8f1;color:var(--teal);font:620 15px/1.25 var(--number);padding:4px 7px;text-align:right;width:75px}.inputpair input::-webkit-inner-spin-button,.inputpair input::-webkit-outer-spin-button{appearance:none}
+input[type=range]{--p:0%;display:block;margin:3px 0;width:100%;height:24px;padding:0;background:linear-gradient(90deg,var(--red) var(--p),#e3ddcf var(--p)) no-repeat center/100% 3px;appearance:none;cursor:pointer;accent-color:var(--r);touch-action:none}input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--red);background:#fffdf7;box-shadow:0 0 0 3px #c54b3210}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;border:2px solid var(--red);background:#fffdf7}.limits{display:flex;justify-content:space-between;font:12px var(--number);color:#787062;margin-top:-4px}
+.observe{background:linear-gradient(110deg,#edf2e9,#edf2eb);color:#244b40;position:relative;border-radius:12px;padding:14px 16px;margin-top:auto}.observe p{font-size:14px;line-height:1.72}#controls{padding-bottom:17px}#resultLabel{color:var(--teal);font-size:13px;letter-spacing:.07em;margin-bottom:4px}.observe strong{color:#074f49}.feedback{font-size:14px}.check{display:inline-flex;gap:8px;align-items:center;font-size:13px}.check input{accent-color:var(--teal);height:17px;width:17px}
+.study{margin:30px 0 21px}.chapter{align-items:baseline}.chapter h2{font-size:25px;line-height:1.4}.chapter>span{color:var(--sub);font-size:13px}.theory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:14px}.formula{background:#fffdf6af;border:1px solid var(--border);border-radius:17px;padding:20px 22px;min-width:0}.formula h3{display:flex;align-items:center;gap:10px}.formula h3 span{color:var(--r);font:italic 17px Georgia}.formula p{color:var(--soft);line-height:1.79;font-size:14px}.math{font:23px/1.5 var(--math);margin:15px 0 13px;min-height:58px;display:flex;align-items:center;flex-wrap:wrap;gap:.05em .6em;color:#174e4b}.formula .math i{font-style:italic}.math>span{white-space:nowrap;display:inline-block}.math sub,.math sup,.readEq sub,.readEq sup{font-size:.67em;line-height:0;position:relative;vertical-align:baseline}.math sub,.readEq sub{bottom:-.29em}.math sup,.readEq sup{top:-.56em}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.22;margin:0 .05em;font-size:.9em}.frac>span{padding:2px 5px}.frac>span:first-child{border-bottom:1.25px solid currentColor}.root{display:inline-block;border-top:1.3px solid currentColor;line-height:1.1;padding:2px 2px 0 0}
+.quiz{padding:20px 24px;margin-top:18px;background:#fffdf6a6;border-radius:17px}.quiz h3{margin-top:6px}.quizHead .link{flex:none}.options{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.options button{flex:1 1 180px;justify-content:flex-start;padding:12px 16px;font-size:14px}.options b{color:var(--gold);font-family:Georgia;margin-right:8px}.options .rightAns{background:#e9f2eb;border-color:#9dbcaf;color:#134e3f}.options .wrongAns{background:#fcf1eb;color:#983518;border-color:#e5b2a7}#feedback{margin:12px 0 0;font-size:15px}footer{color:var(--sub);border-top:1px solid var(--border);padding:18px 0;font-size:13px}.study{scroll-margin-top:12px}
+#guide{padding:0;background:#fffcf5;border:1px solid var(--border);border-radius:20px;color:var(--ink);width:min(570px,93vw);max-height:87dvh;box-shadow:0 22px 105px #24130638}#guide::backdrop{background:#201b1570;backdrop-filter:blur(2px)}.gl{padding:26px}.gl h3{font-size:17px;margin:22px 0 7px}.gl p{color:var(--soft);margin-top:8px}.gl .fine{font-size:13px;margin-top:12px}.gl kbd{font:13px var(--number);display:inline-block;background:#f4eee3;padding:4px 7px;margin:2px 5px 2px 0;border:1px solid var(--border);border-radius:5px}.gl .chapter{align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border)}
+@media (hover:hover){.iconText:hover,.link:hover{color:var(--r)}.sqr:hover,.chip:hover,.quick button:hover,.transport>button:not(.play):hover,.options button:hover{border-color:#9cb6ac;color:var(--teal)}.play:hover{background:#11635e}.group button:not([aria-pressed=true]):hover,#modes button:not([aria-pressed=true]):hover{color:var(--r)}}
+body.enlarged{overflow:hidden}.enlarged #experiment{position:fixed;inset:0;background:var(--paper);z-index:10;overflow:auto;padding:0 2vw 30px;height:100dvh}.enlarged .mast{padding:15px 0}.enlarged .mast h1{font-size:30px}.enlarged .question{display:none}.enlarged .arena{min-height:calc(100dvh - 96px)}.enlarged .machines{max-width:min(100%,calc((100dvh - 335px)*2.2));min-width:min(680px,100%);align-self:center;width:100%;margin:0 auto}.enlarged .console{align-self:start}.enlarged .sceneTop{padding-top:12px}
+@media(max-height:825px) and (min-width:1041px){.brandrow{height:50px}.mast{padding:14px 0}.mast h1{font-size:37px}.question{margin-top:4px}.console{padding:16px 20px}.control{margin-top:11px}.consoleHd{padding-bottom:11px}.transport{padding:10px 18px}.metrics{padding:12px 0}.tips{min-height:30px;padding-bottom:7px}.sceneTop{padding-top:9px;min-height:49px}.machines{align-self:center;width:calc(100% - 16px);max-width:max(750px,calc((100dvh - 360px)*2.198))}.observe{padding:12px 14px}.observe p{font-size:13.5px}}
+@media(max-width:1200px){.wrap{padding-inline:20px}.lab{grid-template-columns:minmax(0,1fr) 330px}.console{padding-inline:17px}.sceneTop{padding-inline:14px}.transport{padding-inline:14px;gap:6px}.transport>button{padding-inline:13px}.transport .play{min-width:87px}.speed button{padding-inline:8px;min-width:42px}.formula{padding:18px}.math{font-size:21px}}
+@media(max-width:1040px){.lab{grid-template-columns:minmax(0,1fr);gap:14px}.mast{flex-wrap:wrap}.console{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.55fr);gap:14px 25px;padding:19px 23px}.consoleHd{grid-column:1/-1}.observe{margin:auto 0;align-self:start}#controls{padding-bottom:1px}#controls>.control:first-child{margin-top:0}.theory{gap:10px}.arena{min-height:0!important}.enlarged .machines{min-width:100%;max-width:none}.study{margin-top:20px}.chapter h2{font-size:23px}.formula h3{font-size:18px}}
+@media(max-width:790px){.wrap{padding-inline:15px}.theory{grid-template-columns:1fr}.math{min-height:0;font-size:23px;margin-block:12px}.console{display:flex;gap:12px;padding:18px;align-items:stretch}.observe{align-self:stretch}.chapter{align-items:start;flex-direction:column;gap:4px}.gl .chapter{flex-direction:row}.mast{gap:14px;padding:16px 0}#modes{width:100%}#modes button{padding:9px;min-height:37px}.controls{gap:12px}footer{flex-wrap:wrap}.headtools{gap:14px}.topic,.code{font-size:12px}.brandrow{gap:10px}}
+@media(max-width:710px){.smalltabs{display:flex;margin:6px auto 0;background:transparent;border:none;border-bottom:1px solid var(--a);border-radius:0;padding:0;width:calc(100% - 32px);gap:10px}.smalltabs button,.smalltabs button[aria-pressed=true]{min-height:33px;padding:5px 6px;flex:1;border-radius:0;background:transparent;box-shadow:none;font-size:13px}.smalltabs button[aria-pressed=true]{border-bottom:2px solid var(--teal);margin:0 0 -1px}.machines,.enlarged .machines{display:block;align-self:center;width:calc(100% - 6px);max-width:520px;margin:5px 0 0;min-width:0}.machines[data-view="0"] .right,.machines[data-view="1"] .left{display:none}.pane.right:after{display:none}.pane.right{max-width:412px;margin:auto}.arena{display:flex;border-radius:17px}.sceneTop{padding:10px 12px 1px;gap:6px;min-height:45px}.state{font-size:13px;letter-spacing:0;gap:7px}.toptools{gap:4px}.chip{font-size:12.5px;padding:6px 8px;min-height:31px}.sqr{min-height:32px;width:32px}.tips{font-size:12px;line-height:1.48;padding:4px 11px 9px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 0;padding:11px 3px}.key{font-size:12px}.reading strong{font-size:18px;margin-top:3px}.reading:nth-child(odd){border-left:none}.transport{gap:4px;padding:10px 12px}.transport>button{padding:7px 9px;min-width:32px;min-height:36px}.transport .play{min-width:79px}.speed{gap:1px;padding:2px}.speed button{min-width:34px;min-height:30px;font-size:12px;padding:4px 6px}.transport>button:not(.play) span{display:none}.mast h1{font-size:33px}.question{line-height:1.5;margin-top:6px;font-size:14px}.brand{font-size:17px;gap:6px}.brand svg{width:30px}.brand i{font-size:20px}.headtools .iconText{font-size:12px;gap:4px}.brandrow{height:50px}.code,.code+.slash,.topic+.slash{display:none}.controls{gap:11px}.quiz{padding:17px}.quiz h3{font-size:17px;line-height:1.53}.quizHead{align-items:flex-start;gap:7px}.quizHead .link{font-size:12px}.options button{flex:1 1 120px;padding:9px 10px}.quiz .smallTitle{font-size:13px}.console{border-radius:17px}.math{font-size:22px}.enlarged .mast{padding:9px 0}.enlarged .mast h1{font-size:25px}.enlarged .question{display:none}.enlarged #experiment{padding-inline:9px}.note{font-size:13px}}
+@media(max-width:490px){.topic,.slash{display:none}.wrap{padding-inline:10px}.mast{gap:12px;padding:12px 1px}.brandrow{gap:7px}.headtools{gap:10px}#modes button{font-size:14px;padding:7px;min-height:34px}.console{padding:15px}.inputpair input{font-size:16px}.question{font-size:13px}.options button{flex-basis:100%}.chapter>span{font-size:12px}.formula{padding:16px}.math{font-size:21px}.control{margin-top:13px}}
+@media(max-width:360px){.transport{padding-inline:7px}.transport .play{min-width:68px;padding-inline:8px}.toptools .chip{padding-inline:5px}.state{font-size:12px}.brandrow{height:46px}.brand{font-size:15px}.brand svg{width:24px}.brand i{font-size:18px}.headtools{gap:8px}.headtools svg{display:none}.mast h1{font-size:30px}#modes button{padding-inline:5px}.console{padding-inline:13px}.gl{padding:18px}.quick button{font-size:12.5px}.group button{font-size:12px}.formula{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Keep the controls above the fold on classroom projectors. */
+@media(min-width:1041px) and (max-height:875px){
+ .brandrow{height:46px}.mast{padding-block:11px}.mast h1{font-size:35px}.question{margin-top:3px}.machines{align-self:center;width:calc(100% - 16px);max-width:max(695px,calc((100dvh - 371px)*2.195))}.sceneTop{padding-block:9px 4px;min-height:47px}.transport{padding-block:9px}.metrics{padding-block:10px}.tips{min-height:27px;padding-bottom:6px}.console{padding-block:14px}.control{margin-top:10px}.consoleHd{padding-bottom:9px}.observe{padding-block:10px}
+}
+@media(min-width:1041px) and (max-height:744px){
+ .mast{padding-block:9px}.mast h1{font-size:32px}.question{font-size:13px}.consoleHd small{display:none}.consoleHd h2{font-size:22px}.console{padding-block:12px}.note,.control .note{line-height:1.4}.limits{font-size:11.5px}.metrics{padding-block:8px}.reading strong{margin-top:4px}.control{margin-top:8px}.transport>button{min-height:37px;padding-block:7px}.transport{padding-block:8px}.observe p{line-height:1.6}
+}
+@media(min-width:791px) and (max-width:1040px){.mast h1{font-size:33px}.mast{padding-block:17px}.question{margin-top:6px}.mast>div{flex:1;min-width:320px}.console{grid-template-columns:minmax(0,1fr) minmax(240px,.7fr)}.math{font-size:19px}.formula h3{font-size:17px}.formula{padding:15px}}
+@media(max-width:505px){.sceneTop.compact{flex-wrap:wrap}.sceneTop.compact .state{flex-basis:calc(100% - 65px);padding-left:3px}.sceneTop.compact .toptools{order:3;flex:1 1 100%}.sceneTop.compact .toptools .chip{flex:auto}.headtools .iconText{font-size:12px}.options button{min-height:42px}.inputpair input{width:80px}.gl .keys{display:none}}
+@media(max-width:355px){.sceneTop{padding-inline:8px}.state{overflow-wrap:anywhere}.brandrow{gap:4px}.brand{gap:4px}.headtools{gap:6px}.headtools .iconText{font-size:11px}.gl .chapter h2{font-size:20px}}
+@media (min-width:1041px){.enlarged .machines{max-width:min(100%,calc((100dvh - 311px)*2.197));min-width:min(660px,100%)}.enlarged .console{align-self:stretch}.enlarged .lab{max-width:1920px;margin:auto}.enlarged .mast{max-width:1920px;margin:auto}}
+@media (min-width:711px) and (max-width:1040px) and (max-height:580px){.enlarged .mast{padding:7px 0}.enlarged .mast h1{font-size:22px}.enlarged .tips{display:none}.enlarged .metrics{padding:6px 0}.enlarged .reading strong{margin-top:2px;font-size:16px}.enlarged .transport{padding-block:6px}}
+#jumpLab{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:15px;color:var(--ivory);background:var(--ink);padding:10px 16px;border-radius:30px;box-shadow:0 4px 16px #33271324;z-index:12;font-size:13px}
+@media(min-width:1041px){#jumpLab{display:none!important}}
+@media(prefers-reduced-motion:reduce){.enlarged #experiment,html{scroll-behavior:auto}}
+.brandrow a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
+a.brand{color:var(--ink)}a.brand:hover{color:var(--r)}.sectionBack{gap:5px;font-weight:590}.sectionBack svg{width:16px}
+@media(max-width:420px){.brandrow .sectionBack svg{display:block;width:14px}.sectionBack{gap:3px}.headtools{gap:10px}}
+@media(max-width:355px){.sectionBack{gap:1px}.headtools{gap:6px}.brandrow .sectionBack svg{display:none}}
+</style>
+</head><body>
+<main class="wrap">
+<header class="head">
+  <div class="brandrow"><a class="brand" href="../index.html" aria-label="返回 summer物理 首页" title="返回首页"><svg viewBox="0 0 44 30" aria-hidden="true"><g stroke="#bb4229" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M2 22H42M10 26H34M22 2v4M11 5l2 4M3 12l4 2M33 5l-2 4M41 12l-4 2"/><path d="M10 20a12 12 0 0 1 24 0Z" fill="#c1492e"/></g></svg><strong><i>summer</i> 物理</strong></a>
+    <span class="slash"> / </span><span class="topic">近代物理</span>
+    <span class="slash"> / </span><span class="code">实验 23</span>
+    <div class="headtools"><a class="iconText sectionBack" href="../index.html#category-modern" aria-label="返回近代物理板块"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回近代物理</a><button class="iconText" id="home" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 模型目录</button><button class="iconText" id="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4"/></svg> 实验说明</button></div>
+  </div>
+</header>
+<div id="experiment" class="experiment">
+  <div class="mast"><div><h1>玻尔能级图</h1><p class="question" id="question">氢原子从第 4 能级回到基态，能发出几种频率的光？</p></div>
+   <nav id="modes" aria-label="实验模式"></nav></div>
+  <div class="lab">
+    <section class="arena" aria-label="实验演示">
+      <div class="sceneTop"><div class="state"><span class="lamp"></span><b id="status"></b></div><div class="toptools" id="toptools"></div>
+        <button class="sqr full" id="full" aria-label="全屏演示" title="全屏演示 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+      </div>
+      <nav class="smalltabs" id="smalltabs" aria-label="切换画面"></nav>
+      <div class="machines" id="machines" data-view="0">
+        <div class="pane left"><canvas id="apparatus" aria-label="主实验装置"></canvas></div>
+        <div class="pane right"><canvas id="graph" aria-label="与实验联动的图像"></canvas></div>
+      </div>
+      <div class="tips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14V8a1.6 1.6 0 0 1 3.2 0v3-7a1.6 1.6 0 0 1 3.2 0v7-5a1.6 1.6 0 0 1 3.2 0v5-3a1.6 1.6 0 0 1 3.2 0v6c0 5-3 8-7 8-3.9 0-6-2.3-8.6-7.6-1.1-2 1.1-3.6 2.8-.4Z"/></svg></span><span id="hint"></span></div>
+      <div id="stats" class="metrics"></div>
+      <div class="transport">
+        <button id="play" class="play" title="播放或暂停 (空格)"></button>
+        <button id="step" title="向前推进一步 (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14l10-7-10-7Zm12 0v14"/></svg><span>单步</span></button>
+        <button id="reset" title="复位 (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6"/></svg><span>复位</span></button>
+        <div class="speed" id="speeds" aria-label="演示速度"></div>
+      </div>
+    </section>
+    <aside class="console"><div class="consoleHd"><div><small>EXPERIMENT</small><h2>实验参数</h2></div>
+       <button class="link" id="toStudy">看公式 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></button></div>
+       <div id="controls"></div>
+       <div class="observe"><div class="smallTitle" id="resultLabel">观察结果</div><p id="result"></p></div>
+    </aside>
+  </div>
+  <button id="jumpLab" hidden>↑ 返回实验</button>
+  <section class="study" id="study"><div class="chapter"><h2>从现象到规律</h2><span id="assumption"></span></div><div class="theory" id="theory"></div>
+    <div class="quiz"><div class="quizHead"><div><div class="smallTitle">随堂自测</div><h3 id="quiztitle"></h3></div>
+        <button class="link" id="quizreset">重新作答 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6"/></svg></button></div><div class="options" id="choices"></div><div id="feedback" role="status" hidden></div>
+    </div>
+  </section>
+</div>
+<footer><span>选择性必修第三册 · 原子结构</span><button id="help2" class="link">实验原理与适用范围 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4"/></svg></button></footer>
+</main>
+<dialog id="guide"><div class="gl"><div class="chapter"><div><small>SUMMER 物理</small><h2>玻尔能级图</h2></div><button class="sqr" aria-label="关闭" id="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="details"></div>
+<h3>课堂操作</h3><p>根据图下的操作提示，拖动带虚线环的物体或点选图中标记。参数值可直接输入，点“复位”恢复本页初始条件。</p><p class="keys"><kbd>空格</kbd>播放或暂停 <kbd>→</kbd>单步 <kbd>R</kbd>复位 <kbd>F</kbd>全屏</p>
+<h3>阅读与练习</h3><p>选择性必修第三册 · 原子结构<br><a href="https://zy.21cnjy.com/27194919" target="_blank" rel="noopener noreferrer">《氢原子光谱和玻尔的原子模型》学案 ↗</a></p><p class="fine">模型与图像可离线使用，打开参考资料需联网。图示经过放大或减速，物理量以标注和读数为准。</p></div></dialog>
+<script>
+(()=>{'use strict';
+const meta={"num":"03","key":"bohr","file":"玻尔能级图-可操控模型","title":"玻尔能级图","group":"近代物理","problem":"氢原子从第 4 能级回到基态，能发出几种频率的光？","modes":[["emit","发射光子"],["absorb","吸收与电离"],["series","谱线计数"]],"label":["能级图","原子与光谱"],"book":"选择性必修第三册 · 原子结构","source":"https://zy.21cnjy.com/27194919","ref":"《氢原子光谱和玻尔的原子模型》学案","intro":"点选两条能级，读出光子的能量和波长。比较一个原子与一群原子，理解谱线数的差别。"},icons={"expand":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5\"/></svg>","collapse":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6\"/></svg>","down":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v15m-6-6 6 6 6-6\"/></svg>","close":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 5 14 14M5 19 19 5\"/></svg>","back":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12H4m7-7-7 7 7 7\"/></svg>","step":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5v14l10-7-10-7Zm12 0v14\"/></svg>","help":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4v16l13-8z\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5h3v14H6zM15 5h3v14h-3z\"/></svg>","hand":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 14V8a1.6 1.6 0 0 1 3.2 0v3-7a1.6 1.6 0 0 1 3.2 0v7-5a1.6 1.6 0 0 1 3.2 0v5-3a1.6 1.6 0 0 1 3.2 0v6c0 5-3 8-7 8-3.9 0-6-2.3-8.6-7.6-1.1-2 1.1-3.6 2.8-.4Z\"/></svg>","logo":"<svg viewBox=\"0 0 44 30\" aria-hidden=\"true\"><g stroke=\"#bb4229\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M2 22H42M10 26H34M22 2v4M11 5l2 4M3 12l4 2M33 5l-2 4M41 12l-4 2\"/><path d=\"M10 20a12 12 0 0 1 24 0Z\" fill=\"#c1492e\"/></g></svg>"};
+const $=id=>document.getElementById(id), all=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const {PI,sin,cos,pow,atan2,floor,min,max,abs,sqrt,round,exp,hypot,ceil,log,acos}=Math,tau=PI*2;
+const clamp=(v,l,h)=>max(l,min(h,v)),mix=(a,b,f)=>a+(b-a)*f,near=(a,b,e=1e-8)=>abs(a-b)<e;
+const fix=(x,d=2)=>(abs(x)<.5*10**(-d)?0:x).toFixed(d),fmt=(x,d=2)=>fix(x,d).replace(/^-/, '−'),short=(x,d=2)=>String(+fix(x,d)).replace(/^-/, '−'),sign=(x,d=2)=>(x>=.5*10**(-d)?'+':'')+fmt(x,d);
+const randGen=seed=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+const wrap=(x,t=tau)=>((x%t)+t)%t;
+const prefReduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={tab:0,time:0,playing:!prefReduced,rate:1};
+const i=x=>'<i>'+x+'</i>',sub=(x,y)=>i(x)+'<sub>'+y+'</sub>',sup=(x,y)=>x+'<sup>'+y+'</sup>',frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',root=x=>'√<span class="root">'+x+'</span>';
+const clean=s=>s.replace(/<[^>]+>/g,''),setHTML=(e,x)=>{if(e._str!==x){e.innerHTML=x;e._str=x}};
+function box(label,contents,note=''){return '<div class="control">'+(label?'<div class="label">'+label+'</div>':'')+contents+(note?'<p class="note">'+note+'</p>':'')+'</div>'}
+const pressed=b=>b==null?'':' aria-pressed="'+!!b+'"';
+function btn(action,text,on=null,cls='',disabled=false){return '<button data-do="'+action+'" class="'+cls+'"'+pressed(on)+(disabled?' disabled':'')+'>'+text+'</button>'}
+function picks(key,title,arr,note=''){return box(title,'<div class="group">'+arr.map(e=>{const [v,t,disabled]=Array.isArray(e)?e:[e,e];return '<button data-key="'+key+'" data-value="'+v+'"'+pressed(S[key]===v)+(disabled?' disabled':'')+'>'+t+'</button>'}).join('')+'</div>',note)}
+function quick(title,items,note=''){return box(title,'<div class="quick">'+items.map(o=>btn(...o)).join('')+'</div>',note)}
+function chip(action,title,on=null){return btn(action,title,on,'chip')}
+function slider(key,label,unit,lo,hi,step,d=0,note='',limits=null){
+ const info=' data-field="'+key+'" data-dec="'+d+'" min="'+lo+'" max="'+hi+'" step="'+step+'" aria-label="'+clean(label)+' '+unit+'"',L=limits||[short(lo,4),short(hi,4)];
+ return box('','<div class="rline"><label for="r_'+key+'">'+label+'</label><span class="inputpair"><input id="n_'+key+'" type="number" inputmode="decimal"'+info+'>'+unit+'</span></div><input id="r_'+key+'" type="range"'+info+'><div class="limits"><span>'+L[0]+'</span><span>'+L[1]+'</span></div>',note)
+}
+const syncControls=()=>{
+ for(const el of all('[data-field]',$('controls'))){
+   const v=S[el.dataset.field];if(!Number.isFinite(v))continue;
+   if(el.type==='range'){if(+el.value!==v)el.value=String(v);el.style.setProperty('--p',clamp((v-el.min)/(el.max-el.min)*100,0,100)+'%')}
+   else if(document.activeElement!==el){const s=fix(v,+el.dataset.dec);if(el.value!==s)el.value=s}
+ }
+ for(const el of all('[data-key]',$('controls'))){const on=''+(String(S[el.dataset.key])===el.dataset.value);if(el.getAttribute('aria-pressed')!==on)el.setAttribute('aria-pressed',on)}
+};
+let lastRead=-1;
+function show({status,hint,stats,result,tools='',label='观察结果'}){
+  setHTML($('status'),status);setHTML($('hint'),hint);setHTML($('toptools'),tools);setHTML($('resultLabel'),label);setHTML($('result'),result);
+  const cells=$('stats').children;
+  stats.forEach(([k,v,u='',c=''],j)=>setHTML(cells[j],'<span class="key">'+k+'</span><strong class="'+c+'">'+v+(u?'<em>'+u+'</em>':'')+'</strong>'))
+}
+let activeQuiz;
+function learn(assumption,cards,quiz){
+ setHTML($('assumption'),assumption);
+ setHTML($('theory'),cards.map(([name,math,notes],k)=>'<article class="formula"><h3><span>0'+(k+1)+'</span>'+name+'</h3><div class="math">'+(Array.isArray(math)?math:[math]).map(f=>'<span>'+f+'</span>').join('')+'</div><p>'+notes+'</p></article>').join(''));
+ activeQuiz=quiz;setHTML($('quiztitle'),quiz[0]);quizClear();
+}
+function quizClear(){
+ $('choices').innerHTML=activeQuiz[1].map((text,j)=>'<button data-answer="'+j+'"><b>'+String.fromCharCode(65+j)+'</b>'+text+'</button>').join('');
+ $('feedback').hidden=true;
+}
+function quizAnswer(j){
+ const ok=j===activeQuiz[2];
+ for(const [k,b] of all('#choices button').entries()){b.className=k===j?(ok?'rightAns':'wrongAns'):'';b.setAttribute('aria-pressed',String(k===j))}
+ $('feedback').hidden=false;
+ $('feedback').innerHTML=ok?'<strong class="fresh">答对了。</strong>'+activeQuiz[3]:'<strong class="hot">再试一次。</strong>'+activeQuiz[4];
+}
+function heading(h,p){return '<h3>'+h+'</h3><p>'+p+'</p>'}
+function renderControls(){setHTML($('controls'),sim.controls());syncControls()}
+function play(flag){S.playing=!!flag;document.body.classList.toggle('paused',!flag);setHTML($('play'),flag?icons.pause+'暂停':icons.play+'播放');$('play').setAttribute('aria-label',flag?'暂停演示':'播放演示');lastRead=-1}
+function view(id){$('machines').dataset.view=id;all('#smalltabs button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===id)))}
+function viewNames(left,right){const v=+$('machines').dataset.view;setHTML($('smalltabs'),[left,right].map((t,k)=>btn('view-'+k,t,v===k)).join(''))}
+function ask(s){setHTML($('question'),s)}
+
+// Logical coordinates stay constant at any display size. Text is drawn on a HiDPI backing store.
+let g;
+const ink='#24332f',muted='#65695e',quiet='#868371',paper='#fffcf3',axis='#959281',grid='#b1a68b55',teal='#096d69',ocean='#1a837f',red='#bd432a',rose='#dc5339',gold='#a96310',amber='#d9912a',blue='#345e9a',purple='#79528f',sand='#d3bd91',white='#fffefa';
+const bodyFont='"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif',mathFont='"Cambria Math","Times New Roman",serif',monoFont='"Cascadia Mono",Consolas,monospace';
+function stroke(c,w=1,dash=[]){if(c){g.lineWidth=w;g.setLineDash(dash);g.strokeStyle=c;g.stroke();if(dash.length)g.setLineDash([])}}
+function paint(a,b,w,d){if(a){g.fillStyle=a;g.fill()}stroke(b,w,d)}
+function grad(x,y,a,b,...colors){const f=g.createLinearGradient(x,y,a,b);colors.forEach((c,j)=>f.addColorStop(Array.isArray(c)?c[0]:j/(colors.length-1),Array.isArray(c)?c[1]:c));return f}
+function rg(x,y,r,...colors){const f=g.createRadialGradient(x,y,0,x,y,r);colors.forEach((c,j)=>f.addColorStop(j/(colors.length-1),c));return f}
+function disk(x,y,r,c,s=null,w=1,d=[]){if(r<=0)return;g.beginPath();g.arc(x,y,r,0,tau);paint(c,s,w,d)}
+function ellipse(x,y,rx,ry,c,s=null,w=1,a=0,d=[]){g.beginPath();g.ellipse(x,y,rx,ry,a,0,tau);paint(c,s,w,d)}
+function rect(x,y,w,h,r,c,s=null,l=1,d=[]){g.beginPath();g.roundRect(x,y,w,h,min(r,w/2,h/2));paint(c,s,l,d)}
+function arc(x,y,r,a,b,c,w=1,d=[],cc=false){g.beginPath();g.arc(x,y,r,a,b,cc);stroke(c,w,d)}
+function line(x,y,a,b,c=ink,w=1,d=[]){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);stroke(c,w,d)}
+function path(ps,c=ink,w=1,d=[],fill=null,closed=false){
+ if(!ps||!ps.length)return;
+ g.beginPath();g.moveTo(...ps[0]);for(let j=1;j<ps.length;j++)g.lineTo(...ps[j]);if(closed)g.closePath();paint(fill,c,w,d)
+}
+function poly(ps,fill,c=null,w=1){path(ps,c,w,[],fill,true)}
+function curve(x,y,a,b,c,d,e,f,col=ink,w=1,ds=[]){g.beginPath();g.moveTo(x,y);g.bezierCurveTo(a,b,c,d,e,f);stroke(col,w,ds)}
+function tip(x,y,a,c,r=9){const dx=cos(a)*r,dy=sin(a)*r;poly([[x,y],[x-dx-.43*dy,y-dy+.43*dx],[x-.8*dx,y-.8*dy],[x-dx+.43*dy,y-dy-.43*dx]],c)}
+function arrow(x,y,a,b,c=ink,w=2,h=9,d=[]){const l=hypot(a-x,b-y);if(l<.05)return;h=min(h,l*.78);line(x,y,mix(a,x,.62*h/l),mix(b,y,.62*h/l),c,w,d);tip(a,b,atan2(b-y,a-x),c,h)}
+function shade(bl=7,color='#49301726',dy=3,dx=0){const s=g.canvas.width/(g.canvas.id==='graph'?440:560);g.shadowOffsetX=dx*s;g.shadowOffsetY=dy*s;g.shadowBlur=bl*s;g.shadowColor=color}
+function text(t,x,y,size=16,c=ink,align='center',weight=500,family=bodyFont,outline=0){g.font=weight+' '+size+'px '+family;g.textAlign=align;g.textBaseline='middle';if(outline){g.lineWidth=outline;g.strokeStyle='#fffcf2ed';g.strokeText(String(t),x,y)}g.fillStyle=c;g.fillText(String(t),x,y)}
+function math(t,x,y,size=20,c=ink,align='center',o=0){text(t,x,y,size,c,align,'italic 600',mathFont,o)}
+function num(t,x,y,size=16,c=ink,align='center',w=600,o=0){text(t,x,y,size,c,align,w,monoFont,o)}
+function tag(t,x,y,c=teal,bg='#f2f6ed',sz=15,ax='center',outline=null){
+ g.font='600 '+sz+'px '+bodyFont;const w=g.measureText(t).width+21,h=sz+14,l=x-(ax==='center'?w*.5:ax==='right'?w:0);
+ rect(l,y-h*.5,w,h,7,bg,outline);text(t,l+w/2,y+.5,sz,c,'center',600);return w
+}
+function heading2(title,aside='',x=31,y=30,w=382,col=muted){text(title,x,y,20,ink,'left',700);if(aside)text(aside,x+w,y+1,15,col,'right',550)}
+function inRect(x,y,a,b,w,h,p=0){return x>=a-p&&x<=a+w+p&&y>=b-p&&y<=b+h+p}
+function cut(x,y,w,h,r=0){g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip()}
+function ring(x,y,r,c=gold){disk(x,y,r,null,c,1.35,[3,4])}
+function marker(x,y,c=red,r=6,drag=false){if(drag)ring(x,y,r+6,c);disk(x,y,r,c,white,2);disk(x,y,r*.38,white)}
+const balls={
+ red:['#ffdcc1','#ed704e','#bd3924','#732214','#562015'],
+ teal:['#c4f4e7','#3da9a1','#137770','#044d4e','#063e3b'],
+ gold:['#fff4be','#f6c351','#be7418','#8d490d','#774510'],
+ blue:['#d4ecfc','#70a5d0','#3069ac','#1b3f75','#143250'],
+ dark:['#ebefe5','#9ea69b','#515f5e','#273935','#192e29']
+};
+function sphere(x,y,r,k='red',shadow=true){
+ let [a,b,c,d,e]=balls[k]||k;
+ g.save();if(shadow)shade(r*.48,'#48281943',r*.22,r*.10);
+ disk(x,y,r,rg(x-r*.32,y-r*.37,r*1.5,a,b,c,d),e,max(.7,r*.05));g.restore();
+ if(r>=6){ellipse(x-r*.31,y-r*.39,r*.23,r*.14,'#ffffffa6',null,1,-.6);arc(x,y,r*.83,0.33,1.88,'#ffebc65e',r*.075)}
+}
+function beam(x,y,a,b,w=11,kind='brass',shadow=true){
+ const len=hypot(b-y,a-x);if(len<.1)return;
+ const cols=kind==='brass'?['#71401c','#d59b52','#ffedbc','#be7d39','#864c1d']:kind==='steel'?['#465559','#95a4a1','#f8faee','#81918a','#435551']:['#0c3d39','#16766d','#6fafa0','#20655d','#103f3b'];
+ g.save();g.translate(x,y);g.rotate(atan2(b-y,a-x));if(shadow)shade(4,'#452e121d',2);rect(0,-w/2,len,w,min(2,w/3),grad(0,-w/2,0,w/2,...cols),cols[0],.8);g.restore()
+}
+function screw(x,y,r=7){disk(x,y,r,grad(x,y-r,x,y+r,'#ffffec','#b9afa0','#776850'),'#665d4d',1);line(x-r*.48,y+r*.32,x+r*.48,y-r*.32,'#5e5548',1.45)}
+function bench(x,y,w,h=20){
+ g.save();shade(8,'#4a371732',5);rect(x,y,w,h,5,grad(x,y,x,y+h,'#e1b574','#ae6e33','#975528','#713918'),'#794319',1);g.restore();
+ line(x+3,y+3,x+w-3,y+3,'#ffde9c',1.4);line(x+4,y+h-4,x+w-4,y+h-4,'#663d232e',1.4);
+ for(const i of [x+15,x+w-43])rect(i,y+h,28,5,2,ink)
+}
+function glass(x,y,w,h,r=15,fill=null){
+ g.save();shade(11,'#182e2b16',5);rect(x,y,w,h,r,fill||grad(x,y,x+w,y+h,'#ebf8f4d5','#f9fcf3aa','#cfe5e093'),'#729b93',1.7);g.restore();
+ rect(x+4,y+4,w-8,h-8,max(0,r-4),grad(x,y,x+w,y,'#3b776e22',[.06,'#ffffffba'],[.18,'#ffffff00'],[.84,'#ffffff00'],[.93,'#ffffff96'],'#427c7436'),'#ffffffdb',2);
+ line(x+13,y+r+4,x+13,y+h*.39,'#ffffffdd',3.3)
+}
+function plot({x=60,y=78,w=342,h=265,xmin=0,xmax=1,ymin=0,ymax=1,xs=[],ys=[],xf=short,yf=short,xlab='',ylab='',ycolor=muted,boxFill='#fffef85c',axNum=14,zero=true}={}){
+ const X=v=>x+w*(v-xmin)/(xmax-xmin),Y=v=>y+h*(ymax-v)/(ymax-ymin),ix=xx=>clamp(mix(xmin,xmax,(xx-x)/w),xmin,xmax),iy=yy=>clamp(mix(ymax,ymin,(yy-y)/h),ymin,ymax);
+ if(boxFill)rect(x,y,w,h,0,boxFill);
+ for(const v of xs){line(X(v),y,X(v),y+h,grid,1,[3,5]);line(X(v),y+h,X(v),y+h+4,axis,1.2);num(xf(v),X(v),y+h+17,axNum,muted,'center',500)}
+ for(const v of ys){line(x,Y(v),x+w,Y(v),grid,1,[3,5]);line(x-4,Y(v),x,Y(v),axis,1.2);num(yf(v),x-9,Y(v)+1,axNum,muted,'right',500)}
+ if(zero&&ymin<0&&ymax>0)line(x,Y(0),x+w,Y(0),axis,1.2);
+ if(zero&&xmin<0&&xmax>0)line(X(0),y,X(0),y+h,axis,1.2);
+ arrow(x,y+h,x,y-10,muted,1.3,7);arrow(x,y+h,x+w+9,y+h,muted,1.3,7);
+ if(ylab)text(ylab,x-1,y-24,15,ycolor,'left',600);
+ if(xlab)text(xlab,x+w+9,y+h+40,15,muted,'right',550);
+ const trace=(fn,c=teal,from=xmin,to=xmax,sw=2.75,ds=[],n=210)=>{
+   cut(x-.6,y-1,w+1.2,h+2);
+   const pts=[];for(let j=0;j<=n;j++){const v=mix(from,to,j/n),t=fn(v);if(Number.isFinite(t))pts.push([X(v),Y(t)])}
+   path(pts,c,sw,ds);g.restore()
+ };
+ const guides=(u,v,c=red)=>{const xx=X(u),yy=Y(v);line(xx,y+h,xx,yy,c,1.15,[4,5]);line(x,yy,xx,yy,c,1.15,[4,5])};
+ return {X,Y,ix,iy,x,y,w,h,trace,guides,inside:(u,v,p=0)=>inRect(u,v,x,y,w,h,p)}
+}
+function lambdaColor(nm){
+ if(nm<380)return '#7852a5';if(nm>780)return '#9a4838';
+ const stops=[[380,266],[425,251],[457,221],[488,195],[517,151],[542,106],[580,49],[605,25],[656,2],[780,0]];
+ let j=1;while(nm>stops[j][0]&&j<stops.length-1)j++;
+ const [a,b]=stops[j-1],[c,d]=stops[j];return 'hsl('+mix(b,d,(nm-a)/(c-a))+' 78% '+(nm>490&&nm<590?'34%':'48%')+')'
+}
+function lightType(nm){return nm<380?'紫外':nm<=780?'可见光':'红外'}
+function wave(x1,y1,x2,y2,amp,cycles,phase,c,w=2.2,packet=false){
+ const pts=[];for(let j=0;j<=110;j++){const t=j/110;pts.push([mix(x1,x2,t),mix(y1,y2,t)+amp*sin(t*tau*cycles-phase)*(packet?sin(PI*t)**2:1)])}path(pts,c,w)
+}
+
+const sim=(()=>{
+ const energy=n=>n===Infinity?0:-13.6/n**2,levels=[1,2,3,4,5,6],E0=13.6,hc=1239.841984;
+ const delta=(a,b)=>abs(energy(a)-energy(b));
+ const nm=(a,b)=>hc/delta(a,b);
+ const series=()=>S.tab===2,absorb=()=>S.tab===1;
+ const dur=3.4,names=['','赖曼系','巴耳末系','帕邢系','布拉开系','普丰德系'];
+ let tick=0,index=0,list=[],lineHits=[],seriesBoxes=[],specHits=[],handles=[];
+ const stage=()=>series()?2.55:dur;
+ const waveLen=()=>absorb()?hc/S.photon:nm(S.hi,S.lo);
+ const yPos=n=>n===Infinity?80:S.scale?80+320/n**2:[0,400,300,233,186,146,110][n]||(80+30*36/n**2);
+ const labY=n=>n===Infinity?80:S.scale?[0,400,239,204,170,138,109][n]:yPos(n);
+ const fmtE=n=>n===Infinity?'0':fmt(energy(n),2);
+ const levelName=n=>n===Infinity?'∞':String(n);
+ function transitions(n,many){
+  let v=[];for(let j=n;j>=2;j--)for(let k=j-1;k>0;k--){v.push([j,k]);if(!many)break}return v
+ }
+ function result(){
+  const a=S.init,h=S.photon,t=-energy(a);
+  if(h>=t-1e-9)return {kind:'ion',a,b:Infinity,h,kin:max(0,h-t)};
+  const n=sqrt(E0/(t-h)),b=round(n);
+  // Only match actual level spacings. Preset buttons keep full precision.
+  if(b>a&&near(h,delta(a,b),1e-8))return {kind:'hit',a,b,h};
+  return {kind:'miss',a,b:0,h,ideal:n}
+ }
+ function reset(){
+  Object.assign(S,{hi:3,lo:2,init:1,photon:10.2,top:4,many:true,scale:false,labels:true});
+  tick=0;index=0;list=transitions(S.top,true);handles=[];
+  ask(['氢原子从高能级跃迁到低能级时，光子的颜色由什么决定？','一个光子的能量大于第一激发能，基态氢原子就一定会吸收吗？',meta.problem][S.tab])
+ }
+ function advance(d){tick+=d;while(tick>=stage()){tick-=stage();if(series())index=(index+1)%list.length}}
+ function action(a){
+  if(a==='scale'){S.scale=!S.scale;return false}
+  if(a==='labels'){S.labels=!S.labels;return false}
+  tick=0;
+  if(a==='replay'){play(true);return false}
+  if(a==='cycle'){index=(index+1)%list.length;play(false);return false}
+  if(a==='prev'){index=wrap(index-1,list.length);play(false);return false}
+  if(a==='single'){index=0;S.many=false;list=transitions(S.top,S.many);return}
+  if(a==='group'){index=0;S.many=true;list=transitions(S.top,S.many);return}
+  if(a==='balmer'){S.hi=3;S.lo=2}
+  if(a==='lyman'){S.hi=2;S.lo=1}
+  if(a==='infra'){S.hi=4;S.lo=3}
+  if(absorb()){
+   const n=S.init;
+   if(a==='near')S.photon=delta(n,n+1);
+   if(a==='far')S.photon=delta(n,n+2);
+   if(a==='edge')S.photon=-energy(n);
+   if(a==='ion')S.photon=-energy(n)+1;
+   if(a==='miss')S.photon=+fix((delta(n,n+1)+delta(n,n+2))*.5,3)
+  }
+ }
+ function change(k){
+  tick=0;
+  if(k==='hi')S.lo=min(S.hi-1,S.lo);
+  if(k==='init')S.photon=delta(S.init,S.init+1);
+  if(k==='photon'){
+   // Accept three-decimal textbook readings of displayed levels.
+   for(const t of [...levels.filter(n=>n>S.init),Infinity])if(near(S.photon,delta(S.init,t),.000500001)){S.photon=delta(S.init,t);break}
+  }
+  if(k==='top'||k==='many'){list=transitions(S.top,S.many);index=0}
+ }
+ function controls(){
+  if(series())return picks('top','初始能级 '+i('n'),[2,3,4,5,6])+
+    picks('many','观察对象',[[true,'大量原子'],[false,'单个原子']],'单个原子展示逐级回到基态的路径。大量原子展示所有可能的向下跃迁。')+
+    quick('逐条查看',[['prev','上一条'],['cycle','下一条',null,'emphasis'],['replay','重放当前']],'点选任意跃迁箭头，可以查看对应波长。');
+  if(absorb())return picks('init','初始能级 '+i('n'),[1,2,3])+
+   slider('photon','入射光子能量 '+i('hν'),'eV',.05,16,.001,3)+
+   quick('精确选择光子',[['near','升一级'],['far','升两级'],['miss','能量不匹配'],['edge','恰好电离'],['ion','超过阈值']],'以单光子作用为例。预设按钮使用未舍入的能级差。');
+  return picks('hi','初态 · 较高能级 '+i('n'),[2,3,4,5,6])+
+   picks('lo','末态 · 较低能级 '+i('m'),levels.slice(0,5).map(n=>[n,n,n>=S.hi]))+
+   quick('典型谱线',[['lyman','2 → 1'],['balmer','3 → 2'],['infra','4 → 3']],'可分别观察紫外线、可见光和红外线。可见光区域以外采用示意色。')
+ }
+ function read(){
+  let status,hint,stats,resultText,tools=chip('scale','真实比例',S.scale);
+  if(series()){
+   const n=S.top,[a,b]=list[index],N=n*(n-1)/2;
+   status=S.many?'大量原子 · 所有可能谱线':'单个原子 · 逐级跃迁';
+   hint='点选能级图的箭头或右侧跃迁编号，暂停查看对应光子。';
+   stats=[['初始能级 '+i('n'),n],['当前跃迁',a+' → '+b,'','hot'],['光子能量',fmt(delta(a,b),3),'eV','fresh'],['最多谱线数',list.length,'种','brass']];
+   resultText=S.many?'从第 '+n+' 能级起，不同原子可以走不同路径。'+n+' 个能级两两配对，一共最多出现 <strong>'+N+' 种</strong>不同频率的光。':'一个原子每次向下跃迁发出一个光子。逐级跃迁最多发出 <strong>'+(n-1)+' 个</strong>光子，若直接回到基态，只发出 <strong>1 个</strong>。';
+  }else if(absorb()){
+   const {kind,a,b,h,kin}=result(),t=-energy(a);
+   status=kind==='ion'?'电离 · 电子脱离原子':kind==='hit'?'吸收 · 跃迁至高能级':'不吸收 · 光子通过';
+   hint='在能级图上点选更高的能级，精确匹配能量差。点选 0 eV 可恰好电离。';
+   stats=[['初态能量',fmt(energy(a),3),'eV'],['入射光子',fmt(h,3),'eV','hot'],['电离阈值',fmt(t,3),'eV','fresh'],kind==='ion'?['电子动能',fmt(kin,3),'eV','brass']:['末态能级','n = '+(b||a),'','brass']];
+   resultText=kind==='ion'?'光子能量'+(near(h,t)?'刚好达到':'高于')+'电离阈值，电子脱离束缚。忽略原子核反冲，电子动能为 <strong>'+fmt(kin,3)+' eV</strong>。':kind==='miss'?'<strong>光子未被吸收。</strong>能量低于电离阈值，且没有等于从当前能级到另一束缚能级的能量差。':'<strong>能量恰好匹配。</strong>原子吸收整个光子，从 n = '+a+' 跃迁到 n = '+b+'，能量增加 '+fmt(h,3)+' eV。'
+  }else{
+   const a=S.hi,b=S.lo,n=waveLen(),d=delta(a,b);
+   status='自发发射 · '+names[b];
+   hint='拖动箭头两端选择能级，或点击右侧光谱中的可见谱线。';
+   stats=[['初态能量',fmt(energy(a)),'eV'],['末态能量',fmt(energy(b)),'eV'],['光子能量',fmt(d,3),'eV','hot'],['真空波长',fmt(n,1),'nm','fresh']];
+   resultText='氢原子由 n = '+a+' 跃迁到 n = '+b+'，释放 <strong>'+fmt(d,3)+' eV</strong>，对应<strong>'+lightType(n)+(lightType(n)==='可见光'?'':'线')+'</strong>。能级差越大，光子的频率越高，波长越短。';
+  }
+  if(!series())tools+=chip('replay','重放');
+  show({status,hint,stats,result:resultText,tools,label:series()?'如何计数':'跃迁判据'})
+ }
+ function chosen(){if(series())return list[index];if(absorb()){let r=result();return [r.a,r.b]}return[S.hi,S.lo]}
+ function drawLevels(a,b){
+  const [top,lft,rgt]=[80,190,521];
+  text('氢原子能级',28,28,20,ink,'left',680);
+  text(S.scale?'纵轴按能量等比例':'高能级展开示意',522,29,15,muted,'right',600);
+  math('n',47,58,18,muted);math('E / eV',136,58,17,muted,'right');
+  rect(lft,top-29,rgt-lft,29,3,'#eae6d777');text('电离区',rgt-4,64,14,muted,'right',550);
+  for(const n of [...levels,Infinity]){
+   const y=yPos(n),l=labY(n),a0=n===a,b0=n===b;
+   const col=a0?red:b0?teal:n===Infinity?gold:ink;
+   if(a0||b0)rect(25,l-13,116,26,6,a0?'#f7e6db':'#dfefe8');
+   num(levelName(n),47,l,17,col,'center',a0||b0?750:530);
+   num(fmtE(n),134,l,16,col,'right',a0||b0?730:510);
+   if(abs(y-l)>1){path([[144,l],[151,l],[184,y],[lft,y]],a0||b0?col:axis,1.1)}
+   else line(146,y,lft,y,col===ink?axis:col,1);
+   line(lft,y,rgt,y,a0||b0?col:n===Infinity?gold:'#6e7c72',a0||b0?2.7:1.25,n===Infinity?[5,4]:[]);
+   if(!series()&&!S.scale&&(a0||b0)){
+    const label=a0?'初态':n===Infinity?'电离线':'末态';
+    text(label,rgt-4,y-13,15,col,'right',600,bodyFont,4)
+   }
+  }
+  text(S.scale?'n 越大，相邻能级间距越小。':'箭头指向末态，长度仅作示意。',279,435,15,muted)
+ }
+ function scene(){
+  const [a,b]=chosen(),miss=absorb()&&!b,d=absorb()?S.photon:delta(a,b);
+  drawLevels(a,b);lineHits=[];handles=[];
+  if(series()){
+   const n=list.length;
+   const drawOne=(h,l,j)=>{
+    const xx= n===1?357:mix(209,503,j/(n-1)),s=yPos(h),e=yPos(l),active=index===j,c=lambdaColor(nm(h,l));
+    lineHits[j]={x:xx,s,e};
+    g.save();g.globalAlpha=active?1:.49;
+    if(active)line(xx,s,xx,e,'#fff9e8',7);
+    disk(xx,s,active?4.6:3,c,white,.8);
+    arrow(xx,s,xx,e,c,active?3.4:2,min(active?12:9,(e-s)*.55));
+    if(active){const yy=mix(s,e,clamp(tick/stage(),0,1));disk(xx,yy,5.5,c,white,1.7)}
+    g.restore()
+   };
+   list.forEach(([h,l],j)=>{if(j!==index)drawOne(h,l,j)});drawOne(a,b,index);
+   return
+  }
+  const x=325,y1=yPos(a);
+  let y2=b?yPos(b):0;
+  if(miss){
+   const E=energy(a)+d;
+   const up=levels.find(n=>energy(n)>E)||Infinity,down=up===Infinity?6:up-1;
+   y2=mix(yPos(down),yPos(up),(E-energy(down))/(energy(up)-energy(down)))
+  }
+  if(absorb()&&result().kind==='ion'&&result().kin>.0001)y2=54;
+  const color=miss?'#ae6723':absorb()?teal:red;
+  if(abs(y2-y1)<7){line(x,y1,x,y2,color,2.2);tip(x,y2,y2>y1?PI/2:-PI/2,color,6)}
+  else arrow(x,y1,x,y2,color,3.1,min(14,abs(y2-y1)*.56),miss?[5,6]:[]);
+  if(!absorb()){
+   const tight=abs(y2-y1)<31;
+   handles=[[x+(tight?-20:0),y1,'hi'],[x+(tight?20:0),y2,'lo']];
+   for(const [a0,b0,k] of handles){const c=k==='hi'?red:teal;marker(a0,b0,c,6,true)}
+  }else{
+   marker(x,y1,red,6);
+   if(!miss)marker(x,y2,teal,5);
+   else{line(x-7,y2-7,x+7,y2+7,red,2.5);line(x-7,y2+7,x+7,y2-7,red,2.5)}
+  }
+  const lab=clamp((y1+y2)/2,S.scale?185:120,341);
+  tag(fmt(d,3)+' eV',x+27,lab,color,'#f7f2e5',16,'left','#ded7c4');
+  if(S.scale&&!miss&&abs(y2-y1)<27&&b!==Infinity){
+    rect(215,223,251,118,10,'#f8f5e9','#cfc9b8');
+    text('局部放大',230,241,14,muted,'left',590);
+    const firstY=a>b?266:319,secondY=a>b?319:266;
+    for(const [n,y,c] of [[a,firstY,red],[b,secondY,teal]]){
+     line(285,y,450,y,c,1.8);num('n='+n,272,y,15,c,'right')
+    }
+    arrow(356,firstY,356,secondY,color,2,10);text(a>b?'发射':'吸收',380,293,14,color,'left',630)
+  }
+  if(miss)text('不匹配',x-16,clamp(y2,91,390),15,gold,'right',600,bodyFont,4);
+  if(b&&!miss&&tick/stage()>.31&&tick/stage()<.6)disk(x,mix(y1,y2,(tick/stage()-.31)/.29),5.5,gold,white,1.4)
+ }
+ function spectrum(selected,extras=[],Y=335){
+  const x=68,w=306,X=l=>x+w*(clamp(l,380,780)-380)/400;
+  const cols=Array.from({length:29},(_,j)=>lambdaColor(380+j/28*400));
+  const b=lightType(selected);
+  rect(25,Y-7,390,61,9,grad(0,Y-7,0,Y+54,'#213233','#2d3b3e','#152322'),'#374848',1.2);
+  g.save();g.globalAlpha=.14;rect(x,Y,w,47,2,grad(x,0,x+w,0,...cols));g.restore();
+  for(const n of [380,780])line(X(n),Y,X(n),Y+47,'#ccccbb66',1);
+  text('紫外',46,Y+25,13,'#d8c4f8','center',600);
+  text('红外',394,Y+25,13,'#efb296','center',600);
+  for(const l of [380,500,600,700,780]){
+    line(X(l),Y+47,X(l),Y+54,'#e2dcc2',1.2);num(l,X(l),Y+70,14,muted,'center',500)
+  }
+  specHits=[];
+  for(const [a,d] of extras){const l=nm(a,d),xx=X(l);if(l>=380&&l<=780){
+   const r=lambdaColor(l);
+   specHits.push({x:xx,y:Y+23,a,b:d});g.save();
+   g.globalAlpha=near(l,selected,.005)?1:.72;shade(6,r,0);line(xx,Y+3,xx,Y+43,r,4.5);line(xx,Y+3,xx,Y+43,'#fff8ff88',1.1);g.restore()
+  }}
+  const xx=b==='紫外'?46:b==='红外'?394:X(selected);
+  if(b==='可见光'){
+   g.save();shade(10,lambdaColor(selected),0);line(xx,Y,xx,Y+46,lambdaColor(selected),5);line(xx,Y,xx,Y+46,'#fff3edb8',1.5);g.restore()
+  }else rect(xx-17,Y+4,34,38,7,null,b==='紫外'?'#dfbdfc':'#ff9b89',1.8);
+  tip(xx,Y-5,PI/2,lambdaColor(selected),10);
+  text('波长 λ / nm',409,Y+94,14,muted,'right',550)
+ }
+ function atom(){
+  const [a,b]=chosen(),r=absorb()?result():null,u=tick/stage(),hit=!!b,ion=b===Infinity;
+  const s=u<.43||!hit?a:b,phi=tick*1.05-.87;
+  const n=waveLen(),color=lambdaColor(n);
+  heading2('氢原子示意',absorb()?'单光子入射':'发射一个光子',27,29,382);
+  const x=146,y=164,rr=j=>20+j*14;
+  disk(x,y,114,rg(x,y,114,'#efc27433','#d3e6d833','#dbdfcc00'));
+  for(let k=6;k>0;k--){
+   const active=s===k,chosen=k===a||k===b,c=k===a?red:teal;
+   disk(x,y,rr(k),null,active?c:chosen?c:'#a7ada2ac',active?2.2:1.1,chosen&&!active?[4,4]:[])
+  }
+  if(hit&&b>6&&b<Infinity)disk(x,y,114,null,teal,1.6);
+  sphere(x,y,12.5,'red');text('+',x,y-.2,16,white,'center',700);
+  const ev=s===Infinity?min(1,(u-.43)*2.8):0;
+  const ex=s===Infinity?x+rr(a)*cos(-1.3)-80*ev:x+rr(min(s,6.7))*cos(phi);
+  const ey=s===Infinity?y+rr(a)*sin(-1.3)-100*ev:y+rr(min(s,6.7))*sin(phi);
+  if(s===Infinity){arrow(x+rr(a)*cos(-1.3),y+rr(a)*sin(-1.3),x-64,59,blue,1.6,8,[4,4])}
+  if(s!==Infinity||ey>51){
+   sphere(ex,ey,7.7,'blue');text('−',ex,ey-.4,13,white,'center',720)
+  }
+  const label=ion?(u<.43?'束缚电子':'自由电子'):'n = '+s;
+  tag(label,326,99,s===a?red:teal,s===a?'#f6e7db':'#e3ede6',16);
+  const L=251,H=391,wy=166;
+  const reverse=absorb();
+  const f=reverse?clamp(u/.43,0,1):clamp((u-.43)/.57,0,1);
+  arrow(reverse?H:L,wy,reverse?L:H,wy,'#91856f',1.3,7,[3,6]);
+  const xx=mix(reverse?H:L,reverse?L:H,f);
+  if((!absorb()&&u>=.43)||(absorb()&&u<.44)){
+    g.save();g.globalAlpha=1;
+    wave(xx-43,wy,xx+43,wy,18,clamp(1800/n,1.4,8),tick*8,color,2.6,true);g.restore()
+  }else if(!hit){
+    wave(mix(201,-66,(u-.43)/.57),wy,mix(285,18,(u-.43)/.57),wy,18,4,tick*8,color,2.5,true)
+  }else if(!reverse){
+   text('待跃迁',324,148,15,muted,'center',540)
+  }else{
+   text('已吸收',324,148,15,teal,'center',580)
+  }
+  num(fmt(n,n<1000?1:0)+' nm',326,218,17,color);
+  text(lightType(n),326,242,15,color,'center',600);
+  line(27,287,407,287,'#dcd5c4');text(absorb()?'入射光的波段':'可见谱线',27,309,17,ink,'left',650);
+  text(absorb()?'紫外、红外仅示意波段':'巴耳末系 · n = 3 至 6',411,309,14,muted,'right',540);
+  spectrum(n,absorb()?[]:[[3,2],[4,2],[5,2],[6,2]],345)
+ }
+ function chart(){
+  const n=S.top,[a,b]=list[index],selected=nm(a,b);
+  heading2(S.many?'所有可能的跃迁':'一条逐级退激路径','共 '+list.length+' 种频率',27,29,381,teal);
+  const h=list.length<=5?56:44,v=list.length<=5?60:47;
+  const cols=list.length<=5?list.length:5,w=381/cols;
+  const rows=ceil(list.length/cols);
+  const y0=rows===1?86:rows===2?76:62;
+  for(let j=0;j<list.length;j++){
+   const [a,b]=list[j],x=28+j%cols*w,y=y0+floor(j/cols)*v,active=j===index;
+   const c=lambdaColor(nm(a,b));
+   rect(x+2,y,w-6,h-3,8,active?'#fffdf6':'#f2eee2',active?c:'#e5dfcf',active?1.7:1);
+   text(a+' → '+b,x+w*.5-1,y+(h-3)*.48,16,active?c:ink,'center',active?720:550);
+   line(x+w*.5-13,y+h-11,x+w*.5+11,y+h-11,c,2.7);
+   seriesBoxes[j]=[x+2,y,w-6,h-3]
+  }
+  if(rows===1){
+   const str=S.many?'每一对能级对应一条谱线':'依次经过 '+Array.from({length:n},(_,j)=>n-j).join(' → ');
+   text(str,218,180,16,muted)
+  }
+  rect(27,220,383,66,9,'#edf2e9');
+  text(names[b]+' · '+lightType(selected),43,241,16,ink,'left',660);
+  num(fmt(delta(a,b),3)+' eV',393,241,16,teal,'right');
+  text('第 '+(index+1)+' 条',43,266,15,muted,'left');num(fmt(selected,1)+' nm',393,266,17,lambdaColor(selected),'right');
+  text('可见光区',30,310,17,ink,'left',620);
+  const vis=list.filter(([a,b])=>nm(a,b)>=380&&nm(a,b)<=780).length;
+  text(vis+' 条可见谱线',408,310,15,muted,'right');
+  spectrum(selected,list,345)
+ }
+ function graph(){if(series())chart();else atom()}
+ function hit(x,y,p){
+   if(p){
+    if(series())for(let j=0;j<list.length;j++){const box=seriesBoxes[j];if(box&&inRect(x,y,...box))return ['select',j]}
+    if(!absorb()&&y>332&&y<405){
+     const s=specHits.slice().sort((a,b)=>abs(a.x-x)-abs(b.x-x))[0];
+     if(s&&abs(s.x-x)<12)return ['line',s]
+    }
+    return
+   }
+   if(series()){
+    for(let j=0;j<list.length;j++){
+     const [h,l]=list[j],v=lineHits[j];
+     if(v&&abs(x-v.x)<(list.length>10?10:14)&&y>=yPos(h)-4&&y<=yPos(l)+4)return ['select',j]
+    }
+    return
+   }
+   for(const [u,v,k] of handles)if(hypot(u-x,v-y)<20)return [k];
+   const r=x<157?labY:yPos,arr=levels.concat(absorb()?[Infinity]:[]);
+   const n=arr.reduce((pre,t)=>abs(r(t)-y)<abs(r(pre)-y)?t:pre,arr[0]);
+   if(abs(r(n)-y)>23||x<15||x>534)return;
+   if(absorb())return n>S.init?['up',n]:n<=3?['init',n]:null;
+   if(n>=S.hi)return ['hi',n];
+   if(n<=S.lo)return ['lo',n];
+   return x<230?['lo',n]:['hi',n]
+ }
+ function hover(p,x,y){const h=hit(x,y,p);return h?(h.length===1?'ns-resize':'pointer'):false}
+ function pointer(phase,p,x,y,k){
+   if(phase==='end')return;
+   if(phase==='start'){
+     const h=hit(x,y,p);if(!h)return;
+     const [key,n]=h;
+     if(key==='select'){index=n;play(false);tick=0}
+     if(key==='line'){
+       if(series()){const j=list.findIndex(([a,b])=>n.a===a&&n.b===b);if(j>=0){index=j;play(false)}}
+       else {S.hi=n.a;S.lo=n.b} tick=0
+     }
+     if(key==='up')S.photon=delta(S.init,n);
+     if(key==='init'){S.init=n;change('init')}
+     if(key==='hi'||key==='lo'){if(n!=null)S[key]=n}
+     tick=0;return key
+   }
+   if(k==='hi'||k==='lo'){
+    const r=x<157?labY:yPos;
+    const n=levels.reduce((pre,t)=>abs(r(t)-y)<abs(r(pre)-y)?t:pre,1);
+    const v=k==='hi'?max(n,S.lo+1):min(n,S.hi-1);
+    if(v!==S[k]){S[k]=v;tick=0;renderControls()}
+   }
+ }
+ function study(){
+   const split=['氢原子的能级',sub('E','n')+' = −'+frac('13.60',i('n')+'²')+' eV','基态为 n = 1。n 越大，原子能量越高，相邻能级越密。选择 0 eV 为电子恰好摆脱原子核束缚时的能量。'];
+   const light=['光子的能量',i('hν')+' = '+frac(i('hc'),'λ')+' = |'+sub('E','初')+' − '+sub('E','末')+'|','频率用 ν 表示，λ 为真空波长。用 hc ≈ 1240 eV·nm，可以由能量差直接算出波长。'];
+   if(series())return learn('只考虑图示的束缚态之间向下跃迁，忽略精细结构和跃迁选择定则。',[
+     ['一次直接跃迁',i('hν')+' = '+sub('E','n')+' − '+sub('E','m'),'从 n 直接跃迁到较低的 m 时，只发出一个光子。若两点之间还有其他能级，也可以分步退激。'],
+     ['一个原子一次退激',sub('N','最多')+' = '+i('n')+' − 1','从第 n 能级依次经过各级直到基态，经过 n − 1 段。每一段发一个光子，所有光子的能量之和等于总能量差。'],
+     ['大量原子所有路径',sub('N','最多')+' = '+frac(i('n')+'('+i('n')+' − 1)','2'),'不同原子可走不同路径。可有 n − 1、n − 2、…、1 种选择，求和即得。这里按图中给出的能级计数。']
+   ],['大量处在 n = 4 的氢原子向低能级跃迁，最多产生几种不同频率的光？',['3 种','4 种','6 种'],2,'从 4、3、2 能级出发，分别有 3、2、1 种向下跃迁，共有 6 种。','把初始能级选为 4，切换“大量原子”，按跃迁的起点分类。']);
+   if(absorb())return learn('理想孤立氢原子吸收一个光子，忽略反冲与谱线展宽。',[
+     split,['束缚态间的吸收',i('hν')+' = '+sub('E','末')+' − '+sub('E','初'),'光子的能量要与能级差匹配。低于电离阈值时，光子不能只交出一部分能量来完成跃迁。'],
+     ['电离后的电子动能',sub('E','k')+' = '+i('hν')+' − |'+sub('E','初')+'|','当 hν ≥ |E初| 时可以电离。若光子能量刚好达到电离阈值，电子脱离后动能为零。']
+   ],['基态氢原子受到能量为 11.0 eV 的单个光子照射，会怎样？',['跃迁到 n = 2','不吸收这个光子','发生电离'],1,'从基态到 n = 2 需要 10.2 eV，到 n = 3 约需要 12.09 eV。11.0 eV 既不匹配能级差，也达不到 13.6 eV 的电离阈值。','输入 11.000 eV，看看虚线箭头的末端是否落在能级线上。']);
+   learn('采用高中玻尔模型，电子仅在定态之间跃迁。能级数值按未舍入的公式计算。',[
+    split,['向下跃迁发光',i('hν')+' = '+sub('E','高')+' − '+sub('E','低'),'较高能级的能量虽然也是负数，但它更接近零。用初态能量减去末态能量，得到正的光子能量。'],light
+   ],['氢原子的 3 → 2 与 4 → 2 跃迁相比，哪一种光子的波长更短？',['3 → 2','4 → 2','波长相同'],1,'4 → 2 的能量差较大，发出光子的频率更高，在真空中的波长更短。','末态相同，先比较初态能量，再用 λ = hc / ΔE 判断。'])
+ }
+ const details=heading('怎样读能级图','左侧每条横线表示一个能量确定的定态。默认展开高能级便于拖动。“真实比例”按能量作图，可在左侧数字上点选密集能级。右侧轨道半径不按比例，只表示初态和末态，动画为重复慢放。')+
+  heading('发光、吸收与电离','能级取 Eₙ = −13.60/n² eV，hc = 1239.84 eV·nm。图中显示前六个束缚态和电离限。光子能量显示至 0.001 eV，输入与图示跃迁能量相差不超过末位半格时吸附到精确值。对未画出的更高能级只作能量判定。')+
+  heading('如何阅读光谱','可见光区采用约 380～780 nm 的线性标尺。发射页示出四条巴耳末系可见谱线，当前可见谱线以箭头标出。紫外线和红外线不可见，示意颜色及边缘标识只用于区分波段。谱线亮度不代表真实的发光强度。')+
+  heading('谱线数的前提','单个原子栏只展示一次逐级退激的最长路径。大量原子栏依次高亮所有可能的跃迁，每条箭头可来自不同原子。只讨论题设能级，不考虑精细结构、选择定则和自旋。');
+ return {reset,controls,read,graph,scene,study,details,action,advance,change,pointer,hover,stepSize:()=>series()?2.55:.34,labels:()=>['能级图',series()?'谱线计数':'原子与光谱']}
+})();
+
+let lastStamp=0,dirty=true,drag=null;
+const panes=[[$('apparatus'),560,sim.scene],[$('graph'),440,sim.graph]];
+function paintAll(updateUI=true){
+ if(updateUI){sim.read();syncControls();lastRead=performance.now()}
+ for(const [canvas,W,render] of panes){
+    if(!canvas.clientWidth)continue;
+    const b=canvas.getBoundingClientRect(),dpr=clamp(devicePixelRatio*1.2,1.4,2.5),w=round(b.width*dpr),h=round(b.height*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    g=canvas.getContext('2d');g.setTransform(w/W,0,0,h/455,0,0);g.lineJoin='round';g.lineCap='round';g.clearRect(0,0,W,455);g.save();render();g.restore();
+ }
+ dirty=false;
+}
+function refresh(rebuild=false){if(rebuild)renderControls();dirty=true;lastRead=-1}
+function tick(ts){
+ const dt=lastStamp?clamp((ts-lastStamp)/1000,0,.055):0;lastStamp=ts;
+ const advance=S.playing&&!$('guide').open&&!document.hidden;
+ if(advance&&dt>0){S.time+=dt*S.rate;sim.advance(dt*S.rate)}
+ if(dirty||advance||lastRead<0)paintAll(dirty||ts-lastRead>85||lastRead<0||!S.playing);
+ requestAnimationFrame(tick)
+}
+function setSpeed(rate){
+ S.rate=rate;
+ $('speeds').innerHTML=[.5,1,2].map(v=>btn('rate-'+v,v+'×',v===rate)).join('');
+}
+function mount(k,init=false){
+ if(drag)endDrag();
+ S.tab=clamp(k,0,meta.modes.length-1);S.time=0;
+ ask(meta.problem);sim.reset();setSpeed(1);
+ for(const [canvas,W] of panes){const horizontal=meta.key==='photo'||(meta.key==='motion'&&(S.tab!==1||W===440))||(meta.key==='bohr'&&W===440)||(meta.key==='loop'&&W===440&&S.tab!==2);canvas.style.touchAction=horizontal?'pan-y':'none'}
+ all('#modes button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===S.tab)));
+ document.querySelector('.sceneTop').classList.toggle('compact',meta.key==='loop'&&S.tab===2);
+ view(0);viewNames(...(sim.labels?.()||meta.label));sim.study();renderControls();
+ play(!prefReduced&&sim.auto?.()!==false);refresh();paintAll(true);
+ if(!init&&window.parent!==window)window.parent.postMessage({summer:'mode',key:meta.key,mode:meta.modes[S.tab][0]},'*');
+}
+function toggle(){
+ if(!S.playing)sim.resume?.();
+ play(!S.playing);refresh()
+}
+function step(){
+ play(false);const d=sim.stepSize?.()||1/12;S.time+=d;if(sim.step)sim.step(d);else sim.advance(d);play(false);refresh()
+}
+function setFull(flag){document.body.classList.toggle('enlarged',flag);$('full').innerHTML=flag?icons.collapse:icons.expand;$('full').title=flag?'退出全屏 (F)':'全屏演示 (F)';$('full').setAttribute('aria-label',$('full').title);refresh()}
+async function toggleFull(){
+ const on=document.body.classList.contains('enlarged');
+ if(on){if(document.fullscreenElement){try{await document.exitFullscreen()}catch{}}setFull(false)}
+ else{setFull(true);$('experiment').scrollTop=0;try{if($('experiment').requestFullscreen)await $('experiment').requestFullscreen()}catch{}}
+}
+document.addEventListener('fullscreenchange',()=>setFull(!!document.fullscreenElement));
+function adjust(key,val,source){
+ if(typeof val==='number'&&!Number.isFinite(val))return;
+ const was=S[key];S[key]=val;const rebuild=sim.change?.(key,was,source);
+ refresh(!!rebuild||source==='choice')
+}
+function applyInput(input){
+ const v=input.valueAsNumber,lo=+input.min,hi=+input.max,h=+input.step;
+ if(!Number.isFinite(v)){input.value=fix(S[input.dataset.field],+input.dataset.dec);return}
+ const next=clamp(+fix(lo+round((clamp(v,lo,hi)-lo)/h)*h,9),lo,hi);
+ adjust(input.dataset.field,next,input.type);if(input.type==='number')input.value=fix(S[input.dataset.field],+input.dataset.dec)
+}
+$('controls').addEventListener('input',e=>{if(e.target.type==='range')applyInput(e.target)});
+$('controls').addEventListener('change',e=>{if(e.target.type==='number')applyInput(e.target)});
+$('controls').addEventListener('focusout',e=>{const k=e.target.dataset.field;if(k&&e.target.type==='number')e.target.value=fix(S[k],+e.target.dataset.dec)});
+$('controls').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='number'){e.preventDefault();e.target.blur()}});
+function execute(action){
+ if(action.startsWith('mode-')){const k=+action.slice(5);if(S.tab!==k){
+  mount(k);
+  if(window===window.parent&&/^https?:$/.test(location.protocol)){
+   const url=new URL(location.href);
+   url.searchParams.set('mode',meta.modes[S.tab][0]);
+   url.hash='';history.replaceState(history.state,'',url);
+  }
+ }}
+ else if(action.startsWith('view-')){view(+action.slice(5));refresh()}
+ else if(action.startsWith('rate-'))setSpeed(+action.slice(5));
+ else {const r=sim.action(action);refresh(r!==false)}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.do!=null)return execute(b.dataset.do);
+ if(b.dataset.answer!=null)return quizAnswer(+b.dataset.answer);
+ if(b.dataset.key!=null){const k=b.dataset.key,v=b.dataset.value;return adjust(k,typeof S[k]==='number'?+v:typeof S[k]==='boolean'?v==='true':v,'choice')}
+ switch(b.id){
+  case'play':toggle();break;case'step':step();break;case'reset':mount(S.tab);break;case'full':toggleFull();break;
+  case'jumpLab':document.querySelector('.mast').scrollIntoView({block:'start'});break;case'toStudy':$('study').scrollIntoView({block:'start'});break;case'quizreset':quizClear();break;
+  case'home':window.parent.postMessage({summer:'home'},'*');break;
+  case'help':case'help2':$('guide').showModal();break;case'close':$('guide').close();break;
+ }
+});
+$('guide').addEventListener('click',e=>{if(e.target===$('guide'))$('guide').close()});
+let lastKeyboardTab=false;
+document.addEventListener('pointerdown',()=>{lastKeyboardTab=false});
+document.addEventListener('keydown',e=>{
+ if(e.code==='Tab')lastKeyboardTab=true;
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||$('guide').open||e.target.matches('input,select,textarea,[contenteditable]'))return;
+ if(e.key==='Escape'&&document.body.classList.contains('enlarged')){if(!document.fullscreenElement)setFull(false);return}
+ if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&e.target.id!=='play'&&lastKeyboardTab)return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+ if(e.code==='ArrowRight'){e.preventDefault();step()}
+ if(e.code==='KeyR'&&!e.repeat)mount(S.tab);
+ if(e.code==='KeyF'&&!e.repeat)toggleFull()
+});
+function pos(e,c,W){const b=c.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*455/b.height]}
+function endDrag(){
+ if(!drag)return;
+ const {c,id,kind,p,x,y}=drag;drag=null;
+ if(c.hasPointerCapture(id))c.releasePointerCapture(id);
+ sim.pointer?.('end',p,x,y,kind);c.style.cursor='';refresh(true)
+}
+panes.forEach(([c,W],p)=>{
+
+ c.addEventListener('pointerdown',e=>{
+   if(drag||e.button!==0)return;
+   const [x,y]=pos(e,c,W),kind=sim.pointer?.('start',p,x,y);
+   if(!kind)return;
+   e.preventDefault();c.setPointerCapture(e.pointerId);drag={p,c,kind,x,y,id:e.pointerId};c.style.cursor='grabbing';refresh(true)
+ });
+ c.addEventListener('pointermove',e=>{
+   const [x,y]=pos(e,c,W);
+   if(!drag){const type=sim.hover?.(p,x,y);c.style.cursor=type===true?'grab':(type||'');return}
+   if(drag.id!==e.pointerId)return;
+   drag.x=x;drag.y=y;sim.pointer?.('move',p,x,y,drag.kind);refresh()
+ });
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(ev,e=>{if(drag?.id===e.pointerId)endDrag()})
+});
+const io=new IntersectionObserver(([e])=>{$('jumpLab').hidden=e.isIntersecting||e.boundingClientRect.top>0},{threshold:.01});
+io.observe(document.querySelector('.machines'));
+const ro=new ResizeObserver(()=>{dirty=true});for(const [c] of panes)ro.observe(c);
+window.addEventListener('resize',()=>{dirty=true});
+document.addEventListener('visibilitychange',()=>{lastStamp=0;dirty=true});
+$('modes').innerHTML=meta.modes.map(([id,t],j)=>btn('mode-'+j,t,false)).join('');
+$('stats').innerHTML='<div class="reading"></div>'.repeat(4);
+$('details').innerHTML=sim.details;
+const inLibrary=document.documentElement.dataset.lab,preview=!!document.documentElement.dataset.preview;
+$('home').hidden=window.parent===window||!inLibrary;
+if(document.documentElement.dataset.paper)$('home').lastChild.textContent=' 返回任务单';
+const initial=inLibrary||(new URLSearchParams(location.search).get('mode')||location.hash.slice(1));
+mount(max(0,meta.modes.findIndex(pair=>pair[0]===initial)),true);
+if(preview&&!prefReduced){
+ play(true);
+ if(meta.key==='gas'){sim.action('sweep');refresh()}
+ if(meta.key==='loop')setInterval(()=>{if(!S.playing&&!document.hidden){sim.resume();play(true)}},1200)
+}
+requestAnimationFrame(tick);
+
+})();
+</script></body></html>

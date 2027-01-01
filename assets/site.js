@@ -329,61 +329,13 @@
   const activeCategoryName = document.getElementById("activeCategoryName");
   const backButton = document.getElementById("categoryBack");
 
-  const categories = [
-    {
-      id: "mechanics",
-      index: "01",
-      name: "力学",
-      description: "运动、受力、振动与守恒规律",
-    },
-    {
-      id: "electromagnetism",
-      index: "02",
-      name: "电磁学",
-      description: "电场、磁场、电路与带电粒子",
-    },
-    {
-      id: "optics",
-      index: "03",
-      name: "光学",
-      description: "几何光学与波动光学",
-    },
-    {
-      id: "thermal",
-      index: "04",
-      name: "热学",
-      description: "分子动理论、气体与热力学",
-    },
-    {
-      id: "modern",
-      index: "05",
-      name: "近代物理",
-      description: "量子、原子与相对论",
-    },
-  ];
-
-  const mechanicsRoutes = [
-    "pendulum.html",
-    "orbit.html",
-    "collision.html",
-    "incline.html",
-    "concurrent-forces.html",
-    "connected-bodies.html",
-    "projectile.html",
-    "waves.html",
-  ];
-  const electromagnetismRoutes = [
-    "electrostatics.html",
-    "single-rod.html",
-    "double-rod.html",
-    "dynamic-circle.html",
-    "particle-devices.html",
-    "cycloid.html",
-    "generator.html",
-    "current-magnetic-field.html",
-    "left-right-hand-rules.html",
-  ];
-  const opticsRoutes = ["optics.html", "geometric-optics.html"];
+  const entryButtons = [...portal.querySelectorAll("[data-category-entry]")];
+  const categories = entryButtons.map((button) => ({
+    id: button.dataset.categoryEntry,
+    index: button.querySelector(".portal-num").textContent,
+    name: button.querySelector("h3").textContent,
+    description: button.querySelector("p").textContent,
+  }));
 
   const cards = [...catalog.querySelectorAll(":scope > .model-feature")];
   const sectionById = new Map();
@@ -411,14 +363,11 @@
   const assignedCount = new Map(categories.map((category) => [category.id, 0]));
 
   cards.forEach((card) => {
-    const href = card.querySelector(".feature-visual")?.getAttribute("href") || "";
-    let categoryId = "modern";
-    if (mechanicsRoutes.some((route) => href.includes(route))) categoryId = "mechanics";
-    else if (electromagnetismRoutes.some((route) => href.includes(route))) {
-      categoryId = "electromagnetism";
-    } else if (opticsRoutes.some((route) => href.includes(route))) {
-      categoryId = "optics";
-    }
+    // Older cached cards carry the subject label without a category attribute.
+    const categoryId = card.dataset.category || categories.find(({ name }) =>
+      name === card.querySelector(".meta span")?.textContent.trim()
+    )?.id;
+    if (!sectionById.has(categoryId)) return;
     card.dataset.category = categoryId;
     assignedCount.set(categoryId, (assignedCount.get(categoryId) || 0) + 1);
     sectionById.get(categoryId).querySelector(".category-models").append(card);
@@ -440,14 +389,15 @@
   });
 
   const descriptions = new Map(categories.map((category) => [category.id, category]));
-  const entryButtons = [...portal.querySelectorAll("[data-category-entry]")];
+  const modelTotal = document.getElementById("modelTotal");
+  if (modelTotal) modelTotal.textContent = cards.length;
 
   entryButtons.forEach((button) => {
     const count = assignedCount.get(button.dataset.categoryEntry) || 0;
     const countNode = button.querySelector(".portal-count");
     const enterNode = button.querySelector(".portal-enter");
     if (countNode) countNode.textContent = `${count} 个模型`;
-    if (enterNode && count === 0) enterNode.textContent = "查看板块";
+    if (enterNode) enterNode.textContent = count ? "进入板块" : "查看板块";
   });
 
   function updateHash(hash) {
@@ -485,9 +435,19 @@
   }
 
   entryButtons.forEach((button) => {
-    button.addEventListener("click", () => showCategory(button.dataset.categoryEntry));
+    button.addEventListener("click", () => {
+      showCategory(button.dataset.categoryEntry);
+      backButton.focus({ preventScroll: true });
+      viewBar.scrollIntoView({ block: "start" });
+    });
   });
-  backButton?.addEventListener("click", () => showPortal());
+  backButton?.addEventListener("click", () => {
+    const activeId = catalog.querySelector(".model-category:not([hidden])")?.dataset.category;
+    const current = entryButtons.find((button) => button.dataset.categoryEntry === activeId);
+    showPortal();
+    current?.focus({ preventScroll: true });
+    current?.scrollIntoView({ block: "nearest" });
+  });
   window.addEventListener("hashchange", showFromHash);
   showFromHash();
 })();
