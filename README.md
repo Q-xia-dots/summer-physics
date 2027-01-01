@@ -10,6 +10,8 @@
 
 - `index.html`：首页，包含实时单摆预览、“力学、电磁学、光学、热学、近代物理”五大板块入口与右上角背景音乐开关；点击板块后才进入对应模型列表。
 - `models/pendulum.html`：站内单摆模型，来自单文件交互模型，保留了完整物理与控件。
+- `models/spring-oscillator.html` 弹簧振子的简谐运动（力学），支持水平、竖直和斜面放置，拖动振子可对照位移、速度、加速度及能量图像。
+- `models/linked-balls.html` 轻杆双球与速度关联（力学），支持匀转投影、小角度摆动和大角度摆动，比较两球沿杆的速度分量及位置、速度图像。
 - `models/orbit.html`：站内天体轨道模型，包含可拖动小球、圆轨道、转移椭圆、A、B 切点与 a、v、ω 推导。
 - `models/electrostatics.html`：静电场的三维视图与正视图，包含点电荷、异种电荷、同种电荷、电极板、Q₁/Q₂ 独立调节、探针与可拖动试探电荷。
 - `models/projectile.html`：平抛与斜抛三维模型，包含三维轨迹、立体/正视/俯视视角、速度分解、等时点、地面投影与两种运动的特征；可拖动小球沿轨迹移动；平抛以抛出点为坐标原点（竖直向上为正）；公开参数变化时保持发射塔底/斜抛抛出点锚定，轨迹随初速度明显伸缩，柱高随抛出高度明显变化；公式区含位移之比与速度之比关系。
@@ -51,6 +53,8 @@ summer-physics/
 ├── index.html
 ├── models/
 │   ├── pendulum.html
+│   ├── spring-oscillator.html
+│   ├── linked-balls.html
 │   ├── orbit.html
 │   ├── electrostatics.html
 │   ├── collision.html
@@ -88,6 +92,8 @@ summer-physics/
 │   ├── site.js
 │   ├── favicon.svg
 │   ├── pendulum-preview.png
+│   ├── spring-oscillator-preview.webp
+│   ├── linked-balls-preview.webp
 │   ├── orbit-preview.png
 │   ├── electrostatics-preview.webp
 │   ├── collision-preview.png
@@ -145,7 +151,7 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库有 30 个入口，力学 10 个、电磁学 11 个、光学 2 个、热学 2 个、近代物理 5 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
+首页模型库有 32 个入口，力学 12 个、电磁学 11 个、光学 2 个、热学 2 个、近代物理 5 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
 
 首页按每张模型卡片的 `data-category` 属性分组，取值与板块按钮的 `data-category-entry` 对应。添加模型时一并更新静态计数、预览图、模式链接和页脚。浏览器会按卡片数量校准计数。
 
@@ -163,6 +169,8 @@ summer-physics/
 | 近代物理 | [放射性元素的衰变](models/radioactive-decay.html) | [衰变过程](models/radioactive-decay.html?mode=decay) · [半衰期](models/radioactive-decay.html?mode=half) · [射线偏转](models/radioactive-decay.html?mode=rays) |
 | 近代物理 | [核裂变与核聚变](models/nuclear-fission-fusion.html) | [重核裂变](models/nuclear-fission-fusion.html?mode=fission) · [轻核聚变](models/nuclear-fission-fusion.html?mode=fusion) · [比结合能](models/nuclear-fission-fusion.html?mode=binding) |
 | 力学 | [竖直圆周运动](models/vertical-circle.html) | [轻绳](models/vertical-circle.html?mode=string) · [轻杆](models/vertical-circle.html?mode=rod) · [同速对照](models/vertical-circle.html?mode=compare) |
+| 力学 | [弹簧振子的简谐运动](models/spring-oscillator.html) | [水平面](models/spring-oscillator.html?mode=horizontal) · [竖直方向](models/spring-oscillator.html?mode=vertical) · [光滑斜面](models/spring-oscillator.html?mode=incline) |
+| 力学 | [轻杆双球与速度关联](models/linked-balls.html) | [匀转投影](models/linked-balls.html?mode=uniform) · [小角度摆动](models/linked-balls.html?mode=small) · [大角度摆动](models/linked-balls.html?mode=large) |
 
 ### 电学实验与基础测量
 

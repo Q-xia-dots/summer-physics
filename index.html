@@ -7,7 +7,7 @@
 <meta name="description" content="summer物理是一个可操控的物理模型库。拖动、调参、实时观察，让公式开始运动。">
 <meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=20270101-nuclear">
+<link rel="stylesheet" href="assets/site.css?v=20270101-oscillation">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -64,7 +64,7 @@
         <a class="btn ghost" href="#models">浏览模型库</a>
       </div>
       <div class="hero-facts" aria-label="网站信息">
-        <div><b id="modelTotal">30</b><span>可交互模型</span></div>
+        <div><b id="modelTotal">32</b><span>可交互模型</span></div>
         <div><b>05</b><span>物理板块</span></div>
         <div><b>实时</b><span>物理计算</span></div>
       </div>
@@ -106,7 +106,7 @@
         <span class="portal-num">01</span>
         <h3>力学</h3>
         <p>运动、受力、守恒与基础测量</p>
-        <span class="portal-foot"><span class="portal-count">10 个模型</span><span class="portal-enter">进入板块</span></span>
+        <span class="portal-foot"><span class="portal-count">12 个模型</span><span class="portal-enter">进入板块</span></span>
       </button>
       <button class="category-entry" type="button" data-category-entry="electromagnetism">
         <span class="portal-num">02</span>
@@ -159,6 +159,60 @@
           <li>能量转化</li>
         </ul>
         <a class="btn primary" href="models/pendulum.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
+    <article class="model-feature" data-series="oscillation" data-category="mechanics">
+      <a class="feature-visual" href="models/spring-oscillator.html?mode=incline" aria-label="打开弹簧振子的简谐运动模型">
+        <img src="assets/spring-oscillator-preview.webp" width="1600" height="1000" alt="光滑斜面上的弹簧振子，标出原长位置、平衡位置和回复力，右侧同步显示位移、速度和加速度图像" decoding="async" loading="lazy">
+        <span class="feature-index">32</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>力学</span>
+          <span>简谐运动</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>弹簧振子的简谐运动</h3>
+        <p>把同一根弹簧从水平转到竖直，振动周期会变吗？拖动滑块释放，再改变斜面倾角，比较平衡位置和振动图像。</p>
+        <ul class="feature-list">
+          <li>三种放置方式</li>
+          <li>回复力与位移</li>
+          <li>动能与势能转化</li>
+        </ul>
+        <nav class="model-variants" aria-label="弹簧振子的简谐运动实验模式">
+          <a href="models/spring-oscillator.html?mode=horizontal">水平面</a>
+          <a href="models/spring-oscillator.html?mode=vertical">竖直方向</a>
+          <a href="models/spring-oscillator.html?mode=incline">光滑斜面</a>
+        </nav>
+        <a class="btn primary" href="models/spring-oscillator.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
+    <article class="model-feature" data-series="oscillation" data-category="mechanics">
+      <a class="feature-visual" href="models/linked-balls.html?mode=uniform" aria-label="打开轻杆双球与速度关联模型">
+        <img src="assets/linked-balls-preview.webp" width="1600" height="1000" alt="轻杆连接两颗沿正交导杆滑动的小球，速度箭头与投影图展示两球沿杆方向的分速度相等" decoding="async" loading="lazy">
+        <span class="feature-index">33</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>力学</span>
+          <span>约束运动</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>轻杆双球与速度关联</h3>
+        <p>两个小球沿互相垂直的导杆滑动，速度有什么联系？拖动任一小球，比较两球沿轻杆的速度分量，再观察小角度和大角度摆动的差别。</p>
+        <ul class="feature-list">
+          <li>定长约束</li>
+          <li>沿杆速度投影</li>
+          <li>简谐近似的条件</li>
+        </ul>
+        <nav class="model-variants" aria-label="轻杆双球与速度关联实验模式">
+          <a href="models/linked-balls.html?mode=uniform">匀转投影</a>
+          <a href="models/linked-balls.html?mode=small">小角度摆动</a>
+          <a href="models/linked-balls.html?mode=large">大角度摆动</a>
+        </nav>
+        <a class="btn primary" href="models/linked-balls.html">打开模型 <span class="arrow">↗</span></a>
       </div>
     </article>
 
@@ -922,6 +976,8 @@
     <nav class="roadmap" aria-label="新上线的模型">
       <span class="label">最近新增</span>
       <ul>
+        <li><a href="models/spring-oscillator.html">弹簧振子的简谐运动</a></li>
+        <li><a href="models/linked-balls.html">轻杆双球与速度关联</a></li>
         <li><a href="models/radioactive-decay.html">放射性元素的衰变</a></li>
         <li><a href="models/nuclear-fission-fusion.html">核裂变与核聚变</a></li>
         <li><a href="models/blackbody-radiation.html">黑体辐射与能量量子化</a></li>
@@ -984,6 +1040,8 @@
     <div class="footer-links">
       <a href="#models">模型库</a>
       <a href="models/pendulum.html">单摆</a>
+      <a href="models/spring-oscillator.html">弹簧振子的简谐运动</a>
+      <a href="models/linked-balls.html">轻杆双球与速度关联</a>
       <a href="models/orbit.html">天体轨道</a>
       <a href="models/electrostatics.html">静电场</a>
       <a href="models/collision.html">动量守恒</a>
