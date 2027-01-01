@@ -7,7 +7,7 @@
 <meta name="description" content="summer物理是一个可操控的物理模型库。拖动、调参、实时观察，让公式开始运动。">
 <meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=20270101-blackbody">
+<link rel="stylesheet" href="assets/site.css?v=20270101-nuclear">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -64,7 +64,7 @@
         <a class="btn ghost" href="#models">浏览模型库</a>
       </div>
       <div class="hero-facts" aria-label="网站信息">
-        <div><b id="modelTotal">28</b><span>可交互模型</span></div>
+        <div><b id="modelTotal">30</b><span>可交互模型</span></div>
         <div><b>05</b><span>物理板块</span></div>
         <div><b>实时</b><span>物理计算</span></div>
       </div>
@@ -129,8 +129,8 @@
       <button class="category-entry" type="button" data-category-entry="modern">
         <span class="portal-num">05</span>
         <h3>近代物理</h3>
-        <p>黑体辐射、氢原子能级与光电效应</p>
-        <span class="portal-foot"><span class="portal-count">3 个模型</span><span class="portal-enter">进入板块</span></span>
+        <p>黑体辐射、光电效应、原子能级、衰变与核能</p>
+        <span class="portal-foot"><span class="portal-count">5 个模型</span><span class="portal-enter">进入板块</span></span>
       </button>
     </div>
 
@@ -863,11 +863,67 @@
       </div>
     </article>
 
+    <article class="model-feature" data-series="nuclear" data-category="modern">
+      <a class="feature-visual" href="models/radioactive-decay.html?mode=decay" aria-label="打开放射性元素的衰变模型">
+        <img src="assets/radioactive-decay-preview.webp" width="1600" height="1000" alt="铀-238 放出一个 α 粒子后变成钍-234，核素图同步标出质子和中子数的变化" decoding="async" loading="lazy">
+        <span class="feature-index">30</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>近代物理</span>
+          <span>原子核的衰变</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>放射性元素的衰变</h3>
+        <p>对照核素图，比较 α 衰变、β⁻ 衰变和 γ 退激。再选取 25 个母核反复抽样，看看经过一个半衰期后还剩几个。</p>
+        <ul class="feature-list">
+          <li>核反应方程配平</li>
+          <li>半衰期与随机抽样</li>
+          <li>三种射线的偏转</li>
+        </ul>
+        <nav class="model-variants" aria-label="放射性元素的衰变实验模式">
+          <a href="models/radioactive-decay.html?mode=decay">衰变过程</a>
+          <a href="models/radioactive-decay.html?mode=half">半衰期</a>
+          <a href="models/radioactive-decay.html?mode=rays">射线偏转</a>
+        </nav>
+        <a class="btn primary" href="models/radioactive-decay.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
+    <article class="model-feature" data-series="nuclear" data-category="modern">
+      <a class="feature-visual" href="models/nuclear-fission-fusion.html?mode=fission" aria-label="打开核裂变与核聚变模型">
+        <img src="assets/nuclear-fission-fusion-preview.webp" width="1600" height="1000" alt="铀-235 吸收中子后分裂为钡核和氪核，放出三个中子，右侧核对守恒关系并计算反应能" decoding="async" loading="lazy">
+        <span class="feature-index">31</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>近代物理</span>
+          <span>核能</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>核裂变与核聚变</h3>
+        <p>重核分裂、轻核结合，为什么都能释放能量？用质量差计算单次反应的放能，再对照比结合能曲线，比较平均每个核子的放能。</p>
+        <ul class="feature-list">
+          <li>裂变与链式反应</li>
+          <li>聚变产物动能分配</li>
+          <li>质量亏损与核能</li>
+        </ul>
+        <nav class="model-variants" aria-label="核裂变与核聚变实验模式">
+          <a href="models/nuclear-fission-fusion.html?mode=fission">重核裂变</a>
+          <a href="models/nuclear-fission-fusion.html?mode=fusion">轻核聚变</a>
+          <a href="models/nuclear-fission-fusion.html?mode=binding">比结合能</a>
+        </nav>
+        <a class="btn primary" href="models/nuclear-fission-fusion.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
     </div>
 
     <nav class="roadmap" aria-label="新上线的模型">
       <span class="label">最近新增</span>
       <ul>
+        <li><a href="models/radioactive-decay.html">放射性元素的衰变</a></li>
+        <li><a href="models/nuclear-fission-fusion.html">核裂变与核聚变</a></li>
         <li><a href="models/blackbody-radiation.html">黑体辐射与能量量子化</a></li>
         <li><a href="models/emf-internal-resistance.html">测电源电动势和内阻</a></li>
         <li><a href="models/resistance-resistivity.html">测电阻和电阻率</a></li>
@@ -955,6 +1011,8 @@
       <a href="models/bohr-levels.html">玻尔能级图</a>
       <a href="models/photoelectric-effect.html">光电效应</a>
       <a href="models/blackbody-radiation.html">黑体辐射与能量量子化</a>
+      <a href="models/radioactive-decay.html">放射性元素的衰变</a>
+      <a href="models/nuclear-fission-fusion.html">核裂变与核聚变</a>
       <a href="#top">回到顶部</a>
     </div>
   </div>

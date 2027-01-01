@@ -36,6 +36,8 @@
 - `models/bohr-levels.html` 玻尔能级图（近代物理），支持发射光子、吸收与电离、谱线计数。
 - `models/photoelectric-effect.html` 光电效应（近代物理），支持光电管、伏安特性、能量与频率。
 - `models/blackbody-radiation.html` 黑体辐射与能量量子化（近代物理），支持空腔吸收、光谱对照、能量交换与实验数据导出。
+- `models/radioactive-decay.html` 放射性元素的衰变（近代物理），支持衰变演示、半衰期统计、射线偏转与连续衰变次数推演。
+- `models/nuclear-fission-fusion.html` 核裂变与核聚变（近代物理），支持链式反应、聚变通道对比、质量亏损计算和比结合能曲线点选。
 - `models/vertical-circle.html` 竖直圆周运动（力学），支持轻绳、轻杆、同速对照。
 - `models/emf-internal-resistance.html` 测电源电动势和内阻（电磁学），支持伏安法测量、甲乙图线、误差与修正。
 - `models/resistance-resistivity.html` 测电阻和电阻率（电磁学），支持伏安法测阻、分压与限流、测电阻率。
@@ -75,6 +77,8 @@ summer-physics/
 │   ├── bohr-levels.html
 │   ├── photoelectric-effect.html
 │   ├── blackbody-radiation.html
+│   ├── radioactive-decay.html
+│   ├── nuclear-fission-fusion.html
 │   ├── vertical-circle.html
 │   ├── emf-internal-resistance.html
 │   ├── resistance-resistivity.html
@@ -106,6 +110,8 @@ summer-physics/
 │   ├── bohr-levels-preview.webp
 │   ├── photoelectric-effect-preview.webp
 │   ├── blackbody-radiation-preview.webp
+│   ├── radioactive-decay-preview.webp
+│   ├── nuclear-fission-fusion-preview.webp
 │   ├── vertical-circle-preview.webp
 │   ├── emf-internal-resistance-preview.webp
 │   ├── resistance-resistivity-preview.webp
@@ -139,7 +145,7 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库有 28 个入口，力学 10 个、电磁学 11 个、光学 2 个、热学 2 个、近代物理 3 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
+首页模型库有 30 个入口，力学 10 个、电磁学 11 个、光学 2 个、热学 2 个、近代物理 5 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
 
 首页按每张模型卡片的 `data-category` 属性分组，取值与板块按钮的 `data-category-entry` 对应。添加模型时一并更新静态计数、预览图、模式链接和页脚。浏览器会按卡片数量校准计数。
 
@@ -154,6 +160,8 @@ summer-physics/
 | 近代物理 | [玻尔能级图](models/bohr-levels.html) | [发射光子](models/bohr-levels.html?mode=emit) · [吸收与电离](models/bohr-levels.html?mode=absorb) · [谱线计数](models/bohr-levels.html?mode=series) |
 | 近代物理 | [光电效应](models/photoelectric-effect.html) | [光电管](models/photoelectric-effect.html?mode=tube) · [伏安特性](models/photoelectric-effect.html?mode=voltage) · [能量与频率](models/photoelectric-effect.html?mode=energy) |
 | 近代物理 | [黑体辐射与能量量子化](models/blackbody-radiation.html) | [小孔黑体](models/blackbody-radiation.html?mode=cavity) · [温度与光谱](models/blackbody-radiation.html?mode=spectra) · [能量子](models/blackbody-radiation.html?mode=quantum) |
+| 近代物理 | [放射性元素的衰变](models/radioactive-decay.html) | [衰变过程](models/radioactive-decay.html?mode=decay) · [半衰期](models/radioactive-decay.html?mode=half) · [射线偏转](models/radioactive-decay.html?mode=rays) |
+| 近代物理 | [核裂变与核聚变](models/nuclear-fission-fusion.html) | [重核裂变](models/nuclear-fission-fusion.html?mode=fission) · [轻核聚变](models/nuclear-fission-fusion.html?mode=fusion) · [比结合能](models/nuclear-fission-fusion.html?mode=binding) |
 | 力学 | [竖直圆周运动](models/vertical-circle.html) | [轻绳](models/vertical-circle.html?mode=string) · [轻杆](models/vertical-circle.html?mode=rod) · [同速对照](models/vertical-circle.html?mode=compare) |
 
 ### 电学实验与基础测量
