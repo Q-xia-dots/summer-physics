@@ -28,6 +28,8 @@
 - `models/particle-devices.html`：质谱仪与回旋加速器，包含质谱仪三区联动模型和可旋转视角的三维回旋加速器。
 - `models/cycloid.html`：配速法与摆线，包含磁场与重力、磁场与电场、三场叠加及有初速度四种复合场模型。
 - `models/generator.html` 交流发电机，支持三维转动、实时调参和交变电流波形对照。
+- `models/transformer.html` 变压器（电磁学），通过匝数、串联电阻与并联负载的变化，分析电压、电流和功率。可比较双副线圈的输出。
+- `models/power-transmission.html` 远距离输电（电磁学），可比较升压输电、用户增减、线路调压和从用户端反推四种情境，观察线路损耗及输电效率。
 - `models/current-magnetic-field.html`：电流的磁场——右手螺旋定则的应用，包含直导线、通电螺线管、环形电流三个立体模型与正/俯/侧三视图。
 - `models/left-right-hand-rules.html`：左手定则与右手定则，包含安培力、洛伦兹力、动生电动势、感生电动势四个立体动态模型与正/俯/侧三视图。
 - `models/waves.html`：振动与波，包含单点振动、波的形成和波的叠加。
@@ -71,6 +73,8 @@ summer-physics/
 │   ├── particle-devices.html
 │   ├── cycloid.html
 │   ├── generator.html
+│   ├── transformer.html
+│   ├── power-transmission.html
 │   ├── current-magnetic-field.html
 │   ├── left-right-hand-rules.html
 │   ├── waves.html
@@ -106,6 +110,8 @@ summer-physics/
 │   ├── particle-devices-preview.webp
 │   ├── cycloid-preview.webp
 │   ├── generator-preview.webp
+│   ├── transformer-preview.webp
+│   ├── power-transmission-preview.webp
 │   ├── current-magnetic-field-preview.webp
 │   ├── left-right-hand-rules-preview.webp
 │   ├── waves-preview.webp
@@ -151,7 +157,7 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库有 32 个入口，力学 12 个、电磁学 11 个、光学 2 个、热学 2 个、近代物理 5 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
+首页模型库有 34 个入口，力学 12 个、电磁学 13 个、光学 2 个、热学 2 个、近代物理 5 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
 
 首页按每张模型卡片的 `data-category` 属性分组，取值与板块按钮的 `data-category-entry` 对应。添加模型时一并更新静态计数、预览图、模式链接和页脚。浏览器会按卡片数量校准计数。
 
@@ -171,6 +177,17 @@ summer-physics/
 | 力学 | [竖直圆周运动](models/vertical-circle.html) | [轻绳](models/vertical-circle.html?mode=string) · [轻杆](models/vertical-circle.html?mode=rod) · [同速对照](models/vertical-circle.html?mode=compare) |
 | 力学 | [弹簧振子的简谐运动](models/spring-oscillator.html) | [水平面](models/spring-oscillator.html?mode=horizontal) · [竖直方向](models/spring-oscillator.html?mode=vertical) · [光滑斜面](models/spring-oscillator.html?mode=incline) |
 | 力学 | [轻杆双球与速度关联](models/linked-balls.html) | [匀转投影](models/linked-balls.html?mode=uniform) · [小角度摆动](models/linked-balls.html?mode=small) · [大角度摆动](models/linked-balls.html?mode=large) |
+
+### 变压器与远距离输电
+
+从[交流发电机](models/generator.html)出发，观察变压器如何改变电压，再比较相同送端功率下的线路损耗。
+
+| 板块 | 页面 | 可直达的实验模式 |
+| --- | --- | --- |
+| 电磁学 | [变压器](models/transformer.html) | [理想变压](models/transformer.html?mode=ratio) · [并联负载](models/transformer.html?mode=load) · [原边串阻](models/transformer.html?mode=series) · [双副线圈](models/transformer.html?mode=multiple) |
+| 电磁学 | [远距离输电](models/power-transmission.html) | [升压输电](models/power-transmission.html?mode=power) · [用户增减](models/power-transmission.html?mode=load) · [线路调压](models/power-transmission.html?mode=line) · [用户端反推](models/power-transmission.html?mode=demand) |
+
+两页均提供实物图、电路图、变化曲线、交流波形和动态电路分析。“固定参照”可对照多次调参，“课堂实验记录”可重现实验或导出 CSV。记录只在当前页面保留，切换网页或刷新前请先导出。
 
 ### 电学实验与基础测量
 

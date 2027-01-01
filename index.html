@@ -7,7 +7,7 @@
 <meta name="description" content="summer物理是一个可操控的物理模型库。拖动、调参、实时观察，让公式开始运动。">
 <meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=20270101-oscillation">
+<link rel="stylesheet" href="assets/site.css?v=20270102-power">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -64,7 +64,7 @@
         <a class="btn ghost" href="#models">浏览模型库</a>
       </div>
       <div class="hero-facts" aria-label="网站信息">
-        <div><b id="modelTotal">32</b><span>可交互模型</span></div>
+        <div><b id="modelTotal">34</b><span>可交互模型</span></div>
         <div><b>05</b><span>物理板块</span></div>
         <div><b>实时</b><span>物理计算</span></div>
       </div>
@@ -111,8 +111,8 @@
       <button class="category-entry" type="button" data-category-entry="electromagnetism">
         <span class="portal-num">02</span>
         <h3>电磁学</h3>
-        <p>电场、磁场、带电粒子与电学实验</p>
-        <span class="portal-foot"><span class="portal-count">11 个模型</span><span class="portal-enter">进入板块</span></span>
+        <p>电场、磁场、带电粒子、输变电与电学实验</p>
+        <span class="portal-foot"><span class="portal-count">13 个模型</span><span class="portal-enter">进入板块</span></span>
       </button>
       <button class="category-entry" type="button" data-category-entry="optics">
         <span class="portal-num">03</span>
@@ -566,6 +566,62 @@
       </div>
     </article>
 
+    <article class="model-feature" data-series="power" data-category="electromagnetism">
+      <a class="feature-visual" href="models/transformer.html?mode=ratio" aria-label="打开变压器模型">
+        <img src="assets/transformer-preview.webp" width="1600" height="1000" alt="理想变压器的铁芯、原副线圈与电表，拖动副边滑片可比较两侧电压、电流和功率" decoding="async" loading="lazy">
+        <span class="feature-index">34</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>电磁学</span>
+          <span>交变电流</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>变压器</h3>
+        <p>副线圈匝数加倍，原线圈电流会变成几倍？拖动滑片，接通另一条支路，再给原边串入电阻，比较灯泡的亮度变化。</p>
+        <ul class="feature-list">
+          <li>动态电路分析</li>
+          <li>电表与波形对照</li>
+          <li>双路功率分配</li>
+        </ul>
+        <nav class="model-variants" aria-label="变压器实验模式">
+          <a href="models/transformer.html?mode=ratio">理想变压</a>
+          <a href="models/transformer.html?mode=load">并联负载</a>
+          <a href="models/transformer.html?mode=series">原边串阻</a>
+          <a href="models/transformer.html?mode=multiple">双副线圈</a>
+        </nav>
+        <a class="btn primary" href="models/transformer.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
+    <article class="model-feature" data-series="power" data-category="electromagnetism">
+      <a class="feature-visual" href="models/power-transmission.html?mode=power" aria-label="打开远距离输电模型">
+        <img src="assets/power-transmission-preview.webp" width="1600" height="1000" alt="发电站经升压站、输电线、降压站向用户供电，四个端口实时标出电压和线路损耗" decoding="async" loading="lazy">
+        <span class="feature-index">35</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>电磁学</span>
+          <span>电能的输送</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>远距离输电</h3>
+        <p>沿着输电线从发电站走到用户家，看看电能损失在哪里。保持送端功率不变，把输电电压加倍，再比较电流和线损。</p>
+        <ul class="feature-list">
+          <li>动态电路分析</li>
+          <li>压降与线损</li>
+          <li>输电效率</li>
+        </ul>
+        <nav class="model-variants" aria-label="远距离输电实验模式">
+          <a href="models/power-transmission.html?mode=power">升压输电</a>
+          <a href="models/power-transmission.html?mode=load">用户增减</a>
+          <a href="models/power-transmission.html?mode=line">线路调压</a>
+          <a href="models/power-transmission.html?mode=demand">用户端反推</a>
+        </nav>
+        <a class="btn primary" href="models/power-transmission.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
     <article class="model-feature" data-category="electromagnetism">
       <a class="feature-visual" href="models/current-magnetic-field.html" aria-label="打开电流的磁场模型">
         <img src="assets/current-magnetic-field-preview.webp?v=43581bbf" alt="小磁针位于通电螺线管左上方，红色 N 极指示当地磁场方向，三视图同步显示磁针位置" decoding="async" loading="lazy">
@@ -976,6 +1032,8 @@
     <nav class="roadmap" aria-label="新上线的模型">
       <span class="label">最近新增</span>
       <ul>
+        <li><a href="models/transformer.html">变压器</a></li>
+        <li><a href="models/power-transmission.html">远距离输电</a></li>
         <li><a href="models/spring-oscillator.html">弹簧振子的简谐运动</a></li>
         <li><a href="models/linked-balls.html">轻杆双球与速度关联</a></li>
         <li><a href="models/radioactive-decay.html">放射性元素的衰变</a></li>
@@ -1060,6 +1118,8 @@
       <a href="models/geometric-optics.html">光的折射、反射与全反射</a>
       <a href="models/cycloid.html">配速法与摆线</a>
       <a href="models/generator.html">交流发电机</a>
+      <a href="models/transformer.html">变压器</a>
+      <a href="models/power-transmission.html">远距离输电</a>
       <a href="models/current-magnetic-field.html">电流的磁场</a>
       <a href="models/left-right-hand-rules.html">左手定则与右手定则</a>
       <a href="models/emf-internal-resistance.html">测电源电动势和内阻</a>
