@@ -36,6 +36,9 @@
 - `models/bohr-levels.html` 玻尔能级图（近代物理），支持发射光子、吸收与电离、谱线计数。
 - `models/photoelectric-effect.html` 光电效应（近代物理），支持光电管、伏安特性、能量与频率。
 - `models/vertical-circle.html` 竖直圆周运动（力学），支持轻绳、轻杆、同速对照。
+- `models/emf-internal-resistance.html` 测电源电动势和内阻（电磁学），支持伏安法测量、甲乙图线、误差与修正。
+- `models/resistance-resistivity.html` 测电阻和电阻率（电磁学），支持伏安法测阻、分压与限流、测电阻率。
+- `models/precision-measurement.html` 螺旋测微器与游标卡尺（力学），支持螺旋测微器、游标卡尺、读数训练。
 - `assets/`：共享样式、首页实时预览脚本、图标与模型预览图。
 
 ## 目录
@@ -70,7 +73,10 @@ summer-physics/
 │   ├── ideal-gas.html
 │   ├── bohr-levels.html
 │   ├── photoelectric-effect.html
-│   └── vertical-circle.html
+│   ├── vertical-circle.html
+│   ├── emf-internal-resistance.html
+│   ├── resistance-resistivity.html
+│   └── precision-measurement.html
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -98,6 +104,9 @@ summer-physics/
 │   ├── bohr-levels-preview.webp
 │   ├── photoelectric-effect-preview.webp
 │   ├── vertical-circle-preview.webp
+│   ├── emf-internal-resistance-preview.webp
+│   ├── resistance-resistivity-preview.webp
+│   ├── precision-measurement-preview.webp
 │   └── rough-double-rod-reference.png
 └── README.md
 ```
@@ -127,7 +136,7 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库有 24 个入口，力学 9 个、电磁学 9 个、光学 2 个、热学 2 个、近代物理 2 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
+首页模型库有 27 个入口，力学 10 个、电磁学 11 个、光学 2 个、热学 2 个、近代物理 2 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
 
 首页按每张模型卡片的 `data-category` 属性分组，取值与板块按钮的 `data-category-entry` 对应。添加模型时一并更新静态计数、预览图、模式链接和页脚。浏览器会按卡片数量校准计数。
 
@@ -143,7 +152,19 @@ summer-physics/
 | 近代物理 | [光电效应](models/photoelectric-effect.html) | [光电管](models/photoelectric-effect.html?mode=tube) · [伏安特性](models/photoelectric-effect.html?mode=voltage) · [能量与频率](models/photoelectric-effect.html?mode=energy) |
 | 力学 | [竖直圆周运动](models/vertical-circle.html) | [轻绳](models/vertical-circle.html?mode=string) · [轻杆](models/vertical-circle.html?mode=rod) · [同速对照](models/vertical-circle.html?mode=compare) |
 
-所有模型页左上角都保留对应板块的返回按钮，点击后通过 `#category-mechanics`、`#category-electromagnetism` 或 `#category-optics` 直接返回所属模型列表，同时保留原来的 `← summer物理` 首页链接。
+### 电学实验与基础测量
+
+| 板块 | 页面 | 可直达的实验模式 |
+| --- | --- | --- |
+| 电磁学 | [测电源电动势和内阻](models/emf-internal-resistance.html) | [伏安法测量](models/emf-internal-resistance.html?mode=measure) · [甲乙图线](models/emf-internal-resistance.html?mode=lines) · [误差与修正](models/emf-internal-resistance.html?mode=error) |
+| 电磁学 | [测电阻和电阻率](models/resistance-resistivity.html) | [伏安法测阻](models/resistance-resistivity.html?mode=ohm) · [分压与限流](models/resistance-resistivity.html?mode=rheo) · [测电阻率](models/resistance-resistivity.html?mode=rho) |
+| 力学 | [螺旋测微器与游标卡尺](models/precision-measurement.html) | [螺旋测微器](models/precision-measurement.html?mode=micro) · [游标卡尺](models/precision-measurement.html?mode=caliper) · [读数训练](models/precision-measurement.html?mode=practice) |
+
+在「测电阻率」中选择「打开量具」，用螺旋测微器记录直径，再用游标卡尺记录长度。选择「代入电阻率」即可带着读数和原电路设置返回。也可从力学板块直接打开量具。直径按毫米、长度按厘米传递，计算时统一换算成米。
+
+### 模型导航
+
+模型页顶部的 summer物理 标志可返回首页。选择「返回力学」或「返回电磁学」等板块链接，会直接打开对应分类的模型列表。
 
 ## 新模型验收流程
 

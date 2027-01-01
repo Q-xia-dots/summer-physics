@@ -516,3 +516,15 @@ section[id]{scroll-margin-top:100px}
   .category-entry{min-height:176px}
   .category-entry .portal-enter{font-size:9px}
 }
+
+/* The long instrument names scale with the card, including the single-column layout. */
+.model-feature[data-series="measurement"] .feature-copy{container-type:inline-size}
+.model-feature[data-series="measurement"] .feature-copy h3{
+  font-size:clamp(25px,3.34vw,49px);font-size:clamp(24px,9.25cqi,49px);line-height:1.2;text-wrap:balance;
+}
+.model-feature[data-series="measurement"] .feature-list li{font-size:11px}
+.model-feature[data-series="measurement"] .model-variants a{font-size:11.5px;min-height:32px}
+@media(max-width:680px){
+  .model-feature[data-series="measurement"] .model-variants{gap:6px}
+  .model-feature[data-series="measurement"] .model-variants a{min-height:38px;padding:0 9px}
+}

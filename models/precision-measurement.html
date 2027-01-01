@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e6">
+<meta name="description" content="调节微分筒与游标，放大观察对齐刻线。练习估读、零误差修正和 10、20、50 分度游标读数。"><title>螺旋测微器与游标卡尺 · summer物理</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23b9432c'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;--ink:#252b27;--soft:#555e55;--sub:#706f62;--paper:#f4efe4;--ivory:#fffcf5;--wash:#efeadd;--r:#b03d26;--red:#c54b32;--teal:#126864;--gold:#915a12;--greenbg:#e7f0e9;--border:#ded9cc;--a:rgba(39,51,42,.13);--serif:"Noto Serif SC","Songti SC","STSong",SimSun,serif;--math:"Cambria Math","Times New Roman",Georgia,serif;--number:"Cascadia Mono",Consolas,monospace;font:15px/1.6 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 0 0,#faf7ef,transparent 52%),var(--paper);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}button,a,input,select,summary{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,select{cursor:pointer}button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;font-weight:590;gap:6px;line-height:1.28;transition:color .14s,background .14s,border-color .14s}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #c2702d;outline-offset:3px}button:disabled{opacity:.42;cursor:default}svg{height:18px;width:18px;flex:none}a{color:var(--teal);text-underline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.26}i{font-family:var(--math)}h2{font-size:23px}h3{font-size:19px}small,.code,.smallTitle{font-size:11px;font-weight:670;letter-spacing:.13em;color:var(--r)}
+.wrap{max-width:1720px;margin:auto;padding:0 clamp(22px,2.45vw,42px) 18px}.brandrow,.headtools,.mast,.lab,.sceneTop,.state,.transport,.consoleHd,.rline,.chapter,.quizHead,footer,.tips,.speed,.toptools{display:flex;align-items:center}.brandrow,.headtools{gap:14px}.brandrow{height:60px;border-bottom:1px solid var(--a)}.brand{font:800 21px/1 var(--serif);gap:10px}.brand svg{width:38px;height:26px}.brand i{font:italic 700 25px Georgia,"Times New Roman",serif}.slash{font:italic 16px Georgia;color:#b3ab99}.topic{color:var(--soft);font-size:14px;letter-spacing:.1em}.code{font-size:12px}.headtools{margin-left:auto;gap:24px}.iconText,.link{color:var(--soft);font-size:13px;letter-spacing:.025em}.iconText svg,.link svg{width:16px;height:16px}.link{color:var(--teal);gap:4px}
+.mast{justify-content:space-between;gap:12px;padding:22px 0 19px}.mast h1{font-size:clamp(37px,3.35vw,55px);letter-spacing:.045em;line-height:1.16}.question{color:var(--soft);margin-top:8px;font-size:clamp(14px,1.02vw,17px)}#modes,.group,.speed,.smalltabs{display:flex;background:#eae5d9;border:1px solid #e0dacb;padding:4px;border-radius:12px;gap:3px}#modes{flex:none;align-self:center}#modes button,.group button,.speed button,.smalltabs button{border-radius:8px;color:var(--soft);min-height:34px;padding:7px 12px;flex:1 1 auto;font-size:14px;white-space:nowrap}#modes button{min-height:41px;padding:9px clamp(15px,1.55vw,28px);font-size:15px}#modes button[aria-pressed=true],.play{background:var(--ink);color:#fffdf6;box-shadow:0 3px 6px #2a231415}.smalltabs{display:none}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(347px,27vw,415px);gap:clamp(15px,1.45vw,24px);align-items:start}.arena,.console,.quiz{border:1px solid var(--border);border-radius:22px;background:#fffdf7d9;box-shadow:0 8px 20px -11px #6f51361f,inset 0 1px #fff}.arena{background:radial-gradient(#9b814415 .87px,transparent .93px) 7px 9px/19px 19px,radial-gradient(ellipse at 40% 34%,#fffdf7,#f9f5eb 84%);min-width:0;overflow:hidden;align-self:stretch;display:flex;flex-direction:column}.sceneTop{padding:15px 20px 6px;min-height:55px;gap:9px}.state{gap:9px;flex:1 1 0;min-width:0;font-size:14px;line-height:1.4;letter-spacing:.015em}.state b{font-weight:660}.lamp{border-radius:100%;flex:none;width:8px;height:8px;background:var(--teal);box-shadow:0 0 0 4px #1e797311;margin:0 2px 0 3px}.paused .lamp{background:#aa701d;box-shadow:0 0 0 4px #ba841717}.toptools{gap:6px}.sqr,.chip,.transport>button,.quick button,.options button{border:1px solid #dcd7c8;border-radius:8px;min-height:34px;background:#fffdf6cc;padding:6px 12px;font-size:13px}.sqr{width:35px;padding:0;flex:none}.chip.on,.quick button[aria-pressed=true],.chip[aria-pressed=true]{border-color:#b4cbc3;background:var(--greenbg);color:var(--teal)}
+.machines{display:grid;grid-template-columns:56fr 44fr;align-items:center;flex:1;margin:3px 8px 0;position:relative}.pane{min-width:0;position:relative}.pane.right:after{content:"";position:absolute;left:0;top:5%;height:90%;width:1px;background:linear-gradient(transparent,#ddd7c9 14%,#ddd7c9 86%,transparent);pointer-events:none}.pane canvas{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}.left canvas{aspect-ratio:560/455}.right canvas{aspect-ratio:440/455}.tips{justify-content:center;gap:7px;color:#655f52;font-size:13px;min-height:37px;padding:1px 15px 12px;text-align:center}.tips>span:first-child{display:flex;align-items:center;color:var(--gold)}.tips svg{width:16px;height:16px}
+.metrics{background:#f6f3e9e6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 3px;border-block:1px solid var(--a);margin-top:auto}.reading{padding-inline:6px;text-align:center;font-variant-numeric:tabular-nums}.reading+.reading{border-left:1px solid var(--a)}.key{color:var(--soft);font-size:13px;display:block;line-height:1.44}.reading strong{line-height:1.23;display:block;margin-top:6px;font-family:var(--number),sans-serif;font-size:clamp(18px,1.55vw,25px);font-weight:620;white-space:nowrap}.reading em{font-style:normal;font-family:system-ui,sans-serif;font-size:.66em;font-weight:540;margin-left:.22em}.hot{color:var(--r)}.fresh{color:var(--teal)}.brass{color:var(--gold)}
+.transport{padding:14px 20px;gap:9px;background:#fffcf6ce}.transport>button{padding:9px 18px;min-height:40px;font-size:14px}.transport .play{background:var(--ink);color:white;min-width:118px;border-color:var(--ink)}.transport svg{width:17px;height:17px}.speed{margin-left:auto;padding:3px;background:#eeeade;border-color:transparent}.speed button{font-variant-numeric:tabular-nums;font-size:13px;min-width:48px;min-height:31px}.group button[aria-pressed=true],.speed button[aria-pressed=true],.smalltabs button[aria-pressed=true]{background:#fffdf7;color:var(--teal);box-shadow:0 2px 4px #37230b10}
+.console{padding:21px 23px 22px;display:flex;flex-direction:column;align-self:stretch;min-width:0}.consoleHd,.rline,.chapter,.quizHead,footer{justify-content:space-between;gap:15px}.consoleHd{padding-bottom:14px;border-bottom:1px solid var(--a)}.consoleHd small{font:700 10px/1.4 system-ui;letter-spacing:.175em;display:block;margin-bottom:4px}.consoleHd h2{letter-spacing:.05em}.consoleHd .link{align-self:flex-end;margin-bottom:2px}.control{margin-top:15px}.control .label,.rline label,.smallTitle{font-size:14px;letter-spacing:.015em;font-weight:660}.control .label{margin-bottom:6px;display:block}.note,.control .note{color:var(--sub);font-size:12.5px;line-height:1.58;margin:6px 0 0}.group{background:#efebe1;border:0;border-radius:9px;padding:3px}.group button{min-height:33px;font-size:13px;padding:7px 6px;border-radius:6px;min-width:0}.quick{display:flex;gap:7px;flex-wrap:wrap}.quick button{flex:auto;padding:8px 8px;min-height:36px;white-space:normal}.quick .emphasis{color:var(--teal);border-color:#afc8bb;background:#f0f6ef}.rline{min-height:29px}.rline i,.key i{font:italic 1.16em var(--math)}.inputpair{display:inline-flex;gap:6px;align-items:baseline;color:var(--soft);font-size:13px;flex:none;font-variant-numeric:tabular-nums}.inputpair input{appearance:textfield;-moz-appearance:textfield;border-radius:6px;border:1px solid #e2dfd4;background:#fbf8f1;color:var(--teal);font:620 15px/1.25 var(--number);padding:4px 7px;text-align:right;width:75px}.inputpair input::-webkit-inner-spin-button,.inputpair input::-webkit-outer-spin-button{appearance:none}
+input[type=range]{--p:0%;display:block;margin:3px 0;width:100%;height:24px;padding:0;background:linear-gradient(90deg,var(--red) var(--p),#e3ddcf var(--p)) no-repeat center/100% 3px;appearance:none;cursor:pointer;accent-color:var(--r);touch-action:none}input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--red);background:#fffdf7;box-shadow:0 0 0 3px #c54b3210}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;border:2px solid var(--red);background:#fffdf7}.limits{display:flex;justify-content:space-between;font:12px var(--number);color:#787062;margin-top:-4px}
+.observe{background:linear-gradient(110deg,#edf2e9,#edf2eb);color:#244b40;position:relative;border-radius:12px;padding:14px 16px;margin-top:auto}.observe p{font-size:14px;line-height:1.72}#controls{padding-bottom:17px}#resultLabel{color:var(--teal);font-size:13px;letter-spacing:.07em;margin-bottom:4px}.observe strong{color:#074f49}.feedback{font-size:14px}.check{display:inline-flex;gap:8px;align-items:center;font-size:13px}.check input{accent-color:var(--teal);height:17px;width:17px}
+.study{margin:30px 0 21px}.chapter{align-items:baseline}.chapter h2{font-size:25px;line-height:1.4}.chapter>span{color:var(--sub);font-size:13px}.theory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:14px}.formula{background:#fffdf6af;border:1px solid var(--border);border-radius:17px;padding:20px 22px;min-width:0}.formula h3{display:flex;align-items:center;gap:10px}.formula h3 span{color:var(--r);font:italic 17px Georgia}.formula p{color:var(--soft);line-height:1.79;font-size:14px}.math{font:23px/1.5 var(--math);margin:15px 0 13px;min-height:58px;display:flex;align-items:center;flex-wrap:wrap;gap:.05em .6em;color:#174e4b}.formula .math i{font-style:italic}.math>span{white-space:nowrap;display:inline-block}.math sub,.math sup,.readEq sub,.readEq sup{font-size:.67em;line-height:0;position:relative;vertical-align:baseline}.math sub,.readEq sub{bottom:-.29em}.math sup,.readEq sup{top:-.56em}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.22;margin:0 .05em;font-size:.9em}.frac>span{padding:2px 5px}.frac>span:first-child{border-bottom:1.25px solid currentColor}.root{display:inline-block;border-top:1.3px solid currentColor;line-height:1.1;padding:2px 2px 0 0}
+.quiz{padding:20px 24px;margin-top:18px;background:#fffdf6a6;border-radius:17px}.quiz h3{margin-top:6px}.quizHead .link{flex:none}.options{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.options button{flex:1 1 180px;justify-content:flex-start;padding:12px 16px;font-size:14px}.options b{color:var(--gold);font-family:Georgia;margin-right:8px}.options .rightAns{background:#e9f2eb;border-color:#9dbcaf;color:#134e3f}.options .wrongAns{background:#fcf1eb;color:#983518;border-color:#e5b2a7}#feedback{margin:12px 0 0;font-size:15px}footer{color:var(--sub);border-top:1px solid var(--border);padding:18px 0;font-size:13px}.study{scroll-margin-top:12px}
+#guide{padding:0;background:#fffcf5;border:1px solid var(--border);border-radius:20px;color:var(--ink);width:min(570px,93vw);max-height:87dvh;box-shadow:0 22px 105px #24130638}#guide::backdrop{background:#201b1570;backdrop-filter:blur(2px)}.gl{padding:26px}.gl h3{font-size:17px;margin:22px 0 7px}.gl p{color:var(--soft);margin-top:8px}.gl .fine{font-size:13px;margin-top:12px}.gl kbd{font:13px var(--number);display:inline-block;background:#f4eee3;padding:4px 7px;margin:2px 5px 2px 0;border:1px solid var(--border);border-radius:5px}.gl .chapter{align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border)}
+@media (hover:hover){.iconText:hover,.link:hover{color:var(--r)}.sqr:hover,.chip:hover,.quick button:hover,.transport>button:not(.play):hover,.options button:hover{border-color:#9cb6ac;color:var(--teal)}.play:hover{background:#11635e}.group button:not([aria-pressed=true]):hover,#modes button:not([aria-pressed=true]):hover{color:var(--r)}}
+body.enlarged{overflow:hidden}.enlarged #experiment{position:fixed;inset:0;background:var(--paper);z-index:10;overflow:auto;padding:0 2vw 30px;height:100dvh}.enlarged .mast{padding:15px 0}.enlarged .mast h1{font-size:30px}.enlarged .question{display:none}.enlarged .arena{min-height:calc(100dvh - 96px)}.enlarged .machines{max-width:min(100%,calc((100dvh - 335px)*2.2));min-width:min(680px,100%);align-self:center;width:100%;margin:0 auto}.enlarged .console{align-self:start}.enlarged .sceneTop{padding-top:12px}
+@media(max-height:825px) and (min-width:1041px){.brandrow{height:50px}.mast{padding:14px 0}.mast h1{font-size:37px}.question{margin-top:4px}.console{padding:16px 20px}.control{margin-top:11px}.consoleHd{padding-bottom:11px}.transport{padding:10px 18px}.metrics{padding:12px 0}.tips{min-height:30px;padding-bottom:7px}.sceneTop{padding-top:9px;min-height:49px}.machines{align-self:center;width:calc(100% - 16px);max-width:max(750px,calc((100dvh - 360px)*2.198))}.observe{padding:12px 14px}.observe p{font-size:13.5px}}
+@media(max-width:1200px){.wrap{padding-inline:20px}.lab{grid-template-columns:minmax(0,1fr) 330px}.console{padding-inline:17px}.sceneTop{padding-inline:14px}.transport{padding-inline:14px;gap:6px}.transport>button{padding-inline:13px}.transport .play{min-width:87px}.speed button{padding-inline:8px;min-width:42px}.formula{padding:18px}.math{font-size:21px}}
+@media(max-width:1040px){.lab{grid-template-columns:minmax(0,1fr);gap:14px}.mast{flex-wrap:wrap}.console{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.55fr);gap:14px 25px;padding:19px 23px}.consoleHd{grid-column:1/-1}.observe{margin:auto 0;align-self:start}#controls{padding-bottom:1px}#controls>.control:first-child{margin-top:0}.theory{gap:10px}.arena{min-height:0!important}.enlarged .machines{min-width:100%;max-width:none}.study{margin-top:20px}.chapter h2{font-size:23px}.formula h3{font-size:18px}}
+@media(max-width:790px){.wrap{padding-inline:15px}.theory{grid-template-columns:1fr}.math{min-height:0;font-size:23px;margin-block:12px}.console{display:flex;gap:12px;padding:18px;align-items:stretch}.observe{align-self:stretch}.chapter{align-items:start;flex-direction:column;gap:4px}.gl .chapter{flex-direction:row}.mast{gap:14px;padding:16px 0}#modes{width:100%}#modes button{padding:9px;min-height:37px}.controls{gap:12px}footer{flex-wrap:wrap}.headtools{gap:14px}.topic,.code{font-size:12px}.brandrow{gap:10px}}
+@media(max-width:710px){.smalltabs{display:flex;margin:6px auto 0;background:transparent;border:none;border-bottom:1px solid var(--a);border-radius:0;padding:0;width:calc(100% - 32px);gap:10px}.smalltabs button,.smalltabs button[aria-pressed=true]{min-height:33px;padding:5px 6px;flex:1;border-radius:0;background:transparent;box-shadow:none;font-size:13px}.smalltabs button[aria-pressed=true]{border-bottom:2px solid var(--teal);margin:0 0 -1px}.machines,.enlarged .machines{display:block;align-self:center;width:calc(100% - 6px);max-width:520px;margin:5px 0 0;min-width:0}.machines[data-view="0"] .right,.machines[data-view="1"] .left{display:none}.pane.right:after{display:none}.pane.right{max-width:412px;margin:auto}.arena{display:flex;border-radius:17px}.sceneTop{padding:10px 12px 1px;gap:6px;min-height:45px}.state{font-size:13px;letter-spacing:0;gap:7px}.toptools{gap:4px}.chip{font-size:12.5px;padding:6px 8px;min-height:31px}.sqr{min-height:32px;width:32px}.tips{font-size:12px;line-height:1.48;padding:4px 11px 9px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 0;padding:11px 3px}.key{font-size:12px}.reading strong{font-size:18px;margin-top:3px}.reading:nth-child(odd){border-left:none}.transport{gap:4px;padding:10px 12px}.transport>button{padding:7px 9px;min-width:32px;min-height:36px}.transport .play{min-width:79px}.speed{gap:1px;padding:2px}.speed button{min-width:34px;min-height:30px;font-size:12px;padding:4px 6px}.transport>button:not(.play) span{display:none}.mast h1{font-size:33px}.question{line-height:1.5;margin-top:6px;font-size:14px}.brand{font-size:17px;gap:6px}.brand svg{width:30px}.brand i{font-size:20px}.headtools .iconText{font-size:12px;gap:4px}.brandrow{height:50px}.code,.code+.slash,.topic+.slash{display:none}.controls{gap:11px}.quiz{padding:17px}.quiz h3{font-size:17px;line-height:1.53}.quizHead{align-items:flex-start;gap:7px}.quizHead .link{font-size:12px}.options button{flex:1 1 120px;padding:9px 10px}.quiz .smallTitle{font-size:13px}.console{border-radius:17px}.math{font-size:22px}.enlarged .mast{padding:9px 0}.enlarged .mast h1{font-size:25px}.enlarged .question{display:none}.enlarged #experiment{padding-inline:9px}.note{font-size:13px}}
+@media(max-width:490px){.topic,.slash{display:none}.wrap{padding-inline:10px}.mast{gap:12px;padding:12px 1px}.brandrow{gap:7px}.headtools{gap:10px}#modes button{font-size:14px;padding:7px;min-height:34px}.console{padding:15px}.inputpair input{font-size:16px}.question{font-size:13px}.options button{flex-basis:100%}.chapter>span{font-size:12px}.formula{padding:16px}.math{font-size:21px}.control{margin-top:13px}}
+@media(max-width:360px){.transport{padding-inline:7px}.transport .play{min-width:68px;padding-inline:8px}.toptools .chip{padding-inline:5px}.state{font-size:12px}.brandrow{height:46px}.brand{font-size:15px}.brand svg{width:24px}.brand i{font-size:18px}.headtools{gap:8px}.headtools svg{display:none}.mast h1{font-size:30px}#modes button{padding-inline:5px}.console{padding-inline:13px}.gl{padding:18px}.quick button{font-size:12.5px}.group button{font-size:12px}.formula{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Keep the controls above the fold on classroom projectors. */
+@media(min-width:1041px) and (max-height:875px){
+ .brandrow{height:46px}.mast{padding-block:11px}.mast h1{font-size:35px}.question{margin-top:3px}.machines{align-self:center;width:calc(100% - 16px);max-width:max(695px,calc((100dvh - 371px)*2.195))}.sceneTop{padding-block:9px 4px;min-height:47px}.transport{padding-block:9px}.metrics{padding-block:10px}.tips{min-height:27px;padding-bottom:6px}.console{padding-block:14px}.control{margin-top:10px}.consoleHd{padding-bottom:9px}.observe{padding-block:10px}
+}
+@media(min-width:1041px) and (max-height:744px){
+ .mast{padding-block:9px}.mast h1{font-size:32px}.question{font-size:13px}.consoleHd small{display:none}.consoleHd h2{font-size:22px}.console{padding-block:12px}.note,.control .note{line-height:1.4}.limits{font-size:11.5px}.metrics{padding-block:8px}.reading strong{margin-top:4px}.control{margin-top:8px}.transport>button{min-height:37px;padding-block:7px}.transport{padding-block:8px}.observe p{line-height:1.6}
+}
+@media(min-width:791px) and (max-width:1040px){.mast h1{font-size:33px}.mast{padding-block:17px}.question{margin-top:6px}.mast>div{flex:1;min-width:320px}.console{grid-template-columns:minmax(0,1fr) minmax(240px,.7fr)}.math{font-size:19px}.formula h3{font-size:17px}.formula{padding:15px}}
+@media(max-width:505px){.sceneTop.compact{flex-wrap:wrap}.sceneTop.compact .state{flex-basis:calc(100% - 65px);padding-left:3px}.sceneTop.compact .toptools{order:3;flex:1 1 100%}.sceneTop.compact .toptools .chip{flex:auto}.headtools .iconText{font-size:12px}.options button{min-height:42px}.inputpair input{width:80px}.gl .keys{display:none}}
+@media(max-width:355px){.sceneTop{padding-inline:8px}.state{overflow-wrap:anywhere}.brandrow{gap:4px}.brand{gap:4px}.headtools{gap:6px}.headtools .iconText{font-size:11px}.gl .chapter h2{font-size:20px}}
+@media (min-width:1041px){.enlarged .machines{max-width:min(100%,calc((100dvh - 311px)*2.197));min-width:min(660px,100%)}.enlarged .console{align-self:stretch}.enlarged .lab{max-width:1920px;margin:auto}.enlarged .mast{max-width:1920px;margin:auto}}
+@media (min-width:711px) and (max-width:1040px) and (max-height:580px){.enlarged .mast{padding:7px 0}.enlarged .mast h1{font-size:22px}.enlarged .tips{display:none}.enlarged .metrics{padding:6px 0}.enlarged .reading strong{margin-top:2px;font-size:16px}.enlarged .transport{padding-block:6px}}
+#jumpLab{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:15px;color:var(--ivory);background:var(--ink);padding:10px 16px;border-radius:30px;box-shadow:0 4px 16px #33271324;z-index:12;font-size:13px}
+@media(min-width:1041px){#jumpLab{display:none!important}}
+@media(prefers-reduced-motion:reduce){.enlarged #experiment,html{scroll-behavior:auto}}
+
+#actions,.whead,.whead>div,.dlgActions,.disclose,.minor,.check,.inputGrid label,.inputGrid label span{display:flex;align-items:center;gap:8px}
+#actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+#actions button,.whead button,.dlgActions button,.action-btn,.runrow button{padding:8px 14px;border-radius:8px;font-size:14px;border:1px solid var(--border);background:#fffaf1;min-height:38px;transition:background .16s,color .16s}
+#actions button:hover,.whead button:hover,.dlgActions button:hover,.action-btn:hover,.runrow button:hover{color:var(--teal);border-color:#a3c5b7}
+#actions .important,.dlgActions .primary,.action-btn.primary,.runrow .primary{background:var(--teal);color:white;border-color:var(--teal)}
+#actions .important:hover,.dlgActions .primary:hover,.action-btn.primary:hover,.runrow .primary:hover{background:#084b46;color:white}
+#actions .important[aria-pressed=true]{color:var(--r);border-color:#d8ae9a;background:#fff6ee}
+#actions .save{color:var(--teal);background:#e7f2ed;border-color:#c8dfd7}
+.disclose{width:100%;justify-content:space-between;font-size:13px;color:var(--ink);margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--a)}
+.disclose small{font-size:11px;line-height:1.6;letter-spacing:0;color:var(--soft);font-weight:500}
+.disclose b{font-size:18px;color:var(--teal)}.morePanel{padding-bottom:7px}
+.console{position:relative}.consoleHd>div{min-width:0}.consoleHd h2{font-size:23px}
+.transport .play{min-width:108px}.status .lamp{flex-shrink:0}
+.work{padding:22px 24px;border:1px solid var(--border);border-radius:18px;margin-top:20px;background:#fffdf5ab;scroll-margin-top:15px}
+.whead{flex-wrap:wrap;justify-content:space-between;margin-bottom:15px}.whead h2{font-size:23px}
+.whead small{margin-left:9px;font-family:var(--body);letter-spacing:.05em;font-size:13px}
+.whead>div{flex-wrap:wrap}.whead button{font-size:13px;min-height:34px}
+.wgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:start}
+.work p,.explain{color:var(--soft);margin:11px 0 0;font-size:14px;line-height:1.8}
+.fact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.minor{justify-content:space-between;flex-wrap:wrap;background:#f2f0e6b0;border-radius:8px;padding:11px 14px;color:var(--soft);font-size:14px;line-height:1.55}
+.minor strong{color:var(--teal);font-size:16px;font-family:var(--number),var(--math),sans-serif}
+.calc{display:grid;gap:7px;min-width:0}
+.scrollT{overflow:auto;max-height:336px;border-radius:10px;background:#fffdf8;text-align:center;border:1px solid var(--border)}
+table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--a);white-space:nowrap}
+th{color:var(--teal);background:#edf2ea;position:sticky;top:0;font-weight:630}
+td.empty{padding:25px 14px;color:var(--soft);white-space:normal;font-size:14px}
+.math>span{max-width:100%}.math{font-size:clamp(18px,1.35vw,23px)}.math .frac{vertical-align:middle;padding-inline:1px}
+.formula h3{font-size:20px}.formula p{font-size:14px;line-height:1.8}
+#notice{padding:0;background:var(--ivory);color:var(--ink);border-radius:20px;max-height:90dvh;width:min(580px,96vw);border:1px solid var(--border);box-shadow:0 20px 75px #281d1a38}
+#notice::backdrop{background:#221e184a;backdrop-filter:blur(3px)}
+#toast{position:fixed;z-index:250;bottom:20px;left:50%;transform:translateX(-50%);max-width:94%;width:max-content;pointer-events:none;text-align:center;border-radius:12px;box-shadow:0 6px 25px #3a301e25;padding:11px 20px;background:#203832f5;color:var(--paper);font-size:14px;letter-spacing:.03em}
+.inputGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.inputGrid label{font-weight:620;flex-direction:column;align-items:flex-start;font-size:14px}
+.inputGrid label span{color:var(--teal)}
+.inputGrid input,.entry input,.entry select{width:100%;min-width:0;border:1px solid #d4cfbe;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);font-size:16px;font-weight:550}
+.check{margin-top:22px;cursor:pointer}.check input{accent-color:var(--teal);height:16px;width:16px}
+.dlgActions{justify-content:flex-end;gap:9px;margin-top:19px;flex-wrap:wrap}
+#notice #sizeErr{color:var(--r)}
+@media(min-width:1041px) and (max-height:876px){
+ .control .label,.rline label{font-size:13.5px}.console .control{margin-top:9px}.console .control .label{margin-bottom:4px}
+ .console .observe p{font-size:13.5px;line-height:1.58}.console #controls{padding-bottom:13px}
+ .disclose{margin-top:8px;padding-top:6px}
+}
+@media(max-width:1040px){.fact{grid-template-columns:repeat(3,minmax(0,1fr))}.wgrid{grid-template-columns:1.28fr 1fr;gap:14px}}
+@media(max-width:795px){
+ .wgrid,.fact{grid-template-columns:1fr}.work{padding:16px 15px}.whead h2{font-size:21px}
+ .whead button{font-size:12px;padding:7px 10px}.formula h3{font-size:18px}.formula p{font-size:14px}
+ .transport .play{min-width:84px}#actions button{font-size:13px;padding-inline:11px}
+}
+@media(max-width:625px){
+ .transport{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.transport>button{min-width:0;width:100%;padding-inline:3px}
+ #actions{width:100%;grid-column:1/-1;gap:7px}#actions button{flex:auto;padding:7px 9px;min-height:37px}
+ .inputGrid{grid-template-columns:1fr}.whead small{margin:0 0 0 5px}
+ .math{font-size:20px}.work p{font-size:13px}.minor{font-size:13px}.minor strong{font-size:15px}
+ th,td{padding:8px 6px;font-size:12px}
+}
+@media(max-width:359px){.math{font-size:17.5px}.mast h1{font-size:27px}.whead button{padding-inline:8px}.transport>button{font-size:12.5px}}
+.entry{display:grid;grid-template-columns:1fr 76px;gap:8px}.entry input:disabled,.entry select:disabled{opacity:.8}.quick .cta{background:var(--teal);color:white;border-color:var(--teal)}.quick .cta:hover{background:#135552;color:white}.note:empty{display:none}
+@media(max-width:490px){.sceneTop:not(.compact) .state{font-size:12px;gap:4px}.sceneTop:not(.compact) .chip{padding:6px}.sceneTop:not(.compact) .sqr{width:29px}.sceneTop:not(.compact){gap:4px;padding-inline:9px}.quick button{padding-inline:5px}}
+/* Large displays keep the experiment and readouts still while adjusting equipment. */
+.disclose[aria-expanded=true]{color:var(--teal);margin-top:0;padding:9px 0 10px;border-bottom:1px solid var(--border);border-top:0}
+.disclose[aria-expanded=true] span{white-space:nowrap}
+.morePanel>.note{margin:10px 0 0;line-height:1.65}
+@media(min-width:1041px){
+ .console:has(.morePanel){contain:size;min-height:0;align-self:stretch}
+ .console:has(.morePanel) #controls{min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 6px 9px 0;scrollbar-width:thin;scrollbar-color:#b9b5a5 transparent;margin-right:-6px;margin-bottom:10px}
+ .console:has(.morePanel) .disclose{position:sticky;top:0;background:#fcfaf2;z-index:3;min-height:38px}
+ .morePanel .control{margin-top:9px}.morePanel .control .limits{font-size:11px}
+ .console:has(.morePanel) .observe{flex-shrink:0}
+ .console:has(.morePanel) .consoleHd{margin-bottom:0}
+}
+@media(min-width:1041px) and (max-height:805px){.console:has(.morePanel) .consoleHd small{display:none}.console:has(.morePanel) .consoleHd h2{font-size:22px}.morePanel .control{margin-top:6px}.morePanel .rline input{padding-block:2px}.morePanel .limits{margin-top:0}}
+@media(max-width:350px){.disclose[aria-expanded=true] small{font-size:11px}}
+/* Substitution is kept adjacent to the measured numbers, with a readable unit on each step. */
+.sumLine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(239px,100%),1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.sumStep{min-width:0;display:flex;flex-direction:column;gap:8px;padding:1px 8px}
+.sumStep>span{font-size:14px;font-weight:620;color:var(--teal)}.sumMath{font:19px/1.7 var(--math);font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere}
+.sumMath .frac{line-height:1.1}.sumMath sub{font-size:.7em}
+.sumStep small{color:var(--soft);font-family:var(--body);font-size:13px;letter-spacing:0;font-weight:400;line-height:1.6}
+@media(max-width:980px){.sumLine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:635px){.sumLine{grid-template-columns:1fr}.sumStep{gap:5px}.sumStep+.sumStep{border-top:1px dotted var(--border);padding-top:13px}}
+@media(min-width:1041px){
+ .morePanel:has(.control:nth-child(5)){display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+ .morePanel .control:has(.quick),.morePanel .control:has(.group),.morePanel>.note{grid-column:1/-1}
+ .morePanel:has(.control:nth-child(5)) .rline{flex-direction:column;align-items:flex-start;gap:3px}
+ .morePanel:has(.control:nth-child(5)) .inputpair{width:100%}
+ .morePanel:has(.control:nth-child(5)) .inputpair input{width:calc(100% - 25px);text-align:left}
+}
+@media(min-width:1041px) and (max-height:800px){
+ .morePanel:has(.control:nth-child(5)){gap:1px 15px}
+ .morePanel:has(.control:nth-child(5)) input[type=range]{height:17px}
+ .morePanel:has(.control:nth-child(5)) .quick button{min-height:32px;padding-block:5px}
+ .morePanel>.note{margin-top:6px;font-size:12px}
+}
+.brandrow a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
+a.brand{color:var(--ink)}a.brand:hover{color:var(--r)}.sectionBack{gap:5px;font-weight:590}.sectionBack svg{width:16px}
+@media(max-width:420px){.brandrow .sectionBack svg{display:block;width:14px}.sectionBack{gap:3px}.headtools{gap:10px}}
+@media(max-width:355px){.sectionBack{gap:1px}.headtools{gap:6px}.brandrow .sectionBack svg{display:none}}
+.related{display:flex;align-items:center;flex-wrap:wrap;gap:6px 26px;margin:6px 0 16px;font-size:14px}
+.related strong{font-size:12px;letter-spacing:.12em;color:var(--sub)}.related a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;min-height:36px;font-weight:590}
+.related a:hover{text-decoration:underline}.related a span{color:var(--r)}
+@media(max-width:590px){.related{display:grid;gap:1px}.related strong{margin-bottom:4px}.related a{justify-content:space-between}}
+</style>
+</head><body>
+<main class="wrap">
+<header class="head">
+  <div class="brandrow"><a class="brand" href="../index.html" aria-label="返回 summer物理 首页" title="返回首页"><svg viewBox="0 0 44 30" aria-hidden="true"><g stroke="#bb4229" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M2 22H42M10 26H34M22 2v4M11 5l2 4M3 12l4 2M33 5l-2 4M41 12l-4 2"/><path d="M10 20a12 12 0 0 1 24 0Z" fill="#c1492e"/></g></svg><strong><i>summer</i> 物理</strong></a>
+    <span class="slash"> / </span><span class="topic">基本仪器</span>
+    <span class="slash"> / </span><span class="code">实验 28</span>
+    <div class="headtools"><a class="iconText sectionBack" href="../index.html#category-mechanics" aria-label="返回力学板块"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回力学</a><button class="iconText" id="home" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 实验目录</button><button class="iconText" id="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4"/></svg> 实验说明</button></div>
+  </div>
+</header>
+<div id="experiment" class="experiment">
+  <div class="mast"><div><h1>螺旋测微器与游标卡尺</h1><p class="question" id="question">转动微分筒，先看固定刻度有没有露出半毫米，再估读对齐刻线。</p></div>
+   <nav id="modes" aria-label="实验模式"></nav></div>
+  <div class="lab">
+    <section class="arena" aria-label="实验演示">
+      <div class="sceneTop"><div class="state"><span class="lamp"></span><b id="status"></b></div><div class="toptools" id="toptools"></div>
+        <button class="sqr full" id="full" aria-label="全屏演示" title="全屏演示 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+      </div>
+      <nav class="smalltabs" id="smalltabs" aria-label="切换画面"></nav>
+      <div class="machines" id="machines" data-view="0">
+        <div class="pane left"><canvas id="apparatus" aria-label="仪器操作"></canvas></div>
+        <div class="pane right"><canvas id="graph" aria-label="刻度放大"></canvas></div>
+      </div>
+      <div class="tips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14V8a1.6 1.6 0 0 1 3.2 0v3-7a1.6 1.6 0 0 1 3.2 0v7-5a1.6 1.6 0 0 1 3.2 0v5-3a1.6 1.6 0 0 1 3.2 0v6c0 5-3 8-7 8-3.9 0-6-2.3-8.6-7.6-1.1-2 1.1-3.6 2.8-.4Z"/></svg></span><span id="hint"></span></div>
+      <div id="stats" class="metrics"></div>
+      <div class="transport">
+        <button id="play" class="play" title="播放或暂停 (空格)"></button>
+        <button id="step" title="向前推进一步 (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14l10-7-10-7Zm12 0v14"/></svg><span>单步</span></button>
+        <button id="reset" title="复位 (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6"/></svg><span>复位</span></button>
+        <div id="actions"></div>
+      </div>
+    </section>
+    <aside class="console"><div class="consoleHd"><div><small>EXPERIMENT</small><h2>实验参数</h2></div>
+       <button class="link" id="toStudy">看原理 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></button></div>
+       <div id="controls"></div>
+       <div class="observe"><div class="smallTitle" id="resultLabel">观察结果</div><p id="result"></p></div>
+    </aside>
+  </div>
+  <button id="jumpLab" hidden>↑ 返回实验</button>
+  <section id="work" class="work" hidden></section>
+  <section class="study" id="study"><div class="chapter"><h2>从读数到结论</h2><span id="assumption"></span></div><div class="theory" id="theory"></div>
+    <div class="quiz"><div class="quizHead"><div><div class="smallTitle">随堂自测</div><h3 id="quiztitle"></h3></div>
+        <button class="link" id="quizreset">重新作答 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6"/></svg></button></div><div class="options" id="choices"></div><div id="feedback" role="status" hidden></div>
+    </div>
+  </section>
+</div>
+<nav class="related" aria-label="相关实验"><strong>相关实验</strong><a href="emf-internal-resistance.html">测电源电动势和内阻 <span aria-hidden="true">↗</span></a><a href="resistance-resistivity.html?mode=rho">测电阻和电阻率 <span aria-hidden="true">↗</span></a></nav>
+<footer><span>高中物理实验 · 长度的精密测量</span><button id="help2" class="link">实验原理与适用范围 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4"/></svg></button></footer>
+</main>
+<dialog id="guide"><div class="gl"><div class="chapter"><div><small>SUMMER 物理</small><h2>螺旋测微器与游标卡尺</h2></div><button class="sqr" aria-label="关闭" id="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="details"></div>
+<h3>课堂操作</h3><p>可直接拖动图中器件，也可以使用右侧的滑杆或输入数值。复位会恢复当前实验的初始设置。</p><p class="keys"><kbd>空格</kbd>启动或暂停 <kbd>→</kbd>单步 <kbd>R</kbd>复位 <kbd>F</kbd>全屏</p>
+<p class="fine">高中物理实验 · 长度的精密测量 · 支持离线使用。示意图的大小与运动速度经过调整，实际读数以标尺和标注为准。</p></div></dialog>
+<dialog id="notice"><div class="gl"><div class="chapter"><h2 id="ntitle"></h2><button class="sqr" aria-label="关闭" id="nclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="nbody"></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+(()=>{'use strict';
+const meta={"num":"03","key":"gauge","title":"螺旋测微器与游标卡尺","file":"螺旋测微器与游标卡尺-可操控模型","group":"基本仪器","book":"高中物理实验 · 长度的精密测量","problem":"转动微分筒，先看固定刻度有没有露出半毫米，再估读对齐刻线。","modes":[["micro","螺旋测微器"],["caliper","游标卡尺"],["practice","读数训练"]],"label":["仪器操作","刻度放大"],"intro":"调节微分筒与游标，放大观察对齐刻线。练习估读、零误差修正和 10、20、50 分度游标读数。"},icons={"expand":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5\"/></svg>","collapse":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6\"/></svg>","down":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v15m-6-6 6 6 6-6\"/></svg>","close":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 5 14 14M5 19 19 5\"/></svg>","back":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12H4m7-7-7 7 7 7\"/></svg>","step":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5v14l10-7-10-7Zm12 0v14\"/></svg>","help":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4v16l13-8z\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5h3v14H6zM15 5h3v14h-3z\"/></svg>","hand":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 14V8a1.6 1.6 0 0 1 3.2 0v3-7a1.6 1.6 0 0 1 3.2 0v7-5a1.6 1.6 0 0 1 3.2 0v5-3a1.6 1.6 0 0 1 3.2 0v6c0 5-3 8-7 8-3.9 0-6-2.3-8.6-7.6-1.1-2 1.1-3.6 2.8-.4Z\"/></svg>","logo":"<svg viewBox=\"0 0 44 30\" aria-hidden=\"true\"><g stroke=\"#bb4229\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M2 22H42M10 26H34M22 2v4M11 5l2 4M3 12l4 2M33 5l-2 4M41 12l-4 2\"/><path d=\"M10 20a12 12 0 0 1 24 0Z\" fill=\"#c1492e\"/></g></svg>"};
+const $=id=>document.getElementById(id), all=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const {PI,sin,cos,pow,atan2,floor,min,max,abs,sqrt,round,exp,hypot,ceil,log,acos}=Math,tau=PI*2;
+const clamp=(v,l,h)=>max(l,min(h,v)),mix=(a,b,f)=>a+(b-a)*f,near=(a,b,e=1e-8)=>abs(a-b)<e;
+const fix=(x,d=2)=>(abs(x)<.5*10**(-d)?0:x).toFixed(d),fmt=(x,d=2)=>fix(x,d).replace(/^-/, '−'),short=(x,d=2)=>String(+fix(x,d)).replace(/^-/, '−'),sign=(x,d=2)=>(x>=.5*10**(-d)?'+':'')+fmt(x,d);
+const randGen=seed=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+const wrap=(x,t=tau)=>((x%t)+t)%t;
+const prefReduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={tab:0,time:0,playing:!prefReduced,rate:1};
+const i=x=>'<i>'+x+'</i>',sub=(x,y)=>i(x)+'<sub>'+y+'</sub>',sup=(x,y)=>x+'<sup>'+y+'</sup>',frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',root=x=>'√<span class="root">'+x+'</span>';
+const clean=s=>s.replace(/<[^>]+>/g,''),setHTML=(e,x)=>{if(e._str!==x){e.innerHTML=x;e._str=x}};
+function box(label,contents,note=''){return '<div class="control">'+(label?'<div class="label">'+label+'</div>':'')+contents+(note?'<p class="note">'+note+'</p>':'')+'</div>'}
+const pressed=b=>b==null?'':' aria-pressed="'+!!b+'"';
+function btn(action,text,on=null,cls='',disabled=false){return '<button data-do="'+action+'" class="'+cls+'"'+pressed(on)+(disabled?' disabled':'')+'>'+text+'</button>'}
+function picks(key,title,arr,note=''){return box(title,'<div class="group">'+arr.map(e=>{const [v,t,disabled]=Array.isArray(e)?e:[e,e];return '<button data-key="'+key+'" data-value="'+v+'"'+pressed(S[key]===v)+(disabled?' disabled':'')+'>'+t+'</button>'}).join('')+'</div>',note)}
+function quick(title,items,note=''){return box(title,'<div class="quick">'+items.map(o=>btn(...o)).join('')+'</div>',note)}
+function chip(action,title,on=null){return btn(action,title,on,'chip')}
+function slider(key,label,unit,lo,hi,step,d=0,note='',limits=null){
+ const info=' data-field="'+key+'" data-dec="'+d+'" min="'+lo+'" max="'+hi+'" step="'+step+'" aria-label="'+clean(label)+' '+unit+'"',L=limits||[short(lo,4),short(hi,4)];
+ return box('','<div class="rline"><label for="r_'+key+'">'+label+'</label><span class="inputpair"><input id="n_'+key+'" type="number" inputmode="decimal"'+info+'>'+unit+'</span></div><input id="r_'+key+'" type="range"'+info+'><div class="limits"><span>'+L[0]+'</span><span>'+L[1]+'</span></div>',note)
+}
+const syncControls=()=>{
+ for(const el of all('[data-field]',$('controls'))){
+   const v=S[el.dataset.field];if(!Number.isFinite(v))continue;
+   if(el.type==='range'){if(+el.value!==v)el.value=String(v);el.style.setProperty('--p',clamp((v-el.min)/(el.max-el.min)*100,0,100)+'%')}
+   else if(document.activeElement!==el){const s=fix(v,+el.dataset.dec);if(el.value!==s)el.value=s}
+ }
+ for(const el of all('[data-key]',$('controls'))){const on=''+(String(S[el.dataset.key])===el.dataset.value);if(el.getAttribute('aria-pressed')!==on)el.setAttribute('aria-pressed',on)}
+};
+let lastRead=-1;
+function show({status,hint,stats,result,tools='',label='观察结果'}){
+  setHTML($('status'),status);setHTML($('hint'),hint);setHTML($('toptools'),tools);setHTML($('resultLabel'),label);setHTML($('result'),result);
+  const cells=$('stats').children;
+  stats.forEach(([k,v,u='',c=''],j)=>setHTML(cells[j],'<span class="key">'+k+'</span><strong class="'+c+'">'+v+(u?'<em>'+u+'</em>':'')+'</strong>'))
+}
+let activeQuiz;
+function learn(assumption,cards,quiz){
+ setHTML($('assumption'),assumption);
+ setHTML($('theory'),cards.map(([name,math,notes],k)=>'<article class="formula"><h3><span>0'+(k+1)+'</span>'+name+'</h3><div class="math">'+(Array.isArray(math)?math:[math]).map(f=>'<span>'+f+'</span>').join('')+'</div><p>'+notes+'</p></article>').join(''));
+ activeQuiz=quiz;setHTML($('quiztitle'),quiz[0]);quizClear();
+}
+function quizClear(){
+ $('choices').innerHTML=activeQuiz[1].map((text,j)=>'<button data-answer="'+j+'"><b>'+String.fromCharCode(65+j)+'</b>'+text+'</button>').join('');
+ $('feedback').hidden=true;
+}
+function quizAnswer(j){
+ const ok=j===activeQuiz[2];
+ for(const [k,b] of all('#choices button').entries()){b.className=k===j?(ok?'rightAns':'wrongAns'):'';b.setAttribute('aria-pressed',String(k===j))}
+ $('feedback').hidden=false;
+ $('feedback').innerHTML=ok?'<strong class="fresh">答对了。</strong>'+activeQuiz[3]:'<strong class="hot">再试一次。</strong>'+activeQuiz[4];
+}
+function heading(h,p){return '<h3>'+h+'</h3><p>'+p+'</p>'}
+function renderControls(){setHTML($('controls'),sim.controls());syncControls()}
+function play(flag){
+ S.playing=!!flag;document.body.classList.toggle('paused',!flag);
+ const t=sim.playLabel?.()||(flag?'暂停':'播放');
+ setHTML($('play'),(flag?icons.pause:icons.play)+t);$('play').setAttribute('aria-label',t);$('play').title=t+'（空格）';lastRead=-1
+}
+function view(id){$('machines').dataset.view=id;all('#smalltabs button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===id)))}
+function viewNames(left,right){const v=+$('machines').dataset.view;setHTML($('smalltabs'),[left,right].map((t,k)=>btn('view-'+k,t,v===k)).join(''))}
+function ask(s){setHTML($('question'),s)}
+
+const gauge=meta.key==='gauge',power=meta.key==='source',bundle=!!document.documentElement.dataset.lab;
+const mfrac=(x,y)=>frac(x,y);
+function actions(html){setHTML($('actions'),html)}
+function setStep(title,desc){setHTML($('step'),icons.step+'<span>'+title+'</span>');$('step').title=desc||title;$('step').setAttribute('aria-label',desc||title)}
+function message(text,ms=2850){
+ const el=$('toast');el.textContent=text;el.hidden=false;clearTimeout(message.id);message.id=setTimeout(()=>el.hidden=true,ms)
+}
+function examine(title,html){$('ntitle').textContent=title;$('nbody').innerHTML=html;$('notice').showModal()}
+function work(s){$('work').hidden=!s;if(s)setHTML($('work'),s)}
+function matrix(title,line,extra=''){return '<div class="minor"><span>'+title+'</span><strong>'+line+'</strong>'+(extra?'<span>'+extra+'</span>':'')+'</div>'}
+function pwr(n){const arr=String(n).split('').map(t=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[t]||'⁻');return arr.join('')}
+function sci(n,dp=3){
+ if(!Number.isFinite(n))return '—';if(n===0)return '0';
+ const x=floor(Math.log10(abs(n))),a=round(n/10**x*10**dp)/10**dp;
+ return fmt(abs(a)>=10?a/10:a,dp)+' × 10'+pwr(abs(a)>=10?x+1:x);
+}
+function jump(id){$(id)?.scrollIntoView({block:'start',behavior:prefReduced?'instant':'smooth'})}
+function sendParent(event){if(bundle&&window.parent!==window)window.parent.postMessage({family:'measurement',...event},'*')}
+
+// Logical coordinates stay constant at any display size. Text is drawn on a HiDPI backing store.
+let g;
+const ink='#24332f',muted='#65695e',quiet='#868371',paper='#fffcf3',axis='#959281',grid='#b1a68b55',teal='#096d69',ocean='#1a837f',red='#bd432a',rose='#dc5339',gold='#a96310',amber='#d9912a',blue='#345e9a',purple='#79528f',sand='#d3bd91',white='#fffefa';
+const bodyFont='"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif',mathFont='"Cambria Math","Times New Roman",serif',monoFont='"Cascadia Mono",Consolas,monospace';
+function stroke(c,w=1,dash=[]){if(c){g.lineWidth=w;g.setLineDash(dash);g.strokeStyle=c;g.stroke();if(dash.length)g.setLineDash([])}}
+function paint(a,b,w,d){if(a){g.fillStyle=a;g.fill()}stroke(b,w,d)}
+function grad(x,y,a,b,...colors){const f=g.createLinearGradient(x,y,a,b);colors.forEach((c,j)=>f.addColorStop(Array.isArray(c)?c[0]:j/(colors.length-1),Array.isArray(c)?c[1]:c));return f}
+function rg(x,y,r,...colors){const f=g.createRadialGradient(x,y,0,x,y,r);colors.forEach((c,j)=>f.addColorStop(j/(colors.length-1),c));return f}
+function disk(x,y,r,c,s=null,w=1,d=[]){if(r<=0)return;g.beginPath();g.arc(x,y,r,0,tau);paint(c,s,w,d)}
+function ellipse(x,y,rx,ry,c,s=null,w=1,a=0,d=[]){g.beginPath();g.ellipse(x,y,rx,ry,a,0,tau);paint(c,s,w,d)}
+function rect(x,y,w,h,r,c,s=null,l=1,d=[]){g.beginPath();g.roundRect(x,y,w,h,min(r,w/2,h/2));paint(c,s,l,d)}
+function arc(x,y,r,a,b,c,w=1,d=[],cc=false){g.beginPath();g.arc(x,y,r,a,b,cc);stroke(c,w,d)}
+function line(x,y,a,b,c=ink,w=1,d=[]){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);stroke(c,w,d)}
+function path(ps,c=ink,w=1,d=[],fill=null,closed=false){
+ if(!ps||!ps.length)return;
+ g.beginPath();g.moveTo(...ps[0]);for(let j=1;j<ps.length;j++)g.lineTo(...ps[j]);if(closed)g.closePath();paint(fill,c,w,d)
+}
+function poly(ps,fill,c=null,w=1){path(ps,c,w,[],fill,true)}
+function curve(x,y,a,b,c,d,e,f,col=ink,w=1,ds=[]){g.beginPath();g.moveTo(x,y);g.bezierCurveTo(a,b,c,d,e,f);stroke(col,w,ds)}
+function tip(x,y,a,c,r=9){const dx=cos(a)*r,dy=sin(a)*r;poly([[x,y],[x-dx-.43*dy,y-dy+.43*dx],[x-.8*dx,y-.8*dy],[x-dx+.43*dy,y-dy-.43*dx]],c)}
+function arrow(x,y,a,b,c=ink,w=2,h=9,d=[]){const l=hypot(a-x,b-y);if(l<.05)return;h=min(h,l*.78);line(x,y,mix(a,x,.62*h/l),mix(b,y,.62*h/l),c,w,d);tip(a,b,atan2(b-y,a-x),c,h)}
+function shade(bl=7,color='#49301726',dy=3,dx=0){const s=g.canvas.width/(g.canvas.id==='graph'?440:560);g.shadowOffsetX=dx*s;g.shadowOffsetY=dy*s;g.shadowBlur=bl*s;g.shadowColor=color}
+function text(t,x,y,size=16,c=ink,align='center',weight=500,family=bodyFont,outline=0){g.font=weight+' '+size+'px '+family;g.textAlign=align;g.textBaseline='middle';if(outline){g.lineWidth=outline;g.strokeStyle='#fffcf2ed';g.strokeText(String(t),x,y)}g.fillStyle=c;g.fillText(String(t),x,y)}
+function math(t,x,y,size=20,c=ink,align='center',o=0){text(t,x,y,size,c,align,'italic 600',mathFont,o)}
+function num(t,x,y,size=16,c=ink,align='center',w=600,o=0){text(t,x,y,size,c,align,w,monoFont,o)}
+function tag(t,x,y,c=teal,bg='#f2f6ed',sz=15,ax='center',outline=null){
+ g.font='600 '+sz+'px '+bodyFont;const w=g.measureText(t).width+21,h=sz+14,l=x-(ax==='center'?w*.5:ax==='right'?w:0);
+ rect(l,y-h*.5,w,h,7,bg,outline);text(t,l+w/2,y+.5,sz,c,'center',600);return w
+}
+function heading2(title,aside='',x=31,y=30,w=382,col=muted){text(title,x,y,20,ink,'left',700);if(aside)text(aside,x+w,y+1,15,col,'right',550)}
+function inRect(x,y,a,b,w,h,p=0){return x>=a-p&&x<=a+w+p&&y>=b-p&&y<=b+h+p}
+function cut(x,y,w,h,r=0){g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip()}
+function ring(x,y,r,c=gold){disk(x,y,r,null,c,1.35,[3,4])}
+function marker(x,y,c=red,r=6,drag=false){if(drag)ring(x,y,r+6,c);disk(x,y,r,c,white,2);disk(x,y,r*.38,white)}
+const balls={
+ red:['#ffdcc1','#ed704e','#bd3924','#732214','#562015'],
+ teal:['#c4f4e7','#3da9a1','#137770','#044d4e','#063e3b'],
+ gold:['#fff4be','#f6c351','#be7418','#8d490d','#774510'],
+ blue:['#d4ecfc','#70a5d0','#3069ac','#1b3f75','#143250'],
+ dark:['#ebefe5','#9ea69b','#515f5e','#273935','#192e29']
+};
+function sphere(x,y,r,k='red',shadow=true){
+ let [a,b,c,d,e]=balls[k]||k;
+ g.save();if(shadow)shade(r*.48,'#48281943',r*.22,r*.10);
+ disk(x,y,r,rg(x-r*.32,y-r*.37,r*1.5,a,b,c,d),e,max(.7,r*.05));g.restore();
+ if(r>=6){ellipse(x-r*.31,y-r*.39,r*.23,r*.14,'#ffffffa6',null,1,-.6);arc(x,y,r*.83,0.33,1.88,'#ffebc65e',r*.075)}
+}
+function beam(x,y,a,b,w=11,kind='brass',shadow=true){
+ const len=hypot(b-y,a-x);if(len<.1)return;
+ const cols=kind==='brass'?['#71401c','#d59b52','#ffedbc','#be7d39','#864c1d']:kind==='steel'?['#465559','#95a4a1','#f8faee','#81918a','#435551']:['#0c3d39','#16766d','#6fafa0','#20655d','#103f3b'];
+ g.save();g.translate(x,y);g.rotate(atan2(b-y,a-x));if(shadow)shade(4,'#452e121d',2);rect(0,-w/2,len,w,min(2,w/3),grad(0,-w/2,0,w/2,...cols),cols[0],.8);g.restore()
+}
+function screw(x,y,r=7){disk(x,y,r,grad(x,y-r,x,y+r,'#ffffec','#b9afa0','#776850'),'#665d4d',1);line(x-r*.48,y+r*.32,x+r*.48,y-r*.32,'#5e5548',1.45)}
+function bench(x,y,w,h=20){
+ g.save();shade(8,'#4a371732',5);rect(x,y,w,h,5,grad(x,y,x,y+h,'#e1b574','#ae6e33','#975528','#713918'),'#794319',1);g.restore();
+ line(x+3,y+3,x+w-3,y+3,'#ffde9c',1.4);line(x+4,y+h-4,x+w-4,y+h-4,'#663d232e',1.4);
+ for(const i of [x+15,x+w-43])rect(i,y+h,28,5,2,ink)
+}
+function glass(x,y,w,h,r=15,fill=null){
+ g.save();shade(11,'#182e2b16',5);rect(x,y,w,h,r,fill||grad(x,y,x+w,y+h,'#ebf8f4d5','#f9fcf3aa','#cfe5e093'),'#729b93',1.7);g.restore();
+ rect(x+4,y+4,w-8,h-8,max(0,r-4),grad(x,y,x+w,y,'#3b776e22',[.06,'#ffffffba'],[.18,'#ffffff00'],[.84,'#ffffff00'],[.93,'#ffffff96'],'#427c7436'),'#ffffffdb',2);
+ line(x+13,y+r+4,x+13,y+h*.39,'#ffffffdd',3.3)
+}
+function plot({x=60,y=78,w=342,h=265,xmin=0,xmax=1,ymin=0,ymax=1,xs=[],ys=[],xf=short,yf=short,xlab='',ylab='',ycolor=muted,boxFill='#fffef85c',axNum=14,zero=true}={}){
+ const X=v=>x+w*(v-xmin)/(xmax-xmin),Y=v=>y+h*(ymax-v)/(ymax-ymin),ix=xx=>clamp(mix(xmin,xmax,(xx-x)/w),xmin,xmax),iy=yy=>clamp(mix(ymax,ymin,(yy-y)/h),ymin,ymax);
+ if(boxFill)rect(x,y,w,h,0,boxFill);
+ for(const v of xs){line(X(v),y,X(v),y+h,grid,1,[3,5]);line(X(v),y+h,X(v),y+h+4,axis,1.2);num(xf(v),X(v),y+h+17,axNum,muted,'center',500)}
+ for(const v of ys){line(x,Y(v),x+w,Y(v),grid,1,[3,5]);line(x-4,Y(v),x,Y(v),axis,1.2);num(yf(v),x-9,Y(v)+1,axNum,muted,'right',500)}
+ if(zero&&ymin<0&&ymax>0)line(x,Y(0),x+w,Y(0),axis,1.2);
+ if(zero&&xmin<0&&xmax>0)line(X(0),y,X(0),y+h,axis,1.2);
+ arrow(x,y+h,x,y-10,muted,1.3,7);arrow(x,y+h,x+w+9,y+h,muted,1.3,7);
+ if(ylab)text(ylab,x-1,y-24,15,ycolor,'left',600);
+ if(xlab)text(xlab,x+w+9,y+h+40,15,muted,'right',550);
+ const trace=(fn,c=teal,from=xmin,to=xmax,sw=2.75,ds=[],n=210)=>{
+   cut(x-.6,y-1,w+1.2,h+2);
+   const pts=[];for(let j=0;j<=n;j++){const v=mix(from,to,j/n),t=fn(v);if(Number.isFinite(t))pts.push([X(v),Y(t)])}
+   path(pts,c,sw,ds);g.restore()
+ };
+ const guides=(u,v,c=red)=>{const xx=X(u),yy=Y(v);line(xx,y+h,xx,yy,c,1.15,[4,5]);line(x,yy,xx,yy,c,1.15,[4,5])};
+ return {X,Y,ix,iy,x,y,w,h,trace,guides,inside:(u,v,p=0)=>inRect(u,v,x,y,w,h,p)}
+}
+
+// All divisions are computed in integer micrometres. Display lengths are in mm.
+const scaleModel=(()=>{
+ const D=1.845,L=42.40;
+ const unit=n=>1000/n,um=x=>round(x*1000);
+ function readMicro(gap,off=0){
+   const raw=um(gap)+um(off),fixed=max(0,500*floor(raw/500)),j=(raw-fixed)/10;
+   return {micro:true,value:um(gap)/1000,offset:um(off)/1000,raw:raw/1000,neg:raw<0,
+     fixed:fixed/1000,parts:wrap(round(j*10),500)/10,j,extra:(raw-fixed)/1000,n:50,dp:3,step:.01}
+ }
+ function readCal(gap,n=20){
+   const step=unit(n),raw=round(um(gap)/step)*step,fixed=1000*floor(raw/1000),j=(raw-fixed)/step;
+   return {micro:false,value:raw/1000,offset:0,raw:raw/1000,fixed:fixed/1000,j,
+     parts:j,extra:(raw-fixed)/1000,n,step:step/1000,dp:n===10?1:2,align:fixed/1000+j}
+ }
+ // Every vernier mark j is (1−1/n) mm further along the movable scale.
+ const mainAt=(d,j)=>d.raw+j*(1-1/d.n);
+ const valueIn=(d,u)=>d.value/(u==='cm'?10:1),places=(d,u)=>d.dp+(u==='cm'?1:0);
+ function check(d,entry,u){
+   const factor=u==='cm'?10:1,v=Number(entry);
+   const delta=abs(v*factor-d.value);
+   return {ok:delta<=(d.micro?.001:0)+1e-9,exact:delta<1e-8,
+     dp:places(d,u),digits:entry.includes('.')?entry.split('.')[1].length:0,scale:factor}
+ }
+ return {D,L,readMicro,readCal,mainAt,valueIn,places,check}
+})();
+const isMic=()=>S.tab===2?S.instrument===0:S.tab===0;
+const currentDim=()=>isMic()?scaleModel.readMicro(S.gap,S.off):scaleModel.readCal(S.gap,S.div);
+const testing=()=>S.tab===2,conceal=()=>testing()&&!S.revealed;
+const sizesFmt=d=>fmt(d.value,d.dp)+' mm';
+const zeroTitle=d=>d.offset===0?'已校零':'零误差 '+sign(d.offset,3)+' mm';
+const scaleName=d=>d.micro?'螺旋测微器':d.n+' 分度游标卡尺';
+const isOrig=d=>d.micro?near(d.value,scaleModel.D)&&!d.offset:near(d.value,scaleModel.L)&&d.n===20;
+function micLayout(d){const x=66,z=211,k=3.12;return {x,z,k,v:x+k*d.value,e:z+k*d.raw}}
+function calLayout(d){const x=65,k=2.52;return {x,k,v:x+d.value*k}}
+function calZoom(d){
+ const n=d.n,b=d.fixed,step=n===10?27:n===20?15:6.85,s=step*(1-1/n),
+ zero=220-s*n*.5;
+ return {step,s,zero,major:j=>zero+(j-d.raw)*step,tick:j=>zero+j*s,base:b}
+}
+function microZoom(d){const e=246,k=51,y=162,t=12;return {e,k,y,t,tick:j=>e+(j-d.raw)*k,yAt:j=>y+(d.j-j)*t}}
+
+const steelEdge='#59615b',lacquer='#215955',brassEdge='#7d5126',iron='#38453f',silk='#f8f6e7',chalk='#f5f3e7';
+function metal(y,h,warm=false){
+ return grad(0,y,0,y+h,...(warm?['#937248','#e5bd7e','#fff1c5','#dcb675','#a2753d','#67421e']:['#788780','#c6cabc','#fffef0','#e2e5d8','#b9bcb0','#858c83','#d0d2bb']))
+}
+function machined(x,y,w,h,kind=0){
+ cut(x,y,w,h,2);
+ const slide=kind*2;
+ for(let j=-h-10;j<w+h;j+=5)for(let a of [1,-1])line(x+j+slide,y,x+j+a*h*.66+slide,y+h,'#4548374d',.95);
+ for(let j=2;j<w;j+=4.8)line(x+j,y+2,x+j,y+h-2,'#fffbe552',.8);
+ g.restore()
+}
+function leader(label,x,y,tx,ty,c=muted,align='center'){
+ const a=Math.sign(ty-y);path([[x,y+a*14],[x,(y+ty)*.5],[tx,(y+ty)*.5],[tx,ty]],c,1.1);
+ disk(tx,ty,2.75,c,white,1);text(label,x,y,15,c,align,600)
+}
+function stageStrip(d){
+ const open=!conceal();
+ const names=d.micro?['看半毫米线','估读微分筒','校正零误差']:['主尺整毫米','找对齐线','相加与换算'];
+ const entries=d.micro?[floor(d.fixed)+(d.fixed%1?' + 0.5':' + 0.0')+' mm',fmt(d.j,1)+' 格',sizesFmt(d)]:[d.fixed+' mm','第 '+d.j+' 条',fmt(d.value/10,d.dp+1)+' cm'];
+ const notes=d.micro?['看筒边左侧','对准基准线','示值减零误差']:['看游标零线','从 0 数起','10 mm = 1 cm'];
+ const w=157;
+ for(let j=0;j<3;j++){
+   const x=26+j*175,at=S.stage===j+1,c=[teal,red,gold][j];
+   rect(x,350,w,84,11,at?['#e1efe7','#f9e9db','#f8edcd'][j]:'#f5f2e97a',at?c:'#dcd4bf',at?1.6:1);
+   disk(x+23,373,11,at?c:'#ffffffb0',c,1);
+   num(j+1,x+23,373,14,at?white:c);text(names[j],x+43,374,15,at?c:muted,'left',600);
+   if(open)num(entries[j],x+w/2,407,d.micro&&j===0?16:j===1?17:19,c);
+   else text(notes[j],x+w/2,406,15,c);
+   if(j<2)arrow(x+w+3,392,x+w+14,392,axis,1.5,6)
+ }
+}
+function drawMicrometer(d){
+ const {x,z,k,v,e}=micLayout(d),y=164,at1=S.stage===1,at2=S.stage===2;
+ heading2(testing()?'读数训练 · 螺旋测微器':'螺旋测微器',isOrig(d)?'图甲 · 测直径 D':'量程 0 – 25 mm',28,28,502,teal);
+ // Cast bow, rubber grip and hard measuring faces.
+ const bow=()=>{g.beginPath();g.moveTo(45,y);g.lineTo(45,202);g.bezierCurveTo(45,317,158,317,158,202);g.lineTo(158,y)};
+ g.save();shade(11,'#38250932',6);bow();stroke('#103739',38);g.restore();
+ bow();stroke(grad(24,164,182,275,'#6dada3','#3c8b7a','#236659','#194f50','#377f73'),35);
+ bow();stroke(grad(22,180,186,315,'#8dc2aa','#346e66','#256459','#1b4647'),28);
+ g.save();g.translate(-3,-1);bow();stroke('#acdaca5a',1.8);g.restore();
+ g.save();shade(3,'#29180c28',2);
+ rect(54,257,95,44,15,grad(0,257,0,301,'#5a7568','#244d48','#193d39'),'#193330',1.5);g.restore();
+ rect(59,261,85,36,10,null,'#84a698',1);
+ screw(66,279,4.2);screw(137,279,4.2);num('0.01',102,276,14,'#fbefcf');text('mm',102,288,9,'#d6dac3');
+ beam(25,y,x,y,34,'steel',true);
+ rect(x-6,y-18,6,36,1,metal(y-18,36),'#3c4845',1);
+ if(v-x>.3){
+  const wide=max(.45,v-x);
+  g.save();shade(5,'#522d152d',2);rect(x,y-32,wide,64,min(3,wide*.3),grad(x,0,v,0,'#9e642e','#e3b77a','#fff2bf','#ce8c4e','#8e5429'),'#865332',.8);g.restore();
+  ellipse((x+v)/2,y-32,wide/2,min(5,wide*.22),'#e7c78c','#895a30',.9)
+ }
+ beam(v,y,max(179,v+1),y,27,'steel');rect(v,y-14,5,28,.7,metal(y-14,28),iron,1);
+ rect(146,y-26,32,52,6,metal(y-26,52),steelEdge,1.3);
+ rect(148,126,17,15,2,metal(126,15),steelEdge);rect(145,122,23,8,3,metal(122,8),steelEdge);machined(145,122,23,8);
+ rect(172,y-29,z+25*k-156,58,4,metal(y-29,58),steelEdge,1.2);
+ rect(174,y-29,7,58,1,metal(y-29,58,true),brassEdge);
+ line(185,y,z+25*k+10,y,iron,1.15);
+ for(let j=0;j<=50;j++){
+    const a=z+j*k/2;
+    line(a,y,a,y+(j%2?-10:j%10?10:15),iron,j%10?.7:1.2);
+    if(j%10===0&&a<=e-2)num(j/2,a,y+21,10,iron)
+ }
+ const t=e+117,r=t+43;
+ g.save();shade(5,'#41280431',3);
+ rect(t-2,y-20,40,40,3,metal(y-20,40),steelEdge,1);
+ rect(t+37,y-25,41,50,6,metal(y-25,50),steelEdge,1);
+ rect(t+76,y-17,7,34,3,metal(y-17,34),steelEdge,1);
+ rect(e+32,y-43,86,86,4,metal(y-43,86),steelEdge,1.3);g.restore();
+ machined(t+39,y-24,36,48,d.parts*.1);machined(e+47,y-42,61,84,d.parts*.15);
+ rect(e+37,y-43,8,86,1,metal(y-43,86,true),brassEdge);
+ rect(e+108,y-43,7,86,1,metal(y-43,86),steelEdge);
+ poly([[e,y-31],[e+33,y-43],[e+33,y+43],[e,y+31]],metal(y-37,74),iron,1);
+ line(e+1,y-30,e+1,y+30,iron,1.4);
+ for(let j=-12;j<=62;j++){
+    const t=(d.j-j)*2*PI/50;if(abs(t)>1.4)continue;
+    const b=y+sin(t)*31,l=j%5?10:16;
+    line(e+1,b,e+l,y+sin(t)*(31+l*.35),iron,j%5?.8:1);
+    if(j%5===0&&abs(t)<1.15)num(wrap(j,50),e+24,y+sin(t)*38,10,iron);
+ }
+ if(!conceal()||S.stage>0){
+    rect(e-25,y-18,54,37,6,at2?'#bd432a14':'#f5b34115',at2?red:teal,1.5,[4,3]);
+    line(e-22,y,e-1,y,teal,1.8)
+ }
+ // The measuring gap, sleeve and ratchet travel with the spindle.
+ leader('测砧',49,80,42,y-15);
+ leader('测微螺杆',124,80,clamp(v+9,81,167),y-12);
+ const labelX=max(208,(180+e)/2);
+ leader('固定套筒',labelX,80,181+(e-181)*.39,y-27,at1?teal:muted);
+ leader('微分筒',max(labelX+83,e+65),80,e+71,y-41,at2?red:muted);
+ leader('测力装置',min(492,max(labelX+163,e+174)),80,t+59,y-23);
+ if(!testing()){
+   arrow(e+80,y+56,e+80,y+85,red,1.7,7);arrow(e+80,y+56,e+80,y+44,red,1.7,6);
+   tag('上下拖动旋筒',e+80,y+104,red,'#faeadc',15)
+ }else tag(conceal()?'观察基准线与筒边':'核对示值与零误差',334,258,teal,'#e9f0e6',16);
+ if(d.value>0&&!testing()){
+    const m=(x+v)/2;line(m,y+36,m,y+54,gold,1.15);disk(m,y+36,2.2,gold);
+    text('待测件',m,y+65,13,gold,'center',600,bodyFont,3);
+ }
+ text(zeroTitle(d),525,319,15,d.offset?red:muted,'right',600);stageStrip(d)
+}
+function drawCaliper(d){
+ const {x,v,k}=calLayout(d),y=167,len=150*k,end=x+len,scaleW=k*(d.n-1);
+ heading2(testing()?'读数训练 · 游标卡尺':'游标卡尺',isOrig(d)?'图乙 · 测长度 L':'游标 '+d.n+' 分度',28,28,502,teal);
+ const jaw=(a,q,outer)=>{
+  const edge=(p,b)=>[a+q*p,b];
+  const ps=outer?[edge(0,188),edge(0,316),edge(8,316),edge(29,281),edge(33,229),edge(44,216),edge(44,187)]:[edge(0,133),edge(0,92),edge(10,92),edge(24,108),edge(38,111),edge(41,134)];
+  poly(ps,grad(a,0,a+q*43,0,'#899086','#e9eadd','#f7f6e8','#bfc4b8','#777f76'),iron,1.3);
+  if(outer){
+    line(a,240,a,313,iron,1.65);
+    path([edge(5,238),edge(5,305),edge(24,276),edge(28,231)],'#f6f6e8',1.3)
+  }else {line(a+q*10,93,a+q*22,106,ink,1.3);line(a,94,a,117,iron,1.4)}
+ };
+ if(v>x+.3){
+   g.save();shade(6,'#572b0b33',3);
+   rect(x,257,v-x,40,2,metal(257,40,true),brassEdge);
+   g.restore();
+   if(v-x>22){rect(x+1,257,4,40,1,metal(257,40,true),brassEdge);rect(v-5,257,4,40,1,metal(257,40,true),brassEdge)}
+   if(v-x>50&&!testing()){line(x,307,x,328,gold);line(v,307,v,328,gold);arrow(x+2,322,v-1,322,gold,1.3,7);tip(x+1,322,PI,gold,7);math('L',(x+v)/2,322,18,gold,'center',5)}
+ }
+ if(d.value>0)beam(end-1,157,min(end+v-x,550),157,7,'steel',false);
+ g.save();shade(8,'#42331823',4);jaw(x,-1,true);jaw(x,-1,false);
+ rect(x-44,123,end-x+44,77,4,metal(123,77),iron,1.2);g.restore();
+ screw(x-24,160,7);
+ rect(x-3,131,end-x+2,47,1,grad(0,131,0,178,'#d0d2c4','#fffef5','#e2e3d6'),'#b6b8ab',1);
+ line(x-3,y+6,end,y+6,iron,1.2);
+ for(let j=0;j<=150;j++){
+    const a=x+k*j;
+    line(a,y+5,a,y-(j%10===0?13:j%5?3:8),iron,j%5?.74:1.03);
+    if(!(j%10))num(j/10,a,145,11,iron)
+ }
+ num('cm',end+31,136,12,muted,'left');
+ const w=max(scaleW+26,91),x0=v-6;
+ jaw(v,1,true);jaw(v,1,false);
+ g.save();shade(7,'#46311721',3);rect(x0,174,w,59,4,metal(174,59),iron,1.1);
+ rect(x0,108,w,24,4,metal(108,24),iron,1.2);
+ rect(x0+w-9,128,9,48,1,metal(128,48),steelEdge);g.restore();
+ rect(x0+w/2-8,95,16,13,1,metal(95,13),iron);
+ rect(x0+w/2-11,89,22,10,2,metal(89,10,true),brassEdge);
+ machined(x0+w/2-11,89,22,10);
+ for(let p of [x0+11,x0+w-12])screw(p,119,5);
+ rect(x0+3,174,w-15,26,0,'#e8ebdf',steelEdge,.7);
+ for(let j=0;j<=d.n;j++){
+   const a=v+k*j*(1-1/d.n);
+   line(a,174,a,j%5?181:186,j===0?red:ink,j===0?1.35:.8);
+   if(j%10===0)num(j,a,193,9,j===0?red:ink)
+ }
+ rect(x0+12,204,w-24,21,4,lacquer,'#233c37',1);num(fmt(d.step,d.dp)+' mm',x0+w/2,215,13,'#faf5d9');
+ rect(x0+w-31,231,27,12,2,metal(231,12),iron);machined(x0+w-30,231,25,12);
+ leader('内测量爪',57,62,x-11,99);
+ const a=clamp(x0+w/2,156,389);
+ leader('紧固螺钉',a,62,x0+w*.5,91);
+ leader('主尺',472,62,end-8,133,teal);
+ text('外测量爪',476,311,14,muted,'center',600);
+ path([[447,311],[420,311],[v+15,296]],muted,1.1);disk(v+15,296,2.8,muted);
+ if(!testing()){
+   const z=x0+w-14;line(z,245,z,265,red,1.25,[3,3]);arrow(z-31,265,z+32,265,red,1.65,7);tip(z-31,265,PI,red,7);
+   if(z<386)tag('左右拖动游标',min(482,z+102),264,red,'#faeadc',14)
+ }else tag('观察上下两排刻线',440,263,teal,'#e9f0e6',14);
+ stageStrip(d)
+}
+
+// The enlarged readings use the same position as the instrument, with separate
+// length and angular magnifications so 0.001 mm estimates are visible.
+function drawMicScale(d){
+ const {y,e,t,k,tick,yAt}=microZoom(d),lit1=!conceal()||S.stage===1,lit2=!conceal()||S.stage===2,focus1=S.stage===1,focus2=S.stage===2;
+ heading2('刻度放大',conceal()?'分度值 0.01 mm':'基准线与微分筒',24,28,392,teal);
+ rect(21,53,398,216,11,'#f1f0e7','#d7d2bf',1);
+ cut(22,54,396,214,10);
+ rect(15,83,e+17,160,0,grad(0,83,0,243,'#b4b9a9','#e6e6d9','#fffef3','#f4f3e9','#c7cabc'),steelEdge);
+ line(19,y,e+3,y,ink,1.7);
+ for(let m=0;m<=50;m++){
+   const v=m*.5,a=tick(v),half=m%2;
+   if(a<17||a>e+1e-5)continue;
+   const active=lit1&&near(v,d.fixed);
+   if(active)rect(a-5,y-(half?35:1),10,half?35:35,3,'#27857722');
+   line(a,y,a,y+(half?-27:m%10===0?31:26),active?teal:ink,active?2.9:1.45);
+   if(!half&&a>31&&a<=e+.001)num(v,min(e-12,a),y+46,17,active?teal:ink,'center',active?700:500);
+   if(half&&active&&!conceal())num(short(v,1),min(e-23,max(43,a)),y-43,15,teal)
+ }
+ if(lit1&&!d.neg){
+   const a=tick(d.fixed);
+   tip(a,d.fixed%1?y-30:y+30,d.fixed%1?PI/2:-PI/2,teal,7)
+ }
+ // A cylindrical thimble, section straightened to read intermediate tenths.
+ poly([[e,79],[366,44],[439,44],[439,279],[366,279],[e,245]],grad(0,49,0,272,'#8f9288','#d6d6c8','#fffff1','#eeeeeb','#c8cbbe','#95998f'),steelEdge,1.2);
+ rect(366,50,8,226,0,metal(54,214,true),brassEdge);
+ rect(374,50,53,226,0,metal(54,214),steelEdge);
+ machined(380,48,42,226,d.j*.3);
+ for(let j=floor(d.j)-7;j<=ceil(d.j)+7;j++){
+   const h=yAt(j);if(abs(h-y)>80)continue;
+   const a=j%5===0?308:283,hot=lit2&&abs(d.j-j)<.995;
+   line(e+1,h,a,h,hot?red:iron,hot?2:1.35);
+   if(j%5===0)num(wrap(j,50),330,h+1,17,hot?red:ink,'center',600);
+ }
+ if(lit2){
+   line(25,y,353,y,'#b33c2694',1.45,[5,4]);tip(237,y,0,red,8);
+   if(!conceal())disk(e+2,y,3.75,red,white,1);
+ }
+ if(lit1)line(e,80,e,244,focus1?teal:iron,focus1?2.25:1.4);
+ if(lit1&&!d.neg&&near(d.fixed,d.raw))line(e-.5,y,e-.5,y+(d.fixed%1?-27:29),teal,3);
+ if(focus1||focus2)rect(focus1?26:e+2,88,focus1?215:114,149,6,null,focus1?teal:red,1.5,[4,3]);
+ text('固定套筒',34,69,14,muted,'left',600);text('微分筒',342,69,14,ink,'center',600);
+ g.restore();
+ if(conceal()){
+    let a=S.stage===1?'筒边左侧最后一条是整毫米线还是半毫米线？':S.stage===2?'在相邻两格间再估读一位。':'先看基准线上方有没有露出半毫米刻度。';
+    text('固定刻度 + 估读格数 × 0.01 mm',220,313,18,teal,'center',650);
+    rect(22,358,396,70,9,'#e9f0e6');text(a,220,379,15,teal,'center',600);text('写成毫米时保留三位小数。',220,406,14,muted);return
+ }
+ const x=22,w=190;
+ for(const [j,c,t,v] of [[0,teal,'固定刻度',fmt(d.fixed,1)+' mm'],[1,red,d.neg?'反向读格数':'微分筒估读',fmt(d.j,1)+' × 0.01 mm']]){
+   const a=x+j*205;rect(a,282,w,68,8,j?'#f5e9de':'#e4efe9');
+   text(t,a+12,301,15,c,'left',600);num(v,a+12,329,17,c,'left')
+ }
+ rect(22,363,396,70,8,'#e8efe7');
+ const correction=d.offset===0?fmt(d.fixed,3)+' + '+fmt(d.extra,3)+' = '+fmt(d.raw,3)+' mm':fmt(d.raw,3)+(d.offset>0?' − ':' + ')+fmt(abs(d.offset),3)+' = '+sizesFmt(d);
+ text(d.offset?'示值减去零误差':'直径 D · 估读至 0.001 mm',36,383,15,teal,'left',620);
+ num(correction,36,411,18,ink,'left')
+}
+
+function drawCalScale(d){
+ const p=calZoom(d),y=143,n=d.n,major=p.major,minor=p.tick;
+ const h1=!conceal()||S.stage===1,h2=!conceal()||S.stage===2;
+ const auto=S.lens===null,idx=auto?(h2?d.j:0):clamp(S.lens,0,n),place=scaleModel.mainAt(d,idx);
+ const exact=near(place,round(place));
+ heading2('刻度放大','每格差 '+fmt(d.step,d.dp)+' mm',24,28,392,teal);
+ rect(21,53,398,165,10,grad(0,53,0,218,'#b7b9ad','#f9f8ee','#fffef2','#d4d7ca'),'#a4a595');
+ cut(22,54,396,163,10);
+ const first=max(0,floor(d.raw-210/p.step)),last=min(150,ceil(d.raw+380/p.step));
+ for(let j=first;j<=last;j++){
+   const x=major(j),high=h1&&j===d.fixed;
+   if(x<19||x>420)continue;
+   if(high)rect(x-2.9,102,5.8,y-102,1,'#1a837f26');
+   line(x,y,x,j%10===0?96:j%5===0?104:117,high?teal:ink,high?2.1:j%5?1.04:1.65);
+   if((j%5===0||n===10)&&x>36&&x<404)num(j,x,n===10?94:83,n===10?13:15,high?teal:ink,'center',600)
+ }
+ rect(p.zero-14,y,n*p.s+28,85,1,grad(0,y,0,y+74,'#f8f4e4','#f8f7ed','#d5d4c5'),iron,1.15);
+ for(let j=0;j<=n;j++){
+    const x=minor(j),hot=h2&&d.j===j,special=!j&&h1;
+    line(x,y+.4,x,j%5===0?179:164,hot?red:special?teal:ink,hot||special?2.2:j%5?1.05:1.45);
+    if(!j||j%5===0||n===10)num(j,x,193,15,hot?red:special?teal:ink);
+    if(hot){
+      line(x,101,x,179,red,2.2);tip(x,100,PI/2,red,7)
+    }
+ }
+ rect(minor(idx)-p.s*.7-2,108,p.s*1.4+4,68,4,exact&&h2?'#d05a2820':'#c5902814',gold,1.25,[3,3]);
+ if(h1)tip(minor(0),144,-PI/2,teal,7);
+ text('主尺 / mm',31,67,13,iron,'left',650);g.restore();
+ // Magnifying loupe follows the selected vernier division. It resolves 0.02 mm.
+ const cx=220,q=108,qq=q*(1-1/n),cy=304;
+ line(minor(idx),219,clamp(minor(idx),105,335),238,'#b68543',1.2,[3,4]);
+ rect(22,238,396,117,11,'#fcfbf3','#d3c8ac',1);
+ cut(23,239,394,115,11);
+ rect(23,cy,394,64,0,'#f5f1e3');
+ line(23,cy,417,cy,muted,1.15);
+ for(let z=floor(place)-2;z<=ceil(place)+2;z++){
+   if(z<0||z>150)continue;
+   const x=cx+(z-place)*q,color=h1&&z===d.fixed?teal:iron;
+   if(x<22||x>418)continue;
+   line(x,269,x,cy,color,1.65);
+   if(x>38&&x<402)num(z,x,258,16,color)
+ }
+ for(let j=max(0,idx-2);j<=min(n,idx+2);j++){
+    const x=cx+(j-idx)*qq,c=j===idx?(h2&&exact?red:gold):ink;
+    line(x,cy,x,327,c,j===idx?2.1:1.45);
+    num(j,x,342,15,c)
+ }
+ if(exact&&h2){line(cx,270,cx,327,red,2);tip(cx,271,PI/2,red,6)}
+ else line(cx,271,cx,302,gold,1.25,[3,4]);
+ g.restore();
+ rect(22,367,396,67,9,'#e6eee6');
+ if(conceal()){
+    text('主尺的整毫米数 + 对齐序号 × 分度值',35,388,16,teal,'left',620);
+    text('拖动上图的放大框，逐条比对刻线。',35,415,15,muted,'left');return
+ }
+ if(!auto&&(!exact||idx===n)){
+    text('放大框选中了游标第 '+idx+' 条刻线',35,388,16,teal,'left',620);
+    text(exact?'整毫米时首尾都对齐，按第 0 条读。':'这两条刻线还没对齐。拖动放大框继续找。',35,415,15,muted,'left');return
+ }
+ text('主尺 + 游标读数',35,385,15,teal,'left',620);
+ num(d.fixed+' + '+d.j+' × '+fmt(d.step,d.dp)+' = '+sizesFmt(d),35,411,18,ink,'left')
+}
+function gaugeScene(){const d=currentDim();if(d.micro)drawMicrometer(d);else drawCaliper(d)}
+function gaugeGraph(){const d=currentDim();if(d.micro)drawMicScale(d);else drawCalScale(d)}
+
+function measureStudy(){
+ if(isMic()){
+   learn('微分筒每转一圈，螺杆轴向移动 0.5 mm。',[
+     ['看固定刻度','0.5 mm ÷ 50 = 0.01 mm','朝筒边左侧看，先读整毫米。再看下一条半毫米线是否露出，露出才加 0.5 mm。'],
+     ['估读微分筒',i('x')+' = '+sub('x','固')+' + '+i('k')+' × 0.01 mm','找出与基准线对齐的格数 k，估读到 0.1 格。以毫米为单位写到小数点后三位，末位为 0 也要写。'],
+     ['校正零误差',i('D')+' = '+i('x')+' − '+sub('x','0'),'轻合两测量面，用棘轮轻夹，记下零点示值 x₀。测量时减去带符号的零误差，再取多次测量的平均值。']
+   ],['筒边已露出 3.5 mm，微分筒对准 12.0 格，零误差为 +0.010 mm，直径为多少？',['3.110 mm','3.610 mm','3.630 mm'],1,'3.500 + 0.120 − 0.010 = 3.610 mm。','不要漏掉 0.5 mm。示值偏大时，需减去正的零误差。'])
+ }else{
+   learn('游标从第 0 条刻线开始计数，按实际分度值读数。',[
+    ['求分度值',i('δ')+' = 1 mm − '+frac(i('n')+' − 1',i('n'))+' mm','游标 n 格等于主尺 n − 1 mm。10、20、50 分度依次对应 0.1、0.05、0.02 mm。'],
+    ['读出长度',i('L')+' = '+sub('L','主')+' + '+i('k')+'δ','从游标零线读出主尺已过的整毫米数，再找对齐的第 k 条游标线。零线恰好重合时取 k = 0，不再估读。'],
+    ['换算与记录','1 cm = 10 mm','先以毫米相加，再把总数除以 10 得厘米值。保留与分度值匹配的小数位。测量前检查零位，外测量爪需平行贴合。']
+   ],['50 分度卡尺的零线刚超过 16 mm，第 7 条游标刻线对齐。示值为多少？',['16.07 mm','16.35 mm','16.14 mm'],2,'16 mm + 7 × 0.02 mm = 16.14 mm。','50 分度的分度值是 0.02 mm，乘以对齐刻线的序号。'])
+ }
+}
+// Only numerical settings travel between the two instruments and the experiment.
+// Fragments remain in the browser. No account, cookie or network request is needed.
+const readingLink=new URLSearchParams(location.hash.slice(1));
+function linkNumber(key,lo,hi){
+ const t=readingLink.get(key);
+ if(!t||!/^\d{1,5}(?:\.\d{1,9})?$/.test(t))return null;
+ const n=Number(t);
+ return n>=lo&&n<=hi?n:null
+}
+function circuitSettings(){
+ const state={};
+ for(const [key,lo,hi,step] of [['scheme',0,1,1],['pos',0,100,1],['ra',.001,.02,.001],['rv',.5,20,.5]]){
+   const v=linkNumber(key,lo,hi);
+   if(v!==null&&Math.abs(v/step-Math.round(v/step))<1e-7)state[key]=v
+ }
+ for(const key of ['fixedR','ideal','on','paper']){
+   const v=readingLink.get(key);
+   if(v==='1'||v==='0')state[key]=v==='1'
+ }
+ const U=linkNumber('userU',.0001,9999),I=linkNumber('userI',.000001,99);
+ if(U!==null&&I!==null)Object.assign(state,{userU:U,userI:I});
+ return state
+}
+function visitLab(path,params){
+ const url=new URL(path,location.href);
+ const h=new URLSearchParams();
+ for(const [k,v] of Object.entries(params))h.set(k,typeof v==='boolean'?Number(v):v);
+ url.hash=h.toString();
+ location.assign(url.href)
+}
+function savedDimensions(){
+ const D=linkNumber('D',.001,25),L=linkNumber('L',.001,10);
+ if(D===null||L===null)return null;
+ const fits=n=>Math.abs(L*10*n-Math.round(L*10*n))<1e-7;
+ const div=[linkNumber('div',10,50),20,50,10].find(n=>[10,20,50].includes(n)&&fits(n));
+ if(!div||Math.abs(D*1000-Math.round(D*1000))>1e-7)return null;
+ return {D,L,div}
+}
+function sendSiteSizes(D,L,div){
+ if(!(D>0&&D<=25&&L>0&&L<=10))return;
+ visitLab('resistance-resistivity.html?mode=rho',{D:D.toFixed(3),L:L.toFixed(3),div,...circuitSettings()})
+}
+
+const sim=(()=>{
+ const inst=[{gap:scaleModel.D,off:0,div:20},{gap:scaleModel.L,off:0,div:20}];
+ let keep=[...inst],tab=-1,phase=0,practiceId=0,mark={D:null,L:null};
+ const saved=savedDimensions();
+ if(saved){
+  mark={D:saved.D,L:saved.L};
+  keep=[{...inst[0],gap:saved.D},{...inst[1],gap:round(saved.L*10000)/1000,div:saved.div}]
+ }
+ const questions=['转动微分筒，怎样判断固定刻度是否要加 0.5 mm？','第几条游标刻线与主尺对齐？换一把分度不同的卡尺再试。','先看刻度，再填写读数。若需要帮助，点「提示」分步观察。'];
+ const ready=()=>mark.D!==null&&mark.L!==null&&mark.D>0&&mark.L>0;
+ function save(){if(tab===0||tab===1)keep[tab]={gap:S.gap,off:S.off,div:S.div}}
+ function reset(init,restore){
+   save();phase=0;
+   if(tab!==S.tab)tab=S.tab;
+   Object.assign(S,{stage:0,lens:null,zoom:false});
+   if(testing()){
+      Object.assign(S,{instrument:0,attempted:0,correct:0,serial:0});setQuestion(true)
+   }else{
+      if(restore)keep[tab]={...inst[tab]};
+      Object.assign(S,keep[tab]);S.revealed=true;
+   }
+   ask(questions[S.tab]);setStep(testing()?'提示':'下一步',testing()?'提示下一步':'逐步观察刻线');setTitles()
+ }
+ function setTitles(){
+   const n=scaleName(currentDim());$('apparatus').setAttribute('aria-label',n+'实物图');$('graph').setAttribute('aria-label',n+'刻度放大');if(testing())view(1)
+ }
+ function setQuestion(orig=false){
+   play(false);S.revealed=false;S.marked=false;S.origin=orig;S.stage=0;phase=0;S.lens=null;
+   S.answer='';S.how='';S.correctNow=false;S.off=0;S.serial++;
+   if(orig){S.div=20;S.gap=isMic()?scaleModel.D:scaleModel.L}
+   else {
+     const old=S.gap,rand=n=>floor(Math.random()*n);
+     do{
+       if(isMic())S.gap=(rand(23600)+520)/1000;
+       else {S.div=[10,20,50][rand(3)];S.gap=round((rand(S.div*82)+5*S.div)*(1000/S.div))/1000}
+     }while(near(old,S.gap));
+   }
+   S.unit=isMic()?'mm':'cm';practiceId++;setTitles();
+ }
+ const cutoff=()=>isMic()?.001:1/S.div;
+ const limit=()=>isMic()?25:100;
+ function updateGap(z){
+    S.gap=clamp(round(round(z/cutoff())*cutoff()*1000)/1000,0,limit());
+    S.lens=null;S.stage=0;phase=0;play(false);save()
+ }
+ function change(k){
+   play(false);phase=0;
+   if(k==='instrument'){setQuestion(true);measureStudy();return true}
+   if(k==='gap'||k==='div'){updateGap(S.gap);return k==='div'}
+   if(k==='off'){S.stage=0;save()}
+   return false
+ }
+ function controls(){
+  const d=currentDim(),micro=d.micro;
+  if(testing()){
+    const ct=picks('instrument','选择量具',[[0,'螺旋测微器'],[1,'游标卡尺']]);
+    const id='trial'+practiceId;
+    let entry=box('第 '+S.serial+' 题 · '+(S.origin?(micro?'题图甲':'题图乙'):'随机读数')+' · '+(micro?'直径 D':'长度 L'),
+        '<div class="entry"><input aria-label="读数" placeholder="填写读数" id="estimate" data-problem="'+id+'" inputmode="decimal" autocomplete="off" maxlength="12"'+(S.revealed?' disabled':'')+' value="'+S.answer+'"><select id="measureUnit" aria-label="读数单位"'+(S.revealed?' disabled':'')+'><option'+(S.unit==='mm'?' selected':'')+'>mm</option><option'+(S.unit==='cm'?' selected':'')+'>cm</option></select></div>');
+    return ct+entry+quick('',[[S.revealed?'nextQ':'checkQ',S.revealed?'下一题':'检查读数',null,'cta'],[S.revealed?'retryQ':'solution',S.revealed?'再读一遍':'查看解析']])+
+     quick('练习选项',[['orig','回到题图'],['randomQ','换一道题']])+
+     (micro?'':lensBlock())+'<p class="note" id="trainingMsg" role="status"></p>'
+  }
+  const main=slider('gap',micro?'测量间距 '+i('D'):'量爪间距 '+i('L'),'mm',0,limit(),cutoff(),d.dp);
+  if(micro){
+    return main+quick('旋转微分筒',[['dec','− 1 格'],['smallDec','− 0.1 格'],['smallInc','+ 0.1 格'],['inc','+ 1 格']])+
+       quick('观察半毫米刻线（mm）',[['edge1','1.490'],['edge2','1.510'],['mmDec','− 一圈'],['mmInc','+ 一圈']])+
+       slider('off','零误差 '+sub('x','0'),'mm',-.03,.03,.001,3,'',['−0.030','+0.030'])+
+       quick('',[['closeJaws','合拢测零'],['zero','校零'],['orig','回到图甲']])
+  }
+  return picks('div','游标分度',[[10,'10 分度'],[20,'20 分度'],[50,'50 分度']])+main+
+     quick('调节量爪',[['dec','− 1 格'],['inc','+ 1 格'],['orig','回到图乙']])+lensBlock()
+ }
+ function lensBlock(){
+  return quick('对齐放大镜',[['prevN','上一条'],['autoN',conceal()?'回到零线':'自动对齐'],['nextN','下一条']])
+ }
+ function lookupLens(step){
+    const d=currentDim();if(d.micro)return;
+    const a=S.lens??(conceal()&&S.stage!==2?0:d.j);
+    S.lens=clamp(a+step,0,d.n);view(1);
+ }
+ function check(force=false){
+   if(S.revealed)return;
+   const d=currentDim(),v=$('estimate').value.trim(),u=$('measureUnit').value;
+   S.unit=u;
+   if(!force&&(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)||v.length>12)){message('请先写下读数，并确认单位。');$('estimate').focus();return false}
+   S.answer=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)?v:'';
+   const r=scaleModel.check(d,S.answer,u),ok=!force&&r.ok;
+   if(!S.marked){S.attempted++;if(ok)S.correct++;S.marked=true}
+   if(!force&&!ok){
+      S.how=near(+v,scaleModel.valueIn(d,u)*10,.0001)||near(+v,scaleModel.valueIn(d,u)*.1,.0001)?'再核对一下单位。1 cm 等于 10 mm。':
+       d.micro?(near(abs(+v*r.scale-d.value),.5,.002)?'相差约 0.5 mm，看看半毫米刻线。':'先读固定刻度，再估读微分筒的格数。'):'注意游标零线的位置和分度值，再看哪一条对齐。';
+      $('estimate').select();return false
+   }
+   play(false);S.correctNow=ok;S.revealed=true;S.stage=3;S.lens=null;
+   S.how=(force?'参考读数':!r.exact?'估读相差 0.001 mm，已计为正确':'读数正确')+'，'+fmt(scaleModel.valueIn(d,u),r.dp)+' '+u+'。'+
+    (ok&&r.digits!==r.dp?'按当前单位，规范记录应写 '+r.dp+' 位小数。':'');view(1)
+ }
+
+ function logSize(d,advance=false){
+  if(!d.value){message('测量间距为零，请先量取样件。');return}
+  const key=d.micro?'D':'L';mark[key]=d.micro?d.value:d.value/10;
+  message('已记下'+(d.micro?'直径 D = '+sizesFmt(d):'长度 L = '+fmt(d.value/10,d.dp+1)+' cm')+'。');
+  if(advance)mount(d.micro?1:0)
+ }
+ function logHTML(d){
+    if(testing())return '';
+    const hasD=mark.D!==null,hasL=mark.L!==null;
+    return '<div class="whead"><h2>合金圆柱的测量记录</h2><div>'+btn('pair','填入题图示例')+btn('clearPair','清空记录',null,'',!hasD&&!hasL)+
+     btn('transfer','代入电阻率实验',null,'',!ready())+'</div></div><div class="fact">'+
+       matrix('直径 D',hasD?fmt(mark.D,3)+' mm':'尚未记录')+matrix('长度 L',hasL?fmt(mark.L,3)+' cm':'尚未记录')+
+       matrix('横截面积 S',hasD?fmt(PI*mark.D**2/4,4)+' mm²':'πD² / 4')+'</div>'+
+       '<p>'+(!ready()?'用螺旋测微器记下直径，再到游标卡尺页记下长度。也可以直接填入两张题图的示例读数。':
+       '可将两项尺寸一起代入「测电阻率」。'+
+       ' 计算 ρ = πD²R / (4L) 时，D 和 L 都要换成米。')+'</p>'
+ }
+ function advanceStage(n){
+   const maxStage=conceal()?2:3;S.lens=null;
+   S.stage=n!=null?clamp(n,0,maxStage):S.stage%maxStage+1;
+   view(1)
+ }
+ function action(k){
+   play(false);
+   const d=currentDim();
+   if(k==='checkQ'||k==='solution')return check(k==='solution');
+   if(k==='retryQ'){S.revealed=false;S.answer='';S.how='';S.stage=0;S.correctNow=false;practiceId++;return}
+   if(k==='nextQ'||k==='randomQ'){setQuestion(false);return}
+   if(k==='orig'&&testing()){setQuestion(true);return}
+   if(k==='prevN'||k==='nextN'){lookupLens(k==='prevN'?-1:1);return false}
+   if(k==='autoN'){S.lens=null;if(conceal())S.stage=0;view(1);return false}
+   if(k==='showStage'){advanceStage();return false}
+   if(k==='allStages'){S.stage=0;S.lens=null;return false}
+   if(testing())return false;
+   if(k==='orig'){Object.assign(S,inst[S.tab]);updateGap(S.gap);return}
+   if(k==='zero'){S.off=0;updateGap(S.gap);message('已将零误差调为 0.000 mm。');return}
+   if(k==='closeJaws'){updateGap(0);return}
+   if(k==='edge1'||k==='edge2'){S.off=0;updateGap(k==='edge1'?1.490:1.510);S.stage=1;view(1);return}
+   const move={dec:-d.step,inc:d.step,smallInc:.001,smallDec:-.001,mmDec:-.5,mmInc:.5};
+   if(k in move){updateGap(S.gap+move[k]);return}
+   if(k==='logOne'||k==='logNext'){logSize(d,k==='logNext');return}
+   if(k==='clearPair'){mark={D:null,L:null};return}
+   if(k==='pair'){mark={D:scaleModel.D,L:scaleModel.L/10};message('已填入图甲和图乙的示例读数。');return}
+   if(k==='transfer'){
+      if(!ready())return message('请先记录合金柱的直径和长度。');
+      sendSiteSizes(mark.D,mark.L,keep[1].div);return
+   }
+ }
+ function read(){
+  const d=currentDim(),hide=conceal(),micro=d.micro;
+  let tools=testing()?chip('orig','题图')+chip('randomQ','随机题'):chip('allStages','全貌',!S.stage)+chip('showStage','分步看',!!S.stage);
+  const hint=micro?(testing()?'观察筒边与基准线。微分筒每格 0.01 mm，需再估读一位。':'上下拖微分筒，左右拖测微螺杆。右侧刻度可上下精调。'):
+   (testing()?'在放大图中左右拖动金色框，观察游标哪一条刻线与主尺对齐。':'左右拖动游标改变长度，在放大图中拖动金色框检查对齐。');
+  let result,label,status;
+  const stats=hide?[['分度值',fmt(d.step,micro?2:d.dp),'mm','fresh'],['所用量具',micro?'测微器':d.n+' 分度','',''],['首答正确',S.correct+' / '+S.attempted,'','brass'],['本题状态',S.marked?'再试一次':'待作答','','hot']]:
+      micro?[['固定刻度',fmt(d.fixed,1),'mm','fresh'],['微分筒',fmt(d.j,1),'格','hot'],['示值',fmt(d.raw,3),'mm'],['校正后 D',fmt(d.value,3),'mm','brass']]:
+      [['主尺整毫米',d.fixed,'mm','fresh'],['对齐序号',d.j,'','hot'],['分度值',fmt(d.step,d.dp),'mm'],['长度 L',fmt(d.value/10,d.dp+1),'cm','brass']];
+  if(testing()){
+    label='首答正确 '+S.correct+' / '+S.attempted;result=S.how||(micro?'固定刻度与微分筒读数相加，用毫米表示时要估读到小数点后三位。':'从游标第 0 条刻线开始数。先读毫米，再按所选单位换算。');
+    status=S.revealed?'核对解析':S.stage?'提示 '+S.stage+' / 2':'自主读数';
+    actions(btn('solution','查看解析',null,'save',S.revealed)+btn('nextQ','下一题',null,'important'))
+  }else{
+    status=S.stage?'第 '+S.stage+' 步':'自由测量';
+    label=micro?['读数提示','先读固定刻度','再读微分筒','修正零误差'][S.stage]:['读数提示','先读整毫米','找到对齐刻线','相加并换算'][S.stage];
+    const n=micro?(d.neg?'零线未到基准线，向反向数格。合拢测量面时，示值就是零误差。':
+       '筒边左侧'+(d.fixed%1?'已露出半毫米刻线。':'未露出下一条半毫米刻线。')+'固定刻度为 '+fmt(d.fixed,1)+' mm。'):'游标零线'+(d.j?'在 '+d.fixed+' 与 '+(d.fixed+1)+' mm 之间。':'正对 '+d.fixed+' mm。')+'整毫米读 '+d.fixed+' mm。';
+    result=micro?[
+       d.neg?n:d.offset?'微分筒示值含零误差。实际直径 = 示值 − 零误差。':(isOrig(d)?'图甲按约 34.5 格估读，最后一位会受图片清晰度影响。':n),n,
+       (d.neg?'零线前 ':'基准线处约为 ')+fmt(d.j,1)+' 格，乘 0.01 mm 得 '+fmt(d.extra,3)+' mm。',
+       fmt(d.raw,3)+' mm − ('+sign(d.offset,3)+' mm) = '+fmt(d.value,3)+' mm。'][S.stage]:
+       [d.n+' 个游标分格占主尺 '+(d.n-1)+' mm，每格相差 '+fmt(d.step,d.dp)+' mm。',n,
+        '第 '+d.j+' 条与主尺 '+d.align+' mm 刻线对齐。游标贡献 '+fmt(d.extra,d.dp)+' mm。',
+        '总长 '+sizesFmt(d)+' = '+fmt(d.value/10,d.dp+1)+' cm。毫米换成厘米，数值除以 10。'][S.stage];
+    actions(btn('logOne',micro?'记下直径':'记下长度',null,'save')+(ready()?btn('transfer','代入电阻率',null,'important'):btn('logNext',micro?'记录并测长度':'记录并测直径')))
+  }
+  setStep(testing()?'提示':'下一步',testing()?'提示下一步':'逐步观察刻线');
+  show({status,hint,tools,label,result,stats});work(logHTML(d))
+ }
+
+ function hit(p,x,y){
+    const d=currentDim();
+    if(p===1&&!d.micro&&inRect(x,y,17,45,406,316))return y<230?'loupe':'fineLoupe';
+    if(p===0&&inRect(x,y,26,350,508,85)){
+       const j=clamp(floor((x-18)/175),0,2);if(conceal()&&j===2)return null;return 'card'+j
+    }
+    if(testing())return null;
+    if(p===1)return inRect(x,y,17,45,410,225)?'scroll':null;
+    if(d.micro){
+      const a=micLayout(d);
+      if(inRect(x,y,a.e-10,105,225,190))return 'turn';
+      if(inRect(x,y,a.x-10,118,130,135))return 'gap';
+      return null
+    }
+    const a=calLayout(d);
+    return inRect(x,y,a.v-13,78,165,250)||inRect(x,y,32,119,458,119)?'slide':null
+ }
+ function pointer(ev,p,x,y,k){
+   if(ev==='end'){save();return}
+   const d=currentDim();
+   if(ev==='start'){
+      const h=hit(p,x,y);if(!h)return;
+      play(false);phase=0;
+      if(h.startsWith('card')){advanceStage(+h.slice(-1)+1);refresh();return}
+      k={h,x,y,gap:S.gap,n:S.lens??(conceal()&&S.stage!==2?0:d.j)};
+   }
+   const dx=x-k.x,dy=y-k.y;
+   if(k.h==='gap')updateGap(k.gap+dx/micLayout(d).k);
+   else if(k.h==='turn'||k.h==='scroll')updateGap(k.gap+dy*(k.h==='scroll'?.01/12:.5/150));
+   else if(k.h==='slide')updateGap(k.gap+dx/calLayout(d).k);
+   else if(k.h==='loupe'){const p=calZoom(d);S.lens=clamp(round((x-p.zero)/p.s),0,d.n)}
+   else if(k.h==='fineLoupe')S.lens=clamp(k.n-round(dx/30),0,d.n);
+   return k
+ }
+ function hover(p,x,y){
+   const h=hit(p,x,y);return h?.startsWith('card')?'pointer':h==='turn'||h==='scroll'?'ns-resize':!!h
+ }
+ function resume(){phase=0;advanceStage(1);return true}
+ function advance(dt){
+   phase+=dt;if(phase<2.7)return;
+   phase=0;if(S.stage===(conceal()?2:3)){play(false);return}
+   advanceStage()
+ }
+ function prev(){play(false);phase=0;advanceStage(max(0,S.stage-1))}
+ const details=heading('螺旋测微器','尺架左端是测砧。粗调间距后，用测力装置轻夹待测件。先看整毫米和半毫米，再把估读格数乘以 0.01 mm，最后减去零误差。可合拢测量面检查零点，也可以在放大区上下拖动微调。')+
+   heading('游标卡尺','这里演示外测量爪和标准 n 分度短游标。游标的 n 格对应主尺上的 n − 1 mm，以零线为第 0 条。拖动放大框即可逐条查找，点「自动对齐」再看答案。')+
+   heading('读数训练','默认展示题图的刻度。测微器按约 34.5 格模拟，估读容许末位相差 1。游标读数不估读。练习只统计每题的第一次作答，直接看解析计作未答对。')+
+   heading('带入电学实验','记下校正后的直径 D 和长度 L。点击「代入电阻率」，即可带着这两项读数打开实验。样件随间距变化，实物画面作示意，读数以放大图为准。');
+ $('controls').addEventListener('keydown',e=>{if(e.target.id==='estimate'&&e.key==='Enter'){e.preventDefault();execute('checkQ')}});
+ $('controls').addEventListener('input',e=>{if(e.target.id==='measureUnit')S.unit=e.target.value});
+ return {reset,controls,change,action,read,study:measureStudy,scene:gaugeScene,graph:gaugeGraph,pointer,hover,details,resume,advance,step:()=>advanceStage(),prev,playLabel:()=>S.playing?'暂停':conceal()?'分步提示':'分步读数'}
+})();
+
+let lastStamp=0,dirty=true,drag=null,active=true;
+const panes=[[$('apparatus'),560,sim.scene],[$('graph'),440,sim.graph]];
+function paintAll(updateUI=true){
+ if(updateUI){sim.read();syncControls();lastRead=performance.now()}
+ for(const [canvas,W,render] of panes){
+    if(!canvas.clientWidth)continue;
+    const b=canvas.getBoundingClientRect(),dpr=clamp(devicePixelRatio*1.2,1.4,2.5),w=round(b.width*dpr),h=round(b.height*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    g=canvas.getContext('2d');g.setTransform(w/W,0,0,h/455,0,0);g.lineJoin='round';g.lineCap='round';g.clearRect(0,0,W,455);g.save();render();g.restore();
+ }
+ dirty=false;
+}
+function refresh(rebuild=false){if(rebuild)renderControls();dirty=true;lastRead=-1}
+function tick(ts){
+ if(!active){lastStamp=0;requestAnimationFrame(tick);return}
+ const dt=lastStamp?clamp((ts-lastStamp)/1000,0,.055):0;lastStamp=ts;
+ const advance=S.playing&&!$('guide').open&&!$('notice').open&&!document.hidden;
+ if(advance&&dt>0){S.time+=dt*S.rate;sim.advance(dt*S.rate)}
+ if(!document.hidden&&(dirty||advance||lastRead<0||sim.animate?.()))paintAll(dirty||advance&&ts-lastRead>85||lastRead<0);
+ requestAnimationFrame(tick)
+}
+function mount(k,init=false,reset=false){
+ if(drag)endDrag();
+ play(false);
+ S.tab=clamp(k,0,meta.modes.length-1);S.time=0;
+ ask(meta.problem);sim.reset(init,reset);
+ for(const [canvas,W] of panes)canvas.style.touchAction=gauge||S.wire?'none':'pan-y';
+ all('#modes button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===S.tab)));
+ document.querySelector('.sceneTop').classList.toggle('compact',!gauge);
+ view(gauge&&S.tab===2?1:0);viewNames(...(sim.labels?.()||meta.label));sim.study();renderControls();
+ play(false);refresh();paintAll(true);
+ if(!init&&!reset){
+  const mode=meta.modes[S.tab][0];
+  if(bundle)sendParent({act:'mode',key:meta.key,mode});
+  else if(/^https?:$/.test(location.protocol)){const u=new URL(location.href);u.searchParams.set('mode',mode);history.replaceState(null,'',u)}
+ }
+}
+function toggle(){
+ if(S.playing){play(false);sim.stop?.()}
+ else if(sim.resume?.()!==false)play(true);
+ refresh(true)
+}
+function step(){
+ play(false);const d=sim.stepSize?.()||1/12;S.time+=d;if(sim.step)sim.step(d);else sim.advance(d);play(false);refresh(true)
+}
+function setFull(flag){for(const id of ['toast','guide','notice']) (flag?$('experiment'):document.body).appendChild($(id));document.body.classList.toggle('enlarged',flag);$('full').innerHTML=flag?icons.collapse:icons.expand;$('full').title=flag?'退出全屏 (F)':'全屏演示 (F)';$('full').setAttribute('aria-label',$('full').title);refresh()}
+async function toggleFull(){
+ const on=document.body.classList.contains('enlarged');
+ if(on){if(document.fullscreenElement){try{await document.exitFullscreen()}catch{}}setFull(false)}
+ else{setFull(true);$('experiment').scrollTop=0;try{if($('experiment').requestFullscreen)await $('experiment').requestFullscreen()}catch{}}
+}
+document.addEventListener('fullscreenchange',()=>setFull(!!document.fullscreenElement));
+function adjust(key,val,source){
+ if(typeof val==='number'&&!Number.isFinite(val))return;
+ const was=S[key];S[key]=val;const rebuild=sim.change?.(key,was,source);
+ refresh(!!rebuild||source==='choice')
+}
+function applyInput(input){
+ const v=input.valueAsNumber,lo=+input.min,hi=+input.max,h=+input.step;
+ if(!Number.isFinite(v)){input.value=fix(S[input.dataset.field],+input.dataset.dec);return}
+ const next=clamp(+fix(lo+round((clamp(v,lo,hi)-lo)/h)*h,9),lo,hi);
+ adjust(input.dataset.field,next,input.type);if(input.type==='number')input.value=fix(S[input.dataset.field],+input.dataset.dec)
+}
+$('controls').addEventListener('input',e=>{if(e.target.type==='range')applyInput(e.target)});
+$('controls').addEventListener('change',e=>{if(e.target.type==='number')applyInput(e.target)});
+$('controls').addEventListener('focusout',e=>{const k=e.target.dataset.field;if(k&&e.target.type==='number')e.target.value=fix(S[k],+e.target.dataset.dec)});
+$('controls').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='number'){e.preventDefault();e.target.blur()}});
+function execute(action){
+ if(action.startsWith('mode-')){const k=+action.slice(5);if(S.tab!==k)mount(k)}
+ else if(action.startsWith('view-')){view(+action.slice(5));refresh()}
+
+ else {const r=sim.action(action);refresh(r!==false)}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.do!=null)return execute(b.dataset.do);
+ if(b.dataset.answer!=null)return quizAnswer(+b.dataset.answer);
+ if(b.dataset.key!=null){const k=b.dataset.key,v=b.dataset.value;return adjust(k,typeof S[k]==='number'?+v:typeof S[k]==='boolean'?v==='true':v,'choice')}
+ switch(b.id){
+  case'play':toggle();break;case'step':step();break;case'reset':mount(S.tab,false,true);break;case'full':toggleFull();break;
+  case'jumpLab':document.querySelector('.mast').scrollIntoView({block:'start'});break;case'toStudy':$('study').scrollIntoView({block:'start'});break;case'quizreset':quizClear();break;
+  case'home':sendParent({act:'home'});break;
+  case'nclose':$('notice').close();break;
+  case'help':case'help2':$('guide').showModal();break;case'close':$('guide').close();break;
+ }
+});
+$('notice').addEventListener('click',e=>{if(e.target===$('notice'))$('notice').close()});
+$('guide').addEventListener('click',e=>{if(e.target===$('guide'))$('guide').close()});
+let lastKeyboardTab=false;
+document.addEventListener('pointerdown',()=>{lastKeyboardTab=false});
+document.addEventListener('keydown',e=>{
+ if(e.code==='Tab')lastKeyboardTab=true;
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||$('guide').open||$('notice').open||e.target.matches('input,select,textarea,[contenteditable]'))return;
+ if(e.key==='Escape'&&document.body.classList.contains('enlarged')){if(!document.fullscreenElement)setFull(false);return}
+ if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&e.target.id!=='play'&&lastKeyboardTab)return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+ if(e.code==='ArrowLeft'&&sim.prev){e.preventDefault();play(false);sim.prev();refresh(true)}
+ if(e.code==='ArrowRight'){e.preventDefault();step()}
+ if(e.code==='KeyR'&&!e.repeat)mount(S.tab,false,true);
+ if(e.code==='KeyF'&&!e.repeat)toggleFull()
+});
+function pos(e,c,W){const b=c.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*455/b.height]}
+function endDrag(){
+ if(!drag)return;
+ const {c,id,kind,p,x,y}=drag;drag=null;
+ if(c.hasPointerCapture(id))c.releasePointerCapture(id);
+ sim.pointer?.('end',p,x,y,kind);c.style.cursor='';refresh(true)
+}
+panes.forEach(([c,W],p)=>{
+
+ c.addEventListener('pointerdown',e=>{
+   if(drag||e.button!==0)return;
+   const [x,y]=pos(e,c,W),kind=sim.pointer?.('start',p,x,y);
+   if(!kind)return;
+   e.preventDefault();c.setPointerCapture(e.pointerId);drag={p,c,kind,x,y,id:e.pointerId};c.style.cursor='grabbing';refresh(true)
+ });
+ c.addEventListener('pointermove',e=>{
+   const [x,y]=pos(e,c,W);
+   if(!drag){const type=sim.hover?.(p,x,y);c.style.cursor=type===true?'grab':(type||'');return}
+   if(drag.id!==e.pointerId)return;
+   drag.x=x;drag.y=y;sim.pointer?.('move',p,x,y,drag.kind);refresh()
+ });
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(ev,e=>{if(drag?.id===e.pointerId)endDrag()})
+});
+const io=new IntersectionObserver(([e])=>{$('jumpLab').hidden=e.isIntersecting||e.boundingClientRect.top>0},{threshold:.01});
+io.observe(document.querySelector('.machines'));
+const ro=new ResizeObserver(()=>{dirty=true});for(const [c] of panes)ro.observe(c);
+window.addEventListener('resize',()=>{dirty=true});
+document.addEventListener('visibilitychange',()=>{lastStamp=0;dirty=true});
+$('modes').innerHTML=meta.modes.map(([id,t],j)=>btn('mode-'+j,t,false)).join('');
+$('stats').innerHTML='<div class="reading"></div>'.repeat(4);
+$('details').innerHTML=sim.details;
+const inLibrary=document.documentElement.dataset.lab,preview=!!document.documentElement.dataset.preview;
+$('home').hidden=window.parent===window||!inLibrary;
+if(document.documentElement.dataset.paper)$('home').lastChild.textContent=' 返回任务单';
+const initial=inLibrary||(new URLSearchParams(location.search).get('mode')||location.hash.slice(1));
+mount(max(0,meta.modes.findIndex(pair=>pair[0]===initial)),true);
+window.addEventListener('message',e=>{
+ if(!bundle||e.source!==window.parent||e.data?.family!=='measurement')return;
+ const d=e.data;
+ if(d.act==='setMode'){let k=meta.modes.findIndex(p=>p[0]===d.mode);if(k>=0&&k!==S.tab)mount(k,true)}
+ if(d.act==='import'&&Number.isFinite(d.D)&&Number.isFinite(d.L)){sim.importSizes?.(d.D,d.L);refresh(true)}
+ if(d.act==='pause'){active=false;play(false);sim.stop?.()}
+ if(d.act==='activate'){active=true;lastStamp=0;refresh(true)}
+});
+sendParent({act:'ready',key:meta.key});
+requestAnimationFrame(tick);
+
+})();
+</script></body></html>

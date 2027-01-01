@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e6">
+<meta name="description" content="改变滑片位置，记录两只电表的示数。比较甲、乙两条直线的截距和斜率，求出电动势与内阻。"><title>测电源电动势和内阻 · summer物理</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23b9432c'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;--ink:#252b27;--soft:#555e55;--sub:#706f62;--paper:#f4efe4;--ivory:#fffcf5;--wash:#efeadd;--r:#b03d26;--red:#c54b32;--teal:#126864;--gold:#915a12;--greenbg:#e7f0e9;--border:#ded9cc;--a:rgba(39,51,42,.13);--serif:"Noto Serif SC","Songti SC","STSong",SimSun,serif;--math:"Cambria Math","Times New Roman",Georgia,serif;--number:"Cascadia Mono",Consolas,monospace;font:15px/1.6 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 0 0,#faf7ef,transparent 52%),var(--paper);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}button,a,input,select,summary{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,select{cursor:pointer}button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;font-weight:590;gap:6px;line-height:1.28;transition:color .14s,background .14s,border-color .14s}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #c2702d;outline-offset:3px}button:disabled{opacity:.42;cursor:default}svg{height:18px;width:18px;flex:none}a{color:var(--teal);text-underline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.26}i{font-family:var(--math)}h2{font-size:23px}h3{font-size:19px}small,.code,.smallTitle{font-size:11px;font-weight:670;letter-spacing:.13em;color:var(--r)}
+.wrap{max-width:1720px;margin:auto;padding:0 clamp(22px,2.45vw,42px) 18px}.brandrow,.headtools,.mast,.lab,.sceneTop,.state,.transport,.consoleHd,.rline,.chapter,.quizHead,footer,.tips,.speed,.toptools{display:flex;align-items:center}.brandrow,.headtools{gap:14px}.brandrow{height:60px;border-bottom:1px solid var(--a)}.brand{font:800 21px/1 var(--serif);gap:10px}.brand svg{width:38px;height:26px}.brand i{font:italic 700 25px Georgia,"Times New Roman",serif}.slash{font:italic 16px Georgia;color:#b3ab99}.topic{color:var(--soft);font-size:14px;letter-spacing:.1em}.code{font-size:12px}.headtools{margin-left:auto;gap:24px}.iconText,.link{color:var(--soft);font-size:13px;letter-spacing:.025em}.iconText svg,.link svg{width:16px;height:16px}.link{color:var(--teal);gap:4px}
+.mast{justify-content:space-between;gap:12px;padding:22px 0 19px}.mast h1{font-size:clamp(37px,3.35vw,55px);letter-spacing:.045em;line-height:1.16}.question{color:var(--soft);margin-top:8px;font-size:clamp(14px,1.02vw,17px)}#modes,.group,.speed,.smalltabs{display:flex;background:#eae5d9;border:1px solid #e0dacb;padding:4px;border-radius:12px;gap:3px}#modes{flex:none;align-self:center}#modes button,.group button,.speed button,.smalltabs button{border-radius:8px;color:var(--soft);min-height:34px;padding:7px 12px;flex:1 1 auto;font-size:14px;white-space:nowrap}#modes button{min-height:41px;padding:9px clamp(15px,1.55vw,28px);font-size:15px}#modes button[aria-pressed=true],.play{background:var(--ink);color:#fffdf6;box-shadow:0 3px 6px #2a231415}.smalltabs{display:none}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(347px,27vw,415px);gap:clamp(15px,1.45vw,24px);align-items:start}.arena,.console,.quiz{border:1px solid var(--border);border-radius:22px;background:#fffdf7d9;box-shadow:0 8px 20px -11px #6f51361f,inset 0 1px #fff}.arena{background:radial-gradient(#9b814415 .87px,transparent .93px) 7px 9px/19px 19px,radial-gradient(ellipse at 40% 34%,#fffdf7,#f9f5eb 84%);min-width:0;overflow:hidden;align-self:stretch;display:flex;flex-direction:column}.sceneTop{padding:15px 20px 6px;min-height:55px;gap:9px}.state{gap:9px;flex:1 1 0;min-width:0;font-size:14px;line-height:1.4;letter-spacing:.015em}.state b{font-weight:660}.lamp{border-radius:100%;flex:none;width:8px;height:8px;background:var(--teal);box-shadow:0 0 0 4px #1e797311;margin:0 2px 0 3px}.paused .lamp{background:#aa701d;box-shadow:0 0 0 4px #ba841717}.toptools{gap:6px}.sqr,.chip,.transport>button,.quick button,.options button{border:1px solid #dcd7c8;border-radius:8px;min-height:34px;background:#fffdf6cc;padding:6px 12px;font-size:13px}.sqr{width:35px;padding:0;flex:none}.chip.on,.quick button[aria-pressed=true],.chip[aria-pressed=true]{border-color:#b4cbc3;background:var(--greenbg);color:var(--teal)}
+.machines{display:grid;grid-template-columns:56fr 44fr;align-items:center;flex:1;margin:3px 8px 0;position:relative}.pane{min-width:0;position:relative}.pane.right:after{content:"";position:absolute;left:0;top:5%;height:90%;width:1px;background:linear-gradient(transparent,#ddd7c9 14%,#ddd7c9 86%,transparent);pointer-events:none}.pane canvas{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}.left canvas{aspect-ratio:560/455}.right canvas{aspect-ratio:440/455}.tips{justify-content:center;gap:7px;color:#655f52;font-size:13px;min-height:37px;padding:1px 15px 12px;text-align:center}.tips>span:first-child{display:flex;align-items:center;color:var(--gold)}.tips svg{width:16px;height:16px}
+.metrics{background:#f6f3e9e6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 3px;border-block:1px solid var(--a);margin-top:auto}.reading{padding-inline:6px;text-align:center;font-variant-numeric:tabular-nums}.reading+.reading{border-left:1px solid var(--a)}.key{color:var(--soft);font-size:13px;display:block;line-height:1.44}.reading strong{line-height:1.23;display:block;margin-top:6px;font-family:var(--number),sans-serif;font-size:clamp(18px,1.55vw,25px);font-weight:620;white-space:nowrap}.reading em{font-style:normal;font-family:system-ui,sans-serif;font-size:.66em;font-weight:540;margin-left:.22em}.hot{color:var(--r)}.fresh{color:var(--teal)}.brass{color:var(--gold)}
+.transport{padding:14px 20px;gap:9px;background:#fffcf6ce}.transport>button{padding:9px 18px;min-height:40px;font-size:14px}.transport .play{background:var(--ink);color:white;min-width:118px;border-color:var(--ink)}.transport svg{width:17px;height:17px}.speed{margin-left:auto;padding:3px;background:#eeeade;border-color:transparent}.speed button{font-variant-numeric:tabular-nums;font-size:13px;min-width:48px;min-height:31px}.group button[aria-pressed=true],.speed button[aria-pressed=true],.smalltabs button[aria-pressed=true]{background:#fffdf7;color:var(--teal);box-shadow:0 2px 4px #37230b10}
+.console{padding:21px 23px 22px;display:flex;flex-direction:column;align-self:stretch;min-width:0}.consoleHd,.rline,.chapter,.quizHead,footer{justify-content:space-between;gap:15px}.consoleHd{padding-bottom:14px;border-bottom:1px solid var(--a)}.consoleHd small{font:700 10px/1.4 system-ui;letter-spacing:.175em;display:block;margin-bottom:4px}.consoleHd h2{letter-spacing:.05em}.consoleHd .link{align-self:flex-end;margin-bottom:2px}.control{margin-top:15px}.control .label,.rline label,.smallTitle{font-size:14px;letter-spacing:.015em;font-weight:660}.control .label{margin-bottom:6px;display:block}.note,.control .note{color:var(--sub);font-size:12.5px;line-height:1.58;margin:6px 0 0}.group{background:#efebe1;border:0;border-radius:9px;padding:3px}.group button{min-height:33px;font-size:13px;padding:7px 6px;border-radius:6px;min-width:0}.quick{display:flex;gap:7px;flex-wrap:wrap}.quick button{flex:auto;padding:8px 8px;min-height:36px;white-space:normal}.quick .emphasis{color:var(--teal);border-color:#afc8bb;background:#f0f6ef}.rline{min-height:29px}.rline i,.key i{font:italic 1.16em var(--math)}.inputpair{display:inline-flex;gap:6px;align-items:baseline;color:var(--soft);font-size:13px;flex:none;font-variant-numeric:tabular-nums}.inputpair input{appearance:textfield;-moz-appearance:textfield;border-radius:6px;border:1px solid #e2dfd4;background:#fbf8f1;color:var(--teal);font:620 15px/1.25 var(--number);padding:4px 7px;text-align:right;width:75px}.inputpair input::-webkit-inner-spin-button,.inputpair input::-webkit-outer-spin-button{appearance:none}
+input[type=range]{--p:0%;display:block;margin:3px 0;width:100%;height:24px;padding:0;background:linear-gradient(90deg,var(--red) var(--p),#e3ddcf var(--p)) no-repeat center/100% 3px;appearance:none;cursor:pointer;accent-color:var(--r);touch-action:none}input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--red);background:#fffdf7;box-shadow:0 0 0 3px #c54b3210}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;border:2px solid var(--red);background:#fffdf7}.limits{display:flex;justify-content:space-between;font:12px var(--number);color:#787062;margin-top:-4px}
+.observe{background:linear-gradient(110deg,#edf2e9,#edf2eb);color:#244b40;position:relative;border-radius:12px;padding:14px 16px;margin-top:auto}.observe p{font-size:14px;line-height:1.72}#controls{padding-bottom:17px}#resultLabel{color:var(--teal);font-size:13px;letter-spacing:.07em;margin-bottom:4px}.observe strong{color:#074f49}.feedback{font-size:14px}.check{display:inline-flex;gap:8px;align-items:center;font-size:13px}.check input{accent-color:var(--teal);height:17px;width:17px}
+.study{margin:30px 0 21px}.chapter{align-items:baseline}.chapter h2{font-size:25px;line-height:1.4}.chapter>span{color:var(--sub);font-size:13px}.theory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:14px}.formula{background:#fffdf6af;border:1px solid var(--border);border-radius:17px;padding:20px 22px;min-width:0}.formula h3{display:flex;align-items:center;gap:10px}.formula h3 span{color:var(--r);font:italic 17px Georgia}.formula p{color:var(--soft);line-height:1.79;font-size:14px}.math{font:23px/1.5 var(--math);margin:15px 0 13px;min-height:58px;display:flex;align-items:center;flex-wrap:wrap;gap:.05em .6em;color:#174e4b}.formula .math i{font-style:italic}.math>span{white-space:nowrap;display:inline-block}.math sub,.math sup,.readEq sub,.readEq sup{font-size:.67em;line-height:0;position:relative;vertical-align:baseline}.math sub,.readEq sub{bottom:-.29em}.math sup,.readEq sup{top:-.56em}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.22;margin:0 .05em;font-size:.9em}.frac>span{padding:2px 5px}.frac>span:first-child{border-bottom:1.25px solid currentColor}.root{display:inline-block;border-top:1.3px solid currentColor;line-height:1.1;padding:2px 2px 0 0}
+.quiz{padding:20px 24px;margin-top:18px;background:#fffdf6a6;border-radius:17px}.quiz h3{margin-top:6px}.quizHead .link{flex:none}.options{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.options button{flex:1 1 180px;justify-content:flex-start;padding:12px 16px;font-size:14px}.options b{color:var(--gold);font-family:Georgia;margin-right:8px}.options .rightAns{background:#e9f2eb;border-color:#9dbcaf;color:#134e3f}.options .wrongAns{background:#fcf1eb;color:#983518;border-color:#e5b2a7}#feedback{margin:12px 0 0;font-size:15px}footer{color:var(--sub);border-top:1px solid var(--border);padding:18px 0;font-size:13px}.study{scroll-margin-top:12px}
+#guide{padding:0;background:#fffcf5;border:1px solid var(--border);border-radius:20px;color:var(--ink);width:min(570px,93vw);max-height:87dvh;box-shadow:0 22px 105px #24130638}#guide::backdrop{background:#201b1570;backdrop-filter:blur(2px)}.gl{padding:26px}.gl h3{font-size:17px;margin:22px 0 7px}.gl p{color:var(--soft);margin-top:8px}.gl .fine{font-size:13px;margin-top:12px}.gl kbd{font:13px var(--number);display:inline-block;background:#f4eee3;padding:4px 7px;margin:2px 5px 2px 0;border:1px solid var(--border);border-radius:5px}.gl .chapter{align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border)}
+@media (hover:hover){.iconText:hover,.link:hover{color:var(--r)}.sqr:hover,.chip:hover,.quick button:hover,.transport>button:not(.play):hover,.options button:hover{border-color:#9cb6ac;color:var(--teal)}.play:hover{background:#11635e}.group button:not([aria-pressed=true]):hover,#modes button:not([aria-pressed=true]):hover{color:var(--r)}}
+body.enlarged{overflow:hidden}.enlarged #experiment{position:fixed;inset:0;background:var(--paper);z-index:10;overflow:auto;padding:0 2vw 30px;height:100dvh}.enlarged .mast{padding:15px 0}.enlarged .mast h1{font-size:30px}.enlarged .question{display:none}.enlarged .arena{min-height:calc(100dvh - 96px)}.enlarged .machines{max-width:min(100%,calc((100dvh - 335px)*2.2));min-width:min(680px,100%);align-self:center;width:100%;margin:0 auto}.enlarged .console{align-self:start}.enlarged .sceneTop{padding-top:12px}
+@media(max-height:825px) and (min-width:1041px){.brandrow{height:50px}.mast{padding:14px 0}.mast h1{font-size:37px}.question{margin-top:4px}.console{padding:16px 20px}.control{margin-top:11px}.consoleHd{padding-bottom:11px}.transport{padding:10px 18px}.metrics{padding:12px 0}.tips{min-height:30px;padding-bottom:7px}.sceneTop{padding-top:9px;min-height:49px}.machines{align-self:center;width:calc(100% - 16px);max-width:max(750px,calc((100dvh - 360px)*2.198))}.observe{padding:12px 14px}.observe p{font-size:13.5px}}
+@media(max-width:1200px){.wrap{padding-inline:20px}.lab{grid-template-columns:minmax(0,1fr) 330px}.console{padding-inline:17px}.sceneTop{padding-inline:14px}.transport{padding-inline:14px;gap:6px}.transport>button{padding-inline:13px}.transport .play{min-width:87px}.speed button{padding-inline:8px;min-width:42px}.formula{padding:18px}.math{font-size:21px}}
+@media(max-width:1040px){.lab{grid-template-columns:minmax(0,1fr);gap:14px}.mast{flex-wrap:wrap}.console{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.55fr);gap:14px 25px;padding:19px 23px}.consoleHd{grid-column:1/-1}.observe{margin:auto 0;align-self:start}#controls{padding-bottom:1px}#controls>.control:first-child{margin-top:0}.theory{gap:10px}.arena{min-height:0!important}.enlarged .machines{min-width:100%;max-width:none}.study{margin-top:20px}.chapter h2{font-size:23px}.formula h3{font-size:18px}}
+@media(max-width:790px){.wrap{padding-inline:15px}.theory{grid-template-columns:1fr}.math{min-height:0;font-size:23px;margin-block:12px}.console{display:flex;gap:12px;padding:18px;align-items:stretch}.observe{align-self:stretch}.chapter{align-items:start;flex-direction:column;gap:4px}.gl .chapter{flex-direction:row}.mast{gap:14px;padding:16px 0}#modes{width:100%}#modes button{padding:9px;min-height:37px}.controls{gap:12px}footer{flex-wrap:wrap}.headtools{gap:14px}.topic,.code{font-size:12px}.brandrow{gap:10px}}
+@media(max-width:710px){.smalltabs{display:flex;margin:6px auto 0;background:transparent;border:none;border-bottom:1px solid var(--a);border-radius:0;padding:0;width:calc(100% - 32px);gap:10px}.smalltabs button,.smalltabs button[aria-pressed=true]{min-height:33px;padding:5px 6px;flex:1;border-radius:0;background:transparent;box-shadow:none;font-size:13px}.smalltabs button[aria-pressed=true]{border-bottom:2px solid var(--teal);margin:0 0 -1px}.machines,.enlarged .machines{display:block;align-self:center;width:calc(100% - 6px);max-width:520px;margin:5px 0 0;min-width:0}.machines[data-view="0"] .right,.machines[data-view="1"] .left{display:none}.pane.right:after{display:none}.pane.right{max-width:412px;margin:auto}.arena{display:flex;border-radius:17px}.sceneTop{padding:10px 12px 1px;gap:6px;min-height:45px}.state{font-size:13px;letter-spacing:0;gap:7px}.toptools{gap:4px}.chip{font-size:12.5px;padding:6px 8px;min-height:31px}.sqr{min-height:32px;width:32px}.tips{font-size:12px;line-height:1.48;padding:4px 11px 9px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 0;padding:11px 3px}.key{font-size:12px}.reading strong{font-size:18px;margin-top:3px}.reading:nth-child(odd){border-left:none}.transport{gap:4px;padding:10px 12px}.transport>button{padding:7px 9px;min-width:32px;min-height:36px}.transport .play{min-width:79px}.speed{gap:1px;padding:2px}.speed button{min-width:34px;min-height:30px;font-size:12px;padding:4px 6px}.transport>button:not(.play) span{display:none}.mast h1{font-size:33px}.question{line-height:1.5;margin-top:6px;font-size:14px}.brand{font-size:17px;gap:6px}.brand svg{width:30px}.brand i{font-size:20px}.headtools .iconText{font-size:12px;gap:4px}.brandrow{height:50px}.code,.code+.slash,.topic+.slash{display:none}.controls{gap:11px}.quiz{padding:17px}.quiz h3{font-size:17px;line-height:1.53}.quizHead{align-items:flex-start;gap:7px}.quizHead .link{font-size:12px}.options button{flex:1 1 120px;padding:9px 10px}.quiz .smallTitle{font-size:13px}.console{border-radius:17px}.math{font-size:22px}.enlarged .mast{padding:9px 0}.enlarged .mast h1{font-size:25px}.enlarged .question{display:none}.enlarged #experiment{padding-inline:9px}.note{font-size:13px}}
+@media(max-width:490px){.topic,.slash{display:none}.wrap{padding-inline:10px}.mast{gap:12px;padding:12px 1px}.brandrow{gap:7px}.headtools{gap:10px}#modes button{font-size:14px;padding:7px;min-height:34px}.console{padding:15px}.inputpair input{font-size:16px}.question{font-size:13px}.options button{flex-basis:100%}.chapter>span{font-size:12px}.formula{padding:16px}.math{font-size:21px}.control{margin-top:13px}}
+@media(max-width:360px){.transport{padding-inline:7px}.transport .play{min-width:68px;padding-inline:8px}.toptools .chip{padding-inline:5px}.state{font-size:12px}.brandrow{height:46px}.brand{font-size:15px}.brand svg{width:24px}.brand i{font-size:18px}.headtools{gap:8px}.headtools svg{display:none}.mast h1{font-size:30px}#modes button{padding-inline:5px}.console{padding-inline:13px}.gl{padding:18px}.quick button{font-size:12.5px}.group button{font-size:12px}.formula{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Keep the controls above the fold on classroom projectors. */
+@media(min-width:1041px) and (max-height:875px){
+ .brandrow{height:46px}.mast{padding-block:11px}.mast h1{font-size:35px}.question{margin-top:3px}.machines{align-self:center;width:calc(100% - 16px);max-width:max(695px,calc((100dvh - 371px)*2.195))}.sceneTop{padding-block:9px 4px;min-height:47px}.transport{padding-block:9px}.metrics{padding-block:10px}.tips{min-height:27px;padding-bottom:6px}.console{padding-block:14px}.control{margin-top:10px}.consoleHd{padding-bottom:9px}.observe{padding-block:10px}
+}
+@media(min-width:1041px) and (max-height:744px){
+ .mast{padding-block:9px}.mast h1{font-size:32px}.question{font-size:13px}.consoleHd small{display:none}.consoleHd h2{font-size:22px}.console{padding-block:12px}.note,.control .note{line-height:1.4}.limits{font-size:11.5px}.metrics{padding-block:8px}.reading strong{margin-top:4px}.control{margin-top:8px}.transport>button{min-height:37px;padding-block:7px}.transport{padding-block:8px}.observe p{line-height:1.6}
+}
+@media(min-width:791px) and (max-width:1040px){.mast h1{font-size:33px}.mast{padding-block:17px}.question{margin-top:6px}.mast>div{flex:1;min-width:320px}.console{grid-template-columns:minmax(0,1fr) minmax(240px,.7fr)}.math{font-size:19px}.formula h3{font-size:17px}.formula{padding:15px}}
+@media(max-width:505px){.sceneTop.compact{flex-wrap:wrap}.sceneTop.compact .state{flex-basis:calc(100% - 65px);padding-left:3px}.sceneTop.compact .toptools{order:3;flex:1 1 100%}.sceneTop.compact .toptools .chip{flex:auto}.headtools .iconText{font-size:12px}.options button{min-height:42px}.inputpair input{width:80px}.gl .keys{display:none}}
+@media(max-width:355px){.sceneTop{padding-inline:8px}.state{overflow-wrap:anywhere}.brandrow{gap:4px}.brand{gap:4px}.headtools{gap:6px}.headtools .iconText{font-size:11px}.gl .chapter h2{font-size:20px}}
+@media (min-width:1041px){.enlarged .machines{max-width:min(100%,calc((100dvh - 311px)*2.197));min-width:min(660px,100%)}.enlarged .console{align-self:stretch}.enlarged .lab{max-width:1920px;margin:auto}.enlarged .mast{max-width:1920px;margin:auto}}
+@media (min-width:711px) and (max-width:1040px) and (max-height:580px){.enlarged .mast{padding:7px 0}.enlarged .mast h1{font-size:22px}.enlarged .tips{display:none}.enlarged .metrics{padding:6px 0}.enlarged .reading strong{margin-top:2px;font-size:16px}.enlarged .transport{padding-block:6px}}
+#jumpLab{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:15px;color:var(--ivory);background:var(--ink);padding:10px 16px;border-radius:30px;box-shadow:0 4px 16px #33271324;z-index:12;font-size:13px}
+@media(min-width:1041px){#jumpLab{display:none!important}}
+@media(prefers-reduced-motion:reduce){.enlarged #experiment,html{scroll-behavior:auto}}
+
+#actions,.whead,.whead>div,.dlgActions,.disclose,.minor,.check,.inputGrid label,.inputGrid label span{display:flex;align-items:center;gap:8px}
+#actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+#actions button,.whead button,.dlgActions button,.action-btn,.runrow button{padding:8px 14px;border-radius:8px;font-size:14px;border:1px solid var(--border);background:#fffaf1;min-height:38px;transition:background .16s,color .16s}
+#actions button:hover,.whead button:hover,.dlgActions button:hover,.action-btn:hover,.runrow button:hover{color:var(--teal);border-color:#a3c5b7}
+#actions .important,.dlgActions .primary,.action-btn.primary,.runrow .primary{background:var(--teal);color:white;border-color:var(--teal)}
+#actions .important:hover,.dlgActions .primary:hover,.action-btn.primary:hover,.runrow .primary:hover{background:#084b46;color:white}
+#actions .important[aria-pressed=true]{color:var(--r);border-color:#d8ae9a;background:#fff6ee}
+#actions .save{color:var(--teal);background:#e7f2ed;border-color:#c8dfd7}
+.disclose{width:100%;justify-content:space-between;font-size:13px;color:var(--ink);margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--a)}
+.disclose small{font-size:11px;line-height:1.6;letter-spacing:0;color:var(--soft);font-weight:500}
+.disclose b{font-size:18px;color:var(--teal)}.morePanel{padding-bottom:7px}
+.console{position:relative}.consoleHd>div{min-width:0}.consoleHd h2{font-size:23px}
+.transport .play{min-width:108px}.status .lamp{flex-shrink:0}
+.work{padding:22px 24px;border:1px solid var(--border);border-radius:18px;margin-top:20px;background:#fffdf5ab;scroll-margin-top:15px}
+.whead{flex-wrap:wrap;justify-content:space-between;margin-bottom:15px}.whead h2{font-size:23px}
+.whead small{margin-left:9px;font-family:var(--body);letter-spacing:.05em;font-size:13px}
+.whead>div{flex-wrap:wrap}.whead button{font-size:13px;min-height:34px}
+.wgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:start}
+.work p,.explain{color:var(--soft);margin:11px 0 0;font-size:14px;line-height:1.8}
+.fact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.minor{justify-content:space-between;flex-wrap:wrap;background:#f2f0e6b0;border-radius:8px;padding:11px 14px;color:var(--soft);font-size:14px;line-height:1.55}
+.minor strong{color:var(--teal);font-size:16px;font-family:var(--number),var(--math),sans-serif}
+.calc{display:grid;gap:7px;min-width:0}
+.scrollT{overflow:auto;max-height:336px;border-radius:10px;background:#fffdf8;text-align:center;border:1px solid var(--border)}
+table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--a);white-space:nowrap}
+th{color:var(--teal);background:#edf2ea;position:sticky;top:0;font-weight:630}
+td.empty{padding:25px 14px;color:var(--soft);white-space:normal;font-size:14px}
+.math>span{max-width:100%}.math{font-size:clamp(18px,1.35vw,23px)}.math .frac{vertical-align:middle;padding-inline:1px}
+.formula h3{font-size:20px}.formula p{font-size:14px;line-height:1.8}
+#notice{padding:0;background:var(--ivory);color:var(--ink);border-radius:20px;max-height:90dvh;width:min(580px,96vw);border:1px solid var(--border);box-shadow:0 20px 75px #281d1a38}
+#notice::backdrop{background:#221e184a;backdrop-filter:blur(3px)}
+#toast{position:fixed;z-index:250;bottom:20px;left:50%;transform:translateX(-50%);max-width:94%;width:max-content;pointer-events:none;text-align:center;border-radius:12px;box-shadow:0 6px 25px #3a301e25;padding:11px 20px;background:#203832f5;color:var(--paper);font-size:14px;letter-spacing:.03em}
+.inputGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.inputGrid label{font-weight:620;flex-direction:column;align-items:flex-start;font-size:14px}
+.inputGrid label span{color:var(--teal)}
+.inputGrid input,.entry input,.entry select{width:100%;min-width:0;border:1px solid #d4cfbe;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);font-size:16px;font-weight:550}
+.check{margin-top:22px;cursor:pointer}.check input{accent-color:var(--teal);height:16px;width:16px}
+.dlgActions{justify-content:flex-end;gap:9px;margin-top:19px;flex-wrap:wrap}
+#notice #sizeErr{color:var(--r)}
+@media(min-width:1041px) and (max-height:876px){
+ .control .label,.rline label{font-size:13.5px}.console .control{margin-top:9px}.console .control .label{margin-bottom:4px}
+ .console .observe p{font-size:13.5px;line-height:1.58}.console #controls{padding-bottom:13px}
+ .disclose{margin-top:8px;padding-top:6px}
+}
+@media(max-width:1040px){.fact{grid-template-columns:repeat(3,minmax(0,1fr))}.wgrid{grid-template-columns:1.28fr 1fr;gap:14px}}
+@media(max-width:795px){
+ .wgrid,.fact{grid-template-columns:1fr}.work{padding:16px 15px}.whead h2{font-size:21px}
+ .whead button{font-size:12px;padding:7px 10px}.formula h3{font-size:18px}.formula p{font-size:14px}
+ .transport .play{min-width:84px}#actions button{font-size:13px;padding-inline:11px}
+}
+@media(max-width:625px){
+ .transport{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.transport>button{min-width:0;width:100%;padding-inline:3px}
+ #actions{width:100%;grid-column:1/-1;gap:7px}#actions button{flex:auto;padding:7px 9px;min-height:37px}
+ .inputGrid{grid-template-columns:1fr}.whead small{margin:0 0 0 5px}
+ .math{font-size:20px}.work p{font-size:13px}.minor{font-size:13px}.minor strong{font-size:15px}
+ th,td{padding:8px 6px;font-size:12px}
+}
+@media(max-width:359px){.math{font-size:17.5px}.mast h1{font-size:27px}.whead button{padding-inline:8px}.transport>button{font-size:12.5px}}
+.entry{display:grid;grid-template-columns:1fr 76px;gap:8px}.entry input:disabled,.entry select:disabled{opacity:.8}.quick .cta{background:var(--teal);color:white;border-color:var(--teal)}.quick .cta:hover{background:#135552;color:white}.note:empty{display:none}
+@media(max-width:490px){.sceneTop:not(.compact) .state{font-size:12px;gap:4px}.sceneTop:not(.compact) .chip{padding:6px}.sceneTop:not(.compact) .sqr{width:29px}.sceneTop:not(.compact){gap:4px;padding-inline:9px}.quick button{padding-inline:5px}}
+/* Large displays keep the experiment and readouts still while adjusting equipment. */
+.disclose[aria-expanded=true]{color:var(--teal);margin-top:0;padding:9px 0 10px;border-bottom:1px solid var(--border);border-top:0}
+.disclose[aria-expanded=true] span{white-space:nowrap}
+.morePanel>.note{margin:10px 0 0;line-height:1.65}
+@media(min-width:1041px){
+ .console:has(.morePanel){contain:size;min-height:0;align-self:stretch}
+ .console:has(.morePanel) #controls{min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 6px 9px 0;scrollbar-width:thin;scrollbar-color:#b9b5a5 transparent;margin-right:-6px;margin-bottom:10px}
+ .console:has(.morePanel) .disclose{position:sticky;top:0;background:#fcfaf2;z-index:3;min-height:38px}
+ .morePanel .control{margin-top:9px}.morePanel .control .limits{font-size:11px}
+ .console:has(.morePanel) .observe{flex-shrink:0}
+ .console:has(.morePanel) .consoleHd{margin-bottom:0}
+}
+@media(min-width:1041px) and (max-height:805px){.console:has(.morePanel) .consoleHd small{display:none}.console:has(.morePanel) .consoleHd h2{font-size:22px}.morePanel .control{margin-top:6px}.morePanel .rline input{padding-block:2px}.morePanel .limits{margin-top:0}}
+@media(max-width:350px){.disclose[aria-expanded=true] small{font-size:11px}}
+/* Substitution is kept adjacent to the measured numbers, with a readable unit on each step. */
+.sumLine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(239px,100%),1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.sumStep{min-width:0;display:flex;flex-direction:column;gap:8px;padding:1px 8px}
+.sumStep>span{font-size:14px;font-weight:620;color:var(--teal)}.sumMath{font:19px/1.7 var(--math);font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere}
+.sumMath .frac{line-height:1.1}.sumMath sub{font-size:.7em}
+.sumStep small{color:var(--soft);font-family:var(--body);font-size:13px;letter-spacing:0;font-weight:400;line-height:1.6}
+@media(max-width:980px){.sumLine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:635px){.sumLine{grid-template-columns:1fr}.sumStep{gap:5px}.sumStep+.sumStep{border-top:1px dotted var(--border);padding-top:13px}}
+@media(min-width:1041px){
+ .morePanel:has(.control:nth-child(5)){display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+ .morePanel .control:has(.quick),.morePanel .control:has(.group),.morePanel>.note{grid-column:1/-1}
+ .morePanel:has(.control:nth-child(5)) .rline{flex-direction:column;align-items:flex-start;gap:3px}
+ .morePanel:has(.control:nth-child(5)) .inputpair{width:100%}
+ .morePanel:has(.control:nth-child(5)) .inputpair input{width:calc(100% - 25px);text-align:left}
+}
+@media(min-width:1041px) and (max-height:800px){
+ .morePanel:has(.control:nth-child(5)){gap:1px 15px}
+ .morePanel:has(.control:nth-child(5)) input[type=range]{height:17px}
+ .morePanel:has(.control:nth-child(5)) .quick button{min-height:32px;padding-block:5px}
+ .morePanel>.note{margin-top:6px;font-size:12px}
+}
+.brandrow a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
+a.brand{color:var(--ink)}a.brand:hover{color:var(--r)}.sectionBack{gap:5px;font-weight:590}.sectionBack svg{width:16px}
+@media(max-width:420px){.brandrow .sectionBack svg{display:block;width:14px}.sectionBack{gap:3px}.headtools{gap:10px}}
+@media(max-width:355px){.sectionBack{gap:1px}.headtools{gap:6px}.brandrow .sectionBack svg{display:none}}
+.related{display:flex;align-items:center;flex-wrap:wrap;gap:6px 26px;margin:6px 0 16px;font-size:14px}
+.related strong{font-size:12px;letter-spacing:.12em;color:var(--sub)}.related a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;min-height:36px;font-weight:590}
+.related a:hover{text-decoration:underline}.related a span{color:var(--r)}
+@media(max-width:590px){.related{display:grid;gap:1px}.related strong{margin-bottom:4px}.related a{justify-content:space-between}}
+</style>
+</head><body>
+<main class="wrap">
+<header class="head">
+  <div class="brandrow"><a class="brand" href="../index.html" aria-label="返回 summer物理 首页" title="返回首页"><svg viewBox="0 0 44 30" aria-hidden="true"><g stroke="#bb4229" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M2 22H42M10 26H34M22 2v4M11 5l2 4M3 12l4 2M33 5l-2 4M41 12l-4 2"/><path d="M10 20a12 12 0 0 1 24 0Z" fill="#c1492e"/></g></svg><strong><i>summer</i> 物理</strong></a>
+    <span class="slash"> / </span><span class="topic">电学实验</span>
+    <span class="slash"> / </span><span class="code">实验 26</span>
+    <div class="headtools"><a class="iconText sectionBack" href="../index.html#category-electromagnetism" aria-label="返回电磁学板块"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回电磁学</a><button class="iconText" id="home" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 实验目录</button><button class="iconText" id="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4"/></svg> 实验说明</button></div>
+  </div>
+</header>
+<div id="experiment" class="experiment">
+  <div class="mast"><div><h1>测电源电动势和内阻</h1><p class="question" id="question">同一个电源，为什么甲、乙两种接法得到的直线不同？</p></div>
+   <nav id="modes" aria-label="实验模式"></nav></div>
+  <div class="lab">
+    <section class="arena" aria-label="实验演示">
+      <div class="sceneTop"><div class="state"><span class="lamp"></span><b id="status"></b></div><div class="toptools" id="toptools"></div>
+        <button class="sqr full" id="full" aria-label="全屏演示" title="全屏演示 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+      </div>
+      <nav class="smalltabs" id="smalltabs" aria-label="切换画面"></nav>
+      <div class="machines" id="machines" data-view="0">
+        <div class="pane left"><canvas id="apparatus" aria-label="实验电路"></canvas></div>
+        <div class="pane right"><canvas id="graph" aria-label="U–I 图像"></canvas></div>
+      </div>
+      <div class="tips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14V8a1.6 1.6 0 0 1 3.2 0v3-7a1.6 1.6 0 0 1 3.2 0v7-5a1.6 1.6 0 0 1 3.2 0v5-3a1.6 1.6 0 0 1 3.2 0v6c0 5-3 8-7 8-3.9 0-6-2.3-8.6-7.6-1.1-2 1.1-3.6 2.8-.4Z"/></svg></span><span id="hint"></span></div>
+      <div id="stats" class="metrics"></div>
+      <div class="transport">
+        <button id="play" class="play" title="播放或暂停 (空格)"></button>
+        <button id="step" title="向前推进一步 (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14l10-7-10-7Zm12 0v14"/></svg><span>单步</span></button>
+        <button id="reset" title="复位 (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6"/></svg><span>复位</span></button>
+        <div id="actions"></div>
+      </div>
+    </section>
+    <aside class="console"><div class="consoleHd"><div><small>EXPERIMENT</small><h2>实验参数</h2></div>
+       <button class="link" id="toStudy">看原理 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></button></div>
+       <div id="controls"></div>
+       <div class="observe"><div class="smallTitle" id="resultLabel">观察结果</div><p id="result"></p></div>
+    </aside>
+  </div>
+  <button id="jumpLab" hidden>↑ 返回实验</button>
+  <section id="work" class="work" hidden></section>
+  <section class="study" id="study"><div class="chapter"><h2>从读数到结论</h2><span id="assumption"></span></div><div class="theory" id="theory"></div>
+    <div class="quiz"><div class="quizHead"><div><div class="smallTitle">随堂自测</div><h3 id="quiztitle"></h3></div>
+        <button class="link" id="quizreset">重新作答 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6"/></svg></button></div><div class="options" id="choices"></div><div id="feedback" role="status" hidden></div>
+    </div>
+  </section>
+</div>
+<nav class="related" aria-label="相关实验"><strong>相关实验</strong><a href="resistance-resistivity.html">测电阻和电阻率 <span aria-hidden="true">↗</span></a><a href="precision-measurement.html">螺旋测微器与游标卡尺 <span aria-hidden="true">↗</span></a></nav>
+<footer><span>必修第三册 · 闭合电路欧姆定律</span><button id="help2" class="link">实验原理与适用范围 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4"/></svg></button></footer>
+</main>
+<dialog id="guide"><div class="gl"><div class="chapter"><div><small>SUMMER 物理</small><h2>测电源电动势和内阻</h2></div><button class="sqr" aria-label="关闭" id="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="details"></div>
+<h3>课堂操作</h3><p>可直接拖动图中器件，也可以使用右侧的滑杆或输入数值。复位会恢复当前实验的初始设置。</p><p class="keys"><kbd>空格</kbd>启动或暂停 <kbd>→</kbd>单步 <kbd>R</kbd>复位 <kbd>F</kbd>全屏</p>
+<p class="fine">必修第三册 · 闭合电路欧姆定律 · 支持离线使用。示意图的大小与运动速度经过调整，实际读数以标尺和标注为准。</p></div></dialog>
+<dialog id="notice"><div class="gl"><div class="chapter"><h2 id="ntitle"></h2><button class="sqr" aria-label="关闭" id="nclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="nbody"></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+(()=>{'use strict';
+const meta={"num":"01","key":"source","title":"测电源电动势和内阻","file":"测电源电动势和内阻-可操控模型","group":"电学实验","book":"必修第三册 · 闭合电路欧姆定律","problem":"同一个电源，为什么甲、乙两种接法得到的直线不同？","modes":[["measure","伏安法测量"],["lines","甲乙图线"],["error","误差与修正"]],"label":["实验电路","U–I 图像"],"intro":"改变滑片位置，记录两只电表的示数。比较甲、乙两条直线的截距和斜率，求出电动势与内阻。"},icons={"expand":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5\"/></svg>","collapse":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4v6h6M4.4 9a8.2 8.2 0 1 1 0 6\"/></svg>","down":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v15m-6-6 6 6 6-6\"/></svg>","close":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 5 14 14M5 19 19 5\"/></svg>","back":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12H4m7-7-7 7 7 7\"/></svg>","step":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5v14l10-7-10-7Zm12 0v14\"/></svg>","help":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4v16l13-8z\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 5h3v14H6zM15 5h3v14h-3z\"/></svg>","hand":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 14V8a1.6 1.6 0 0 1 3.2 0v3-7a1.6 1.6 0 0 1 3.2 0v7-5a1.6 1.6 0 0 1 3.2 0v5-3a1.6 1.6 0 0 1 3.2 0v6c0 5-3 8-7 8-3.9 0-6-2.3-8.6-7.6-1.1-2 1.1-3.6 2.8-.4Z\"/></svg>","logo":"<svg viewBox=\"0 0 44 30\" aria-hidden=\"true\"><g stroke=\"#bb4229\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M2 22H42M10 26H34M22 2v4M11 5l2 4M3 12l4 2M33 5l-2 4M41 12l-4 2\"/><path d=\"M10 20a12 12 0 0 1 24 0Z\" fill=\"#c1492e\"/></g></svg>"};
+const $=id=>document.getElementById(id), all=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const {PI,sin,cos,pow,atan2,floor,min,max,abs,sqrt,round,exp,hypot,ceil,log,acos}=Math,tau=PI*2;
+const clamp=(v,l,h)=>max(l,min(h,v)),mix=(a,b,f)=>a+(b-a)*f,near=(a,b,e=1e-8)=>abs(a-b)<e;
+const fix=(x,d=2)=>(abs(x)<.5*10**(-d)?0:x).toFixed(d),fmt=(x,d=2)=>fix(x,d).replace(/^-/, '−'),short=(x,d=2)=>String(+fix(x,d)).replace(/^-/, '−'),sign=(x,d=2)=>(x>=.5*10**(-d)?'+':'')+fmt(x,d);
+const randGen=seed=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+const wrap=(x,t=tau)=>((x%t)+t)%t;
+const prefReduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={tab:0,time:0,playing:!prefReduced,rate:1};
+const i=x=>'<i>'+x+'</i>',sub=(x,y)=>i(x)+'<sub>'+y+'</sub>',sup=(x,y)=>x+'<sup>'+y+'</sup>',frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',root=x=>'√<span class="root">'+x+'</span>';
+const clean=s=>s.replace(/<[^>]+>/g,''),setHTML=(e,x)=>{if(e._str!==x){e.innerHTML=x;e._str=x}};
+function box(label,contents,note=''){return '<div class="control">'+(label?'<div class="label">'+label+'</div>':'')+contents+(note?'<p class="note">'+note+'</p>':'')+'</div>'}
+const pressed=b=>b==null?'':' aria-pressed="'+!!b+'"';
+function btn(action,text,on=null,cls='',disabled=false){return '<button data-do="'+action+'" class="'+cls+'"'+pressed(on)+(disabled?' disabled':'')+'>'+text+'</button>'}
+function picks(key,title,arr,note=''){return box(title,'<div class="group">'+arr.map(e=>{const [v,t,disabled]=Array.isArray(e)?e:[e,e];return '<button data-key="'+key+'" data-value="'+v+'"'+pressed(S[key]===v)+(disabled?' disabled':'')+'>'+t+'</button>'}).join('')+'</div>',note)}
+function quick(title,items,note=''){return box(title,'<div class="quick">'+items.map(o=>btn(...o)).join('')+'</div>',note)}
+function chip(action,title,on=null){return btn(action,title,on,'chip')}
+function slider(key,label,unit,lo,hi,step,d=0,note='',limits=null){
+ const info=' data-field="'+key+'" data-dec="'+d+'" min="'+lo+'" max="'+hi+'" step="'+step+'" aria-label="'+clean(label)+' '+unit+'"',L=limits||[short(lo,4),short(hi,4)];
+ return box('','<div class="rline"><label for="r_'+key+'">'+label+'</label><span class="inputpair"><input id="n_'+key+'" type="number" inputmode="decimal"'+info+'>'+unit+'</span></div><input id="r_'+key+'" type="range"'+info+'><div class="limits"><span>'+L[0]+'</span><span>'+L[1]+'</span></div>',note)
+}
+const syncControls=()=>{
+ for(const el of all('[data-field]',$('controls'))){
+   const v=S[el.dataset.field];if(!Number.isFinite(v))continue;
+   if(el.type==='range'){if(+el.value!==v)el.value=String(v);el.style.setProperty('--p',clamp((v-el.min)/(el.max-el.min)*100,0,100)+'%')}
+   else if(document.activeElement!==el){const s=fix(v,+el.dataset.dec);if(el.value!==s)el.value=s}
+ }
+ for(const el of all('[data-key]',$('controls'))){const on=''+(String(S[el.dataset.key])===el.dataset.value);if(el.getAttribute('aria-pressed')!==on)el.setAttribute('aria-pressed',on)}
+};
+let lastRead=-1;
+function show({status,hint,stats,result,tools='',label='观察结果'}){
+  setHTML($('status'),status);setHTML($('hint'),hint);setHTML($('toptools'),tools);setHTML($('resultLabel'),label);setHTML($('result'),result);
+  const cells=$('stats').children;
+  stats.forEach(([k,v,u='',c=''],j)=>setHTML(cells[j],'<span class="key">'+k+'</span><strong class="'+c+'">'+v+(u?'<em>'+u+'</em>':'')+'</strong>'))
+}
+let activeQuiz;
+function learn(assumption,cards,quiz){
+ setHTML($('assumption'),assumption);
+ setHTML($('theory'),cards.map(([name,math,notes],k)=>'<article class="formula"><h3><span>0'+(k+1)+'</span>'+name+'</h3><div class="math">'+(Array.isArray(math)?math:[math]).map(f=>'<span>'+f+'</span>').join('')+'</div><p>'+notes+'</p></article>').join(''));
+ activeQuiz=quiz;setHTML($('quiztitle'),quiz[0]);quizClear();
+}
+function quizClear(){
+ $('choices').innerHTML=activeQuiz[1].map((text,j)=>'<button data-answer="'+j+'"><b>'+String.fromCharCode(65+j)+'</b>'+text+'</button>').join('');
+ $('feedback').hidden=true;
+}
+function quizAnswer(j){
+ const ok=j===activeQuiz[2];
+ for(const [k,b] of all('#choices button').entries()){b.className=k===j?(ok?'rightAns':'wrongAns'):'';b.setAttribute('aria-pressed',String(k===j))}
+ $('feedback').hidden=false;
+ $('feedback').innerHTML=ok?'<strong class="fresh">答对了。</strong>'+activeQuiz[3]:'<strong class="hot">再试一次。</strong>'+activeQuiz[4];
+}
+function heading(h,p){return '<h3>'+h+'</h3><p>'+p+'</p>'}
+function renderControls(){setHTML($('controls'),sim.controls());syncControls()}
+function play(flag){
+ S.playing=!!flag;document.body.classList.toggle('paused',!flag);
+ const t=sim.playLabel?.()||(flag?'暂停':'播放');
+ setHTML($('play'),(flag?icons.pause:icons.play)+t);$('play').setAttribute('aria-label',t);$('play').title=t+'（空格）';lastRead=-1
+}
+function view(id){$('machines').dataset.view=id;all('#smalltabs button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===id)))}
+function viewNames(left,right){const v=+$('machines').dataset.view;setHTML($('smalltabs'),[left,right].map((t,k)=>btn('view-'+k,t,v===k)).join(''))}
+function ask(s){setHTML($('question'),s)}
+
+const gauge=meta.key==='gauge',power=meta.key==='source',bundle=!!document.documentElement.dataset.lab;
+const mfrac=(x,y)=>frac(x,y);
+function actions(html){setHTML($('actions'),html)}
+function setStep(title,desc){setHTML($('step'),icons.step+'<span>'+title+'</span>');$('step').title=desc||title;$('step').setAttribute('aria-label',desc||title)}
+function message(text,ms=2850){
+ const el=$('toast');el.textContent=text;el.hidden=false;clearTimeout(message.id);message.id=setTimeout(()=>el.hidden=true,ms)
+}
+function examine(title,html){$('ntitle').textContent=title;$('nbody').innerHTML=html;$('notice').showModal()}
+function work(s){$('work').hidden=!s;if(s)setHTML($('work'),s)}
+function matrix(title,line,extra=''){return '<div class="minor"><span>'+title+'</span><strong>'+line+'</strong>'+(extra?'<span>'+extra+'</span>':'')+'</div>'}
+function pwr(n){const arr=String(n).split('').map(t=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[t]||'⁻');return arr.join('')}
+function sci(n,dp=3){
+ if(!Number.isFinite(n))return '—';if(n===0)return '0';
+ const x=floor(Math.log10(abs(n))),a=round(n/10**x*10**dp)/10**dp;
+ return fmt(abs(a)>=10?a/10:a,dp)+' × 10'+pwr(abs(a)>=10?x+1:x);
+}
+function jump(id){$(id)?.scrollIntoView({block:'start',behavior:prefReduced?'instant':'smooth'})}
+function sendParent(event){if(bundle&&window.parent!==window)window.parent.postMessage({family:'measurement',...event},'*')}
+
+// Logical coordinates stay constant at any display size. Text is drawn on a HiDPI backing store.
+let g;
+const ink='#24332f',muted='#65695e',quiet='#868371',paper='#fffcf3',axis='#959281',grid='#b1a68b55',teal='#096d69',ocean='#1a837f',red='#bd432a',rose='#dc5339',gold='#a96310',amber='#d9912a',blue='#345e9a',purple='#79528f',sand='#d3bd91',white='#fffefa';
+const bodyFont='"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif',mathFont='"Cambria Math","Times New Roman",serif',monoFont='"Cascadia Mono",Consolas,monospace';
+function stroke(c,w=1,dash=[]){if(c){g.lineWidth=w;g.setLineDash(dash);g.strokeStyle=c;g.stroke();if(dash.length)g.setLineDash([])}}
+function paint(a,b,w,d){if(a){g.fillStyle=a;g.fill()}stroke(b,w,d)}
+function grad(x,y,a,b,...colors){const f=g.createLinearGradient(x,y,a,b);colors.forEach((c,j)=>f.addColorStop(Array.isArray(c)?c[0]:j/(colors.length-1),Array.isArray(c)?c[1]:c));return f}
+function rg(x,y,r,...colors){const f=g.createRadialGradient(x,y,0,x,y,r);colors.forEach((c,j)=>f.addColorStop(j/(colors.length-1),c));return f}
+function disk(x,y,r,c,s=null,w=1,d=[]){if(r<=0)return;g.beginPath();g.arc(x,y,r,0,tau);paint(c,s,w,d)}
+function ellipse(x,y,rx,ry,c,s=null,w=1,a=0,d=[]){g.beginPath();g.ellipse(x,y,rx,ry,a,0,tau);paint(c,s,w,d)}
+function rect(x,y,w,h,r,c,s=null,l=1,d=[]){g.beginPath();g.roundRect(x,y,w,h,min(r,w/2,h/2));paint(c,s,l,d)}
+function arc(x,y,r,a,b,c,w=1,d=[],cc=false){g.beginPath();g.arc(x,y,r,a,b,cc);stroke(c,w,d)}
+function line(x,y,a,b,c=ink,w=1,d=[]){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);stroke(c,w,d)}
+function path(ps,c=ink,w=1,d=[],fill=null,closed=false){
+ if(!ps||!ps.length)return;
+ g.beginPath();g.moveTo(...ps[0]);for(let j=1;j<ps.length;j++)g.lineTo(...ps[j]);if(closed)g.closePath();paint(fill,c,w,d)
+}
+function poly(ps,fill,c=null,w=1){path(ps,c,w,[],fill,true)}
+function curve(x,y,a,b,c,d,e,f,col=ink,w=1,ds=[]){g.beginPath();g.moveTo(x,y);g.bezierCurveTo(a,b,c,d,e,f);stroke(col,w,ds)}
+function tip(x,y,a,c,r=9){const dx=cos(a)*r,dy=sin(a)*r;poly([[x,y],[x-dx-.43*dy,y-dy+.43*dx],[x-.8*dx,y-.8*dy],[x-dx+.43*dy,y-dy-.43*dx]],c)}
+function arrow(x,y,a,b,c=ink,w=2,h=9,d=[]){const l=hypot(a-x,b-y);if(l<.05)return;h=min(h,l*.78);line(x,y,mix(a,x,.62*h/l),mix(b,y,.62*h/l),c,w,d);tip(a,b,atan2(b-y,a-x),c,h)}
+function shade(bl=7,color='#49301726',dy=3,dx=0){const s=g.canvas.width/(g.canvas.id==='graph'?440:560);g.shadowOffsetX=dx*s;g.shadowOffsetY=dy*s;g.shadowBlur=bl*s;g.shadowColor=color}
+function text(t,x,y,size=16,c=ink,align='center',weight=500,family=bodyFont,outline=0){g.font=weight+' '+size+'px '+family;g.textAlign=align;g.textBaseline='middle';if(outline){g.lineWidth=outline;g.strokeStyle='#fffcf2ed';g.strokeText(String(t),x,y)}g.fillStyle=c;g.fillText(String(t),x,y)}
+function math(t,x,y,size=20,c=ink,align='center',o=0){text(t,x,y,size,c,align,'italic 600',mathFont,o)}
+function num(t,x,y,size=16,c=ink,align='center',w=600,o=0){text(t,x,y,size,c,align,w,monoFont,o)}
+function tag(t,x,y,c=teal,bg='#f2f6ed',sz=15,ax='center',outline=null){
+ g.font='600 '+sz+'px '+bodyFont;const w=g.measureText(t).width+21,h=sz+14,l=x-(ax==='center'?w*.5:ax==='right'?w:0);
+ rect(l,y-h*.5,w,h,7,bg,outline);text(t,l+w/2,y+.5,sz,c,'center',600);return w
+}
+function heading2(title,aside='',x=31,y=30,w=382,col=muted){text(title,x,y,20,ink,'left',700);if(aside)text(aside,x+w,y+1,15,col,'right',550)}
+function inRect(x,y,a,b,w,h,p=0){return x>=a-p&&x<=a+w+p&&y>=b-p&&y<=b+h+p}
+function cut(x,y,w,h,r=0){g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip()}
+function ring(x,y,r,c=gold){disk(x,y,r,null,c,1.35,[3,4])}
+function marker(x,y,c=red,r=6,drag=false){if(drag)ring(x,y,r+6,c);disk(x,y,r,c,white,2);disk(x,y,r*.38,white)}
+const balls={
+ red:['#ffdcc1','#ed704e','#bd3924','#732214','#562015'],
+ teal:['#c4f4e7','#3da9a1','#137770','#044d4e','#063e3b'],
+ gold:['#fff4be','#f6c351','#be7418','#8d490d','#774510'],
+ blue:['#d4ecfc','#70a5d0','#3069ac','#1b3f75','#143250'],
+ dark:['#ebefe5','#9ea69b','#515f5e','#273935','#192e29']
+};
+function sphere(x,y,r,k='red',shadow=true){
+ let [a,b,c,d,e]=balls[k]||k;
+ g.save();if(shadow)shade(r*.48,'#48281943',r*.22,r*.10);
+ disk(x,y,r,rg(x-r*.32,y-r*.37,r*1.5,a,b,c,d),e,max(.7,r*.05));g.restore();
+ if(r>=6){ellipse(x-r*.31,y-r*.39,r*.23,r*.14,'#ffffffa6',null,1,-.6);arc(x,y,r*.83,0.33,1.88,'#ffebc65e',r*.075)}
+}
+function beam(x,y,a,b,w=11,kind='brass',shadow=true){
+ const len=hypot(b-y,a-x);if(len<.1)return;
+ const cols=kind==='brass'?['#71401c','#d59b52','#ffedbc','#be7d39','#864c1d']:kind==='steel'?['#465559','#95a4a1','#f8faee','#81918a','#435551']:['#0c3d39','#16766d','#6fafa0','#20655d','#103f3b'];
+ g.save();g.translate(x,y);g.rotate(atan2(b-y,a-x));if(shadow)shade(4,'#452e121d',2);rect(0,-w/2,len,w,min(2,w/3),grad(0,-w/2,0,w/2,...cols),cols[0],.8);g.restore()
+}
+function screw(x,y,r=7){disk(x,y,r,grad(x,y-r,x,y+r,'#ffffec','#b9afa0','#776850'),'#665d4d',1);line(x-r*.48,y+r*.32,x+r*.48,y-r*.32,'#5e5548',1.45)}
+function bench(x,y,w,h=20){
+ g.save();shade(8,'#4a371732',5);rect(x,y,w,h,5,grad(x,y,x,y+h,'#e1b574','#ae6e33','#975528','#713918'),'#794319',1);g.restore();
+ line(x+3,y+3,x+w-3,y+3,'#ffde9c',1.4);line(x+4,y+h-4,x+w-4,y+h-4,'#663d232e',1.4);
+ for(const i of [x+15,x+w-43])rect(i,y+h,28,5,2,ink)
+}
+function glass(x,y,w,h,r=15,fill=null){
+ g.save();shade(11,'#182e2b16',5);rect(x,y,w,h,r,fill||grad(x,y,x+w,y+h,'#ebf8f4d5','#f9fcf3aa','#cfe5e093'),'#729b93',1.7);g.restore();
+ rect(x+4,y+4,w-8,h-8,max(0,r-4),grad(x,y,x+w,y,'#3b776e22',[.06,'#ffffffba'],[.18,'#ffffff00'],[.84,'#ffffff00'],[.93,'#ffffff96'],'#427c7436'),'#ffffffdb',2);
+ line(x+13,y+r+4,x+13,y+h*.39,'#ffffffdd',3.3)
+}
+function plot({x=60,y=78,w=342,h=265,xmin=0,xmax=1,ymin=0,ymax=1,xs=[],ys=[],xf=short,yf=short,xlab='',ylab='',ycolor=muted,boxFill='#fffef85c',axNum=14,zero=true}={}){
+ const X=v=>x+w*(v-xmin)/(xmax-xmin),Y=v=>y+h*(ymax-v)/(ymax-ymin),ix=xx=>clamp(mix(xmin,xmax,(xx-x)/w),xmin,xmax),iy=yy=>clamp(mix(ymax,ymin,(yy-y)/h),ymin,ymax);
+ if(boxFill)rect(x,y,w,h,0,boxFill);
+ for(const v of xs){line(X(v),y,X(v),y+h,grid,1,[3,5]);line(X(v),y+h,X(v),y+h+4,axis,1.2);num(xf(v),X(v),y+h+17,axNum,muted,'center',500)}
+ for(const v of ys){line(x,Y(v),x+w,Y(v),grid,1,[3,5]);line(x-4,Y(v),x,Y(v),axis,1.2);num(yf(v),x-9,Y(v)+1,axNum,muted,'right',500)}
+ if(zero&&ymin<0&&ymax>0)line(x,Y(0),x+w,Y(0),axis,1.2);
+ if(zero&&xmin<0&&xmax>0)line(X(0),y,X(0),y+h,axis,1.2);
+ arrow(x,y+h,x,y-10,muted,1.3,7);arrow(x,y+h,x+w+9,y+h,muted,1.3,7);
+ if(ylab)text(ylab,x-1,y-24,15,ycolor,'left',600);
+ if(xlab)text(xlab,x+w+9,y+h+40,15,muted,'right',550);
+ const trace=(fn,c=teal,from=xmin,to=xmax,sw=2.75,ds=[],n=210)=>{
+   cut(x-.6,y-1,w+1.2,h+2);
+   const pts=[];for(let j=0;j<=n;j++){const v=mix(from,to,j/n),t=fn(v);if(Number.isFinite(t))pts.push([X(v),Y(t)])}
+   path(pts,c,sw,ds);g.restore()
+ };
+ const guides=(u,v,c=red)=>{const xx=X(u),yy=Y(v);line(xx,y+h,xx,yy,c,1.15,[4,5]);line(x,yy,xx,yy,c,1.15,[4,5])};
+ return {X,Y,ix,iy,x,y,w,h,trace,guides,inside:(u,v,p=0)=>inRect(u,v,x,y,w,h,p)}
+}
+
+// SI units throughout. rv = Infinity is represented by zero voltmeter conductance.
+const circuits=(()=>{
+ const wireDia=1.845,wireLen=4.240,metalRho=1.10e-6;
+ const section=d=>PI*(d*1e-3)**2/4;
+ const metalR=metalRho*wireLen*.01/section(wireDia);
+ const parallel=(z,G)=>z/(1+z*G);
+ function meters(s){return {a:s.ideal?0:s.ra,g:s.ideal?0:1/s.rv}}
+ function battery(s,x=s.pos/100,j=s.scheme){
+   const {a,g}=meters(s),B=s.r+s.r0,R=s.rm*(1-x),branch=j===0;
+   const z=R+(branch?a:0), internal=B+(branch?0:a);
+   // Write directly in terms of branch current; valid even at R = 0.
+   const il=s.E/(z+internal*(1+z*g)),u=il*z,iv=u*g,is=il+iv,I=branch?il:is;
+   const h=branch?1/(1+B*g):1, b=h*s.E,k=internal*h,ua=a*I;
+   return {j,x,R,z,U:u,I,il,iv,is,ua,ux:il*R,term:s.E-is*s.r,
+     b,k,read:k-s.r0,intercept:b/k,h,bb:s.E,kk:B,
+     realI:is,realU:s.E-B*is,TrueR:s.r,loss:branch?iv:ua,pw:il*il*R,
+     corrE:branch?b/(1-k*g):b,corrR:branch?k/(1-k*g)-s.r0:k-s.r0-a}
+ }
+ function batteryFit(s,j,b,k){
+   const {a,g}=meters(s),f=j===0?1-k*g:1;
+   return {apparent:k-s.r0,E:b/f,r:k/f-s.r0-(j===1?a:0)}
+ }
+ function ohm(s,x=s.pos/100,j=s.scheme,divider=s.divider){
+   const {a,g}=meters(s),outer=j===0,rx=s.rx,p=parallel(rx,g),k=outer?p:rx+a;
+   const Z=outer?a+p:parallel(rx+a,g),R=s.rm*(1-x),low=s.rm*x;
+   const part=divider?parallel(low,1/Z):Z;
+   const is=s.E/(R+part),load=is*part,il=load/Z,bypass=divider?is-il:0;
+   const I=outer?il:load/(rx+a),U=outer?I*p:load;
+   const iv=U*g,ix=outer?U/rx:I,ux=ix*rx,ua=I*a;
+   return {j,x,R,k,low,Z,part,I,U,iv,is,il,bypass,load,ix,ux,ua,ps:s.E*is,pLoad:load*il,
+    loss:outer?iv:ua,realU:ux,realI:ix,pw:is**2*R+bypass**2*low,TrueR:rx,
+    err:k/rx-1,corrected:outer?k/(1-k*g):k-a}
+ }
+ function correct(s,m,j=s.scheme){const {a,g}=meters(s);return j===0?m/(1-m*g):m-a}
+ function regression(rows,source){
+    const n=rows.length;
+    if(n<(source?2:1))return null;
+    const avg=(j)=>rows.reduce((s,v)=>s+v[j],0)/n;
+    const midI=source?avg('I'):0,midU=source?avg('U'):0;
+    let xx=0,xy=0;
+    for(const {U,I} of rows){xx+=(I-midI)**2;xy+=(I-midI)*(U-midU)}
+    if(xx<1e-22)return null;
+    const m=xy/xx;return {b:midU-m*midI,k:source?-m:m,span:Math.sqrt(xx/n)}
+ }
+ function rho(R,d,L){return R*section(d)/(L*.01)}
+ return {wireDia,wireLen,metalRho,metalR,section,meters,battery,batteryFit,ohm,correct,regression,rho}
+})();
+const sourceSetting={E:3,r:1,r0:1,ra:.5,rv:18,rm:20,ideal:false,pos:72};
+const wireSetting={E:.02,rx:circuits.metalR,ra:.005,rv:1,rm:.2,ideal:false,small:true,pos:82};
+const standardSetting={E:3,rx:12,ra:.5,rv:150,rm:20,ideal:false,small:false,pos:63};
+const compute=(x=S.pos/100,j=S.scheme,div=S.divider)=>power?circuits.battery(S,x,j):circuits.ohm(S,x,j,div);
+const Vunits=()=>S.small?'mV':'V',vscale=()=>S.small?1000:1,rscale=vscale,Runits=()=>S.small?'mΩ':'Ω';
+function ufmt(v,d=3){return fmt(v*vscale(),d)}
+function rfmt(v,d=3){return fmt(v*rscale(),d)}
+function ratio(v,d=2){return sign(v*100,d)+'%'}
+const cName=(j=S.scheme)=>power?(j?'乙':'甲'):(j?'内接':'外接');
+const vName=()=>power?'限流式':(S.divider?'分压式':'限流式');
+const schemeNames=()=>power?[[0,'甲 · 测支路电流'],[1,'乙 · 测总电流']]:[[0,'电流表外接'],[1,'电流表内接']];
+
+// Physical terminal coordinates. The schematic uses the same nodes as this board.
+const brass='#9a682b',darkGreen='#25463f',paper2='#fbf7eb',copper='#b97639';
+const T={
+ vn:[60,164,'V−'],vp:[176,164,'V+'],an:[384,164,'A−'],ap:[500,164,'A+'],
+ lo:power?[226,359,'R₀ 左']:[237,131,'X 左'],hi:power?[314,359,'R₀ 右']:[323,131,'X 右'],
+ a:[160,282,'a'],b:[400,282,'b'],p:[power?160:400,215,'P'],
+ n:[66,359,'电源−'],e:[166,359,'电源+'],s:[380,359,'S 左'],t:[480,359,'S 右']
+};
+const sx=()=>194+172*S.pos/100;
+const vCol='#13776f',aCol='#b74329',wireBlack='#36433e';
+const colorPair=(u,v)=>[u,v].some(k=>k==='vp'||k==='vn')?vCol:[u,v].some(k=>k==='n'||k==='a')?wireBlack:red;
+function wireList(){
+ if(power)return [
+  ['e','lo'],['hi','s'],['t','ap',[525,322],[532,201]],['an','b',[426,199],[433,260]],['a','p'],
+  ['p','vn',[117,213],[78,192]],['n','vn',[29,315],[26,205]],['vp',S.scheme===0?'ap':'an',[213,205],[S.scheme===0?462:349,205]]
+ ];
+ return [
+  ['e','s',[222,343],[316,343]],['t','b',[489,327],[450,296]],['p','ap',[446,211],[493,192]],['an','hi',[364,194],[336,185]],
+  [S.divider?'a':'lo','n',...(S.divider?[[129,310],[64,302]]:[[58,225],[20,214]])],
+  ['lo',S.divider?'a':'vn',...(S.divider?[[214,191],[97,233]]:[[201,201],[101,201]])],
+  ['vn','lo',[109,203],[219,189]],['vp',S.scheme===0?'hi':'ap',[208,210],[S.scheme===0?311:454,194]]
+ ].filter((_,i)=>S.divider||i!==5)
+}
+function points(edge){
+ const [u,v,w,z]=edge,[x,y]=T[u],[a,b]=T[v],d=hypot(a-x,b-y);
+ let A=w,B=z;
+ if(!A){
+  const side=x>280?1:-1,wide=abs(x-a)>abs(y-b);
+  A=[mix(x,a,.23)+(wide?0:side*d*.32),mix(y,b,.23)+(wide?d*.22:0)];
+  B=[mix(x,a,.77)+(wide?0:side*d*.32),mix(y,b,.77)+(wide?d*.22:0)]
+ }
+ const ps=[];
+ for(let j=0;j<=50;j++){
+  const q=j/50,q2=1-q,f=(l,h,r,t)=>l*q2**3+3*h*q*q2**2+3*r*q*q*q2+t*q**3;
+  ps.push([f(x,A[0],B[0],a),f(y,A[1],B[1],b)])
+ }
+ return ps;
+}
+function glowPath(ps,c,w=4.6){
+ g.save();shade(3,'#51381338',2);path(ps,'#34281f96',w+1.2);g.restore();
+ path(ps,c,w);path(ps.map(([x,y])=>[x,y-1]),'#ffffff58',w*.26)
+}
+function flow(ps,c=red,strength=1,rev=false,size=6.8){
+ if(!S.on||strength<1e-8||S.wire||!S.flow)return;
+ let lens=[0];for(let k=1;k<ps.length;k++)lens.push(lens[k-1]+hypot(ps[k][0]-ps[k-1][0],ps[k][1]-ps[k-1][1]));
+ const len=lens.at(-1);if(len<16)return;
+ const gap=len/Math.max(1,Math.round(len/86)),p=prefReduced?.55:(performance.now()/1000*(.25+.8*min(1,sqrt(abs(strength))))+.38)%1;
+ for(let q=p*gap;q<len;q+=gap){
+  const t=rev?len-q:q;if(t<4||t>len-3)continue;
+  const j=lens.findIndex(v=>v>=t);
+  if(j<1)continue;const [x,y]=ps[j-1],[a,b]=ps[j],f=(t-lens[j-1])/(lens[j]-lens[j-1]);
+  tip(mix(x,a,f),mix(y,b,f),atan2(b-y,a-x)+(rev?PI:0),c,size)
+ }
+}
+const linkKey=(u,v)=>[u,v].sort().join(':');
+function cable(edge,d){
+ const [u,v]=edge,p=points(edge),c=colorPair(u,v);
+ glowPath(p,c);
+ if(!S.wire){
+ const start=power?{e:'e',hi:'hi',t:'t',an:'an',a:'p',p:'p',n:'vn',vp:S.scheme===0?'ap':'an'}:{e:'e',t:'t',p:'p',an:'an',lo:'lo',vn:'vn',vp:S.scheme===0?'hi':'ap',a:'a'};
+ let rev=start[u]!==u;
+ if(!power&&u==='lo'&&v==='n')rev=false;
+ let val=[u,v].some(k=>k==='vp')||u==='vn'?d.iv:d.is;
+ if(power&&u==='a')val=0;
+ if(power&&u==='p')val=d.il;
+ if(!power&&(u==='p'||u==='an'||u==='lo'&&v==='a'))val=u==='p'?d.il:u==='an'?d.I:d.il;
+ if(power&&u==='an')val=d.il;
+ flow(p,'#fff7d2',val/max(d.is,.001),rev,6)
+ }
+}
+function post(key,glow=false){
+ const [x,y]=T[key],pol=['ap','vp','e'].includes(key),dark=['an','vn','n'].includes(key);
+ const c=pol?red:dark?ink:brass;
+ if(glow||S.wire){disk(x,y,15,glow?'#e4ab2a48':'#fffae685');ring(x,y,15,glow?red:'#b2873c')}
+ g.save();shade(3,'#241b1159',2);disk(x,y,10,grad(x,y-9,x,y+10,'#fcf5e5',c,'#362c20'),ink,.9);g.restore();
+ disk(x,y,7.8,c,'#fff5d978',1.1);disk(x,y,4.5,grad(x,y-4,x,y+4,'#fff3c6','#b88a52','#e4ac64'),ink,.65);line(x-2.5,y+.6,x+2.5,y-.6,'#60441e',1.3);
+}
+function scaleTop(v){
+ if(v<=0)return 1;
+ const f=10**floor(Math.log10(v));return [1,1.5,2,3,5,6,10].find(t=>v<=t*f+1e-10)*f
+}
+function analog(cx,label,n,cap,col){
+ const x=cx-91,y=48,mid=140,w=182;
+ g.save();shade(9,'#2f2b1a38',5);
+ rect(x,y+4,w,136,13,'#3b423b','#373930',1);g.restore();
+ rect(x,y,w,136,12,grad(x,y,x,y+136,'#59635b','#29352f','#35443d'),ink,1.3);
+ rect(x+4,y+4,w-8,128,9,null,'#fbefd14a');
+ rect(x+10,y+10,w-20,87,9,grad(x+11,58,x+15,146,'#e1d9bb','#fffdee','#f1ecd6'),'#121b18',1.8);
+ rect(x+13,y+13,w-26,81,6,null,'#fffae5',1);
+ const alpha=t=>PI*(1.19+.62*t),r=59;
+ arc(cx,mid,r,alpha(0),alpha(1),ink,1.25);
+ arc(cx,mid,r+2,alpha(.86),alpha(1),red,2.7);
+ const step=cap/4,prec=String(+(step.toFixed(6))).split('.')[1]?.length||0;
+ for(let k=0;k<=40;k++){
+  let a=alpha(k/40),h=k%10===0?9:k%5===0?7:4;
+  const at=u=>[cx+(r-u)*cos(a),mid+(r-u)*sin(a)];
+  line(...at(0),...at(h),ink,k%5===0?1.6:.85);
+  if(k===0||k===20||k===40){const [u,v]=at(-11);num(short(k*cap/40,5),u,v,12.6,ink)}
+ }
+ text(label,cx,111,20,col,'center',750,bodyFont);
+ const a=alpha(clamp(n/cap,0,1));line(cx,mid,cx+61*cos(a),mid+61*sin(a),red,1.8);disk(cx,mid,5.6,ink);screw(cx,mid,3.4);
+ rect(cx-41,151,82,25,5,'#e1e7c8','#101510',1.35);
+ num(fmt(n,cap>=100?1:cap>=10?2:3),cx,164,16.5,'#15362c','center',680);
+ text('−',cx-58,141,15,ink,'center',700);text('+',cx+58,141,15,red,'center',700)
+}
+function pack(){
+ const x=44,y=336;
+ g.save();shade(7,'#251e1442',4);rect(x,y+5,144,70,9,'#494233');g.restore();
+ rect(x,y,144,70,9,grad(x,y,x,y+70,'#394f4b','#183b36','#163631'),'#102e2b',1);
+ rect(49,342,134,57,6,null,'#d0dbc14f');
+ rect(139,337,48,44,0,red);
+ text('−',66,379,18,paper,'center',700);text('+',166,379,18,paper,'center',700);
+ text(ufmt(S.E,S.small?0:1)+' '+Vunits(),116,381,16,paper,'center',750,monoFont);
+ text(power?'电源   E，r':'直流电源',116,426,15,ink,'center',600)
+}
+function resistanceBox(d){
+ const [x,y]=T.lo,[b]=T.hi;
+ g.save();shade(3,'#6743152b',3);
+ rect(x-13,y-23,b-x+26,58,6,grad(x,y-23,x,y+36,'#ebd1a0','#ac8056'),'#765135',1.3);g.restore();
+ beam(x,y,b,y,4,'steel',false);
+ if(S.small){
+  beam(x+10,y,b-10,y,18,'steel',false);
+  for(const q of [x+15,b-15])beam(q,y-13,q,y+12,7,'brass',false);
+ }else{
+ rect(x+15,y-11,b-x-30,22,6,grad(x,y-11,x,y+11,'#ad8760','#fff4d1','#d9ae7f'),'#7a5538',1);
+ for(let k=0;k<4;k++)rect(x+24+10*k,y-10,4,20,0,[copper,'#314539','#b74226','#cc9e40'][k])
+ }
+ text(power?'R₀':'Rₓ',.5*(x+b),y+22,18,ink,'center','italic 700',mathFont);
+ if(power)text('保护电阻',270,426,15,ink,'center',600)
+}
+function keySwitch(){
+ g.save();shade(5,'#40281039',4);rect(354,339,152,64,9,'#594434');g.restore();
+ rect(354,335,152,64,9,grad(354,335,354,399,'#f4dfad','#b49261'),'#79542c',1.6);
+ for(const x of [380,480]){rect(x-12,345,24,29,4,'#8e672d','#684820',1);rect(x-10,348,20,22,4,'#ffde92')}
+ const a=S.on?480:464,b=S.on?359:319;
+ beam(380,359,a,b,9,'brass');beam(mix(380,a,.59),mix(359,b,.59),mix(380,a,.82),mix(359,b,.82),16,'teal');
+ text(S.on?'闭合':'断开',430,385,14,S.on?darkGreen:'#79311c','center',650);
+ text('开关  S',430,426,15,ink,'center',600);
+ if(!S.wire)ring(mix(380,a,.7),mix(359,b,.7),17,S.on?teal:red)
+}
+function rheostat(d){
+ const w=sx(),y=255;
+ g.save();shade(7,'#4d311d2b',4);
+ rect(139,273,282,26,6,grad(138,273,138,298,'#d9be87','#ae7841','#815227'),'#764520');g.restore();
+ for(const x of [167,393])beam(x,283,x,213,12,'steel');
+ beam(153,215,407,215,7,'steel');
+ beam(170,y,390,y,27,'steel');
+ rect(191,235,178,40,6,grad(192,235,192,276,'#987248','#ecd6ae','#fff4d0','#aa7648','#76502c'),'#634326',1);
+ for(let j=0;j<=54;j++){
+  const x=194+172*j/54,c=x<w?(S.divider?teal:'#655f52'):red;
+  line(x-1,237,x+1,273,c,1.6);line(x,239,x+1,247,'#fffbdf8f',1)
+ }
+ for(const x of [182,378])beam(x,233,x,276,12,'brass',false);
+ rect(w-5,209,10,37,3,'#d5a854','#75552f');
+ rect(w-14,200,28,29,6,grad(w-12,202,w+8,230,'#db7249',red,'#8b2a1b'),'#872c1a',1.2);
+ for(const u of [-7,-3,1,5])line(w+u,205,w+u,223,'#611a134b',1);
+ if(!S.wire)ring(w,214,21,red);
+
+ for(const [s,x] of [['a',160],['b',400]])math(s,x,309,19,ink,'center',3);
+ text(rfmt(d.R,S.small?1:2)+' '+Runits(),280,288,15,paper,'center',630,monoFont);
+ text('P 到 b',280,310,13,muted,'center',550);
+}
+function benchLayout(d){
+ heading2(power?'电源测量 · '+cName()+'图':'伏安法 · '+cName(),vName()+'    '+(S.small?'低压档':short(S.rm)+' Ω'),23,22,514,teal);
+ const cap=compute(1),vmax=scaleTop(S.E*vscale()),ia=scaleTop(cap.I);
+ analog(118,Vunits(),S.on?d.U*vscale():0,vmax,teal);
+ analog(442,'A',S.on?d.I:0,ia,red);
+ pack();keySwitch();resistanceBox(d);rheostat(d);
+ if(power){
+ text('电流表',280,78,15,muted,'center',520);
+ math('I = I',273,105,22,red);text(S.scheme?'总':'支',301,112,13,red,'center',650);text(S.scheme===0?'测支路':'测干路',280,137,16,ink,'center',600)
+ }else{text(S.small?'合金柱':'待测电阻',280,82,16,ink,'center',620)}
+ for(const edge of S.wire?S.wires:wireList())cable(edge,d);
+ for(const k of Object.keys(T))post(k,S.selected===k||S.helpPair?.includes(k));
+ if(!S.wire)math('P',sx()+(sx()>280?-29:29),202,18,red,'center',4);
+ if(S.wire)wireOverlay()
+}
+
+function cnMeter(x,y,letter,c,value,showNum=true){
+ disk(x,y,23,paper,c,2.4);text(letter,x,y,25,c,'center',690,mathFont);
+ if(showNum)tag(value,x,y+42,c,c===red?'#f8e8df':'#e6f2ed',15);
+ text('+',x+32,y-13,16,c,'center',700);
+}
+function joint(x,y,c=ink){disk(x,y,4.2,c)}
+function traceWire(ps,c=ink,i=0,rev=false){
+ path(ps,c,2.55);if(S.on&&S.flow&&!S.wire)flow(ps,c===teal?teal:red,i,rev,10)
+}
+function cnBattery(x,y){
+ line(x-6,y-10,x-6,y+10,ink,4.3);line(x+6,y-21,x+6,y+21,ink,2);
+ text('−',x-22,y-16,16,ink);text('+',x+19,y-19,17,red,'center',600);
+ math(power?'E,  r':'E',x,y+34,21)
+}
+function cnSwitch(x,y){
+ const xx=x+62,yy=S.on?y:y-27;
+ line(x,y,xx,yy,ink,4);disk(x,y,5,paper,ink,2.2);disk(xx,y,5,paper,ink,2.2);
+ math('S',x+31,y+26,19,ink);if(!S.wire)ring(x+30,(yy+y)/2,16,S.on?teal:red);
+}
+function cnRes(x,y,w,title){
+ rect(x,y-12,w,24,1,'#f8e7bc',ink,2.4);
+ math(title,x+w/2,y-30,21)
+}
+function variable(x,y,width,wp,active=true){
+ const z=x+width;
+ if(wp>x)rect(x,y-12,wp-x,24,0,S.divider?'#b5dcd3':'#ece7d8');
+ if(wp<z)rect(wp,y-12,z-wp,24,0,'#f3c7a1');
+ rect(x,y-12,width,24,1,null,ink,2.3);
+ if(!power&&!S.divider)disk(x,y,4,paper,ink,1.4);
+ for(const [s,k] of [['a',x],['b',z]])math(s,k,y+29,20,ink,'center',4);
+ arrow(wp,y-49,wp,y-11,red,2.6,10);disk(wp,y-47,6,red,paper,1.8);
+ math('P',wp+(power?0:-18),y-(power?69:49),19,red,'center',4);
+ if(active&&!S.wire)ring(wp,y-47,13.7,red)
+}
+function cnSource(d){
+ const j=S.scheme,x0=48,x1=513,yt=125,yb=350,yv=234,x=139,wp=x+199*S.pos/100;
+ const v=S.on?ufmt(d.U)+' '+Vunits():'0 V',a=S.on?fmt(d.I)+' A':'0 A';
+ const part=d.il/d.is,share=d.iv/d.is;
+ traceWire([[96,yt],[x0,yt],[x0,yv]],ink,part);
+ traceWire([[x0,yv],[x0,yb],[113,yb]],ink,1);
+ traceWire([[125,yb],[176,yb]],ink,1);
+ traceWire([[238,yb],[273,yb]],ink,1);
+ traceWire([[355,yb],[x1,yb],[x1,yv]],ink,1);
+ traceWire([[x1,yv],[x1,yt]],ink,part);
+ traceWire([[x1,yt],[338,yt]],ink,part);
+ traceWire([[139,yt],[96,yt]],ink,0);
+ traceWire([[wp,yt-47],[96,yt-47],[96,yt]],ink,part);
+ traceWire([[x1,yv],[x0,yv]],teal,share);
+ joint(x0,yv);joint(x1,yv);joint(96,yt);
+ variable(139,yt,199,wp);
+ text('R = '+rfmt(d.R,2)+' Ω',239,161,15,ink,'center',600);
+ cnBattery(119,yb);cnSwitch(176,yb);
+ cnRes(273,yb,82,'R₀');
+ cnMeter(280,yv,'V',teal,v);
+ cnMeter(431,j?yb:yt,'A',red,a);
+ math('Iᵥ',165,yv-19,19,teal);
+ if(S.on&&share>1e-8)arrow(214,yv,129,yv,teal,2.6,11);
+ if(S.on&&part>1e-8)arrow(396,yt,354,yt,red,2.35,10);
+ if(S.on)arrow(x1,320,x1,270,red,2.35,10);
+ text('总电流',500,296,15,red,'right',600,bodyFont,4);
+ text('支路电流',454,77,15,red,'center',600,bodyFont,4);
+ text(S.scheme?'电流表串在干路，电压表未包括电流表。':'电流表只测滑动变阻器支路的电流。',280,429,16,muted,'center',580)
+}
+function cnOhm(d){
+ const j=S.scheme,yl=286,yt=99,yv=185,yb=371,x0=52,x1=508,wp=136+252*S.pos/100;
+ const al=S.on?fmt(d.I)+' A':'0 A',u=S.on?ufmt(d.U)+' '+Vunits():'0 '+Vunits();
+ const jointx=j?443:303,v=d.iv/max(d.is,1e-9),frac=d.il/max(d.is,1e-9);
+ const sample=d.ix/max(d.is,1e-9);
+ traceWire([[x0,yt],[x0,yv]],ink,sample);
+ traceWire([[x0,yv],[x0,yl]],ink,frac);
+ traceWire([[x0,yl],[x0,yb],[176,yb]],ink,1);
+ traceWire([[188,yb],[312,yb]],ink,1);
+ traceWire([[374,yb],[x1,yb],[x1,yl],[388,yl]],ink,1);
+ if(S.divider)traceWire([[136,yl],[x0,yl]],ink,1-frac);
+ traceWire([[wp,yl-47],[468,yl-47],[468,yt],[jointx,yt]],ink,frac);
+ traceWire([[jointx,yt],[267,yt]],ink,sample);
+ traceWire([[135,yt],[x0,yt]],ink,sample);
+ traceWire([[jointx,yt],[jointx,yv],[x0,yv]],teal,v);
+ for(const [a,b] of [[x0,yv],[jointx,yt]])joint(a,b);
+ if(S.divider)joint(x0,yl);
+ cnRes(135,yt,132,'Rₓ');cnMeter(373,yt,'A',red,al);
+ cnMeter(193,yv,'V',teal,u,false);
+ text(u,193,147,15,teal,'center',650,monoFont,5);
+ cnSwitch(312,yb);cnBattery(182,yb);
+ variable(136,yl,252,wp);
+ if(S.on&&frac>1e-9)arrow(333,yt,282,yt,red,2.5,10);
+ if(S.on&&v>1e-9)arrow(288,yv,238,yv,teal,2.3,10);
+ if(S.on&&S.divider&&1-frac>1e-9)arrow(117,yl,70,yl,red,2.1,10);
+ if(!S.divider)text('悬空',98,yl,14,muted,'center',500,bodyFont,4);
+ text(S.divider?'a、b 接电源，负载接在 a、P 之间。':'只接 P 和 b，滑片向 a 移时串联电阻增大。',280,433,16,muted,'center',580)
+}
+function diagram(d){
+ heading2(power?'电路'+cName()+' · '+(S.scheme?'测干路电流':'测支路电流'):'电流表'+cName()+'法',power?'保护电阻  '+short(S.r0,2)+' Ω':vName(),23,23,510,teal);
+ if(power)cnSource(d);else cnOhm(d)
+}
+function boardDraw(){
+ const d=compute(); if(!S.wire&&S.paper)diagram(d);else benchLayout(d)
+}
+function boardHit(x,y){
+ if(S.wire)return findPin(x,y)?'pin':null;
+ if(S.paper){
+   const r=power?[139,125,199,176,350]:[136,286,252,312,371];
+   if(inRect(x,y,r[0]-7,r[1]-73,r[2]+14,86))return 'knob';
+   if(inRect(x,y,r[3]-10,r[4]-36,82,61))return 'switch'
+ }else{
+   if(inRect(x,y,180,193,200,85))return 'knob';
+   if(inRect(x,y,351,317,155,86))return 'switch'
+ }
+}
+function moveKnob(x){
+ const a=S.paper?(power?139:136):194,w=S.paper?(power?199:252):172;
+ S.pos=clamp(round((x-a)*100/w),0,100)
+}
+
+const ticks=(top,n=4)=>Array.from({length:n+1},(_,i)=>i*top/n);
+const tickText=(v)=>v===0?'0':short(v,abs(v)<.01?5:abs(v)<.1?4:3);
+let chart=null;
+function keyLine(x,y,col,name,dash=false,l=17){line(x,y,x+l,y,col,2.7,dash?[4,3]:[]);text(name,x+l+7,y,15,ink,'left',550)}
+function footerBox(t1,t2,col=teal,y=376){
+ rect(21,y,399,65,9,col===teal?'#e9f1e9':'#f9ede3');
+ text(t1,35,y+20,16.5,col,'left',670);text(t2,35,y+44,14,muted,'left',500)
+}
+function drawReadout(d,p,xval,yval,tint=red){
+ if(!S.on)return;
+ p.guides(xval,yval,tint);marker(p.X(xval),p.Y(yval),tint,6.7,true)
+}
+function uigraph(d){
+ const compare=power&&S.tab===1;
+ const A=compute(S.pos/100,0),B=compute(S.pos/100,1);
+ const reg=getFit();
+ const ytop=scaleTop((power?S.E:S.E*vscale())*.999999);
+ const ix=compare?max(A.intercept,B.intercept):compute(1).I;
+ const xtop=scaleTop(ix*.99999999);
+ const p=plot({x:68,y:100,w:330,h:213,xmax:xtop,ymax:ytop,xs:ticks(xtop),ys:ticks(ytop),xf:tickText,yf:tickText,
+  xlab:'I / A',ylab:'U / '+Vunits(),axNum:14});
+ chart={...p,kind:'current'};
+ if(compare){
+  heading2('两种接法的 U–I 图线',S.ideal?'理想电表':'实际电表',25,24,386,teal);
+  keyLine(25,55,red,'Ⅰ 乙图');keyLine(130,55,teal,'Ⅱ 甲图');
+  text('虚线表示外推',407,55,13,muted,'right');
+  for(const q of [A,B]){
+    const color=q.j?red:teal,lineFn=t=>q.b-q.k*t,lo=compute(0,q.j).I,hi=compute(1,q.j).I;
+    p.trace(lineFn,color,0,lo,2.2,[4,4]);p.trace(lineFn,color,lo,hi,q.j===S.scheme?3.2:2.2,S.ideal&&q.j===1?[6,6]:[]);
+    p.trace(lineFn,color,hi,q.intercept,2.2,[4,4]);
+    for(const pt of S.rows[q.j])disk(p.X(pt.I),p.Y(pt.U),4.6,color,white,1.3);
+    disk(p.X(0),p.Y(q.b),4,color,paper,1.2);disk(p.X(q.intercept),p.Y(0),4,color,paper,1.2);
+    if(S.on)marker(p.X(q.I),p.Y(q.U),color,q.j===S.scheme?6:4,q.j===S.scheme)
+  }
+  if(!S.ideal){
+   const t=.50;
+   const nearV=abs(p.Y(A.b)-p.Y(B.b))<24,nearI=abs(p.X(B.intercept)-p.X(A.intercept))<29;
+   for(const q of [A,B]){
+    const order=q.j?-1:1,c=q.j?red:teal,X=p.X(q.intercept),Y=p.Y(q.b);
+    const bY=Y+(nearV?order*10:0),aX=X+(nearI?order*14:0);
+    line(68,Y,80,bY,c,1.3);math(q.j?'U₁':'U₂',84,bY-2,16,c,'left',4);
+    line(X,313,aX,297,c,1.3);math(q.j?'I₁':'I₂',aX,287,17,c,'center',5);
+    math(q.j?'Ⅰ':'Ⅱ',p.X(t*q.intercept)+(q.j?-20:20),p.Y(q.b*(1-t))+(q.j?14:-12),19,c,'center',4)
+   }
+  }else tag('两条直线重合',292,152,teal,'#e6f1e9',15);
+  footerBox('U₁ = '+fmt(B.b,3)+' V      U₂ = '+fmt(A.b,3)+' V','I₁ = '+fmt(B.intercept,4)+' A       I₂ = '+fmt(A.intercept,4)+' A');
+  return
+ }
+ heading2('U–I 图像',cName()+' · 已记录 '+rows().length+' 组',25,24,386,teal);
+ if(!power&&S.ref)keyLine(25,54,teal,'真实电阻',true);
+ if(S.ref||reg)keyLine(!power&&S.ref?155:25,54,red,reg?'实测拟合':'理论关系',!reg);
+ if(!S.ref&&!reg&&power)text('已隐藏参考线',410,54,13,muted,'right');
+ else text(S.on?'空心点可拖动':'开关断开',410,54,13,muted,'right');
+ const relation=power?(i=>d.b-d.k*i):(i=>d.k*i*vscale());
+ const fitFn=power?(i=>reg?.b-reg?.k*i):(i=>reg?.k*i*vscale());
+ if(!power&&S.ref)p.trace(i=>S.rx*i*vscale(),teal,0,xtop,2.25,[8,4]);
+ if(S.ref&&!reg)p.trace(relation,red,0,xtop,2.3,[5,5]);
+ if(reg){
+   const mi=min(...rows().map(r=>r.I)),ma=max(...rows().map(r=>r.I));
+   p.trace(fitFn,red,0,xtop,1.9,[4,5]);p.trace(fitFn,red,power?mi:0,ma,3.3)
+ }
+ if(power&&(S.ref||reg)){
+  const label='b = '+fmt(reg?reg.b:d.b,3)+' V',Y=p.Y(reg?reg.b:d.b);
+  disk(p.x,Y,4.6,red,paper,1.3);text(label,p.x+10,max(86,Y-16),14,red,'left',630,bodyFont,4);
+ }
+ for(const pt of rows())disk(p.X(pt.I),p.Y(pt.U*vscale()),5,red,paper,1.5);
+ drawReadout(d,p,d.I,d.U*vscale());
+ if(reg)footerBox(power?'U = '+fmt(reg.b,3)+' − '+fmt(reg.k,3)+' I':'U = '+rfmt(reg.k,3)+' I',power?'斜率绝对值为 '+fmt(reg.k,3)+' Ω，需扣除保护电阻。':'过原点拟合，斜率为 '+rfmt(reg.k,3)+' '+Runits()+'。');
+ else if(!S.on)footerBox('开关断开，暂不记录','先将滑片移到 a 端，再闭合开关。',red);
+ else if(power)footerBox(rows().length===1?'再选一个不同的电流':'拖动滑片，记下不同的读数','至少取两点求直线，建议在较大范围取多组。');
+ else footerBox(d.I>1e-10?'R测 = '+rfmt(d.k)+' '+Runits()+'     相对误差 '+ratio(d.err):'零电压不能用 U / I 求电阻',S.ideal?'理想电表不分压、不分流。':S.scheme?'电压表示数包含电流表分压。':'电流表示数包含电压表分流。')
+}
+function breaker(d){
+ const A=compute(.5,0),B=compute(.5,1),g=circuits.meters(S),j=S.scheme;
+ heading2(power?'误差从哪来':'内接与外接',S.ideal?'理想电表':'两表有内阻',25,25,385,teal);
+ const left=power?(!j?'电流表漏测':'电压表少测'):(!j?'电流表多测':'电压表多测');
+ const extra= j?d.ua*vscale():d.iv*1000,unit=j?Vunits():'mA';
+ const real= j?d.realU*vscale():1000*d.realI;
+ const read= j?d.U*vscale():1000*d.I;
+ const wide=max(read,real,1e-8);
+ const labels=j?(power?'E − I(r + R₀)':'电阻两端的电压'):(power?'电源总电流':'通过电阻的电流');
+ if(S.on){
+   text(labels,28,73,15,muted,'left');num(fmt(real,3)+' '+unit,408,73,17,teal,'right');
+   text(j?'电压表示数':'电流表示数',28,133,15,muted,'left');num(fmt(read,3)+' '+unit,408,133,17,red,'right');
+   for(const [v,y,col] of [[real,91,teal],[read,151,red]]){
+    rect(28,y,380,11,5,'#e7e1d4');
+    if(v>0)rect(28,y,380*v/wide,11,5,col);
+   }
+   text(S.ideal?'理想电表下，两者相等。':left+'  '+fmt(extra,3)+' '+unit,29,191,16,ink,'left',630);
+ }else{
+  tag('闭合开关，比较实际读数',220,129,muted,'#f3ecda',17)
+ }
+ line(25,216,412,216,grid,1.3);
+ const row=(y,label,one,two,accent=0)=>{
+   text(label,28,y,15,ink,'left',580);num(one,270,y,15.5,accent===1?red:muted,'right',620);num(two,407,y,15.5,accent===2?red:muted,'right',620)
+ };
+ if(power){
+  text('截距与斜率',29,243,16,ink,'left',650);text('甲',253,243,15,teal,'right',600);text('乙',393,243,15,teal,'right',600);
+  row(277,'E 测 / V',fmt(A.b,4),fmt(B.b,4),j+1);row(309,'r 测 / Ω',fmt(A.read,4),fmt(B.read,4),j+1);
+  row(341,'内阻相对误差',ratio(A.read/S.r-1),ratio(B.read/S.r-1),j+1);
+  footerBox('修正后   E = '+fmt(d.corrE)+' V     r = '+fmt(d.corrR)+' Ω',j?'从斜率绝对值中扣除 R₀ 和电流表内阻。':'先补回电压表电流，再扣除 R₀。')
+ }else{
+  text('两种测量结果',29,243,16,ink,'left',650);text('外接',265,243,15,teal,'right',600);text('内接',399,243,15,teal,'right',600);
+  row(277,'R 测 / '+Runits(),rfmt(A.k),rfmt(B.k),j+1);row(309,'相对误差',ratio(A.err),ratio(B.err),j+1);
+  row(341,'修正值 / '+Runits(),rfmt(A.corrected),rfmt(B.corrected));
+  const pref=near(abs(A.err),abs(B.err))?'两种接法误差相同':(abs(A.err)<abs(B.err)?'外接法':'内接法')+'的相对误差更小';
+  footerBox(pref,'比较两项相对误差的绝对值。')
+ }
+}
+function rheoGraph(d){
+ heading2('滑片位置与负载电压','含电表负载',23,24,388,teal);
+ const lo=compute(0,S.scheme,false),f=divider=>x=>compute(x/100,S.scheme,divider).load*vscale();
+ const top=scaleTop(S.E*vscale());
+ keyLine(27,55,teal,'分压式');keyLine(140,55,red,'限流式');
+ text('a → b',404,55,16,ink,'right',600);
+ const p=plot({x:66,y:100,w:333,h:215,xmax:100,ymax:top,xs:ticks(100),ys:ticks(top),yf:tickText,xlab:'滑片位置 / %',ylab:'负载电压 / '+Vunits(),axNum:14});
+ chart={...p,kind:'percent'};
+ p.trace(f(false),red,0,100,S.divider?2.2:3.3,S.divider?[6,4]:[]);
+ p.trace(f(true),teal,0,100,S.divider?3.3:2.2,S.divider?[]:[6,4]);
+ if(S.on){
+   const col=S.divider?teal:red;
+   marker(p.X(S.pos),p.Y(f(!S.divider)(S.pos)),S.divider?red:teal,4.2);
+   drawReadout(d,p,S.pos,d.load*vscale(),col);
+ }
+ text('负载含待测电阻和两只电表',30,355,13.5,muted,'left');
+ footerBox('分压可调    0  至  '+ufmt(S.E,2)+' '+Vunits(),'限流可调    '+ufmt(lo.load,3)+'  至  '+ufmt(S.E,2)+' '+Vunits());
+}
+function material(d){
+ const o=rhoResult(d),sig=v=>v<.0001||v>=1e7?sci(v,3):fmt(v,4);
+ heading2('由电阻求电阻率','合金圆柱',24,24,388,teal);
+ const x=76,b=342,y=143,dy=30;
+ line(x,66,x,107,axis,1);line(b,66,b,107,axis,1);
+ arrow(x,79,b,79,teal,1.7,9);tip(x,79,PI,teal,9);
+ text('L = '+fmt(S.L,3)+' cm',207,63,16,teal,'center',580);
+ g.save();shade(14,'#5936112d',6);ellipse(b,y,14,dy,'#a39c86','#564637',1.2);
+ const c=grad(x,y-dy,x,y+dy,'#534837','#aa9270','#f9eecf','#c7995e','#8c6339','#6a492f');
+ g.beginPath();g.moveTo(x,y-dy);g.lineTo(b,y-dy);g.ellipse(b,y,14,dy,0,-PI/2,PI/2);g.lineTo(x,y+dy);g.closePath();paint(c,'#58422d',1.2);
+ g.restore();
+ ellipse(x,y,14,dy,grad(x-14,y-dy,x+14,y+dy,'#c6ac75','#fff4c5','#b79963'),'#6f5228',1.4);
+ for(let k=-9;k<=9;k+=3){let h=sqrt(1-(k/14)**2)*dy;line(x+k,y-h,x+k,y+h,'#9e713647',1)}
+ arrow(x,y-dy,x,y+dy,red,1.6);tip(x,y-dy,-PI/2,red,8);math('D',x-25,y,20,red);
+ text('D = '+fmt(S.D,3)+' mm',43,199,16,red,'left',630);
+ text('横截面已放大',401,199,13,muted,'right',520);
+ line(26,221,410,221,grid,1.2);
+ for(const [k,v,at] of [['横截面积',sig(o.area*1e6)+' mm²',251],['代入的电阻',o.valid?sig(o.r*1000)+' mΩ':'等待读数',292],['电阻率',o.valid?sci(o.rho,4)+' Ω·m':'—',333]]){
+  text(k,31,at,16,muted,'left',580);num(v,406,at,17.2,at===333?teal:ink,'right')
+ }
+ footerBox('ρ = πD²R / (4L)',o.valid?(S.manual?'自填数据模式，按输入量计算。':'相对样品标称值偏差  '+ratio(o.error,3)):'先闭合开关，使电流不为零。')
+}
+function rightDraw(){
+ chart=null;const d=compute();
+ if(S.wire)wireReference();
+ else if((power&&S.tab===2)||(!power&&S.tab===0&&S.errView))breaker(d);
+ else if(!power&&S.tab===1)rheoGraph(d);
+ else if(!power&&S.tab===2)material(d);
+ else uigraph(d)
+}
+function plotSetPos(x){
+ if(!chart)return;
+ const z=chart.ix(x);
+ if(chart.kind==='percent'){S.pos=round(z);return}
+ let l=0,h=1;
+ for(let i=0;i<24;i++){let m=(l+h)*.5;if(compute(m).I<z)l=m;else h=m}
+ S.pos=clamp(round(50*(l+h)),0,100)
+}
+
+// Nets, not a single list of ordered wire pairs, define valid connections.
+function net(wires){
+ const parent=Object.fromEntries(Object.keys(T).map(k=>[k,k]));
+ function root(k){while(k!==parent[k])k=parent[k];return k}
+ for(const [a,b] of wires)parent[root(a)]=root(b);
+ return (a,b)=>root(a)===root(b)
+}
+function findPin(x,y){
+ let nearest=null,r=20;
+ for(const [k,[a,b]] of Object.entries(T)){const d=hypot(x-a,y-b);if(d<r){nearest=k;r=d}}
+ return nearest
+}
+function resetWire(){
+ S.selected=null;S.dragPin=null;S.helpPair=null;S.wires=[];S.wmsg='从同一节点选两个接线柱。'
+}
+function nextWire(){
+ const has=net(S.wires);
+ return wireList().find(([a,b])=>!has(a,b))
+}
+function connect(a,b){
+ if(!a||!b)return;
+ if(a===b){S.selected=null;return}
+ if(net(S.wires)(a,b)){S.wmsg='这两个接线柱已经相通，请换一对。';message(S.wmsg);S.selected=null;return}
+ if(!net(wireList())(a,b)){S.wmsg=T[a][2]+' 与 '+T[b][2]+' 不应直接相连。';message('请沿原理图检查节点。'+S.wmsg);S.selected=a;S.helpPair=null;return}
+ const match=wireList().find(([m,n])=>linkKey(m,n)===linkKey(a,b));
+ S.wires.push(match||[a,b]);S.selected=null;S.helpPair=null;
+ S.wmsg=nextWire()?'已连接 '+T[a][2]+' 与 '+T[b][2]+'。':'接线正确。滑片在 a 端，可以进入测量。'
+}
+function wireAction(k){
+ switch(k){
+  case'wire':
+   S.on=false;S.manual=false;S.pos=0;S.wire=!S.wire;play(false);
+   resetWire();
+   setLabels();view(0);
+   break;
+  case'example':resetWire();S.wires=wireList().map(e=>e.slice());S.wmsg='已显示示例。可撤回一根后自己试接。';break;
+  case'undoWire':S.wires.pop();S.helpPair=null;S.selected=null;S.wmsg='已撤回上一根。';break;
+  case'wipeWire':resetWire();break;
+  case'clue':{
+    const next=nextWire();if(!next)return;
+    S.selected=null;S.helpPair=next.slice(0,2);S.wmsg='试接 '+T[next[0]][2]+' 和 '+T[next[1]][2]+'。';view(0);break
+  }
+  case'finishWire':
+   if(nextWire()){message('线路还未接完。请检查未连接的节点。');return}
+   S.wire=false;S.on=false;S.manual=false;S.pos=0;S.paper=false;play(false);view(0);setLabels();message('线路已接好。点击开关或“闭合开关”开始测量。');break
+ }
+}
+function wireOverlay(){
+ if(S.selected&&S.dragPin&&hypot(T[S.selected][0]-S.dragPin[0],T[S.selected][1]-S.dragPin[1])>15)line(...T[S.selected].slice(0,2),...S.dragPin,teal,3,[5,4]);
+ for(const [k,[x,y]] of Object.entries(T)){
+  if(k==='p'){text('P 端',power?x-22:x+20,y,15,ink,power?'right':'left',650,bodyFont,5)}
+  if(S.selected===k||S.helpPair?.includes(k)){disk(x,y,18,null,red,2.8)}
+ }
+}
+function wireReference(){
+ g.save();g.translate(20,0);g.scale(.715,.715);diagram(compute());g.restore();
+ rect(19,328,403,108,12,'#e8f1eb','#cfdfd3');
+ text('接线进度',37,351,16,teal,'left',680);
+ num(S.wires.length+' / '+wireList().length,403,351,17,teal,'right');
+ const gap=5,w=(366-gap*(wireList().length-1))/wireList().length;
+ wireList().forEach((e,j)=>rect(37+j*(gap+w),369,w,5,2,j<S.wires.length?teal:'#bfcec6'));
+ text(S.selected?'已选 '+T[S.selected][2]+'，再选另一端。':S.wmsg,37,397,15,ink,'left',590);
+ text('以节点相通为准，同一节点内的接线次序可变。',37,418,13,muted,'left')
+}
+function wirePointer(ev,x,y){
+ const key=findPin(x,y);
+ if(ev==='start'){
+  if(!key)return;
+  if(S.selected){connect(S.selected,key);return 'done'}
+  S.selected=key;S.dragPin=[x,y];return 'pin'
+ }
+ if(ev==='move')S.dragPin=[x,y];
+ if(ev==='end'){if(key&&key!==S.selected)connect(S.selected,key);S.dragPin=null}
+}
+
+const RA=sub('R','A'),RV=sub('R','V'),R0=sub('R','0'),RX=sub('R','x'),Vs=i('U'),Is=i('I'),Es=i('E'),rs=i('r'),km=i('k'),inter=i('b'),Rm=sub('R','测'),mm=s=>s.replace(/\*([A-Za-z]+)\*/g,'<i>$1</i>');
+const setCard=(name,expr,note)=>[name,Array.isArray(expr)?expr.map(mm):mm(expr),note];
+const parallelSymbol=' ∥ ';
+const sourceNotes=()=>{
+ const a=key=>key+' 电流表内阻为 '+RA+'，电压表内阻为 '+RV+'。';
+ if(S.tab===0){
+  learn('把电源与保护电阻看成整体。图线斜率为 −k，k 取正值。',[
+   setCard('闭合前先找最大电阻','*R* = (1 − *x*)'+sub('R','最大'),'x 为 aP 长度占比。题图把左端 a 和滑片 P 接在一起，a 到 P 被短接。接入的是 P 到 b 段，所以 P 在最左端时限流作用最强。'),
+   setCard('从能量关系到直线',['*E* = *U* + *I*(*r* + '+R0+')','*U* = *E* − (*r* + '+R0+')*I*'],'理想电表下，电源提供的电压分为负载、保护电阻和内阻三部分。电流每增大 1 A，负载电压降低 (r + R₀) V。'),
+   setCard('用图线读取参数',['*E* = *b*　　*r* = *k* − '+R0,'*k* = '+frac('−Δ*U*','Δ*I*')],'理想情况下，纵截距给出电动势。斜率要取绝对值并扣除 R₀。实际电表带来的偏差可以在“误差与修正”中查看。')
+  ],['按题图甲的限流接法，闭合开关以前滑片应移至哪里？',['最左端 a','中点','最右端 b'],0,'P 到 b 段最长，接入电阻最大，起始电流最小。','从被短接的一段入手，判断真正接入的电阻丝。']);
+ }else if(S.tab===1){
+  learn('下标 1、2 沿用题图丙。各截距来自图线外推，实验中不把电源短接。',[
+   setCard('先看纵截距',['*U*₁ = *E*','*U*₂ = '+frac('*E*'+RV,RV+' + *B*')],'记 B = r + R₀。乙中 I 为总电流，外推到 I = 0 时 U = E。甲中即使电流表读数为零，电压表仍分流，因此 U₂ 更小。'),
+   setCard('再看横截距',['*I*₁ = '+frac('*E*','*B* + '+RA),'*I*₂ = '+frac('*E*','*B*')],'外推到 U = 0 时电压表中没有电流。乙的斜率中还包含电流表内阻，横截距较小。题图的Ⅰ是乙，Ⅱ是甲。'),
+   setCard('两条线合起来用',['*E* = *U*₁','*r* = '+frac('*U*₁','*I*₂')+' − '+R0],'取乙的纵截距和甲的横截距，两个电表的系统误差恰好避开。保护电阻始终在干路中，最后仍要扣除。')
+  ],['题图丙中，纵截距更高、横截距更小的图线Ⅰ对应哪幅电路？',['甲','乙','无法区分'],1,'乙测总电流，纵截距等于 E，斜率绝对值为 r + R₀ + Rₐ。','在 I = 0 的外推位置，哪只电流表可以保证电源总电流也为零？']);
+ }else{
+  learn('令 B = r + R₀，U = b − kI。未修正内阻按 k − R₀ 计算。',[
+   setCard('甲图漏测了电流',[sub('I','总')+' = *I* + '+frac('*U*',RV),'*E* = *U* + '+sub('I','总')+'*B*'],'电压表与负载支路并联。电流表没有记录电压表电流，代入上式可得 b = ERᵥ/(Rᵥ + B)，k = BRᵥ/(Rᵥ + B)。电动势和内阻都偏小。'),
+   setCard('甲图补回分流',['*E* = '+frac('*b*','1 − *k*/'+RV),'*r* = '+frac('*k*','1 − *k*/'+RV)+' − '+R0],'将漏掉的电流补回，或按这两式修正。增大电压表内阻，分流减弱。电流表内阻会改变取点范围，但不会进入甲的直线系数。'),
+   setCard('乙图扣除分压',['*U* = *E* − *I*(*B* + '+RA+')','*E* = *b*，*r* = *k* − '+R0+' − '+RA],'乙图电流表测干路电流，电压表没测到电流表的电压。忽略这部分电压会让测得的内阻偏大 Rₐ，电动势不偏。')
+  ],['实际电表下，只扣除 R₀，乙图所得的 E 与 r 如何变化？',['E 偏小，r 偏小','E 不变，r 偏大','E 偏大，r 不变'],1,'纵截距为 E，斜率绝对值多出电流表内阻。','把电流表看成与内阻串联的一只小电阻，再重写闭合电路方程。']);
+ }
+};
+function resistNotes(){
+ if(S.tab===0){
+  learn('内、外接以电流表相对电压表所跨范围的位置命名。',[
+   setCard('外接法 · 电表分流',['*I* = '+sub('I','x')+' + '+frac('*U*',RV),Rm+' = '+frac(RX+RV,RX+' + '+RV)+' < '+RX],'电压表测得待测电阻的真实电压。电流表示数多计了电压表电流，所以 U/I 偏小。通常小电阻用外接法。'),
+   setCard('内接法 · 电表分压',['*U* = '+sub('U','x')+' + *I*'+RA,Rm+' = '+RX+' + '+RA+' > '+RX],'电流表测得真实电流，电压表多测了电流表上的压降。U/I 偏大。通常大电阻用内接法。'),
+   setCard('用相对误差选接法',['|ε外| = '+frac(RX,RX+' + '+RV),'|ε内| = '+frac(RA,RX)],'比较两式，选绝对值小的一种。Rₐ ≪ Rₓ ≪ Rᵥ 时，可用 √(RₐRᵥ) 近似分界。多次测量不会消除接线造成的系统偏差。')
+  ],['测量一个较小的电阻时，电流表外接法为什么通常更合适？',['电流表无电阻','电压表分走的电流占比小','电压表读数会偏小'],1,'Rₓ 比电压表内阻小得多时，流过电压表的电流只占很小一部分。','先分清外接法里，电流表到底测到了哪两股电流。']);
+ }else if(S.tab===1){
+  learn('电源按理想电压源处理。Z 是含两表的整个负载等效电阻，x 是从 a 到 P 的长度占比。',[
+   setCard('限流式 · 用两个接线柱',[sub('R','Pb')+' = (1 − *x*)*R*',sub('U','负')+' = '+frac('*EZ*','*Z* + '+sub('R','Pb'))],'接 P、b，与负载串联。P 在 a 端时电阻最大。接法简单，在相同负载电压下通常更省电。可调下限一般大于零，R 太小时调节范围很窄。'),
+   setCard('分压式 · 用三个接线柱',[sub('R','并')+' = *xR*'+parallelSymbol+'*Z*',sub('U','负')+' = '+frac('*E*'+sub('R','并'),sub('R','Pb')+' + '+sub('R','并'))],'a、b 接在电源两端，负载跨接 a、P。滑到 a 时负载电压为零，适合从零调节和扩大实验范围。电阻丝另有电流，需考虑额定电流和功率。'),
+   setCard('带上负载再看电压',['*x* = '+frac('长度 *aP*','长度 *ab*'),sub('U','负')+' ≈ *xE*　(*Z* ≫ *R*)'],'负载并在 aP 段，会拉低输出电压。只有近似空载时电压才与滑片位置近似成正比。图中负载电压包括电流表的压降，可能不等于电压表示数。')
+  ],['若要求电压从零开始连续调节，图丙的滑片应怎样放置？',['分压式，先放在 a 端','分压式，先放在 b 端','限流式，先放在 b 端'],0,'a 与 P 此时等电势，负载电压为零。','沿负载的两端找出它跨接的电阻丝。']);
+ }else{
+  learn('模型假设合金柱均匀、温度不变，忽略接触电阻与引线电阻。',[
+   setCard('把长度统一成米',['*S* = '+frac('π*D*²','4'),'1 mm = 10⁻³ m'],'螺旋测微器读直径 D，游标卡尺读有效长度 L。长度若用 cm，要乘 10⁻² 换成 m。面积中直径要平方，不能把直径直接当半径。'),
+   setCard('伏安法求电阻率',['*R* = ρ '+frac('*L*','*S*'),'ρ测 = '+frac('π*D*²*U*','4*LI*')],'用表的示数 U、I 直接代入得到实验测量值。图丙用外接法，电压表分流使电阻测量值偏小。尺寸准确时，电阻率也偏小。'),
+   setCard('把仪表偏差扣掉',[RX+' = '+frac('*U*','*I* − *U* / '+RV)+' （外接）',RX+' = '+frac('*U*','*I*')+' − '+RA+' （内接）'],'将修正后的 Rₓ 代入 ρ = RₓS/L。D 偏大 1% 会让面积偏大约 2%。沿不同方向多次测量直径，并检查零点。')
+  ],['尺寸和电表读数正常，但将直径当成半径计算，电阻率会是多少？',['真实值的 1/4','真实值的 2 倍','按正确半径计算结果的 4 倍'],2,'圆截面积应为 π(D/2)²。直接代入 πD² 会多算四倍。','电阻率与面积成正比，注意半径的平方。']);
+ }
+}
+
+const rows=()=>S.rows[S.scheme],getFit=()=>circuits.regression(rows(),power);
+function rhoResult(d){
+ const current=S.manual?S.userI:(S.on?d.I:0),voltage=S.manual?S.userU/1000:d.U;
+ const m=current>1e-12?voltage/current:0;
+ const valid=current>1e-12&&m>0;
+ const trueR=valid?circuits.correct(S,m):0,r=S.fixedR?trueR:m;
+ const rho=circuits.rho(r,S.D,S.L);
+ return {r,m,rho,current,voltage,area:circuits.section(S.D),error:rho/circuits.metalRho-1,valid:valid&&r>0&&Number.isFinite(rho)}
+}
+function setLabels(){
+ const v=S.wire?['接线板','原理图']:power?
+ [S.paper?'电路图':'实物图',['U–I 图像','图线对照','误差分析'][S.tab]]:
+ [S.paper?'电路图':'实物图',[S.errView?'误差分析':'U–I 图像','调压曲线','合金圆柱'][S.tab]];
+ viewNames(...v);$('apparatus').setAttribute('aria-label',v[0]);$('graph').setAttribute('aria-label',v[1]);
+ $('apparatus').style.touchAction=S.wire?'none':'pan-y'
+}
+const sim=(()=>{
+ let first=true,scan=null,flag=0,lastFlow=0,normal=null,alloy=null;
+ const chartMode=()=>S.tab===0&&(!S.errView||power);
+ const qSet=power?[meta.problem,'哪条直线的纵截距等于电动势？哪条的横截距可用于求内阻？','电流表少测了电流，还是电压表少测了电压？']:
+ [meta.problem,'滑片放在同一位置，两种接法的负载电压为什么不同？','测得合金柱的直径、长度和电阻后，怎样算出材料的电阻率？'];
+ const params=()=>Object.fromEntries(['ra','rv','rm','E','rx','r','r0','ideal','pos','scheme','divider','rows','small','on','ref','D','L','manual','userU','userI','fixedR'].map(k=>[k,S[k]]));
+ function reset(init,restore){
+   scan=null;
+   const metal=!power&&S.tab===2;
+   if(!first&&!power){if(S.small)alloy=params();else normal=params()}
+   const keep=power?params():(metal?alloy:normal);
+   if(first||restore||!keep){
+    Object.assign(S,{small:false,divider:!power,scheme:0,rows:[[],[]],D:1.845,L:4.24,userU:6.2,userI:.36,manual:false,fixedR:false,on:true,ref:true,flow:!prefReduced},power?sourceSetting:metal?wireSetting:standardSetting)
+   }else Object.assign(S,keep);
+   Object.assign(S,{wire:false,paper:S.tab===1||power&&S.tab===2,errView:false,more:false});
+   resetWire();first=false;ask(qSet[S.tab]);setLabels();
+   setStep('微调','滑片向右移动 1%');
+   if(!init&&restore)message('已恢复本实验的初始参数。')
+ }
+ const metersInfo=()=>S.ideal?'理想电流表、理想电压表':('Rₐ = '+short(S.ra*rscale(),3)+' '+Runits()+'　 Rᵥ = '+short(S.rv,1)+' Ω');
+ const posCtrl=()=>slider('pos','滑片位置 '+i('P'), '%',0,100,1,0,'',['a · 左端','b · 右端']);
+ const modeCtrl=()=>picks('scheme',power?'选择接线':'电流表接法',schemeNames());
+ const divCtrl=()=>picks('divider','滑动变阻器',[[true,'分压式'],[false,'限流式']]);
+ const instrument=()=>picks('ideal','电表条件',[[false,'实际电表'],[true,'理想电表']]);
+ function extras(){
+   if(S.wire)return '';
+   let t='<button class="disclose" data-do="more" aria-expanded="'+S.more+'"><span>'+(S.more?'返回常用参数':'调节器材')+'</span><small>'+metersInfo()+'</small><b>'+(S.more?'−':'+')+'</b></button>';
+   if(!S.more)return t;
+   let body='';
+   if(power)body+=slider('E','电动势 E','V',1,6,.1,1)+slider('r','内阻 r','Ω',.5,3,.05,2)+slider('r0','保护电阻 R₀','Ω',0,5,.1,1);
+   if(!power&&!S.small)body+=slider('E','电源电压 E','V',1,6,.1,1)+(S.tab===1?slider('rx','待测电阻 Rₓ','Ω',1,200,1):'');
+   if(power||!S.small&&S.tab===0)body+=slider('rm','变阻器最大阻值','Ω',2,100,1);
+   if(!S.ideal){
+    body+=S.small?slider('ra','电流表内阻 Rₐ','Ω',.001,.02,.001,3)+slider('rv','电压表内阻 Rᵥ','Ω',.5,20,.5,1)
+    :slider('ra','电流表内阻 Rₐ','Ω',.01,2,.01,2)+slider('rv','电压表内阻 Rᵥ','Ω',10,5000,1);
+    body+=quick('',[['demoMeters','放大误差'],['fineMeters','减小误差']]);
+   }
+   if(S.small||S.tab===1&&!power)body+=instrument();
+   body+='<p class="note">默认用较小的电压表内阻放大分流效应。量程自动调整。更换器材会清空本组记录。</p>';
+   return t+'<div class="morePanel">'+body+'</div>'
+ }
+ function controls(){
+   const scheme=modeCtrl(),powerBtn=quick('电表内阻对比',[['demoMeters','放大偏差'],['fineMeters','减小偏差']]);
+   if(S.wire)return scheme+(power?'':divCtrl())+quick('练习工具',[['clue','提示一根'],['undoWire','撤回'],['wipeWire','重接']])+quick('',[['example','展示接法'],['finishWire','接好后测量']]);
+   if(S.more)return extras();
+   let before='',after='';
+   if(power){
+    before=scheme+posCtrl()+instrument();after=S.tab===0?quick('观察与记录',[['startPos','移到 a 端'],['ref',S.ref?'隐藏参考线':'显示参考线',S.ref]]):powerBtn;
+   }else if(S.tab===0){
+    before=scheme+divCtrl()+posCtrl()+slider('rx','待测电阻 Rₓ','Ω',1,200,1);
+    after=quick('',[['ideal',S.ideal?'切回实际表':'改用理想表',S.ideal],['error',S.errView?'看 U–I 图':'比较误差',S.errView]]);
+   }else if(S.tab===1){
+    before=divCtrl()+posCtrl()+slider('rm','变阻器最大阻值','Ω',2,100,1)+scheme;
+    after=quick('',[['smallRange','限流范围窄'],['wideRange','限流范围宽']])
+   }else{
+    before=scheme+posCtrl()+picks('fixedR','计算电阻率时采用',[[false,'示数直接相除'],[true,'修正电表误差']]);
+    after=quick('合金柱尺寸',[['size','录入尺寸和读数'],...(bundle?[['goGauges','打开量具']]:[['origSize','题图尺寸']])])
+   }
+   return before+after+extras();
+ }
+ function clearRows(warn=true){
+   if(warn&&(S.rows[0].length+S.rows[1].length))message('器材或变阻器接法已变，原数据已清空。');
+   S.rows=[[],[]]
+ }
+ function stop(){scan=null}
+ function change(k,old){
+  if(k==='pos'){play(false);stop();S.manual=false;return false}
+  if(S[k]===old)return false;
+  play(false);stop();
+  if(k!=='scheme'&&k!=='fixedR')clearRows();
+  if(k!=='fixedR')S.manual=false;
+  if(k==='scheme'||k==='divider'){resetWire();if(S.wire){S.on=false;S.pos=0}}
+  if(k==='ideal'||k==='ra'||k==='rv')return k==='ideal';
+  return false
+ }
+ function remember(quiet=false){
+  const d=compute();
+  if(!S.on||S.wire){if(!quiet)message('请先闭合开关。');return false}
+  if(d.I<1e-12&&!power){if(!quiet)message('此时 U、I 同为零，请把滑片向右移后再测。');return false}
+  if(rows().some(t=>near(t.I,d.I,1e-12))){if(!quiet)message('这个读数已记录，请改变滑片位置。');return false}
+  if(rows().length>=24){if(!quiet)message('已记录 24 组。可先导出，再清空。');return false}
+  rows().push({pos:S.pos,I:d.I,U:d.U});
+  if(!quiet)message('已记录第 '+rows().length+' 组数据。',1500);
+  return true
+ }
+ function runScan(){
+  if(S.wire){wireAction(nextWire()?'clue':'finishWire');return false}
+  S.on=true;S.manual=false;
+  scan={time:0,idx:0,points:power?[0,38,59,74,84,92,98]:S.divider?[0,8,24,39,55,70,85,100]:[0,21,41,60,76,89,100],collect:S.tab===0};
+  S.pos=scan.points[0];
+  if(scan.collect)remember(true);
+  return true
+ }
+ function advance(dt){
+  if(!scan)return;scan.time+=dt;
+  const f=clamp(scan.time/.72,0,1),next=scan.points[scan.idx+1];
+  S.pos=round(mix(scan.points[scan.idx],next,.5-.5*cos(f*PI)));
+  if(f>=1){scan.idx++;scan.time=0;if(scan.collect)remember(true);
+   if(scan.idx===scan.points.length-1){const was=scan.collect;scan=null;play(false);refresh(true);if(was)message('已完成扫描，可在下方查看数据与拟合结果。')}}
+ }
+ function stepBy(n){
+  if(S.wire){wireAction('clue');return}
+  scan=null;S.manual=false;S.pos=clamp(S.pos+n,0,100)
+ }
+ function onOff(){
+  if(S.wire)return;
+  play(false);stop();
+  if(!S.on&&S.pos!==0){
+   S.pos=0;message('已按保护要求移到 a 端。请再次点击闭合开关。',3400);return
+  }
+  S.on=!S.on;S.manual=false
+ }
+
+ function editSizes(){
+  const d=compute();
+  const field=(name,title,n,unit,lo,hi,step)=>'<label>'+title+'<span><input type="number" id="'+name+'" inputmode="decimal" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+n+'" aria-label="'+title+'">'+unit+'</span></label>';
+  examine('合金圆柱 · 实验数据','<p>按图甲、乙的读数填写。量具给出的长度若用 mm 表示，先除以 10 化成 cm。</p><div class="inputGrid">'+
+    field('diam','直径 D',fix(S.D,3),'mm',.001,25,.001)+field('len','长度 L',fix(S.L,3),'cm',.001,15,.001)+'</div>'+
+    '<label class="check"><input type="checkbox" id="manual" '+(S.manual?'checked':'')+'> 另填一组电表示数</label>'+
+    '<div id="userFields" class="inputGrid">'+field('um','电压 U',fix(S.manual?S.userU:d.U*1000,4),'mV',.0001,9999,.0001)+field('im','电流 I',fix(S.manual?S.userI:max(d.I,.000001),6),'A',.000001,99,.000001)+'</div>'+
+    '<p id="sizeErr" class="hot" role="status"></p><p class="fine">自填示数只影响电阻率计算。再次移动滑片即切回实时读数。</p><div class="dlgActions">'+btn('origSize','恢复题图尺寸')+btn('saveSize','代入计算',null,'primary')+'</div>');
+  const toggle=()=>{$('userFields').hidden=!$('manual').checked};toggle();$('manual').onchange=toggle
+ }
+ function saveSize(){
+  const hand=$('manual').checked;
+  for(const f of ['diam','len',...(hand?['um','im']:[])]){
+   const input=$(f);if(!input.value||!input.checkValidity()){$('sizeErr').textContent='请检查'+input.getAttribute('aria-label')+'的范围与小数位。';input.focus();return}
+  }
+  if(hand&&!(circuits.correct(S,+$('um').value*.001/+$('im').value)>0&&Number.isFinite(circuits.correct(S,+$('um').value*.001/+$('im').value)))){
+   $('sizeErr').textContent='数据与当前电表内阻不相容。请核对接法、电压单位和电流。';return
+  }
+  S.D=+$('diam').value;S.L=+$('len').value;S.manual=hand;
+  if(hand){S.userU=+$('um').value;S.userI=+$('im').value}
+  $('notice').close();view(1);message('已用所填数据计算。')
+ }
+ function exportFile(){
+   if(!rows().length)return message('还没有可导出的实验数据。');
+   const data=[['实验','接法','调节方式','滑片位置/%','电压/V','电流/A','电压表内阻/Ω','电流表内阻/Ω',...(power?['保护电阻/Ω']:['U除以I/Ω'])],...rows().map(v=>[meta.title,cName(),vName(),v.pos,fix(v.U,9),fix(v.I,9),S.ideal?'∞':S.rv,S.ideal?0:S.ra,power?S.r0:fix(v.U/v.I,9)])];
+   const blob=new Blob(['\uFEFF'+data.map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+   const t=document.createElement('a');t.href=URL.createObjectURL(blob);t.download=meta.title+'-'+cName()+'-实验记录.csv';t.click();setTimeout(()=>URL.revokeObjectURL(t.href),1500)
+ }
+ function action(k){
+   if(k==='switch'){onOff();return true}
+   if(k==='startPos'){play(false);stop();S.pos=0;S.manual=false;return}
+   if(k==='flow'){S.flow=!S.flow;return false}
+   if(k==='paper'){if(S.wire){S.on=false;S.wire=false;resetWire();S.paper=true;play(false)}else S.paper=!S.paper;view(0);setLabels();return}
+
+   if(k==='more'){S.more=!S.more;$('controls').scrollTop=0;return}
+   if(k==='ref'){S.ref=!S.ref;return}
+   if(k==='wire'||k.endsWith('Wire')||k==='clue'||k==='example'){stop();S.more=false;wireAction(k);return}
+   if(k==='record'){play(false);stop();remember();return}
+   if(k==='undo'){play(false);stop();rows().pop();return}
+   if(k==='clear'){play(false);stop();S.rows[S.scheme]=[];return}
+   if(k==='export'){exportFile();return}
+   if(k==='toData'){jump('work');return}
+   if(k==='error'){S.errView=!S.errView;setLabels();view(1);return}
+   if(k==='size'){play(false);stop();editSizes();return}
+   if(k==='origSize'){play(false);stop();S.L=4.240;S.D=1.845;S.manual=false;if($('notice').open)$('notice').close();message('已恢复图甲、乙的尺寸。');return}
+   if(k==='saveSize'){saveSize();return}
+   if(k==='goGauges'){play(false);stop();sendParent({act:'navigate',key:'gauge',mode:'micro'});return}
+   play(false);stop();
+   if(k==='demoMeters'||k==='fineMeters'){
+    const demo=k==='demoMeters';S.ideal=false;
+    S.ra=S.small?(demo?.012:.001):(demo?1.2:.03);S.rv=S.small?(demo?.5:20):(demo?(power?12:30):3000);
+    clearRows();S.manual=false
+   }
+   if(k==='ideal'){S.ideal=!S.ideal;clearRows();S.manual=false}
+   if(k==='smallRange'||k==='wideRange'){S.rm=k==='smallRange'?3:85;S.rx=30;S.divider=false;clearRows();S.on=true;message('已设为限流式，待测电阻 30 Ω，变阻器最大阻值 '+S.rm+' Ω。')}
+ }
+ function recordBlock(d){
+  const r=rows(),f=getFit(),corr=power&&f?circuits.batteryFit(S,S.scheme,f.b,f.k):null;
+  const row=(a,j)=>'<tr><td>'+String(j+1).padStart(2,'0')+'</td><td>'+a.pos+'%</td><td>'+fmt(a.I,5)+'</td><td>'+ufmt(a.U,5)+'</td>'+(!power?'<td>'+rfmt(a.U/a.I,4)+'</td>':'')+'</tr>';
+  const eq=power?matrix('测得电动势',f?fmt(f.b,4)+' V':'—')+matrix('扣除 R₀ 后的内阻',f?fmt(corr.apparent,4)+' Ω':'—')+matrix('修正后',f?fmt(corr.E,3)+' V · '+fmt(corr.r,3)+' Ω':'—')
+   :matrix('斜率 U / I',f?rfmt(f.k,4)+' Ω':'—')+matrix('与真值的偏差',f?ratio(f.k/S.rx-1,3):'—')+matrix('修正后',f?rfmt(circuits.correct(S,f.k),4)+' Ω':'—');
+  return '<div class="whead"><h2>实验记录 <small>'+cName()+' · '+r.length+' 组</small></h2><div>'+btn('undo','撤回',null,'',!r.length)+btn('clear','清空',null,'',!r.length)+btn('export','导出 CSV',null,'',!r.length)+'</div></div><div class="wgrid"><div class="scrollT"><table><thead><tr><th>组次</th><th>滑片</th><th>I / A</th><th>U / V</th>'+(!power?'<th>R / Ω</th>':'')+'</tr></thead><tbody>'+(r.length?r.map(row).join(''):'<tr><td colspan="'+(power?4:5)+'" class="empty">闭合开关，移动滑片后点“记一组”，也可以自动取七组数据。</td></tr>')+'</tbody></table></div><div class="calc">'+eq+'<p class="note">'+(power?'甲、乙分别保留记录。至少两组不同电流才能拟合。':'内接和外接分别保留记录，按通过原点的直线拟合。')+'拟合使用未舍入数据。</p></div></div>'
+ }
+ function numbers(title,eq,tip=''){
+   return '<div class="sumStep"><span>'+title+'</span><div class="sumMath">'+eq+'</div>'+(tip?'<small>'+tip+'</small>':'')+'</div>'
+ }
+ function chain(...steps){return '<div class="sumLine">'+steps.join('')+'</div>'}
+ function shortSci(n,d=4){return n===0?'0':abs(n)<.001||abs(n)>=10000?sci(n,d):fmt(n,d)}
+ function rhoSteps(q){
+   const D=fmt(S.D,3)+' × 10⁻³',L=fmt(S.L,3)+' × 10⁻²';
+   const geom=numbers('① 统一单位',i('D')+' = '+D+' m<br>'+i('L')+' = '+L+' m','直径用毫米读，长度用厘米读。');
+   const area=numbers('② 算横截面积',i('S')+' = '+frac('π × ('+D+')²','4')+'<br>≈ '+sci(q.area,4)+' m²','直径要除以 2 后再平方。');
+   if(!q.valid)return chain(geom,area,numbers('③ 代入电表读数','ρ = '+frac(i('R')+' × '+i('S'),i('L')),'先闭合开关，调到非零电流。'));
+   const ratio=frac(shortSci(q.voltage,8),shortSci(q.current,7));
+   const corrected=S.fixedR&&!S.ideal;
+   const calcR=corrected?(S.scheme?frac(i('U'),i('I'))+' − '+RA:frac(i('U'),i('I')+' − '+i('U')+' / '+RV)):ratio+' Ω';
+   const rline=numbers(corrected?'③ 修正伏安法的读数':'③ 用伏安法测电阻',(corrected?RX:Rm)+' = '+calcR+'<br>≈ '+shortSci(q.r,7)+' Ω',corrected?'直接相除为 '+shortSci(q.m,7)+' Ω。'+(S.scheme?'扣除电流表内阻。':'扣除电压表电流。'):'电压用 V，电流用 A。');
+   const res=numbers('④ 求电阻率', 'ρ = '+frac(S.fixedR?RX+' × '+i('S'):Rm+' × '+i('S'),i('L'))+' ≈ '+sci(q.rho,4)+' Ω·m','代入的电阻为 '+shortSci(q.r,7)+' Ω。中间量按未舍入值计算。');
+   return chain(geom,area,rline,res)
+ }
+ function evidence(d){
+   if(S.wire)return '<div class="whead"><h2>接线要点</h2></div><p>'+ (power?'先断开开关，让电源、保护电阻和开关串联。甲把电流表接在变阻器支路，乙把它接在干路。':'先确定电压表跨哪一段，电流表外接时，电压表只跨待测电阻。内接时，电压表还要跨电流表。')+' 红色为正接线柱，电流从电流表的“+”接线柱流入。'+(S.divider?'分压时 a、b 两端接电源，P 为可调输出端。':'限流时从 P 到 b 的电阻丝起作用。')+'</p>';
+   if(S.tab===0)return recordBlock(d);
+   const A=compute(S.pos/100,0),B=compute(S.pos/100,1);
+   if(power&&S.tab===1)return fact('用两个不同的截距求真值',[
+     ['乙图的纵截距 U₁',fmt(B.b,3)+' V'],['甲图的横截距 I₂',fmt(A.intercept,4)+' A'],['U₁ / I₂ − R₀',fmt(B.b/A.intercept-S.r0,3)+' Ω']
+    ],'注意 U₁ 与 I₂ 取自不同直线。虚线部分为数学外推，两条线的横截距不需要通过短路实验获得。')+chain(
+       numbers('先认准纵截距',i('E')+' = '+sub('U','1')+' = '+fmt(B.b,3)+' V'),
+       numbers('用横截距找总电阻',i('r')+' + '+R0+' = '+frac(fmt(B.b,3),fmt(A.intercept,4))+' ≈ '+fmt(A.kk,3)+' Ω'),
+       numbers('再扣除保护电阻',i('r')+' ≈ '+fmt(A.kk,3)+' − '+fmt(S.r0,3)+' = '+fmt(S.r,3)+' Ω')
+    );
+   if(power)return fact('误差拆解',[
+    ['保护电阻 R₀',fmt(S.r0,2)+' Ω'],['测得斜率绝对值 k',fmt(d.k,4)+' Ω'],['扣除 R₀ 的结果',fmt(d.read,4)+' Ω']
+   ],'改变 R₀ 会改变斜率。甲的内阻测量值甚至可能为负，这说明忽略电表内阻的近似已不适用。');
+   if(S.tab===1){
+    const a=compute(S.pos/100,S.scheme,false),b=compute(S.pos/100,S.scheme,true);
+    return fact('同一滑片位置，两种调节范围',[
+     ['整个负载 Z',fmt(d.Z,2)+' Ω'],['限流时电源功率',fmt(a.ps,3)+' W'],['分压时电源功率',fmt(b.ps,3)+' W']
+    ],'按闭合开关时的电路计算。分压能从零开始调节，但电阻丝会额外耗电。表中功率对应相同滑片位置，比较能耗时也要注意负载电压是否相同。')
+   }
+   const q=rhoResult(d);
+   return fact('题图合金柱 · 读数换算',[
+    ['直径 D',fmt(S.D,3)+' mm'],['长度 L',fmt(S.L,3)+' cm'],['几何因子 S / L',sci(q.area/(S.L*.01),3)+' m']
+   ],'样品标称电阻率为 1.10 × 10⁻⁶ Ω·m。题图仅给出尺寸示意，电源、表内阻和材料标称值为演示参数。改变录入尺寸只改变计算结果，不会改变待测样品本身。')+rhoSteps(q)
+ }
+ function fact(name,cells,note){return '<div class="whead"><h2>'+name+'</h2></div><div class="fact">'+cells.map(t=>matrix(...t)).join('')+'</div><p class="explain">'+note+'</p>'}
+
+ function read(){
+  const d=compute(),j=S.scheme,reg=getFit(),on=S.on;
+  const info=document.querySelector('#controls .disclose small');if(info)setHTML(info,metersInfo());
+  const u=on?d.U:0,current=on?d.I:0;
+  let status=S.wire?'接线中 · '+S.wires.length+'/'+wireList().length+' 根':(on?'S 闭合':'S 断开')+' · '+(power?'电路'+cName():cName()+'法');
+  const tools=chip('paper',S.wire?'回到原理图':S.paper?'看实物':'看电路图',S.paper&&!S.wire)+(S.wire?'':chip('flow','电流方向',S.flow))+chip('wire',S.wire?'退出练习':'练习接线',S.wire);
+  const aq=['电流表 I',fmt(current,4),'A','hot'],vq=['电压表 U',ufmt(u,4),Vunits(),'fresh'];
+  let hint='拖动滑片 P 或图线上的圆点，点击开关 S 控制通断。',label='观察结果',result='',stats=[];
+  if(S.wire){
+    const next=nextWire();
+    label='接线提示';result=S.selected?'已选 '+T[S.selected][2]+'，点选另一接线柱。':S.wmsg;
+    hint=S.helpPair?S.wmsg:'点选或拖动两个接线柱。金色虚线圈表示可以连接。';
+    stats=[['开关状态','断开'],['起始滑片','a 端'],['已接导线',S.wires.length,'根','fresh'],['还需连接',wireList().length-S.wires.length,'根','hot']];
+    actions(btn('undoWire','撤回')+btn('finishWire','进入测量',null,'important',!!next));
+    setStep('提示','提示下一根导线');
+    $('play').disabled=!next;
+    setHTML($('play'),next?'自动接线':'已接好');$('play').setAttribute('aria-label',next?'自动接线':'已接好');
+    $('play').title=next?'展示一种正确接法':'接线正确';
+  }else{
+    $('play').disabled=false;setStep('微调','滑片向右微调 1%');
+    const canStore=S.tab===0;
+    actions(btn('switch',on?'断开开关':'闭合开关',on,'important')+(canStore?btn('record','记一组',null,'save',!on||current<1e-12)+btn('toData','记录 '+rows().length):btn('startPos','移至 a')));
+    if(power){
+     stats=[aq,vq,['变阻器接入 R',rfmt(d.R,2),'Ω'],['保护电阻 R₀',fmt(S.r0,2),'Ω','brass']];
+     if(S.tab===0){
+      label='先取点，再拟合';result=reg?'本组得到 <b>E测 = '+fmt(reg.b,3)+' V</b>，r测 = '+fmt(reg.k-S.r0,3)+' Ω。下方记录表可核对修正值。':'向右移动 P，接入的电阻减小。点击<b>记一组</b>保留当前点，用两组以上不同电流求出直线。'
+     }else if(S.tab===1){
+      label='识别图线';result=S.ideal?'电流表没有压降，电压表不分流。两线重合，斜率绝对值等于 r + R₀。':'<b>Ⅰ 是乙，Ⅱ 是甲。</b> 乙的纵截距没有分流误差，甲的横截距不受电流表内阻影响。';
+      hint='实线是变阻器可达到的部分，虚线表示向两轴外推。'
+     }else{
+      stats=[aq,vq,['E 测',fmt(d.b,4),'V'],['r 测',fmt(d.read,4),'Ω','brass']];
+      label='系统误差';result=S.ideal?'切换到实际电表，再比较电表与真实值。理想情况下，两种接法都只需扣除 R₀。':j?'乙测干路电流。电压表少测了电流表的电压，因而 <b>E 不变，r 偏大</b>。':'甲只测变阻器支路。漏掉的电流为 U/Rᵥ，所以 <b>E 和 r 都偏小</b>。';
+      hint='切换实际与理想电表，对比电流或电压的差值。'
+     }
+    }else if(S.tab===0){
+      stats=[aq,vq,['测得电阻',current>1e-12?rfmt(d.k):'—','Ω'],['相对误差',current>1e-12?ratio(d.err):'—','','brass']];
+      const A=abs(compute(.5,0).err),B=abs(compute(.5,1).err);
+      label='接法选择';result=near(A,B)?'这组参数下，两种接法的相对误差绝对值相同。':(j?'电压表多测了 I Rₐ，电阻偏大。':'电流表多测了 U/Rᵥ，电阻偏小。')+'本组建议用<b>'+(A<B?'外接法':'内接法')+'</b>。';
+      if(current<1e-12)result='此时电流为零，不能用 U/I 求电阻。将滑片向右移动一段。';
+      if(S.errView)hint='调节 Rₓ，比较两种接法的相对误差。'
+    }else if(S.tab===1){
+      stats=[[S.divider?'aP 段电阻':'接入 Pb 段',rfmt(S.divider?S.pos*S.rm/100:d.R,2),'Ω'],['负载电压',ufmt(on?d.load:0),'V','fresh'],['负载电流',fmt(on?d.il:0,4),'A','hot'],['干路电流',fmt(on?d.is:0,4),'A']];
+      hint='拖动滑片或图线。右图比较的是整个负载的端电压。';
+      label='闭合前 · 滑片应在 a 端';
+      result=S.divider?'负载接在 a、P 之间。P 到 a 时<b>输出为零</b>，但变阻器两端仍有电压，干路仍有电流。':'P 和 b 串联在电路中。P 到 a 时<b>串联阻值最大</b>，负载电压最低，但仍高于零。';
+    }else{
+      const q=rhoResult(d);
+      stats=[S.manual?['自填电流 I',fmt(q.current,5),'A','hot']:aq,S.manual?['自填电压 U',ufmt(q.voltage,4),'mV','fresh']:vq,['代入电阻',q.valid?shortSci(q.r*1000,4):'—','mΩ'],['电阻率 ρ',q.valid?shortSci(q.rho*1e6,4):'—','μΩ·m','brass']];
+      label=S.fixedR?'先修正电阻，再求电阻率':'把尺寸与电表示数代入';
+      result='D = '+fmt(S.D,3)+' mm，L = '+fmt(S.L,3)+' cm。'+(S.manual?'正在使用另填的电表示数。':S.fixedR?'这里只修正了电表引入的误差。':'代入前先换算成米。直径要平方。');
+      hint=S.manual?'自填示数与图中电路独立。移动滑片可恢复实时测量。':'此合金柱电阻很小，示例采用 20 mV 电源。'
+    }
+    if(!on&&!S.manual){label='闭合前检查';result='滑片应先移到 <b>a 端</b>。'+(S.divider?'此时负载两端等电势，电压为零。':'此时 P 到 b 段最长，串联电阻最大。')+'确认后再闭合开关。'}
+  }
+  const ms=document.querySelector('.disclose small');if(ms&&ms.innerText!==metersInfo())ms.textContent=metersInfo();
+  if(!S.wire&&power&&S.pos===100&&S.r0===0)hint='已到接入电阻最小的位置。这里只演示理论极限，实物实验勿使电源短路。';
+  show({status,tools,hint,label,result,stats});work(evidence(d))
+ }
+ function pointer(ev,p,x,y,k){
+  if(S.wire){
+   if(p===1||k==='done')return;
+   return wirePointer(ev,x,y)
+  }
+  if(ev==='start'){
+    k=p?(chart?.inside(x,y,12)?'chart':null):boardHit(x,y);
+    if(!k)return;
+    if(k==='switch'){onOff();return 'switch'}
+    play(false);stop();S.manual=false
+  }
+  if(k==='chart'&&ev!=='end')plotSetPos(x);
+  if(k==='knob'&&ev!=='end')moveKnob(x);
+  return k
+ }
+ function hover(p,x,y){return p?chart?.inside(x,y,12)?true:false:boardHit(x,y)==='switch'?'pointer':!!boardHit(x,y)}
+ function importSizes(D,L){
+  if(power)return;
+  if(S.tab!==2)mount(2);
+  S.D=clamp(D,.001,25);S.L=clamp(L,.001,15);S.manual=false;view(1);refresh(true);message('已从量具代入直径和长度。')
+ }
+ function playLabel(){return S.wire?'自动接线':S.playing?'暂停扫描':S.tab===0?'自动取七组':'扫描滑片'}
+ function animate(){
+  if(S.wire||!S.on||!S.flow||prefReduced||$('notice').open||$('guide').open)return false;
+  const now=performance.now();if(now-lastFlow<42)return false;lastFlow=now;return true
+ }
+ const details=power?
+ heading('按图甲和图乙接线','默认 E = 3 V，r = 1 Ω，R₀ = 1 Ω。为便于观察，采用较小的电压表内阻。电源正极在右。图甲把电流表接在变阻器支路，图乙把它移到干路。保护电阻 R₀ 始终串联，端电压指电压表所跨两点的电压。')+
+ heading('测量和外推','初始电路为工作示例。实际接线先断开开关，P 置于最左端。图中虚线允许外推，横截距不能通过短路实验获取。闭合前用最大阻值保护电路，是限流接法的作用。')+
+ heading('演示参数','默认 E = 3.00 V，r = 1.00 Ω，R₀ = 2.00 Ω。电表内阻特意放大了误差，便于区分图线。调节器材可换为高内阻电压表或小内阻电流表。'):
+ heading('先选测量电路，再选调节方式','内接、外接决定电表包含哪一段电路。限流、分压决定电源电压如何分配。图丙对应电流表外接和分压式接法，闭合前 P 应在左端 a。')+
+ heading('读数和量程','电源视为理想电压源。负载包括两只电表与待测电阻。量程随参数自动调整。屏幕读数比表盘细，方便比较微小的系统误差。')+
+ heading('题图合金柱','切换到电阻率页，样品示例 D = 1.845 mm、L = 4.240 cm。材料电阻率取 1.10 × 10⁻⁶ Ω·m，仅为仿真设定。表内阻与电源也换为适合小电阻的教学参数。');
+ return {reset,controls,change,read,action,study:power?sourceNotes:resistNotes,scene:boardDraw,graph:rightDraw,pointer,hover,advance,stop,resume:()=>{if(S.wire){if(nextWire())wireAction('example');return false}return runScan()},playLabel,animate,step:()=>stepBy(1),prev:()=>stepBy(-1),labels:()=>[$('apparatus').getAttribute('aria-label'),$('graph').getAttribute('aria-label')],details:details+heading('接线练习与数据','实物图中可拖动滑片、点击开关，也可进入练习，点选两个端子或直接拖线。练习按节点连通性判定，完成后显示整理好的等效接法。动画箭头只标方向。自动取点从保护位置开始，暂停后可手动记录，再次启动从头扫描。更换器材会清空当前实验记录。'),importSizes}
+})();
+
+let lastStamp=0,dirty=true,drag=null,active=true;
+const panes=[[$('apparatus'),560,sim.scene],[$('graph'),440,sim.graph]];
+function paintAll(updateUI=true){
+ if(updateUI){sim.read();syncControls();lastRead=performance.now()}
+ for(const [canvas,W,render] of panes){
+    if(!canvas.clientWidth)continue;
+    const b=canvas.getBoundingClientRect(),dpr=clamp(devicePixelRatio*1.2,1.4,2.5),w=round(b.width*dpr),h=round(b.height*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    g=canvas.getContext('2d');g.setTransform(w/W,0,0,h/455,0,0);g.lineJoin='round';g.lineCap='round';g.clearRect(0,0,W,455);g.save();render();g.restore();
+ }
+ dirty=false;
+}
+function refresh(rebuild=false){if(rebuild)renderControls();dirty=true;lastRead=-1}
+function tick(ts){
+ if(!active){lastStamp=0;requestAnimationFrame(tick);return}
+ const dt=lastStamp?clamp((ts-lastStamp)/1000,0,.055):0;lastStamp=ts;
+ const advance=S.playing&&!$('guide').open&&!$('notice').open&&!document.hidden;
+ if(advance&&dt>0){S.time+=dt*S.rate;sim.advance(dt*S.rate)}
+ if(!document.hidden&&(dirty||advance||lastRead<0||sim.animate?.()))paintAll(dirty||advance&&ts-lastRead>85||lastRead<0);
+ requestAnimationFrame(tick)
+}
+function mount(k,init=false,reset=false){
+ if(drag)endDrag();
+ play(false);
+ S.tab=clamp(k,0,meta.modes.length-1);S.time=0;
+ ask(meta.problem);sim.reset(init,reset);
+ for(const [canvas,W] of panes)canvas.style.touchAction=gauge||S.wire?'none':'pan-y';
+ all('#modes button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===S.tab)));
+ document.querySelector('.sceneTop').classList.toggle('compact',!gauge);
+ view(gauge&&S.tab===2?1:0);viewNames(...(sim.labels?.()||meta.label));sim.study();renderControls();
+ play(false);refresh();paintAll(true);
+ if(!init&&!reset){
+  const mode=meta.modes[S.tab][0];
+  if(bundle)sendParent({act:'mode',key:meta.key,mode});
+  else if(/^https?:$/.test(location.protocol)){const u=new URL(location.href);u.searchParams.set('mode',mode);history.replaceState(null,'',u)}
+ }
+}
+function toggle(){
+ if(S.playing){play(false);sim.stop?.()}
+ else if(sim.resume?.()!==false)play(true);
+ refresh(true)
+}
+function step(){
+ play(false);const d=sim.stepSize?.()||1/12;S.time+=d;if(sim.step)sim.step(d);else sim.advance(d);play(false);refresh(true)
+}
+function setFull(flag){for(const id of ['toast','guide','notice']) (flag?$('experiment'):document.body).appendChild($(id));document.body.classList.toggle('enlarged',flag);$('full').innerHTML=flag?icons.collapse:icons.expand;$('full').title=flag?'退出全屏 (F)':'全屏演示 (F)';$('full').setAttribute('aria-label',$('full').title);refresh()}
+async function toggleFull(){
+ const on=document.body.classList.contains('enlarged');
+ if(on){if(document.fullscreenElement){try{await document.exitFullscreen()}catch{}}setFull(false)}
+ else{setFull(true);$('experiment').scrollTop=0;try{if($('experiment').requestFullscreen)await $('experiment').requestFullscreen()}catch{}}
+}
+document.addEventListener('fullscreenchange',()=>setFull(!!document.fullscreenElement));
+function adjust(key,val,source){
+ if(typeof val==='number'&&!Number.isFinite(val))return;
+ const was=S[key];S[key]=val;const rebuild=sim.change?.(key,was,source);
+ refresh(!!rebuild||source==='choice')
+}
+function applyInput(input){
+ const v=input.valueAsNumber,lo=+input.min,hi=+input.max,h=+input.step;
+ if(!Number.isFinite(v)){input.value=fix(S[input.dataset.field],+input.dataset.dec);return}
+ const next=clamp(+fix(lo+round((clamp(v,lo,hi)-lo)/h)*h,9),lo,hi);
+ adjust(input.dataset.field,next,input.type);if(input.type==='number')input.value=fix(S[input.dataset.field],+input.dataset.dec)
+}
+$('controls').addEventListener('input',e=>{if(e.target.type==='range')applyInput(e.target)});
+$('controls').addEventListener('change',e=>{if(e.target.type==='number')applyInput(e.target)});
+$('controls').addEventListener('focusout',e=>{const k=e.target.dataset.field;if(k&&e.target.type==='number')e.target.value=fix(S[k],+e.target.dataset.dec)});
+$('controls').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='number'){e.preventDefault();e.target.blur()}});
+function execute(action){
+ if(action.startsWith('mode-')){const k=+action.slice(5);if(S.tab!==k)mount(k)}
+ else if(action.startsWith('view-')){view(+action.slice(5));refresh()}
+
+ else {const r=sim.action(action);refresh(r!==false)}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.do!=null)return execute(b.dataset.do);
+ if(b.dataset.answer!=null)return quizAnswer(+b.dataset.answer);
+ if(b.dataset.key!=null){const k=b.dataset.key,v=b.dataset.value;return adjust(k,typeof S[k]==='number'?+v:typeof S[k]==='boolean'?v==='true':v,'choice')}
+ switch(b.id){
+  case'play':toggle();break;case'step':step();break;case'reset':mount(S.tab,false,true);break;case'full':toggleFull();break;
+  case'jumpLab':document.querySelector('.mast').scrollIntoView({block:'start'});break;case'toStudy':$('study').scrollIntoView({block:'start'});break;case'quizreset':quizClear();break;
+  case'home':sendParent({act:'home'});break;
+  case'nclose':$('notice').close();break;
+  case'help':case'help2':$('guide').showModal();break;case'close':$('guide').close();break;
+ }
+});
+$('notice').addEventListener('click',e=>{if(e.target===$('notice'))$('notice').close()});
+$('guide').addEventListener('click',e=>{if(e.target===$('guide'))$('guide').close()});
+let lastKeyboardTab=false;
+document.addEventListener('pointerdown',()=>{lastKeyboardTab=false});
+document.addEventListener('keydown',e=>{
+ if(e.code==='Tab')lastKeyboardTab=true;
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||$('guide').open||$('notice').open||e.target.matches('input,select,textarea,[contenteditable]'))return;
+ if(e.key==='Escape'&&document.body.classList.contains('enlarged')){if(!document.fullscreenElement)setFull(false);return}
+ if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&e.target.id!=='play'&&lastKeyboardTab)return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+ if(e.code==='ArrowLeft'&&sim.prev){e.preventDefault();play(false);sim.prev();refresh(true)}
+ if(e.code==='ArrowRight'){e.preventDefault();step()}
+ if(e.code==='KeyR'&&!e.repeat)mount(S.tab,false,true);
+ if(e.code==='KeyF'&&!e.repeat)toggleFull()
+});
+function pos(e,c,W){const b=c.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*455/b.height]}
+function endDrag(){
+ if(!drag)return;
+ const {c,id,kind,p,x,y}=drag;drag=null;
+ if(c.hasPointerCapture(id))c.releasePointerCapture(id);
+ sim.pointer?.('end',p,x,y,kind);c.style.cursor='';refresh(true)
+}
+panes.forEach(([c,W],p)=>{
+
+ c.addEventListener('pointerdown',e=>{
+   if(drag||e.button!==0)return;
+   const [x,y]=pos(e,c,W),kind=sim.pointer?.('start',p,x,y);
+   if(!kind)return;
+   e.preventDefault();c.setPointerCapture(e.pointerId);drag={p,c,kind,x,y,id:e.pointerId};c.style.cursor='grabbing';refresh(true)
+ });
+ c.addEventListener('pointermove',e=>{
+   const [x,y]=pos(e,c,W);
+   if(!drag){const type=sim.hover?.(p,x,y);c.style.cursor=type===true?'grab':(type||'');return}
+   if(drag.id!==e.pointerId)return;
+   drag.x=x;drag.y=y;sim.pointer?.('move',p,x,y,drag.kind);refresh()
+ });
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(ev,e=>{if(drag?.id===e.pointerId)endDrag()})
+});
+const io=new IntersectionObserver(([e])=>{$('jumpLab').hidden=e.isIntersecting||e.boundingClientRect.top>0},{threshold:.01});
+io.observe(document.querySelector('.machines'));
+const ro=new ResizeObserver(()=>{dirty=true});for(const [c] of panes)ro.observe(c);
+window.addEventListener('resize',()=>{dirty=true});
+document.addEventListener('visibilitychange',()=>{lastStamp=0;dirty=true});
+$('modes').innerHTML=meta.modes.map(([id,t],j)=>btn('mode-'+j,t,false)).join('');
+$('stats').innerHTML='<div class="reading"></div>'.repeat(4);
+$('details').innerHTML=sim.details;
+const inLibrary=document.documentElement.dataset.lab,preview=!!document.documentElement.dataset.preview;
+$('home').hidden=window.parent===window||!inLibrary;
+if(document.documentElement.dataset.paper)$('home').lastChild.textContent=' 返回任务单';
+const initial=inLibrary||(new URLSearchParams(location.search).get('mode')||location.hash.slice(1));
+mount(max(0,meta.modes.findIndex(pair=>pair[0]===initial)),true);
+window.addEventListener('message',e=>{
+ if(!bundle||e.source!==window.parent||e.data?.family!=='measurement')return;
+ const d=e.data;
+ if(d.act==='setMode'){let k=meta.modes.findIndex(p=>p[0]===d.mode);if(k>=0&&k!==S.tab)mount(k,true)}
+ if(d.act==='import'&&Number.isFinite(d.D)&&Number.isFinite(d.L)){sim.importSizes?.(d.D,d.L);refresh(true)}
+ if(d.act==='pause'){active=false;play(false);sim.stop?.()}
+ if(d.act==='activate'){active=true;lastStamp=0;refresh(true)}
+});
+sendParent({act:'ready',key:meta.key});
+requestAnimationFrame(tick);
+
+})();
+</script></body></html>
