@@ -7,7 +7,7 @@
 <meta name="description" content="summer物理是一个可操控的物理模型库。拖动、调参、实时观察，让公式开始运动。">
 <meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=20270101-measurement">
+<link rel="stylesheet" href="assets/site.css?v=20270101-blackbody">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -64,7 +64,7 @@
         <a class="btn ghost" href="#models">浏览模型库</a>
       </div>
       <div class="hero-facts" aria-label="网站信息">
-        <div><b id="modelTotal">27</b><span>可交互模型</span></div>
+        <div><b id="modelTotal">28</b><span>可交互模型</span></div>
         <div><b>05</b><span>物理板块</span></div>
         <div><b>实时</b><span>物理计算</span></div>
       </div>
@@ -129,8 +129,8 @@
       <button class="category-entry" type="button" data-category-entry="modern">
         <span class="portal-num">05</span>
         <h3>近代物理</h3>
-        <p>氢原子能级、光谱与光电效应</p>
-        <span class="portal-foot"><span class="portal-count">2 个模型</span><span class="portal-enter">进入板块</span></span>
+        <p>黑体辐射、氢原子能级与光电效应</p>
+        <span class="portal-foot"><span class="portal-count">3 个模型</span><span class="portal-enter">进入板块</span></span>
       </button>
     </div>
 
@@ -836,11 +836,39 @@
       </div>
     </article>
 
+    <article class="model-feature" data-series="quantization" data-category="modern">
+      <a class="feature-visual" href="models/blackbody-radiation.html?mode=cavity" aria-label="打开黑体辐射与能量量子化模型">
+        <img src="assets/blackbody-radiation-preview.webp" width="1600" height="1000" alt="5000 K 的恒温空腔旁，黑体辐射曲线在可见光区达到峰值，探针指向 1000 nm" decoding="async" loading="lazy">
+        <span class="feature-index">29</span>
+      </a>
+      <div class="feature-copy">
+        <div class="meta">
+          <span>近代物理</span>
+          <span>能量量子化</span>
+          <span class="status"><i></i>可交互</span>
+        </div>
+        <h3>黑体辐射与能量量子化</h3>
+        <p>一束光射进小孔后，经历多次反射，还能剩下多少能量？加热空腔，观察光谱的峰值向哪边移动。再选定一个频率，让振子一份一份地吸收或发射能量。</p>
+        <ul class="feature-list">
+          <li>空腔吸收与热辐射</li>
+          <li>两种温度下的光谱</li>
+          <li>普朗克能量子假说</li>
+        </ul>
+        <nav class="model-variants" aria-label="黑体辐射与能量量子化实验模式">
+          <a href="models/blackbody-radiation.html?mode=cavity">小孔黑体</a>
+          <a href="models/blackbody-radiation.html?mode=spectra">温度与光谱</a>
+          <a href="models/blackbody-radiation.html?mode=quantum">能量子</a>
+        </nav>
+        <a class="btn primary" href="models/blackbody-radiation.html">打开模型 <span class="arrow">↗</span></a>
+      </div>
+    </article>
+
     </div>
 
     <nav class="roadmap" aria-label="新上线的模型">
-      <span class="label">本次新增</span>
+      <span class="label">最近新增</span>
       <ul>
+        <li><a href="models/blackbody-radiation.html">黑体辐射与能量量子化</a></li>
         <li><a href="models/emf-internal-resistance.html">测电源电动势和内阻</a></li>
         <li><a href="models/resistance-resistivity.html">测电阻和电阻率</a></li>
         <li><a href="models/precision-measurement.html">螺旋测微器与游标卡尺</a></li>
@@ -926,6 +954,7 @@
       <a href="models/ideal-gas.html">理想气体的状态变化</a>
       <a href="models/bohr-levels.html">玻尔能级图</a>
       <a href="models/photoelectric-effect.html">光电效应</a>
+      <a href="models/blackbody-radiation.html">黑体辐射与能量量子化</a>
       <a href="#top">回到顶部</a>
     </div>
   </div>

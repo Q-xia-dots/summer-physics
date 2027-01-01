@@ -35,6 +35,7 @@
 - `models/ideal-gas.html` 理想气体的状态变化（热学），支持等温变化、等压变化、等容变化。
 - `models/bohr-levels.html` 玻尔能级图（近代物理），支持发射光子、吸收与电离、谱线计数。
 - `models/photoelectric-effect.html` 光电效应（近代物理），支持光电管、伏安特性、能量与频率。
+- `models/blackbody-radiation.html` 黑体辐射与能量量子化（近代物理），支持空腔吸收、光谱对照、能量交换与实验数据导出。
 - `models/vertical-circle.html` 竖直圆周运动（力学），支持轻绳、轻杆、同速对照。
 - `models/emf-internal-resistance.html` 测电源电动势和内阻（电磁学），支持伏安法测量、甲乙图线、误差与修正。
 - `models/resistance-resistivity.html` 测电阻和电阻率（电磁学），支持伏安法测阻、分压与限流、测电阻率。
@@ -73,6 +74,7 @@ summer-physics/
 │   ├── ideal-gas.html
 │   ├── bohr-levels.html
 │   ├── photoelectric-effect.html
+│   ├── blackbody-radiation.html
 │   ├── vertical-circle.html
 │   ├── emf-internal-resistance.html
 │   ├── resistance-resistivity.html
@@ -103,6 +105,7 @@ summer-physics/
 │   ├── ideal-gas-preview.webp
 │   ├── bohr-levels-preview.webp
 │   ├── photoelectric-effect-preview.webp
+│   ├── blackbody-radiation-preview.webp
 │   ├── vertical-circle-preview.webp
 │   ├── emf-internal-resistance-preview.webp
 │   ├── resistance-resistivity-preview.webp
@@ -136,11 +139,11 @@ summer-physics/
 
 首页的摆球是实时 Canvas 预览；点击预览卡或模型库中的卡片进入完整的可交互模型页。模型页左上角的 `← summer物理` 返回首页。
 
-首页模型库有 27 个入口，力学 10 个、电磁学 11 个、光学 2 个、热学 2 个、近代物理 2 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
+首页模型库有 28 个入口，力学 10 个、电磁学 11 个、光学 2 个、热学 2 个、近代物理 3 个。单杆运动内的 3 个电容实验仍从单杆模型进入。
 
 首页按每张模型卡片的 `data-category` 属性分组，取值与板块按钮的 `data-category-entry` 对应。添加模型时一并更新静态计数、预览图、模式链接和页脚。浏览器会按卡片数量校准计数。
 
-### 五个基础模型
+### 力学、热学与近代物理基础模型
 
 每个模型独立运行。页面右上角可返回所属板块，切换实验时网址中的 `?mode=` 参数同步更新，便于分享课堂演示。
 
@@ -150,6 +153,7 @@ summer-physics/
 | 热学 | [理想气体的状态变化](models/ideal-gas.html) | [等温变化](models/ideal-gas.html?mode=isothermal) · [等压变化](models/ideal-gas.html?mode=isobaric) · [等容变化](models/ideal-gas.html?mode=isochoric) |
 | 近代物理 | [玻尔能级图](models/bohr-levels.html) | [发射光子](models/bohr-levels.html?mode=emit) · [吸收与电离](models/bohr-levels.html?mode=absorb) · [谱线计数](models/bohr-levels.html?mode=series) |
 | 近代物理 | [光电效应](models/photoelectric-effect.html) | [光电管](models/photoelectric-effect.html?mode=tube) · [伏安特性](models/photoelectric-effect.html?mode=voltage) · [能量与频率](models/photoelectric-effect.html?mode=energy) |
+| 近代物理 | [黑体辐射与能量量子化](models/blackbody-radiation.html) | [小孔黑体](models/blackbody-radiation.html?mode=cavity) · [温度与光谱](models/blackbody-radiation.html?mode=spectra) · [能量子](models/blackbody-radiation.html?mode=quantum) |
 | 力学 | [竖直圆周运动](models/vertical-circle.html) | [轻绳](models/vertical-circle.html?mode=string) · [轻杆](models/vertical-circle.html?mode=rod) · [同速对照](models/vertical-circle.html?mode=compare) |
 
 ### 电学实验与基础测量
